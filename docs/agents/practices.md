@@ -1783,3 +1783,49 @@ replaces the snapshot wholesale, so a second publish after 08:30 deletes whateve
 the night has crawled by then. Verdicts and rules written locally after the
 publish are not lost by waiting — the next morning's `_merge.ts` unions them back
 in, which is what it is for.
+
+## The name axis: when the phrasings are spent, change the noun, not the qualifier
+
+Every search question this catalogue asks is `<name> <qualifier>`, and until
+2026-08-29 the only half that ever varied was the qualifier. Nine English
+phrasings had been bought and measured, and the yields fell the whole way down —
+`lectures` 19.7 bindings per 100 units, `full course` 10.1, `playlist` 3.9, and
+the last rehearsal, `lecture videos`, refused at 1.38. That curve is not
+accidental. Appending a tenth format word to the same noun asks search for the
+same first page in a different hat: relevance ranks on the subject, and the
+subject has not moved.
+
+**A different name is a different query.** `searchNames` gave non-school courses
+exactly one — the i18n title — while `data/aliases/*.json` already held 1.4 more
+per course that the *matching rules bind by*. «Compiler Design lectures» and
+«Compilers lectures» are two questions; the catalogue's own confirmed titles say
+so, because 62 published playlists carry "Compiler Design" and not one of them
+carries "Compilers".
+
+Counted the way a phrasing is counted — word-bounded, and only titles the
+course's own name cannot name — the English aliases are **959 novel published
+titles across 147 of them**, against the 92 that bought `playlist` and the 15
+that refused `lecture videos`. Rehearsed at 5000 units on the thinnest-first
+slice: **147 playlists queued from 50 questions, 2.94 per question**, against
+`playlist`'s 3.88 and `lecture videos`' 1.38 — and on a slice that is thinner
+than either of theirs, because `playlist` had already covered the thin end.
+
+Two rules keep the aliases from being the ambiguity that kept them out:
+
+- **multi-word only.** «Алгебра» for `abstract-algebra`, "Anthropology" for
+  `anthropology-intro` — a single word names a shelf, and every measurement in
+  `QUALIFIERS` says the shelf is what not to buy. This is the same distinction
+  that refused the bare course name with no qualifier at all.
+- **not already inside the title.** "Calculus I" beside "Calculus 1" survives
+  (search really does rank them differently) but "Real analysis" beside
+  "Introduction to Real Analysis" does not.
+
+The arithmetic is why it matters more than any phrasing could: a qualifier
+reopens 472 questions, one per course per language. The aliases reopened
+**5295 — 3258 of them English — 529 500 units, eleven days of quota.**
+
+The transferable shape: when an axis is measurably exhausted, look for the slot
+in the query that has never varied at all, and check whether the repository
+already holds trustworthy values for it. Here the values had been sitting in
+`data/aliases` since the rules were written, used for binding and never for
+asking.

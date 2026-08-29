@@ -303,7 +303,11 @@ make mine                         # free: turns today's crawl into tonight's que
 pnpm cache:publish                # ~4 min; or `make publish` to deploy the site too
 ```
 
-The nightly `refresh.yml` fires at **08:30 UTC**, restores the release and
+The nightly `refresh.yml` is *scheduled* for **08:30 UTC** — but GitHub has delayed
+it by eleven and twelve hours (see
+[pitfalls.md](../../../docs/agents/pitfalls.md#a-delayed-github-cron-lands-in-the-middle-of-the-pacific-day-and-the-night-buys-nothing)),
+and a delayed run wakes inside the laptop’s own Pacific day with the key already
+spent, ending `потрачено 0`. It restores the release and
 crawls *that*. It has **one** key — 9500 units, about 3200 playlists — so aim
 `make mine` at roughly that and treat the surplus as backlog. A day of local
 crawling that was never published is invisible to it, and an empty queue makes

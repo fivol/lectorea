@@ -1088,3 +1088,55 @@ the last match pass, which on a harvest day is never. **Stash, probe, pop, probe
 — and read `gained` for titles that have something to do with the edit.** The
 skill has always said "baseline → edit → probe"; what this cost was the discovery
 that "baseline" means running the probe, not assuming it reads zero.
+
+## A delayed GitHub cron lands in the middle of the Pacific day, and the night buys nothing
+
+`refresh.yml` is scheduled `30 8 * * *` — half past the quota reset, chosen
+deliberately so the runner wakes with a full key. On 2026-08-27 and 08-28 it
+actually fired at **19:09 and 20:16 UTC**: GitHub delayed the schedule by eleven
+and twelve hours. Both runs ended
+`data:refresh: квота исчерпана, продолжу завтра (потрачено 0 units)` — the run
+before them, which fired on time at 09:07 UTC, spent its key normally.
+
+The mechanism is the one the cron comment already predicts, arriving by a door
+nobody was watching: 20:16 UTC is **13:16 Pacific**, deep inside the same quota
+day the laptop has been spending since 00:00 Pacific. The runner's single key is
+one the laptop also holds, so by the time the delayed job wakes, that key is at
+its ceiling and the first call comes back `quotaExceeded`.
+
+Two nights, and the 843-playlist queue published for them at 07:44 UTC on 08-28
+bought nothing at all.
+
+What it means for a harvest day:
+
+- **A published queue is not a night's work — a night that fires on time is.**
+  Check `gh run list --workflow refresh.yml` and read the *hour*, not the green
+  tick: all four delayed runs completed "successfully" in two to three minutes.
+- **`потрачено 0` is the signature.** It is not an empty queue; an empty queue
+  reads `videos: N done, 0 left` with a small N.
+- The durable fix is a key the laptop never touches, so the runner is immune to
+  when it wakes. That is a change to the workflow and its secrets, so it waits
+  for a human. Until then, treat the night as **worth zero** when planning the
+  tail of the day, and walk the queue locally rather than saving it.
+
+## `pgrep -fl "tsx scripts/"` does not see a running crawl
+
+The guard before any writer is "check nothing of a previous run survives", and
+the obvious short form of it is a lie. `pnpm data:refresh` execs
+
+    node --require .../tsx/dist/preflight.cjs --import .../loader.mjs scripts/refresh.ts
+
+so the string `tsx scripts/` never appears in the command line — the process
+matches `tsx/dist` and `scripts/refresh.ts`, and nothing in between. On
+2026-08-29 that read as "nothing running" while the crawl was mid-flight; only
+`make pipeline` in the same pattern caught it.
+
+Use the loop's longer form, which is right by accident and worth keeping:
+
+```bash
+pgrep -fl "tsx scripts/|data:refresh|make pipeline" | grep -v pgrep
+```
+
+`pnpm data:refresh` matches the middle alternative. A bare `tsx scripts/` check
+is safe only for scripts started as `pnpm tsx scripts/_foo.ts`, which is every
+`_`-prefixed tool and none of the `make` steps.

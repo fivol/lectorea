@@ -208,9 +208,35 @@ export function qualifiersFor(lang: string, stage: Course['stage'] | string | un
  * that is the wrong half of the name: `general-chemistry` is titled «Общая
  * химия», which is the university's word for it, while its material is titled
  * «Химия». The bare alias is the better question and costs the same, so a
- * school course asks under both — and only a school course, because for
- * everything else the short alias is the ambiguous one («Алгебра» for abstract
- * algebra) and the title is the precise one.
+ * school course asks under both.
+ *
+ * **The other axis is the aliases, and it is the one that outlived the
+ * phrasings.** By 2026-08-28 every English qualifier worth 100 units had been
+ * bought and measured, and the yields had fallen from 19.7 bindings per 100
+ * units to 1.38 on the last rehearsal: appending a ninth format word to the
+ * same subject asks search for the same page in a different hat. A *name* does
+ * not. «Compiler Design lectures» and «Compilers lectures» are two queries, and
+ * the catalogue's own confirmed titles say so — 62 published playlists carry
+ * "Compiler Design" and not one of them carries "Compilers", 46 carry "Numerical
+ * Analysis" against a course titled "Numerical methods", 43 "Digital
+ * Electronics" against "Digital logic". Counted the way a phrasing is counted —
+ * word-bounded, and only titles the course's own name cannot name — the aliases
+ * are **959 novel published titles across 147 of them**, against the 92 that
+ * bought `playlist` and the 15 that refused `lecture videos`.
+ *
+ * Two rules keep it from being the ambiguity the single-word aliases are:
+ *
+ * - **multi-word only.** «Алгебра» for `abstract-algebra` and "Anthropology" for
+ *   `anthropology-intro` are the bare topic bin, which is what every measurement
+ *   in QUALIFIERS says not to buy. Two words name a subject; one names a shelf.
+ * - **not already inside the title.** "Calculus I" beside a course titled
+ *   "Calculus 1" is the same question spelled differently, and `questionsFor`
+ *   would dedupe some but not all of them.
+ *
+ * That is 216 of 236 English courses and 212 Russian ones, ~1.4 extra names
+ * each. They are not a guess about the material either: the same aliases are
+ * what `data:match` already *binds* by, so asking under one is strictly safer
+ * than binding under one — the answers still pass the rules and then a reader.
  */
 export function searchNames(
   title: string | undefined,
@@ -219,13 +245,19 @@ export function searchNames(
 ): string[] {
   const names: string[] = [];
   if (title) names.push(title);
+  const has = (name: string) => names.some((seen) => seen.toLowerCase() === name.toLowerCase());
   if (isSchoolStage(stage)) {
     // The shortest alias is the bare subject: «Химия» beside «Основы химии»,
     // «Биология» beside «Основы биологии». One extra question per language.
     const shortest = [...aliases].sort((a, b) => a.length - b.length)[0];
-    if (shortest && !names.some((name) => name.toLowerCase() === shortest.toLowerCase())) {
-      names.push(shortest);
-    }
+    if (shortest && !has(shortest)) names.push(shortest);
+  }
+  const lower = (title ?? '').toLowerCase();
+  for (const alias of aliases) {
+    if (alias.trim().split(/\s+/).length < 2) continue;
+    if (lower.includes(alias.toLowerCase())) continue;
+    if (has(alias)) continue;
+    names.push(alias);
   }
   return names;
 }

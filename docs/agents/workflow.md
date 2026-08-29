@@ -41,6 +41,14 @@ match before crawling, because matching is free and decides what the day buys.
 
 ## The nightly job crawls what the laptop published, not what the laptop has
 
+**And since 2026-08-27 it does not fire then.** GitHub delayed the schedule by
+eleven and twelve hours on two consecutive days; both delayed runs woke inside
+the laptop's own Pacific quota day, found the runner's key already at its
+ceiling and ended `потрачено 0 units`. Read the *hour* in
+`gh run list --workflow refresh.yml`, not the green tick, and plan the tail of a
+day as if the night is worth zero until the runner has a key of its own —
+[pitfalls.md](pitfalls.md#a-delayed-github-cron-lands-in-the-middle-of-the-pacific-day-and-the-night-buys-nothing).
+
 `refresh.yml` fires at **08:30 UTC** — half an hour after the quota resets, and
 with GitHub's cron lag that has meant 09:00 both days it was watched — and it
 restores the `data-cache` release before it crawls. So a day of local crawling
