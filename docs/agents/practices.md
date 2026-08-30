@@ -1829,3 +1829,25 @@ in the query that has never varied at all, and check whether the repository
 already holds trustworthy values for it. Here the values had been sitting in
 `data/aliases` since the rules were written, used for binding and never for
 asking.
+
+## A reader's inputs are resolved before the batch is written, not after
+
+The reading brief names three signals — title, video count, channel — and a
+round is only as good as the weakest one present. So the export gate is
+"everything the brief asks for is on the row", not "the rules produced a
+binding". `_review.ts export` now requires `p.video_count > 0` next to the
+`p.title IS NOT NULL` that was already there, and both are the same rule.
+
+The sequencing that follows, and it is cheap: **run the metadata pass, then
+export.** 2 989 playlists' metadata cost 63 units on 2026-08-30 — a fortieth of
+what the same day's search spent — against a 668-row round that had to be
+thrown away and read twice for want of it.
+
+The general form is worth keeping past this instance. A batch handed to a
+reader — human or agent — is a *question*, and a question missing a term is not
+a hard question, it is a different one. Readers do not report the gap and stop;
+they each fill it in plausibly and disagree, and the disagreement arrives as a
+spread in the refusal rate that looks like a judgement about the material. On
+that day it was 56% against 16% on adjacent batches of one seam. Whenever a
+refusal rate moves outside its band, check the inputs before concluding anything
+about the seam.

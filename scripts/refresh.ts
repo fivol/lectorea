@@ -22,6 +22,14 @@ import {
  */
 async function main(): Promise<void> {
   const limit = parseLimit();
+  // `--metadata` stops after the first stage. The reading brief judges a
+  // binding on its video count as well as its title, and a row the search seam
+  // queued has neither until this stage runs — so a day that hunts after the
+  // pipeline has to top the metadata up before `_review.ts export`, and has no
+  // reason to pay 2.3 units a playlist for the video walk to do it.
+  // `parseLimit` skips anything beginning with `-`, so this composes with a
+  // limit: `pnpm data:refresh 500 --metadata`.
+  const metadataOnly = process.argv.slice(2).includes('--metadata');
   const db = openDb();
   const api = createClient(db);
   const started = api.spent();
@@ -38,7 +46,7 @@ async function main(): Promise<void> {
 
   let exhausted = metadata.quotaExhausted;
 
-  if (!exhausted) {
+  if (!exhausted && !metadataOnly) {
     console.log(`· videos: ${pendingCount(db, ['videos'])} queued`);
     rankTargets(db, videoQueueTiers(db, sources.overrides.matches));
     const videos = await runWorker(
@@ -57,7 +65,7 @@ async function main(): Promise<void> {
     exhausted = videos.quotaExhausted;
   }
 
-  if (!exhausted) {
+  if (!exhausted && !metadataOnly) {
     const liveness = await checkLiveness(db, api, limit);
     console.log(
       `· liveness: ${liveness.checked} checked, ${liveness.dead} gone, ${liveness.remaining} left`

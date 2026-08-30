@@ -172,7 +172,14 @@ function knownPlaylists(
  * the channel up until the metadata call answers.
  */
 const PLACEHOLDER_CHANNEL = 'proposed';
-const PLACEHOLDER_CHANNELS = [PLACEHOLDER_CHANNEL, 'imported'];
+// `searched` is the third one and was missing here until 2026-08-30, which cost
+// the catalogue 22 971 playlists — 8 070 of them published — carrying a
+// placeholder where the university should be. `_hunt.ts` stamps it on every row
+// search returns, and because the repair below only knew the first two, nothing
+// ever filled those in: the exact failure the comment above describes, on the
+// widest seam there is. It also blinded the reading brief, which asks for the
+// channel as one of its three signals.
+const PLACEHOLDER_CHANNELS = [PLACEHOLDER_CHANNEL, 'imported', 'searched'];
 const PLACEHOLDER_CHANNELS_SQL = `(${PLACEHOLDER_CHANNELS.map((id) => `'${id}'`).join(', ')})`;
 
 /**
@@ -259,7 +266,7 @@ export async function refreshPlaylistMetadata(
         // is a wide seam and has no claim on the front of the queue.
         `SELECT id, views, video_count, videos_fetched_at, next_refresh_at FROM playlists
          WHERE alive = 1
-         ORDER BY (channel_id = '${PLACEHOLDER_CHANNEL}') DESC,
+         ORDER BY (channel_id IN ${PLACEHOLDER_CHANNELS_SQL}) DESC,
                   (title IS NULL OR title = '') DESC,
                   (published_at IS NULL) DESC,
                   views DESC

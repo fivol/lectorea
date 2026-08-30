@@ -255,7 +255,14 @@ nothing.
 absent verdict counts as not confirmed.** A day that bound anything new ends
 here or the day is invisible.
 
+**Resolve the metadata before exporting.** A search-seam binding is exportable
+long before `playlists.list` has said how many videos it holds, and the brief
+leans on that count for three of its refusals. `export` now skips rows without
+one, so skipping this step does not corrupt a round any more — it silently
+shrinks it. The pass is 50 playlists to the unit:
+
 ```bash
+pnpm data:refresh --metadata    # 2989 rows cost 63 units on 08-30
 pnpm tsx scripts/_review.ts export "$S/review" --size=150
 ```
 

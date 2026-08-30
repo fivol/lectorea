@@ -1140,3 +1140,71 @@ pgrep -fl "tsx scripts/|data:refresh|make pipeline" | grep -v pgrep
 `pnpm data:refresh` matches the middle alternative. A bare `tsx scripts/` check
 is safe only for scripts started as `pnpm tsx scripts/_foo.ts`, which is every
 `_`-prefixed tool and none of the `make` steps.
+
+## Two of the reading brief's three signals were missing, and the readers disagreed about what that meant
+
+The brief tells a reader to judge a binding on **title, video count and channel**.
+On 2026-08-30 an export of 668 rows went out with **585 (88%) carrying
+`videos: 0` and 643 (96%) carrying the literal channel `searched`**, and nobody
+noticed until the readers said so in their reports. Two separate bugs, with the
+same symptom and very different sizes.
+
+**The count.** `_review.ts export` reads `p.video_count`, which is filled in by
+the metadata pass. A binding made from a search result before that pass has run
+has no count. The seam is ordinary: `_hunt.ts` queues what it buys, the rules
+match on the title it already has, and the row is exportable long before
+`playlists.list` has said how many videos it holds.
+
+The damage is that the field is not *absent*, it is **`0`** — a number, and a
+meaningful one. The two readers who mentioned it did opposite things with it:
+
+| batch | what the reader did with `videos: 0` | refused |
+|---|---|---|
+| 001 | took it at face value — refused 67 consecutive rows *as empty playlists* | **56%** |
+| 003 | read it as uninformative, judged on titles alone | **17%** |
+| 004 | read it as uninformative, judged on titles alone | 29% |
+| 005 | read it as uninformative, judged on titles alone | 16% |
+
+Both readings are defensible from the brief, which lists empty playlists under
+`not-a-course`. Neither is a judgement about the material. The round was
+discarded and re-read after the metadata landed — 63 units for 2 989 playlists,
+which is the whole point: **the fix was always affordable, it was just never
+sequenced.** `export` now carries `AND p.video_count > 0` beside the
+`title IS NOT NULL` that was already there for exactly this reason.
+
+**The channel, which is the bigger one.** `refreshPlaylistMetadata` overwrites a
+placeholder channel with the real one, and knew two placeholders —
+`proposed` and `imported`. `_hunt.ts` writes a third, `searched`, and it was
+never added to the list. So **every playlist the search seam has ever bought
+kept `channel_id = 'searched'` for ever: 22 971 of them, 8 070 already
+published.** The comment above that UPDATE describes precisely this failure —
+"without this it would keep it forever … the catalogue would show the playlist
+with no university against it and no way to filter to it" — and it had been
+true of the widest seam in the project the whole time.
+
+Two lines fixed it: `searched` joined `PLACEHOLDER_CHANNELS`, and the query's
+`ORDER BY` now prioritises the whole list rather than only `proposed`. The
+22 327 alive rows were marked due so the repair rides the ordinary metadata
+pass.
+
+**The lesson that generalises past these two.** A placeholder that is a valid
+value of its column — the string `searched`, the number `0` — cannot be
+distinguished from data by anything downstream, so it is read as data. Both bugs
+had a guard written for them already and both guards were enumerations that a
+third case had quietly outgrown. When adding a seam, grep for the enumerations
+the existing seams are members of; and prefer `NULL` to a sentinel that
+typechecks.
+
+## `SCAN_LIMIT` is applied before the due filter, not after
+
+Marking rows due and expecting the next metadata pass to take them does not
+work on its own. `refreshPlaylistMetadata` takes the top `SCAN_LIMIT` (5000)
+rows **by the ordering**, and only then keeps the ones whose `next_refresh_at`
+has passed. With 22 971 placeholder rows sorted to the front and almost all of
+them not yet due, marking 668 of them due put **12** of that 668 inside the
+window — the other 5 000-odd slots went to not-due rows that were then filtered
+away, and the pass did nothing for one unit.
+
+For a targeted repair, call `api.playlists()` on the ids directly and write the
+column: 631 channels for 13 units. Use the scheduler for the backlog, not for
+the rows you need in the next ten minutes.

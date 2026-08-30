@@ -49,6 +49,15 @@ function exportBatches(dir: string, size: number): void {
     ).map((r) => [r.playlist_id, r.course_id])
   );
 
+  // `video_count > 0` sits beside `title IS NOT NULL` for the same reason and
+  // was learned the same way. A binding made from a search result before its
+  // metadata call has landed carries no count, and the brief leans on the count
+  // for three of its refusals — empty playlists, 2–5 video fragments, and the
+  // thousand-video bin. On 2026-08-30, 585 of 668 exported rows went out at
+  // zero: one reader refused 67 of them *as* empty playlists, another read the
+  // field as uninformative and passed them, and the two batches came back at
+  // 56% and 17% refused on the same defect. An unresolved row is not a hard
+  // question, it is an unasked one — it waits for the metadata pass instead.
   const rows = (
     db
       .prepare(
@@ -58,7 +67,7 @@ function exportBatches(dir: string, size: number): void {
            JOIN matches m ON m.playlist_id = p.id
            LEFT JOIN channels c ON c.id = p.channel_id
           WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
-            AND m.reviewed = 0 AND p.title IS NOT NULL`
+            AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count > 0`
       )
       .all() as Row[]
   ).filter((r) => {
