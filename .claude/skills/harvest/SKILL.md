@@ -273,6 +273,13 @@ agent the brief path, its batch path, the course list and its output path, and
 the hard constraint that it reads those two files and writes one, touching
 neither the database nor git.
 
+**The output path must be `verdicts-<n>.json`, in the same directory.** `import`
+reads `/^verdicts-.*\.json$/` and nothing else, so a reader told to write
+`batch-001.verdicts.json` produces `0 verdict files · 0 verdicts written` — and
+worse, that name *also* matches the batch pattern `/^batch-.*\.json$/`, so the
+importer reads the verdicts back as if they were a batch and corrupts the map it
+validates against. Name it `verdicts-001.json` and the failure cannot happen.
+
 ```bash
 pnpm tsx scripts/_review.ts import "$S/review" && make data
 ```

@@ -780,3 +780,66 @@ the hunt does it just as well.
 immediately after a purchase.** Running it before one is free and fine; concluding
 anything from its answer is the trap. The halving is real *within* a round and
 says nothing about the next round, because the next purchase resets it.
+
+### And it is dry for good when the purchase was made on the other machine
+
+2026-09-01 is the case the section above does not cover. The laptop had run
+nothing the day before; the night had run a full key — 3224 playlists queued,
+3090 walked, 8773 units — and the morning's `_merge.ts` brought all 93 537 of
+its videos down. Then `make mine` said **`nothing new in what is already
+stored`**, which by the rule above should be impossible: a 3090-playlist crawl
+is exactly the purchase that refills the seam.
+
+The purchase was real. It simply happened on a disk this laptop never sees.
+`mine` reads `raw_responses`, and **the published snapshot has no
+`raw_responses` table** — `scripts/cache-snapshot.ts` drops it as "almost the
+whole of the cache and none of the value", which is right for a 1.2 GB upload
+and wrong about the descriptions inside it. So the union merge cannot carry it
+either: compare the two schemas and the table is simply absent.
+
+```bash
+sqlite3 <snapshot.db> .tables    # channels jobs matches meta ownership playlists quota searches verdicts videos
+sqlite3 -readonly data/cache.db .tables   # …and raw_responses
+```
+
+The consequence is a whole seam lost on a schedule: every night the runner
+fetches ~3200 descriptions, mines none of them, and throws them away when its
+Actions cache rotates. The laptop then wakes to an empty queue *and* an empty
+seam, and reads the second one as "the catalogue is spent".
+
+**The fix is on the runner, not here:** `refresh.yml` now runs `pnpm data:mine`
+after `data:refresh`. It costs no quota and no network, it reads bodies that are
+already on the runner, and it writes into `jobs` — which the snapshot *does*
+carry. So the night finally collects the seam it opens, and the queue the laptop
+inherits is the night's own crawl rather than only what the laptop queued the
+evening before.
+
+**The general shape, worth keeping:** what the snapshot omits is invisible to
+every machine but the one that bought it, so any free seam that reads
+`raw_responses` must be worked **where the crawl ran**. Publishing moves
+conclusions, not evidence.
+
+## Counting a keyword's reach by substring overstates it, sometimes tenfold
+
+The measurement that decides whether a keyword is worth adding is "how many
+unbound titles contain it", and the obvious one-liner — `title.includes(word)` —
+is not that number. Three candidates were killed by looking at the titles behind
+the count on 2026-09-01, and each failed a different way:
+
+| candidate | substring count | what it actually was |
+|---|---|---|
+| `valuation` | 60 | 54 of them **e**valuation — "Performance Evaluation of Computer Systems", "Evaluation of Textile Materials", "LLM Evaluation". Real reach ≈ 6 |
+| `cs50` | 143 | Fairs, Sections, Shorts, Office Hours Reels, Educator Workshops, "48-Hour Film Projects" — bins and events. The genuine courses ("Introduction to Databases with SQL") already carry their own subject word |
+| `signals and systems` | 28 (+27 `&`) | mostly "Z-Transform \| Chapter 12 \| Signals and Systems" — `not-a-course` shape #1, a unit of a course, published one chapter per playlist |
+
+The rule pass does not match by substring — it segments the title and weighs the
+phrase against its clause — so the count and the matcher disagree in both
+directions. The count is still the right *first* filter, because it is one query
+over 106 000 titles and it is free. What it is not is a decision.
+
+**So the step between counting and editing is not optional: print the titles.**
+Twenty rows settled all three of the above in one command and cost nothing, and
+each of the three would otherwise have been an edit, a probe, and a revert.
+Sorting the sample by video count is worth doing for the same reason
+[the cluster rule](#cluster-before-you-read) gives — the bins go to the top and
+name themselves.

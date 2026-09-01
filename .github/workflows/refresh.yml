@@ -79,6 +79,24 @@ jobs:
           YOUTUBE_API_KEY2: ${{ secrets.YOUTUBE_API_KEY2 }}
           YOUTUBE_API_KEY3: ${{ secrets.YOUTUBE_API_KEY3 }}
 
+      # The night crawls ~3200 playlists and their descriptions link to more,
+      # but the queue that reaches the laptop is only ever the one published —
+      # and `cache:publish` drops `raw_responses`, which is where those
+      # descriptions live. So the bodies the night paid for exist on exactly one
+      # disk, the runner's Actions cache, and were read by nothing: on
+      # 2026-09-01 the laptop ran `data:mine` the morning after a full 8773-unit
+      # night and got `nothing new in what is already stored`, because the night
+      # never mined and the merge cannot carry what the snapshot omits.
+      #
+      # Mining here costs no quota and no network. It reads bodies that are
+      # already on the runner and writes rows into `jobs`, which the snapshot
+      # *does* carry — so the seam the night opens is finally collected, and the
+      # queue the laptop inherits is the night's own crawl rather than only what
+      # the laptop queued the evening before.
+      - name: Mine the crawled descriptions for more playlists
+        if: '!cancelled()'
+        run: pnpm data:mine
+
       # Everything from here down is `!cancelled()`, and that is the same rule
       # `make pipeline` follows: a step that failed must not take the rest of
       # the night with it. What is left below is the free work — matching reads

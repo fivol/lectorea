@@ -1851,3 +1851,31 @@ spread in the refusal rate that looks like a judgement about the material. On
 that day it was 56% against 16% on adjacent batches of one seam. Whenever a
 refusal rate moves outside its band, check the inputs before concluding anything
 about the seam.
+
+## The review round runs *beside* the hunt, because readers touch files and not the database
+
+The one-writer rule reads like "the day is a queue of writers", and that turns a
+90-minute hunt into 90 minutes of nothing else. It is stricter than the rule
+requires. The constraint is on `data/cache.db`; the reading pass has no claim on
+it at all:
+
+- `_review.ts export` is a writer, and takes seconds;
+- the **readers are not** — the brief already forbids them the database, `pnpm`,
+  `make`, `tsx` and git, and gives them two file paths in and one out;
+- `_review.ts import` is a writer again, and also takes seconds.
+
+So the shape of a day with one long purchase in it is *export → launch the
+readers → start the hunt → import when both are done*, and the reading is free
+of wall-clock. On 2026-09-01 the hunt ran 88 000 units over about ninety minutes
+while a 141-row batch was read in parallel and was waiting when it landed.
+
+The ordering that matters is only this: **export before the hunt starts.** An
+export mid-hunt is a second writer, and it is the crawl that dies. If a batch is
+not exported by then it waits for the purchase to finish — which is the ordinary
+case for the round that judges what the hunt itself bought, and that round is
+the *second* one of the day, not the first.
+
+**The general form:** before serialising two steps, ask which of them actually
+opens the database. Subagent work, doc edits, `.github/` changes, reading the
+saved search bodies and every `openDb({readonly:true})` one-liner are all free of
+the lock, and most of a day's non-quota work is in that half.
