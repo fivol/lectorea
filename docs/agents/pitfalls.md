@@ -1119,6 +1119,36 @@ What it means for a harvest day:
   for a human. Until then, treat the night as **worth zero** when planning the
   tail of the day, and walk the queue locally rather than saving it.
 
+**Measured, 2026-09-02 — it is `YOUTUBE_API_KEY2`.** The paragraph above says
+"a key the laptop also holds" as an inference; it is now a measurement, and the
+slot is named so the fix does not need re-deriving. `quota.key` is
+`sha256(key)[:8]` ([db.ts](../../scripts/lib/db.ts) `keyId`), so the ledger can
+be compared against `.env` without ever printing a key:
+
+| Pacific day | what the ledger shows | what it means |
+|---|---|---|
+| 08-31 | `151cfca0` alone, 8787 — no other row, and no `.stats/harvest/2026-08-31.md` | the laptop did not run; the night spent that key |
+| 09-01 | all ten keys at 9500, `151cfca0` among them | the laptop spent it first; the night then read `quotaExceeded` and ended `потрачено 0` |
+
+`151cfca0` is the laptop's **`YOUTUBE_API_KEY2`**. So `secrets.YOUTUBE_API_KEY`
+on the runner is the same Google Cloud project as one of the laptop's ten.
+
+Two consequences, and the second one is the one that changes a plan:
+
+- **The real pool is 95 000 a day, not 104 500.** The night is not extra quota,
+  it is a second consumer of key 2. On a day the laptop runs to completion
+  nothing expired — the laptop simply spent it first, which is the better
+  outcome, because the laptop can buy questions and the night can only crawl.
+- **So "leave ~3200 queued for the night" costs quota rather than saving it.**
+  Stopping the local crawl to save work for a runner that will find its key
+  spent means neither machine spends those units. Walk the queue locally, and
+  treat a leftover queue as backlog for tomorrow's pipeline — a `jobs` row waits
+  for nothing, while a key expires at midnight.
+
+The fix that actually adds units is a key from an **eleventh** Google Cloud
+project set as the runner's secret; it needs a human with the console, so it is
+a request, not a task.
+
 ## `pgrep -fl "tsx scripts/"` does not see a running crawl
 
 The guard before any writer is "check nothing of a previous run survives", and
@@ -1208,3 +1238,50 @@ away, and the pass did nothing for one unit.
 For a targeted repair, call `api.playlists()` on the ids directly and write the
 column: 631 channels for 13 units. Use the scheduler for the backlog, not for
 the rows you need in the next ten minutes.
+
+## `_hunt --budget` bounds the questions, not the run, and the metadata pass is what gets squeezed out
+
+On 2026-09-02 the day had 79 158 units left and the hunt was given
+`--budget=76000` — "everything except a small reserve". It reported
+`budget reached after 760 queries`, exactly as asked, and then kept spending:
+**5584 ownership probes at a unit each**, plus the metadata it resolves for what
+it queues. The day ended at **95 005 of 95 000**, five units over the ceiling and
+nothing left.
+
+That would have been harmless if the next step were free. It is not.
+`_review.ts export` requires `p.video_count > 0`, and a binding made from a
+search result carries **`video_count = 0`** until `playlists.list` has answered
+for it. So the export found **0 bindings to review** against 1796 waiting, and
+the whole day — 1795 new bindings — was unpublishable for want of a **90-unit**
+metadata call.
+
+- **`--budget` is the search half only.** The ownership probe runs after it and
+  is bounded by the *candidates*, not by the flag. Budget accordingly:
+  `--budget ≈ (quota left − candidates − 200)`, and the candidate count is close
+  to the previous day's (6524 on 08-31, 5584 on 09-02 — reserve 6500).
+- The arithmetic is cheap: 6500 units is 65 questions. Losing 65 questions to
+  keep a review round is a trade worth making every time.
+- **The recovery, if it happens anyway**, is `YOUTUBE_QUOTA_CEILING`
+  ([config.ts](../../scripts/lib/config.ts)), which defaults to 9500 explicitly
+  "leaving a safety margin under 10 000". One bounded call with
+  `YOUTUBE_QUOTA_CEILING=9600 pnpm data:refresh --metadata` spends 90 units of a
+  500-per-key margin and unlocks the round. It is a margin, not a second budget:
+  use it for the metadata pass that gates a day's output, never to buy more
+  questions.
+
+## `_day.ts` and `_review.ts export` disagree about how many bindings wait on a reader
+
+`_day.ts` printed `1836 unconfirmed` and `≈ 13 batches`; `_review.ts export`
+wrote **0**. Neither is wrong — they apply different filters, and only the
+export's is the one that matters, because the export is what a reader gets.
+
+`export` requires `p.video_count > 0` and skips anything already in
+`data/overrides.yaml`; `_day.ts` counts every confident live binding with no
+verdict. On a day whose bindings come from the search seam, that gap is the
+whole round.
+
+**And `video_count` is `0`, not `NULL`, on those rows** — so the obvious check is
+the wrong one. `WHERE video_count IS NOT NULL` returned all 1836 and read as
+"metadata is fine"; `WHERE video_count > 0` returned 41 and was the truth. When
+`_day.ts` promises batches the export does not produce, run the metadata pass
+before believing either number.

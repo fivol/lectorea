@@ -163,9 +163,16 @@ make mine && make match
 Repeat while it returns thousands. Only when it returns little:
 
 ```bash
-pnpm tsx scripts/_hunt.ts "$S/hunt.json" --kind=playlist --min=999 --variant=all --budget=<what is left> --apply
+pnpm tsx scripts/_hunt.ts "$S/hunt.json" --kind=playlist --min=999 --variant=all --budget=<left − 6500> --apply
 ```
 
+- **`--budget` is the questions, not the run.** The ownership probe that
+  follows is bounded by the candidates and spends *past* the flag — 5584 units
+  on 2026-09-02, on top of a 76 000-unit budget, which took the day five units
+  over its ceiling. Reserve the previous day's candidate count plus a little:
+  `--budget ≈ left − 6500`. The 65 questions that costs are what keeps the
+  90 units the review round needs
+  ([pitfalls.md](../../../docs/agents/pitfalls.md#_hunt---budget-bounds-the-questions-not-the-run-and-the-metadata-pass-is-what-gets-squeezed-out)).
 - **`--kind=playlist` only.** Every `--kind=channel` phrasing ever asked has
   bought **zero** bindings — it answers with ids that then cost a unit each to
   vet. Spend on it only when the playlist pool is empty *and* there is time to
@@ -183,7 +190,7 @@ asks only English questions, so a day is not half spent on the language that is
 already covered:
 
 ```bash
-pnpm tsx scripts/_hunt.ts "$S/hunt-en.json" --lang=en --min=8 --kind=playlist --variant=all --budget=<what is left> --apply
+pnpm tsx scripts/_hunt.ts "$S/hunt-en.json" --lang=en --min=8 --kind=playlist --variant=all --budget=<left − 6500> --apply
 ```
 
 `_day.ts` prints the coverage and names the holes, and the number to watch is the
@@ -230,6 +237,24 @@ vaguest phrasing there is, and a vague phrasing returns the topic bin rather
 than the semester. Rejected on the title count: «полный курс»,
 `university course`, `online course`.
 
+**Two corrections measured on 2026-09-02, before the next phrasing is chosen.**
+
+- `lessons`, `for high school` and `crash course` sit in **`SCHOOL_QUALIFIERS`**,
+  not `QUALIFIERS` — they are asked only for the seven `stage: school-*` courses,
+  which is why `_yield.ts` shows them at 20 queries each. Their 12.05 and 11.95
+  per 100 units are measured on that small, well-aimed slice and are **not**
+  evidence they would pay across all 236 courses. Reading them as untapped
+  general phrasings is a 47 200-unit mistake waiting to be made.
+- The shortlist for a new **en** qualifier, counted off the catalogue's own
+  14 812 confirmed titles: `principles` **187** is the only candidate in the
+  range of a phrasing that already pays (`full course` 209 → 7.54). Rejected on
+  the same count: `tutorial` 76, `complete course` 75, `module` 36,
+  `fundamentals` 28, `unit` 27, `seminar` 4, `workshop` 0. And rejected despite
+  a *high* count — `theory` 754, `series` 210 — because both are subject words
+  ("Number Theory", "Fourier series") rather than qualifiers, so they buy topic
+  bins and duplicate course names. So: rehearse `principles`, and nothing else,
+  the next time the pool needs reopening.
+
 **Rehearse before handing it a day.** A phrasing is 47 200 units and the report
 only prints at the end, so buy 50 questions of it first — `--budget=5000` — and
 read the survivor and collection rates. The `searches` table makes the rehearsal
@@ -259,7 +284,11 @@ here or the day is invisible.
 long before `playlists.list` has said how many videos it holds, and the brief
 leans on that count for three of its refusals. `export` now skips rows without
 one, so skipping this step does not corrupt a round any more — it silently
-shrinks it. The pass is 50 playlists to the unit:
+shrinks it, and on a search-seam day it shrinks it to **nothing**: the gate is
+`video_count > 0`, a search-seam row carries `video_count = 0` (not `NULL`, so
+`IS NOT NULL` is the wrong check), and 2026-09-02 exported **0 of 1796** until
+the pass had run. `_day.ts` will still promise you the batches; believe the
+export. The pass is 50 playlists to the unit:
 
 ```bash
 pnpm data:refresh --metadata    # 2989 rows cost 63 units on 08-30
@@ -316,6 +345,16 @@ step whose absence wasted the nights of 2026-08-25 and 08-26, which crawled
 make mine                         # free: turns today's crawl into tonight's queue
 pnpm cache:publish                # ~4 min; or `make publish` to deploy the site too
 ```
+
+**But do not hold anything back for it.** The runner's `YOUTUBE_API_KEY` is
+the same Google Cloud project as the laptop's `YOUTUBE_API_KEY2` — measured on
+2026-09-02 from the `quota` ledger's key fingerprints, and the reason 09-01's
+night ended `потрачено 0` against a 5277-playlist queue. So the pool is 95 000 a
+day shared, not 104 500, and a queue saved for the night is a queue nobody
+walks. Crawl it locally; a `jobs` row waits for free, a key does not
+([pitfalls.md](../../../docs/agents/pitfalls.md#a-delayed-github-cron-lands-in-the-middle-of-the-pacific-day-and-the-night-buys-nothing)).
+The only change that adds units is an eleventh project's key as the runner's
+secret, and that needs a human.
 
 The nightly `refresh.yml` is *scheduled* for **08:30 UTC** — but GitHub has delayed
 it by eleven and twelve hours (see

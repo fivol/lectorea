@@ -843,3 +843,36 @@ each of the three would otherwise have been an edit, a probe, and a revert.
 Sorting the sample by video count is worth doing for the same reason
 [the cluster rule](#cluster-before-you-read) gives — the bins go to the top and
 name themselves.
+
+## `_hunt --from` on a completed report buys nothing, and its counters say otherwise
+
+The 2026-09-01 report closed with "5748 candidates were never probed —
+`--from` re-reads them for ≈1 unit each instead of 100 a question. This is the
+cheapest material available tomorrow by two orders of magnitude."
+
+It was not material at all. On 09-02 the re-read cost **13 units** and queued
+**0 playlists**:
+
+```
+· carrying on from …2026-09-01-hunt-en.json: 12272 candidates, no search
+· ownership: 13 probes, 1 unit each
+· 2176 would be queued · 1573 mirrors · 2788 collections · 5433 named no course
+✓ 0 playlists queued
+```
+
+Two things had been misread, and both are properties of the report rather than
+of that particular day:
+
+- **Ownership is cached in the `ownership` table, not re-bought.** A run that
+  ends mid-probe still keeps every answer it got, so the next `--from` needs
+  probes only for what was genuinely never asked — 13 of 12 272 here. A count of
+  "candidates without an ownership verdict at the moment the report was written"
+  is not a count of work remaining.
+- **`N would be queued` is a property of the candidates, not a plan.** Those
+  2176 were the same rows the original run had already queued. `--from` re-reads
+  the report; it does not re-decide what the cache already holds.
+
+**So `--from` is worth running only when `lib/rules.ts` has changed since the
+report** — which is what its docstring actually claims for it. Pointing it at
+yesterday's own report on an unchanged rule set is a no-op, and budgeting a
+morning around it costs the morning.
