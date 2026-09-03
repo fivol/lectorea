@@ -923,3 +923,41 @@ gains nothing. Rejected on this measurement 2026-09-03: `signals and systems`
 (0 gain), `cs50` (family prefix, see above). Related:
 [Counting a keyword's reach by substring overstates it, sometimes
 tenfold](#counting-a-keywords-reach-by-substring-overstates-it-sometimes-tenfold).
+
+## The 0.72 tier is a holding pen, and it has a standing backlog
+
+`_refusals.ts below-threshold` is the largest bucket (13 955; 4 556 on a vetted
+channel), and it is easy to read as "material the keywords miss". Mostly it is
+not. The confidences are a short ladder in `confidenceFor()`
+([scripts/lib/rules.ts](../../scripts/lib/rules.ts)), and one rung sits
+deliberately just under the 0.75 bar:
+
+```
+coverage >= 0.45 → leads ? 0.72 : 0.68
+```
+
+**0.72 means the keyword opens the clause and covers 45–70% of it** — and on
+2026-09-03 that rung held **610 rows, 412 of them English-titled**, all on
+vetted channels. Sampled, the cohort is roughly two-thirds real: "Calculus 1
+Exercises", "Deep Learning UC Berkeley STAT-157 2019", "Intro to Relational
+Databases", "Theory of Computation & Automata Theory" — against misfires that
+justify the rung existing: "Electronics Quiz (Solutions)" → `electrical-circuits`,
+"MGT513 - Public Administration in Pakistan" → `administrative-law`, "Model
+theory talks" → `model-theory`.
+
+**Do not "fix" this by moving the threshold.** The rung is load-bearing: it is
+what refuses «Линейное программирование» as programming, `pre-algebra` as
+algebra, `tensor calculus` as calculus. Lowering 0.75 to 0.70 adopts the
+two-thirds *and* the one-third, unread.
+
+The designed outlets are both **free of YouTube quota** and neither is a crawl:
+
+| path | what it is | who can run it |
+|---|---|---|
+| `pnpm data:review` | `06-review.ts`, a local keystroke UI on :5174, writes `data/overrides.yaml` | a human at a keyboard |
+| `pnpm data:match --llm` | classifies the leftovers, writes `matches` with `method='llm'` | spends API money, so a person decides |
+
+So an unattended day should **size this and hand it over**, not spend it. It is
+the one seam where the constraint is neither quota nor rules but somebody's
+attention — which is exactly why it accumulates, and why `overrides.yaml`
+already holds 2328 hand decisions.
