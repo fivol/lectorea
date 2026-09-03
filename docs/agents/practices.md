@@ -1879,3 +1879,29 @@ the *second* one of the day, not the first.
 opens the database. Subagent work, doc edits, `.github/` changes, reading the
 saved search bodies and every `openDb({readonly:true})` one-liner are all free of
 the lock, and most of a day's non-quota work is in that half.
+
+## A number that describes a step is computed by that step, not beside it
+
+`_day.ts` printed the review debt from its own `SELECT count(*)`; `_review.ts
+export` cut the batches from a different query. They agreed for months and then
+did not: the ledger promised `41 bindings wait on a reader ≈ 1 batches` and the
+export produced **0**, because only the export knew about `matches.reviewed` and
+about the hand decisions in `overrides.matches`.
+
+The repair was not to add the two missing filters to `_day.ts` — that is the
+same bug with a longer fuse, and it had already been *patched that way once*
+for `video_count > 0`. It was to delete the second query. `reviewableRows()` in
+[scripts/lib/review.ts](../../scripts/lib/review.ts) is now the single
+definition; the export cuts batches from it and the ledger reports its
+`.length`.
+
+**The shape to look for:** a summary that *predicts* what a later command will
+do — how many batches, how many units, how many rows — and computes the
+prediction independently of that command. Every such pair drifts, and the drift
+surfaces as a day spent looking for work that does not exist. When you find one,
+make the summary call the thing it summarises.
+
+The cost of getting this wrong is asymmetric, which is why it is worth a shared
+module rather than a comment: an over-count sends a day hunting for a phantom
+round, and an under-count silently drops confirmed bindings that never reach the
+site.

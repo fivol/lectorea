@@ -876,3 +876,50 @@ of that particular day:
 report** — which is what its docstring actually claims for it. Pointing it at
 yesterday's own report on an unchanged rule set is a no-op, and budgeting a
 morning around it costs the morning.
+
+## A course *code* that prefixes a family is not a keyword for one course
+
+`_refusals.ts no-phrase`, clustered by longest cleaned clause, put **`cs50` at
+16 playlists** with `cs50 seminars` (6) and `cs50 walkthroughs` (5) behind it —
+a big, tempting cluster on one famous intro course, and the obvious move is
+`"cs50"` into `course.programming-intro`.
+
+It is the wrong move, and the check that says so is one query:
+
+```sql
+SELECT m.course_id, count(*) FROM playlists p JOIN matches m ON m.playlist_id = p.id
+ WHERE p.title LIKE '%CS50%' GROUP BY 1 ORDER BY 2 DESC
+```
+
+which answers `game-development 7 · algorithms 5 · software-engineering 4 ·
+web-development 3 · theory-of-computation 3 · databases 2 · computer-security 2
+· artificial-intelligence 1`. CS50 is a **family** — CS50x, CS50W (web), CS50G
+(games), CS50P (Python), CS50AI, CS50SQL — and those bindings are *correct*. A
+blanket `cs50` keyword would claim all of them for `programming-intro` and take
+eight courses' material with it.
+
+The general rule: before adding an institutional code or brand as a keyword, ask
+what the catalogue **already** binds titles containing it to. A prefix that
+already spreads across many courses is a family name, and a family name belongs
+in search phrasings, never in the rules.
+
+## A refusal cluster is not automatically unclaimed material
+
+The same pass surfaced `signals systems` (5 playlists, 2 channels) as a clean
+candidate for `course.signal-processing`, whose keywords do not contain it. But:
+
+```
+'%signals and systems%'  titles: 78  already matched: 78
+'%signals & systems%'    titles: 27  already matched: 27
+```
+
+Every one was **already bound**. The rows sit in a refusal bucket for a
+different reason than the clause the clustering keyed them by, so the cluster
+described the *title*, not the gap.
+
+So the reach query comes **before** the keyword edit, and it counts `already
+matched`, not just titles — otherwise `_probe.ts` is spent proving a keyword
+gains nothing. Rejected on this measurement 2026-09-03: `signals and systems`
+(0 gain), `cs50` (family prefix, see above). Related:
+[Counting a keyword's reach by substring overstates it, sometimes
+tenfold](#counting-a-keywords-reach-by-substring-overstates-it-sometimes-tenfold).

@@ -1285,3 +1285,59 @@ the wrong one. `WHERE video_count IS NOT NULL` returned all 1836 and read as
 "metadata is fine"; `WHERE video_count > 0` returned 41 and was the truth. When
 `_day.ts` promises batches the export does not produce, run the metadata pass
 before believing either number.
+
+**Fixed structurally on 2026-09-03 — but read the history above, because the
+*diagnosis* still applies.** The day before, the ledger promised `41 bindings
+wait on a reader` and the export again produced 0; this time the metadata pass
+was not the cause, because all 41 already had `video_count > 0`. The gap was
+the other two filters nobody had reconciled: **`matches.reviewed = 0`** (7 rows)
+and the **2328 hand decisions in `overrides.matches`** (the remaining 34), which
+outrank every pass and need no reader.
+
+Both callers now share one selector, `reviewableRows()` in
+[scripts/lib/review.ts](../../scripts/lib/review.ts), and `_day.ts` counts its
+length rather than running a query of its own — so a count that disagrees with
+the export is no longer representable. What survives as a *lesson* is the shape:
+when a ledger and the thing it describes are computed twice, they drift, and the
+drift is invisible until a day goes looking for a round that does not exist.
+Believe the export; and when you find a second query behind a promised number,
+delete it rather than correcting it.
+
+## The harvest cron fires 3.8 h *before* the quota it is meant to spend
+
+The `lectorea-harvest` scheduled task says *"the quota reset at midnight
+Pacific, which is **10:00 local**"*. That sentence is true on MSK (UTC+3) and
+false on this laptop, which runs **UTC+7**:
+
+| | |
+|---|---|
+| Pacific reset | 07:00 UTC |
+| in local time | **14:00**, not 10:00 |
+| cron `5 10 * * *` local | 03:09 UTC = **20:09 PDT** — the tail of the day that is ending |
+
+So a run wakes into a Pacific day whose 95 000 is **already spent** and whose
+`.stats/harvest/<day>.md` **already exists**. On 2026-09-03 `_day.ts` opened
+with `quota 95095 spent of 95000 · 0 left` and `the ledger is empty`.
+
+Read against the skill's loop rules that looks exactly like state 2 — *"the
+Pacific day has not changed and today's report exists and the ledger is near
+empty — no-op"* — and a run that no-ops there **throws away the entire next
+day**, because the next cron is 24 h later and lands at the tail of *that* day
+in turn.
+
+**What actually works, and what 2026-09-02 did:** wait. The run starts 3.8 h
+before the reset, spends the wait on the free seams — settle the release, the
+reader round, refusals, docs — and crawls when the reset lands. That day ended
+at 95 095 units spent, so the schedule is survivable; it is only unsurvivable if
+the run trusts the prompt's arithmetic instead of the clock.
+
+**Never take the reset hour from the prompt.** Compute it:
+
+```bash
+TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M %Z'   # the Pacific day and hour
+pnpm tsx scripts/_day.ts                            # "N h to the reset"
+```
+
+The clean fix needs the user, because a schedule is theirs to change: cron
+**`5 14 * * *`** and a corrected "10:00 local" line in
+`~/.claude/scheduled-tasks/lectorea-harvest/SKILL.md`.
