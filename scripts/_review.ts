@@ -19,15 +19,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { openDb } from './lib/db.js';
 import { reportRunError } from './lib/exit.js';
+import { reviewableRows, type ReviewRow } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
 
-type Row = {
-  id: string;
-  title: string;
-  videos: number;
-  course: string;
-  channel: string;
-};
+type Row = ReviewRow;
 
 function exportBatches(dir: string, size: number): void {
   // Writable on purpose: a readonly open skips the schema pass, so the verdicts
@@ -35,47 +30,7 @@ function exportBatches(dir: string, size: number): void {
   const db = openDb();
   const sources = loadSources();
 
-  // A hand decision already outranks every pass, so it needs no reader; and a
-  // row already judged is not asked twice — unless the binding has moved under
-  // it, because the answer was about the pairing. `course_id` is null on the
-  // rows written before it existed, and those are taken as still current.
-  const settled = new Set(Object.keys(sources.overrides.matches));
-  const judged = new Map(
-    (
-      db.prepare(`SELECT playlist_id, course_id FROM verdicts`).all() as Array<{
-        playlist_id: string;
-        course_id: string | null;
-      }>
-    ).map((r) => [r.playlist_id, r.course_id])
-  );
-
-  // `video_count > 0` sits beside `title IS NOT NULL` for the same reason and
-  // was learned the same way. A binding made from a search result before its
-  // metadata call has landed carries no count, and the brief leans on the count
-  // for three of its refusals — empty playlists, 2–5 video fragments, and the
-  // thousand-video bin. On 2026-08-30, 585 of 668 exported rows went out at
-  // zero: one reader refused 67 of them *as* empty playlists, another read the
-  // field as uninformative and passed them, and the two batches came back at
-  // 56% and 17% refused on the same defect. An unresolved row is not a hard
-  // question, it is an unasked one — it waits for the metadata pass instead.
-  const rows = (
-    db
-      .prepare(
-        `SELECT p.id, p.title, p.video_count AS videos, m.course_id AS course,
-                COALESCE(c.title, p.channel_id) AS channel
-           FROM playlists p
-           JOIN matches m ON m.playlist_id = p.id
-           LEFT JOIN channels c ON c.id = p.channel_id
-          WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
-            AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count > 0`
-      )
-      .all() as Row[]
-  ).filter((r) => {
-    if (settled.has(r.id)) return false;
-    if (!judged.has(r.id)) return true;
-    const judgedAs = judged.get(r.id);
-    return judgedAs != null && judgedAs !== r.course;
-  });
+  const rows = reviewableRows(db, sources);
 
   fs.mkdirSync(dir, { recursive: true });
 

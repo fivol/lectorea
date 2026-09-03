@@ -28,6 +28,8 @@ import { dailyQuota, env, paths } from './lib/config.js';
 import { openDb, quotaDateKey, type Db } from './lib/db.js';
 import { reportRunError } from './lib/exit.js';
 import { questionBrief, questionsFor, unaskedQuestions } from './lib/questions.js';
+import { reviewableRows } from './lib/review.js';
+import { loadSources } from './lib/sources.js';
 
 /** ~2.3 units to walk a playlist's videos; `search.list` is 100 a question. */
 const VIDEO_WALK = 2.3;
@@ -98,17 +100,11 @@ function stock(db: Db): Record<string, number> {
     // Bound confidently, and nobody has confirmed the pairing — so the site
     // does not show it. This is the review debt, and it is the one number that
     // says a day's crawling has not reached the catalogue yet.
-    unconfirmed: one<{ c: number }>(
-      db,
-      `SELECT count(*) c
-         FROM playlists p
-         JOIN matches m ON m.playlist_id = p.id
-         LEFT JOIN verdicts v
-                ON v.playlist_id = p.id
-               AND (v.course_id IS NULL OR v.course_id = m.course_id)
-        WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
-          AND v.playlist_id IS NULL`
-    ).c,
+    //
+    // Counted with the selector the export actually cuts batches from, never a
+    // second query of its own: the two drifted once and the ledger promised a
+    // review round that did not exist. See lib/review.ts.
+    unconfirmed: reviewableRows(db, loadSources()).length,
   };
 }
 
