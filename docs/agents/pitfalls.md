@@ -1341,3 +1341,47 @@ pnpm tsx scripts/_day.ts                            # "N h to the reset"
 The clean fix needs the user, because a schedule is theirs to change: cron
 **`5 14 * * *`** and a corrected "10:00 local" line in
 `~/.claude/scheduled-tasks/lectorea-harvest/SKILL.md`.
+
+## A candidate qualifier was measured against a set that already contained it
+
+**2026-09-06.** A phrasing is chosen on its **novel-title count** — confirmed
+titles carrying the candidate that carry none of the qualifiers already asked —
+and the count is what decides a 47 200-unit purchase. `principles` was added to
+`QUALIFIERS.en`, and *then* the novel count was taken. Every title carrying it
+was therefore "already covered" by the set, so it scored **0**, and the docblock
+in [`scripts/lib/questions.ts`](../../scripts/lib/questions.ts) concluded that no
+untried English word scored above 41, that the English phrasing axis was spent,
+and that the next lever was the name axis rather than a tenth qualifier.
+
+Excluded from its own baseline the word scores **163** — larger than the 92 that
+bought `playlist`, and the largest untried English count on record. Bought the
+next morning it returned **1358 playlists for 420 questions, 3.43 per question**,
+and every one of the day's 612 newly published playlists was English.
+
+The same run recorded the word as *"Rehearsed 2026-09-06"* in a code comment
+while `_yield.ts` had no row for it at all: what had been measured was a title
+count, and the comment called it a rehearsal. **A phrasing is rehearsed when
+`_yield.ts` can see it**, and not before.
+
+**Why it is worth a section:** the error is invisible in the direction that
+matters. It cannot make a bad word look good — it can only make a good word look
+worthless, and the run then writes down "the axis is spent" and stops looking. A
+day that believed it would have had no English seam left to spend on at all.
+
+**How to avoid it:** never compute the count by hand.
+[`scripts/_qualifier.ts`](../../scripts/_qualifier.ts) drops the candidate from
+its own baseline whether or not it is already in the array, bounds every word,
+prints the sample that says whether it is a format word or a subject one, and
+prints the benchmark rates to compare against:
+
+```bash
+pnpm tsx scripts/_qualifier.ts principles
+```
+
+**And do not refuse a phrasing on its course spread.** The 163 novel
+`principles` titles sat in 20 of 236 courses, 71% of them `management-intro`,
+`marketing`, `accounting` and `econ-intro`, with a single channel supplying 47 —
+which reads as a business word that would ask 472 questions to serve twenty
+courses, and was very nearly the reason it was dropped. It bought 3.43 per
+question across the whole catalogue. The spread describes what the catalogue
+**already holds**; a search buys what it does not.

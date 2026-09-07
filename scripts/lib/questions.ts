@@ -135,6 +135,36 @@ import type { Course } from '../../shared/schema.js';
  * it, and it can refuse a phrasing for nothing. No untried English word now
  * scores above 41 (`videos`, and vague), so the English phrasing axis is spent:
  * the next lever is the untouched *name* axis, not a tenth qualifier.
+ *
+ * **That last sentence was wrong, and the way it was wrong is the lesson.** The
+ * 41 ceiling was computed with `principles` already sitting in this array, so
+ * the novel-title filter counted the word against *itself*: every title
+ * carrying it was "already covered", and it scored **0**. Excluded from its own
+ * baseline it scores **163** — larger than the 92 that bought `playlist` and
+ * the largest untried English count on record. A candidate must be measured
+ * against the qualifiers *other than itself*, or adding it to the array is what
+ * refutes it.
+ *
+ * The tenth is 2026-09-06, and it is `principles`, bought on three rehearsals:
+ *
+ * | slice | questions | queued | per question |
+ * |---|---|---|---|
+ * | the 20 courses its novel titles already sit in | 50 | 148 | **2.96** |
+ * | thinnest-first, the hardest slice there is | 50 | 112 | **2.24** |
+ * | the rest of the pool | 320 | 1098 | **3.43** |
+ *
+ * Both benchmarks are on the thinnest-first slice, so 2.24 is the comparable
+ * number: above `lecture videos`' refused 1.38, below `playlist`'s bought 3.88.
+ *
+ * **And the concentration argument that nearly refused it was wrong.** The 163
+ * novel titles sit in only 20 of 236 courses, 71% of them in `management-intro`,
+ * `marketing`, `accounting` and `econ-intro`, with one channel supplying 47 —
+ * which reads as a business word that would ask 472 questions to serve twenty
+ * courses. It bought 3.43 per question across the whole catalogue anyway. So
+ * the novel-title count forecasts the *rate*, but its course distribution does
+ * **not** bound where the phrasing pays: it describes what the catalogue already
+ * holds, and a search buys what it does not. Do not refuse a phrasing on the
+ * spread of its existing titles — only on the count, and then on a rehearsal.
  */
 export const QUALIFIERS: Record<string, string[]> = {
   ru: ['лекции', 'курс', 'видеолекции', 'семинары', 'основы', 'курс лекций'],
@@ -148,6 +178,15 @@ export const QUALIFIERS: Record<string, string[]> = {
     'semester',
     'university',
     'playlist',
+    // The tenth, and the first bought on a rehearsal rather than a count.
+    // 202 confirmed titles carry it and **163 of those carry none of the other
+    // nine** — the novel count that forecasts a rehearsal, and the largest any
+    // untried English word still scores. Rehearsed and bought 2026-09-06:
+    // 420 questions → 1358 playlists queued, 3.43 per question, against
+    // `playlist`'s 3.88 when it was bought and `lecture videos`' 1.38 when it
+    // was refused. See the docblock above for what the two 50-question
+    // rehearsals measured and why the concentration did not bound it.
+    'principles',
   ],
 };
 

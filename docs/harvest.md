@@ -385,6 +385,40 @@ word had ever been asked on its own, the hunt having always attached `full` or
 «полный курс» is in six published titles, `university course` in two,
 `online course` in four.
 
+**And the count that actually forecasts the purchase is the *novel* one:**
+confirmed titles carrying the candidate that carry **none** of the qualifiers
+already asked. A word whose titles all also say «course» is a re-ask of a
+question already bought — `complete course` is in 80 confirmed titles and
+**nought** of them are free of the existing set. Measured on the same
+thinnest-first slice, the count predicts the rehearsal closely:
+
+| candidate | novel titles | playlists queued per question | |
+|---|---|---|---|
+| `playlist` | 92 | 3.88 | taken 2026-08-28 |
+| `principles` | 163 | 3.43 | taken 2026-09-06 |
+| `lecture videos` | 15 | 1.38 | refused 2026-09-06 |
+
+One command does all of it — the bounded count, the novel count, the course
+spread and the sample you have to read before believing any of them:
+
+```bash
+pnpm tsx scripts/_qualifier.ts principles          # one candidate, with its sample
+pnpm tsx scripts/_qualifier.ts videos notes tutorial --lang=en
+```
+
+It exists because the count has three ways of lying, and each has cost
+something. It must be **word-bounded** (`learn` is 217 titles as a substring and
+12 bounded); the word must be a **format** word and not a subject one (`theory`
+scores 450 and asks «Number theory theory»); and the candidate must be excluded
+from **its own baseline** — measured against a set it is already in, a word
+scores 0 and refutes itself
+([pitfalls.md](agents/pitfalls.md#a-candidate-qualifier-was-measured-against-a-set-that-already-contained-it)).
+
+The course spread it prints is **not** a reason to refuse. The 163 `principles`
+titles sat in 20 of 236 courses, 71% of them business, and it bought 3.43 per
+question across the whole catalogue anyway: the spread describes what the
+catalogue already holds, and a search buys what it does not.
+
 What that bought, against the run that emptied the pool in the first place:
 2026-08-19 asked 635 old-phrasing questions and returned **12 821 playlists new
 to the cache against 12 654 the crawl already had**; 2026-08-24 asked 600 in the
