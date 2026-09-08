@@ -1477,3 +1477,41 @@ nothing makes them due, and `SCAN_LIMIT` is applied before the due filter
 anyway. [scripts/_reowner.ts](../../scripts/_reowner.ts) asks for the ids
 directly, 50 to a unit, published rows first — 2 101 published rows repaired for
 60 units, the remaining 79 338 for 1 587.
+
+## `_merge.ts` took the release's quota row, and the ledger lost 9410 units of spend
+
+The union is safe for every table that holds *facts about YouTube* — a playlist,
+a video, a verdict — because there the release's row is either new or a newer
+version of one we have. `quota` is not that kind of table. Both machines spend
+**the same budget** independently, so the release's row is not a newer version
+of ours, it is a second and partial account of the same Google project.
+
+On 2026-09-08 the evening merge did this silently:
+
+| | before the merge | after |
+|---|---|---|
+| `151cfca0` (KEY2), the key the runner shares | **9500** — at its ceiling | **90** |
+| ledger sum for the day | 92 794 | 83 384 |
+
+The laptop had spent KEY2 to its ceiling; the nightly had spent 90 units against
+the same project; and the merge set the row to 90. **The consequence is worse
+than a wrong report: it tells the crawler it may spend 9410 units on a key
+Google has already cut off**, so the next run would burn its retries on 403s.
+
+**And the dry-run table does not warn you.** Its columns are `release only` and
+`here only`, counted by primary key, and this row exists on both sides — so the
+merge reported `release only 0` for `quota` and then overwrote nine rows. Read
+that table as "what will be *added*", never as "what will *change*".
+
+The rule is per column, and `MAX` is the conservative reading — it never invents
+headroom:
+
+```sql
+"spent" = MAX(old."spent", excluded."spent")
+```
+
+The generalisation, and the reason this sat unnoticed behind two merges a day:
+**a union is only correct for tables whose rows are observations. For tables
+whose rows are a *budget already consumed*, the union of two accounts is neither
+side's number,** and the safe answer is whichever says less is left. When adding
+a table to `TABLES`, ask which of the two it is.

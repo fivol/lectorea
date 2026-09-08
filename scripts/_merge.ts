@@ -145,7 +145,18 @@ function main(): void {
           .map((column) =>
             column === 'found_at'
               ? `"found_at" = COALESCE(old."found_at", excluded."found_at")`
-              : `"${column}" = excluded."${column}"`
+              : // The ledger is the one table where both sides spend *the same*
+                // budget independently, so the release's row is not a newer
+                // version of ours — it is a second, partial account of the same
+                // Google project. Taking it wholesale is how 2026-09-08 lost
+                // 9410 units of recorded spend: the laptop had KEY2 at its 9500
+                // ceiling, the nightly had spent 90 against the same project,
+                // and after the merge the ledger read 90 — which tells the
+                // crawler it may spend a key that Google has already cut off.
+                // `MAX` is the conservative reading and never invents headroom.
+                table === 'quota' && column === 'spent'
+                ? `"spent" = MAX(old."spent", excluded."spent")`
+                : `"${column}" = excluded."${column}"`
           )
           .join(', ');
         const guard =
