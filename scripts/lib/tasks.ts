@@ -179,8 +179,32 @@ const PLACEHOLDER_CHANNEL = 'proposed';
 // ever filled those in: the exact failure the comment above describes, on the
 // widest seam there is. It also blinded the reading brief, which asks for the
 // channel as one of its three signals.
-const PLACEHOLDER_CHANNELS = [PLACEHOLDER_CHANNEL, 'imported', 'searched'];
+// `mined` is the fourth, and was missing here until 2026-09-08 — the same bug
+// again, on a seam six times wider than `searched`: 88 419 rows, 81 389 of them
+// alive and **2073 of the 16 532 published**, an eighth of the catalogue shown
+// with no university against it. `11-mine.ts` stamps it on every playlist it
+// finds in a description, exactly as `_hunt.ts` stamps `searched`.
+const PLACEHOLDER_CHANNELS = [PLACEHOLDER_CHANNEL, 'imported', 'searched', 'mined'];
 const PLACEHOLDER_CHANNELS_SQL = `(${PLACEHOLDER_CHANNELS.map((id) => `'${id}'`).join(', ')})`;
+
+/**
+ * …and the subset that earns a place at the front of the scan window.
+ *
+ * These are two different questions and answering them with one list is what
+ * makes the third mistake in this family. "Is this a real channel id?" is about
+ * correctness and `mined` belongs in it. "Should this row be bought before the
+ * others?" is about scheduling, and `mined` must stay out: it is 81 389 alive
+ * rows against `proposed`'s handful, so promoting it would push every
+ * hand-added playlist behind the entire mining backlog — precisely the
+ * starvation the ordering comment below describes, and which cost a link from
+ * an issue a fortnight's wait for 1/50th of a unit.
+ *
+ * A mined row still gets its channel: the crawl refreshes it in the ordinary
+ * course of things, and the UPDATE overwrites the placeholder when it does.
+ */
+const PRIORITY_PLACEHOLDERS_SQL = `(${[PLACEHOLDER_CHANNEL, 'imported', 'searched']
+  .map((id) => `'${id}'`)
+  .join(', ')})`;
 
 /**
  * Playlists bound by hand in `overrides.yaml` that the crawl has never seen.
@@ -266,7 +290,7 @@ export async function refreshPlaylistMetadata(
         // is a wide seam and has no claim on the front of the queue.
         `SELECT id, views, video_count, videos_fetched_at, next_refresh_at FROM playlists
          WHERE alive = 1
-         ORDER BY (channel_id IN ${PLACEHOLDER_CHANNELS_SQL}) DESC,
+         ORDER BY (channel_id IN ${PRIORITY_PLACEHOLDERS_SQL}) DESC,
                   (title IS NULL OR title = '') DESC,
                   (published_at IS NULL) DESC,
                   views DESC

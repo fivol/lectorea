@@ -1385,3 +1385,95 @@ which reads as a business word that would ask 472 questions to serve twenty
 courses, and was very nearly the reason it was dropped. It bought 3.43 per
 question across the whole catalogue. The spread describes what the catalogue
 **already holds**; a search buys what it does not.
+
+## A background waiter that greps for the job's own name matches itself
+
+The loop's guard and the wait are the same `pgrep`, and that is what breaks:
+
+```bash
+# started from a shell whose own command line contains the string
+until ! pgrep -f "_hunt.ts" >/dev/null 2>&1; do sleep 30; done
+```
+
+`pgrep -f` matches the **full command line**, and the waiter's command line
+contains `_hunt.ts` — so the waiter matches itself and never exits. Two
+consequences on 2026-09-08, the second much worse than the first:
+
+- the waiters never fired, so every "wait for the hunt" task ran to its timeout;
+- and because each one kept matching, a later `pgrep -f "_hunt.ts"` printed
+  `RUNNING` for **forty-five minutes after the hunt it named had exited**. Two
+  such checks were read as "the probe is crawling along at 13 units a minute"
+  when the truth was that a finished job's waiter was answering for it.
+
+The tell is arithmetic that does not add up: a probe billed at 1 unit each,
+"still running", spending less than a unit a second. The ledger is the honest
+signal — `quota.spent` moves or it does not — and the process table is not.
+
+Wait on the **pid**, which cannot be ambiguous:
+
+```bash
+nohup pnpm tsx scripts/_hunt.ts … & echo "pid $!"
+until ! kill -0 <pid> 2>/dev/null; do sleep 30; done
+```
+
+For the *guard* before a writer, where there is no pid to hold, exclude the
+shells by matching the interpreter rather than the argument:
+
+```bash
+pgrep -f "tsx/dist/cli.mjs scripts/_"        # the real tsx child, not a waiter
+pgrep -fl "tsx scripts/|data:refresh|make pipeline" | grep -v pgrep | grep -v "until !"
+```
+
+Related: [`pgrep -fl "tsx scripts/"` does not see a running
+crawl](#pgrep--fl-tsx-scripts-does-not-see-a-running-crawl) — the same command is
+wrong in both directions, missing a crawl that is running and inventing one that
+is not.
+
+## The placeholder enumeration was outgrown a third time, by its widest seam yet
+
+`PLACEHOLDER_CHANNELS` in [scripts/lib/tasks.ts](../../scripts/lib/tasks.ts) is
+the list of `channel_id` values that are not channels — the marker a seam writes
+between learning a playlist id and the first `playlists.list` call that says who
+owns it. The 2026-08-30 entry above records `searched` missing from it for the
+life of the search seam: 22 971 rows, 8 070 published, each shown with no
+university and no way to filter to it. The fix was two lines, and the lesson
+written down was "grep for the enumerations the existing seams are members of".
+
+That grep was not run. On **2026-09-08** the same list was still missing
+**`mined`** — `11-mine.ts:80` passes it to `queuePlaylists` exactly as `_hunt.ts`
+passes `searched` — and it is the widest seam in the project by some distance:
+
+| placeholder | rows | alive | published |
+|---|---|---|---|
+| `mined` | 88 419 | 81 389 | **2 073** |
+| `searched` | 969 | 949 | 0 |
+| `imported` | 79 | — | 0 |
+
+**2 073 of 16 532 published playlists — one in eight of the catalogue — carried
+`mined` where the university belongs.** It had also been quietly weakening the
+reading brief, which asks for the channel as one of its three signals, on every
+mined row a reader has ever judged.
+
+**And the obvious fix is half a fix.** `PLACEHOLDER_CHANNELS_SQL` is used
+*twice*: once in the UPDATE that overwrites the placeholder, and once in the
+scan window's `ORDER BY`, which promotes placeholder rows to the front. Those
+answer two different questions:
+
+- *is this a real channel id?* — correctness, and `mined` belongs in it;
+- *should this row be bought before the others?* — scheduling, and `mined` must
+  stay out. It is 81 389 alive rows against `proposed`'s handful, so adding it
+  to the ordering puts every hand-added playlist behind the entire mining
+  backlog. That is exactly the starvation the ordering comment already
+  describes, where a link accepted from an issue waited a fortnight for 1/50th
+  of a unit.
+
+So the constant was split: `PLACEHOLDER_CHANNELS` for the overwrite,
+`PRIORITY_PLACEHOLDERS_SQL` for the ordering. **When one list answers two
+questions, a new member is right for one of them and wrong for the other** —
+which is why this bug's fix had to be more than the previous one's.
+
+The backlog does not repair itself: those rows are already `checked_at`, so
+nothing makes them due, and `SCAN_LIMIT` is applied before the due filter
+anyway. [scripts/_reowner.ts](../../scripts/_reowner.ts) asks for the ids
+directly, 50 to a unit, published rows first — 2 101 published rows repaired for
+60 units, the remaining 79 338 for 1 587.
