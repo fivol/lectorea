@@ -415,6 +415,24 @@ because the material is scarce rather than because the phrasing is wrong. A
 rehearsal that clears 1.38 on that slice is a buy; expecting it to match the
 full run's rate is expecting the tail to behave like the body.
 
+**The Russian pool is exhausted in the sense that matters, and the count of
+unasked questions does not show it.** On 2026-09-08 the English pool went to
+**zero** unasked and 1977 Russian questions remained — 197 700 units, which
+reads like a day and a half of work still on the shelf. 60 of them were bought
+to find out: 1805 playlists new to the cache, and **34 queued**. That is **0.57
+per question** against the same day's English 3.46, and below even the 1.38 that
+refused `lecture videos`.
+
+The gap is not the search, it is the rule pass: of 2208 answers, **1279 named no
+course of this catalogue** and were discarded free, against 310 collections and
+67 mirrors. This is [a seam's yield is capped by the rule pass, not by the
+seam](agents/data-traps.md#a-seams-yield-is-capped-by-the-rule-pass-not-by-the-seam)
+in its plainest form: the Russian keywords cannot name what Russian search
+returns, so more Russian questions buy answers the catalogue throws away. **Do
+not spend a day on the remaining 1977.** The unblocking work is Russian
+keywords and aliases, and until that is done the pool is worth 175 units a
+queued playlist against English's 29.
+
 Measured and **refused** on 2026-09-08, all on the 16 532 confirmed English
 titles, so the next day does not re-derive them: `basics` 35, `unit` 32, `notes`
 28, `tutorial` 27, `fundamentals` 26, `module` 26, `concepts` 19, `study` 15,
