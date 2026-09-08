@@ -396,7 +396,34 @@ thinnest-first slice, the count predicts the rehearsal closely:
 |---|---|---|---|
 | `playlist` | 92 | 3.88 | taken 2026-08-28 |
 | `principles` | 163 | 3.43 | taken 2026-09-06 |
+| `advanced` | 69 | 3.46 | taken 2026-09-08 |
 | `lecture videos` | 15 | 1.38 | refused 2026-09-06 |
+
+**The novel count is a floor, not a slope.** `advanced` scored 69 — well under
+`playlist`'s 92 and less than half `principles`' 163 — and then bought *more*
+per question than either. So the count separates a phrasing worth rehearsing
+from one that is not (15 is a refusal, 69 is not), and past that it does not
+rank them. Rehearse anything that clears the floor rather than picking the
+highest number and stopping.
+
+**And read a rehearsal against its slice, twice over.** The same `advanced`
+measured **2.68** on its 50-question rehearsal and **3.46** over the 553 that
+followed. Nothing changed but the courses: the brief is sorted thinnest-first,
+so a rehearsal is always spent on `poetics`, `model-theory`, `field-archaeology`
+and the rest of the tail — the hardest fifty questions in the pool, and thin
+because the material is scarce rather than because the phrasing is wrong. A
+rehearsal that clears 1.38 on that slice is a buy; expecting it to match the
+full run's rate is expecting the tail to behave like the body.
+
+Measured and **refused** on 2026-09-08, all on the 16 532 confirmed English
+titles, so the next day does not re-derive them: `basics` 35, `unit` 32, `notes`
+28, `tutorial` 27, `fundamentals` 26, `module` 26, `concepts` 19, `study` 15,
+`training` 12, `topics` 11, `practical` 11 — none near the floor. Refused
+*despite* a high count, on the sample rather than the number: `methods` 64 and
+`part` 46, the first a subject word («Numerical Methods», so the question reads
+"Numerical methods methods") and the second a fragment («Part 1»). And scoring
+**zero novel titles**, every one of them already covered by the existing eleven:
+`complete course` 84, `video lectures` 12, `short course` 3, `open course` 1.
 
 One command does all of it — the bounded count, the novel count, the course
 spread and the sample you have to read before believing any of them:

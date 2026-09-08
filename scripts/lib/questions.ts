@@ -187,6 +187,23 @@ export const QUALIFIERS: Record<string, string[]> = {
     // was refused. See the docblock above for what the two 50-question
     // rehearsals measured and why the concentration did not bound it.
     'principles',
+    // The eleventh, and the first taken *below* the forecast bar. 89 confirmed
+    // titles carry it and **69 of those carry none of the other ten** — under
+    // `playlist`'s 92 and `principles`' 163, and still the largest any untried
+    // English word scores now that those two are bought: `basics` 35, `unit`
+    // 32, `notes` 28, `tutorial` 27, `fundamentals` 26, `module` 26.
+    //
+    // Two higher counts were refused as subject words rather than formats,
+    // which is the check `_qualifier.ts` prints a sample for: `methods` (64
+    // novel — «Numerical Methods», so the question reads "Numerical methods
+    // methods") and `part` (46 — «Part 1», a fragment, not a phrasing).
+    // `advanced`'s own sample is a level word in front of a whole course name —
+    // "Advanced Partial Differential Equations", "CMU Advanced NLP", "Advanced
+    // Computer Architecture" — which is the shape that pays.
+    //
+    // Rehearsed 2026-09-08 at 50 questions before the rest was bought, against
+    // the same day's `principles` tail at 3.46 playlists queued per question.
+    'advanced',
   ],
 };
 
