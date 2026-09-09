@@ -377,15 +377,49 @@ const bareKeyword = (value: string): string =>
  * card. So: an alias is a name, a keyword is a crumb, and only names go out.
  *
  * A missing file is not an error — a language may simply have none yet.
+ *
+ * The `?` marker means the same thing it means in `keywords`, and this is the
+ * half that does *not* get it: what is returned here is shown on the card and
+ * bound by the rule pass. `loadSearchAliases` is the master.
  */
 export function loadAliases(lang: string): Record<string, string[]> {
+  return readAliasFile(lang, (values) => values.filter((v) => !v.startsWith(SEARCH_ONLY)));
+}
+
+/**
+ * Every name the *hunt* may ask a question under — including the search-only ones.
+ *
+ * A name has three jobs and they do not want the same list. It labels the course
+ * on the card, it binds a playlist in the rule pass, and it buys a page of search
+ * results for 100 units. Until 2026-09-09 an alias did all three or none, so a
+ * name that is a good *question* and a bad *label* could not be written down at
+ * all — and those are precisely the names worth buying once the phrasing axis is
+ * spent. «Statistical Rethinking» is the book half of `bayesian-statistics`'
+ * material is titled after and is nonsense printed under a course name; «Group
+ * Theory» is how a third of `abstract-algebra`'s shelf is worded and would drag
+ * every physics group-theory playlist in behind it if the rules could bind on it.
+ *
+ * So the `?` marker is read here exactly as `loadKeywords` reads it — this is the
+ * master, `loadAliases` is the filtered view — and the asymmetry with keywords is
+ * deliberate: there the plain name returns the permissive set, here it returns
+ * the safe one. A caller that forgets which it wanted loses a question, which
+ * costs nothing, instead of printing a research nickname on the card.
+ */
+export function loadSearchAliases(lang: string): Record<string, string[]> {
+  return readAliasFile(lang, (values) => values.map((v) => bareKeyword(v)));
+}
+
+function readAliasFile(
+  lang: string,
+  select: (values: string[]) => string[]
+): Record<string, string[]> {
   const file = path.join(paths.aliases, `${lang}.json`);
   if (!fs.existsSync(file)) return {};
   const raw = loadJson(file, KeywordsSchema);
   const aliases: Record<string, string[]> = {};
   for (const [key, value] of Object.entries(raw)) {
     if (key.startsWith('_')) continue;
-    aliases[key] = Array.isArray(value) ? value : [value];
+    aliases[key] = select(Array.isArray(value) ? value : [value]);
   }
   return aliases;
 }

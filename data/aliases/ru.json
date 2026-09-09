@@ -1,5 +1,5 @@
 {
-  "_comment": "Другие названия курса — те, под которыми человек знает его по своему расписанию. В отличие от keywords, показываются на карточке и участвуют в матчинге целой фразой. Сюда идут только имена предмета: «ТФКП» — да, «анализ» — нет.",
+  "_comment": "Другие названия курса — те, под которыми человек знает его по своему расписанию. В отличие от keywords, показываются на карточке и участвуют в матчинге целой фразой. Сюда идут только имена предмета: «ТФКП» — да, «анализ» — нет. A value written with a leading `?` is search-only: the hunt asks YouTube a question under it, the card never shows it and the rule pass never binds on it. That is for a name that is a good question and a wrong label \u2014 \u00abGroup Theory\u00bb is how a third of the abstract-algebra shelf is worded and would drag every physics playlist in behind it; \u00abStatistical Rethinking\u00bb is the book the material is named after and is nonsense printed under a course.",
 
   "course.anthropology-intro": ["Общая антропология", "Основы антропологии"],
   "course.cultural-anthropology": ["Социальная антропология", "Этнология"],

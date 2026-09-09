@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { paths } from './config.js';
 import type { Db } from './db.js';
-import { loadAliases, loadDictionary } from './sources.js';
+import { loadDictionary, loadSearchAliases } from './sources.js';
 import type { Course } from '../../shared/schema.js';
 
 /**
@@ -293,6 +293,24 @@ export function qualifiersFor(lang: string, stage: Course['stage'] | string | un
  * each. They are not a guess about the material either: the same aliases are
  * what `data:match` already *binds* by, so asking under one is strictly safer
  * than binding under one — the answers still pass the rules and then a reader.
+ *
+ * **And when this pool empties in turn, the aliases are written rather than
+ * found.** By 2026-09-08 it had: 1977 unasked questions and none of them
+ * English. `scripts/_alias.ts` is `_qualifier.ts` with the loop inverted — one
+ * course at a time, candidates taken from the 2- and 3-grams of its own
+ * confirmed titles — and it reopened 535 English questions on 2026-09-09 out of
+ * 47 names. Two counting rules are its own: flatten punctuation on both sides of
+ * the novelty test (else a hyphen makes "Human Computer Interaction" the biggest
+ * candidate on the list and it buys the page the hunt already owns), and strike
+ * the format words out of the n-grams, since a qualifier is appended to whatever
+ * comes back.
+ *
+ * **A name marked `?` is asked and never shown.** This function is fed by
+ * `loadSearchAliases`, the master; the card and the rule pass read
+ * `loadAliases`, which drops them. That is what makes the best questions on the
+ * list usable at all — «Group Theory» for `abstract-algebra` and «Statistical
+ * Rethinking» for `bayesian-statistics` are how the material is worded and are a
+ * wrong label and a wrong binding both.
  */
 export function searchNames(
   title: string | undefined,
@@ -407,7 +425,7 @@ export function questionBrief(opts: {
   const dictionaries = languages.map((lang) => ({
     lang,
     i18n: loadDictionary(lang),
-    aliases: loadAliases(lang),
+    aliases: loadSearchAliases(lang),
   }));
 
   return chosen.map((courseId) => {

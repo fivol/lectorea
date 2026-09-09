@@ -48,7 +48,7 @@ import { reportRunError } from './lib/exit.js';
 import { playlistIdFrom } from './lib/playlist-id.js';
 import { qualifiersFor, searchNames } from './lib/questions.js';
 import { buildKeywordIndex, judgeByRules } from './lib/rules.js';
-import { loadAliases, loadDictionary, loadSources } from './lib/sources.js';
+import { loadDictionary, loadSearchAliases, loadSources } from './lib/sources.js';
 import { createClient, QuotaExceededError, SEARCH_COST } from './lib/youtube.js';
 
 const LANGS = ['ru', 'en'];
@@ -161,7 +161,7 @@ async function main(): Promise<void> {
   const questions: Question[] = [];
   for (const lang of LANGS) {
     const i18n = loadDictionary(lang);
-    const aliases = loadAliases(lang);
+    const aliases = loadSearchAliases(lang);
     for (const name of searchNames(
       i18n[`course.${courseId}.title`],
       aliases[`course.${courseId}`] ?? [],

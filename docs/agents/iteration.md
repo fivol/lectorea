@@ -392,11 +392,16 @@ The same applies to a `NOT_A_COURSE` addition: the exam-coaching brands added on
 2026-08-15 cost exactly two existing bindings, and knowing that was the whole
 reason it was safe to commit them.
 
-Take a baseline if the working tree already has edits in it, or the probe
-reports your change plus everything else:
+**Always take a baseline** — not only when the working tree has edits. The probe
+diffs against what `matches` holds, so it reports your change *plus every row the
+rule pass has not seen yet*: a crawl, an import or a merge all leave those, and
+on 2026-09-09 a clean-tree probe credited an alias change with 223 bindings of
+which 168 were the morning's crawl
+([pitfalls.md](pitfalls.md#a-probe-run-after-a-crawl-reports-the-crawl-and-calls-it-your-rule-change)).
 
 ```bash
-git stash push -- data/keywords && pnpm tsx scripts/_probe.ts; git stash pop
+git stash push -- data/keywords data/aliases && pnpm tsx scripts/_probe.ts
+git stash pop && pnpm tsx scripts/_probe.ts
 ```
 
 ### Then make it reach the catalogue
@@ -464,6 +469,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_columns.ts [worst]` | free | what a drawing option on the columns screen costs over all 197 chains — replays every screen headlessly |
 | `_merge.ts <snapshot.db> [--apply]` | free | what this cache and the release each hold alone — and the union of the two, when both have moved |
 | `_yield.ts [ru\|en]` | free | what each *phrasing* of the hunt bought, out of the saved search bodies: marginal ids, bindings, published |
+| `_alias.ts [course] [--lang] [--min]` | free | which *name* a course is missing — the 2- and 3-grams of its own confirmed titles that its search names cannot reach |
 
 None are wired into `pnpm`: they are read once or twice a year and the useful
 half of the work is the judgement, not the script. Reach for them in price

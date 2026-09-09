@@ -1830,6 +1830,82 @@ already holds trustworthy values for it. Here the values had been sitting in
 `data/aliases` since the rules were written, used for binding and never for
 asking.
 
+### And when *that* pool empties, the aliases are written rather than found
+
+By the evening of 2026-09-08 the reopened pool was spent too: `_day.ts` reported
+**1977 unasked playlist questions, 0 of them English**. The axis had not stopped
+paying — it had run out of *values*, because the aliases it reads were written
+by hand for the card and nobody had ever asked what names the catalogue's own
+shelves are worded with.
+
+`scripts/_alias.ts` asks exactly that, and it is `_qualifier.ts` with the loop
+inverted: instead of one candidate word measured across 236 courses, it is one
+course at a time, and the candidates are the 2- and 3-grams of its own confirmed
+titles. The counting rules are the same three — word-bounded, novel against the
+names that already reach it, sample read before the count is believed — plus two
+the name axis needs on its own:
+
+- **Flatten the punctuation on both sides of the novelty test.** "Human Computer
+  Interaction" scored 43 novel titles against a course titled
+  "Human-computer interaction" purely on the hyphen, and search does not see a
+  hyphen. It was the tool's largest candidate and it was worth nothing.
+  "Analytical Geometry" against "Analytic geometry" survives the same flattening,
+  which is what makes it a real one.
+- **Strike the format words out of the n-grams.** A name has a qualifier appended
+  to it, so a candidate containing one asks "Compiler Design lectures lectures".
+
+On 2026-09-09 it read 13 899 confirmed English titles and returned 115 candidates
+over four novel titles; 47 names were taken, and they reopened **535 English
+questions** from a pool that had been at zero.
+
+### A name has three jobs, and the `?` marker is what lets them differ
+
+The measurement kept producing candidates that were plainly the best questions on
+the list and plainly unusable: «Group Theory» is how a third of the
+`abstract-algebra` shelf is worded, and as an alias it would print on the card and
+let the rule pass drag in every physics group-theory playlist behind it.
+«Statistical Rethinking» is the book half of `bayesian-statistics`' material is
+named after and is nonsense under a course name. «Organizational Behavior» is the
+American spelling of a course whose card already says «behaviour» — 32 novel
+titles and nothing to show.
+
+An alias did three jobs or none: it labels the course, it binds a playlist, and it
+buys a page of search results. So the `?` convention `data/keywords/*.json` has
+carried since the rules were written was extended to `data/aliases/*.json`, and a
+name that is a good question and a wrong label can now be written down:
+
+```json
+"course.abstract-algebra": ["Modern Algebra", "?Group Theory", "?Galois Theory"]
+```
+
+`loadSearchAliases` is the master the hunt reads; `loadAliases` is the filtered
+view the card and the rule pass read. **The default-named function is the safe one
+here, and that is deliberately the opposite of `loadKeywords`.** For a keyword the
+risk of forgetting which you wanted is a bad binding; for an alias it is a
+research nickname printed on the page, so a caller that forgets loses a question —
+which costs nothing — instead of shipping the mistake to a reader.
+
+Of the 47 names taken that day, 16 were bindable and 31 search-only, and the split
+is the point: measured against the whole catalogue the change was **+55 bindings,
+−0 lost, 0 re-homed** — a name axis reopened for 53 500 units of English questions
+at almost no risk to what was already published.
+
+**The Russian half of the same measurement was refused, and the reason is
+structural rather than a matter of effort.** `_alias.ts --lang=ru --min=5` reads
+3141 confirmed Russian titles against English's 13 899 and returns candidates
+that are almost entirely *not names*: «по курсу квантовая» 25, «алгебра часть»
+15, «математика а» 15, and then lecturer surnames — «коновалов с п» 11, «а и
+трифанов» 11. That is what МФТИ and ИТМО title conventions look like to an
+n-gram: the lecturer, the semester and the word «курс» are in the title and the
+subject is the short part. Only «Квантовая физика» (13) and «Теория вероятности»
+(13) were real alternative names, and both are already reachable as keywords.
+
+So the name axis is an **English** lever, at least while the Russian corpus is a
+quarter the size and titled by four universities. Together with the 09-08
+measurement that the remaining Russian questions buy 0.57 playlists each — 175
+units apiece against English's 29 — the conclusion for a launch week is that both
+Russian axes are closed and neither is worth reopening by hand.
+
 ## A reader's inputs are resolved before the batch is written, not after
 
 The reading brief names three signals — title, video count, channel — and a

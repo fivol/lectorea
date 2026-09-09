@@ -1515,3 +1515,104 @@ The generalisation, and the reason this sat unnoticed behind two merges a day:
 whose rows are a *budget already consumed*, the union of two accounts is neither
 side's number,** and the safe answer is whichever says less is left. When adding
 a table to `TABLES`, ask which of the two it is.
+
+## A probe run after a crawl reports the crawl, and calls it your rule change
+
+`_probe.ts` replays the rule pass over every live title and diffs the result
+against what `matches` currently holds. That diff is *everything the database has
+not been told yet* — which is your keyword edit **and** every playlist crawled
+since `data:match` last ran.
+
+On 2026-09-09 the day opened by spending its 2206 expiring units on the queue:
+950 playlists walked, none of them matched yet. The alias change that followed
+probed at **+223 bindings**, and the `gained` list was read as evidence for it —
+except the list held "Mesopotamia: where history begins", "HARMONY",
+"Cities: Skylines (Tutorials)" and eighty more rows that no alias in the diff
+could reach. Stashing the change and probing again gave the real baseline:
+
+| | + binds | − loses |
+|---|---|---|
+| the crawl's unmatched backlog alone | 168 | 3 |
+| with the alias change | 223 | 3 |
+| **the change itself** | **55** | **0** |
+
+Four times the effect, and all three of the losses, belonged to the crawl.
+
+[iteration.md](iteration.md#always-probe-before-you-commit) already says to take a
+baseline "if the working tree already has edits in it", and that is the sentence
+that misleads: the working tree was clean of `data/` edits, and the probe was
+still measuring something else. **The baseline is about the state of the
+database, not the state of git.** A crawl, an import, a merge or a
+`playlist:add` all leave rows the rule pass has never seen, and every one of them
+is attributed to whatever you happen to be probing.
+
+So the rule is unconditional and costs one stash:
+
+```bash
+git stash push -- data/keywords data/aliases && pnpm tsx scripts/_probe.ts
+git stash pop && pnpm tsx scripts/_probe.ts
+```
+
+The failure this prevents is not a wasted run. It is **committing a keyword on
+somebody else's numbers** — and the `gained` list is what you would have read to
+justify it, which on that day would have read as a spectacular success.
+
+## A name owned by two courses is a permanent tie, and `_noisy.ts` calls it a weak keyword
+
+`judgeByRules` refuses a title when two courses claim its clause equally. So a
+whole phrase written into *both* courses' keyword lists is not a harmless
+duplicate — it is a rule that guarantees the `ambiguous` refusal for every title
+that carries it, forever.
+
+«comparative religion» sat in `religious-studies-intro` and `history-of-religions`
+from the day the religion keywords were written. Every "Comparative Religion"
+playlist in the cache — 36 of them, plus one already-bound row — was refused, and
+nothing anywhere said why.
+
+**The place you would look reports it as the opposite problem.** `_noisy.ts`
+listed it top of the file:
+
+```
+44 claims · religious-studies-intro ← «comparative religion»
+```
+
+which reads exactly like a keyword that claims broadly and never earns its
+binding — and the fix that page suggests for that shape is to *delete the
+keyword*, which would have thrown away the 36 rather than freeing them. The
+tell is that `_noisy.ts` reads `loadKeywords` (the master) and counts claims, not
+owners: a search-only `?` word and a two-course collision both appear as "claims
+and never once confidently", and they want opposite fixes.
+
+The repair is to leave the phrase where it belongs and mark it `?` in the other
+course, which keeps it findable in the search box and out of the rule pass:
+
+```json
+"course.religious-studies-intro": ["religious studies", "religion", "?comparative religion"]
+```
+
+**+36 bindings, −1, 0 re-homed**, measured against a clean baseline.
+
+There was exactly **one** such collision in the whole catalogue — across both
+languages, keywords and aliases — which is why eleven months of work never turned
+it up, and why it is now a check rather than a note: `check-i18n.ts` fails the
+build on any multi-word name two courses both bind on. Single words are exempt on
+purpose; «religion» belongs to several courses and is scored by coverage.
+
+## `grep` silently finds nothing in `scripts/check-i18n.ts`
+
+The file contains two NUL bytes, so `file` calls it `data` and GNU/BSD `grep`
+treats it as binary: no matches, no "Binary file matches" line on a pipe, exit 1.
+Reading it with `sed`/`cat` works, which makes the failure look like the string
+genuinely is not there.
+
+The NULs are deliberate and correct — the template-key parser uses one as a
+sentinel that source text cannot contain:
+
+```js
+.replace(/\$\{[^}]*\}/g, '\0')            // ${id} → sentinel
+.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')   // escape the rest
+.replace(/\0/g, '[\\w-]+')                // sentinel → wildcard
+```
+
+Use `grep -a` on this file. Worth knowing before you conclude a symbol was
+deleted: it cost four tool calls and a wrong theory that the file was corrupt.

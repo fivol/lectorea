@@ -473,6 +473,22 @@ and the free filter that drops them is what makes the rest affordable — but a
 phrasing nobody has asked before is a different question rather than the same
 one again, and the ratio says so.
 
+**And when the phrasings run out, the *names* reopen it — twice over.** The
+qualifier is one slot of the question; the name is the other, and it varies far
+more widely. Adding the multi-word aliases to `searchNames` on 2026-08-29
+reopened **5295 questions**, eleven days of quota, against a qualifier's 472. By
+2026-09-08 those had been asked too — 1977 left and none of them English — and
+the next lever was to *write more names*, which
+[`_alias.ts`](agents/iteration.md#the-tools-in-one-place) chooses the way
+`_qualifier.ts` chooses a phrasing: from the catalogue's own confirmed titles,
+word-bounded, counted only over the titles the course's existing names cannot
+reach, and never believed without reading the sample. 47 names on 2026-09-09
+reopened **535 English questions** from a pool that was at zero.
+
+A name that would be a good question and a bad label is written with a leading
+`?` — asked by the hunt, never shown on a card, never bound by the rule pass —
+which is what makes «Group Theory» and «Statistical Rethinking» usable at all.
+
 ### A channel search answers with channels, and nothing else
 
 `--kind=channel` is a different question, not a cheaper one, and the answer
