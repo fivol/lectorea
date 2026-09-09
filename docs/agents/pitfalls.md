@@ -1616,3 +1616,65 @@ sentinel that source text cannot contain:
 
 Use `grep -a` on this file. Worth knowing before you conclude a symbol was
 deleted: it cost four tool calls and a wrong theory that the file was corrupt.
+
+## The nightly is delayed *every* night, and on a laptop day it is worth exactly zero
+
+[The delayed-cron entry above](#a-delayed-github-cron-lands-in-the-middle-of-the-pacific-day-and-the-night-buys-nothing)
+records two delayed runs as an anomaly. They are not an anomaly. Eight
+consecutive nights, read off `gh run list --workflow refresh.yml`:
+
+| fired (UTC) | delay on the `30 8 * * *` schedule |
+|---|---|
+| 09-01 13:34 · 09-02 12:50 · 09-03 12:54 | 5.1 h · 4.3 h · 4.4 h |
+| 09-04 12:48 · 09-05 11:53 · 09-06 12:12 | 4.3 h · 3.4 h · 3.7 h |
+| 09-07 14:19 · 09-08 12:56 | 5.8 h · 4.4 h |
+
+**Not once did it fire at 08:30 UTC.** The real window is 11:50–14:20 UTC, which
+is **05:00–07:20 PDT** — several hours *after* the Pacific reset the laptop wakes
+for, and squarely inside the laptop's own spending window.
+
+The `quota` ledger says what that costs, and it is unambiguous:
+
+| Pacific day | keys used | units | laptop harvest ran? |
+|---|---|---|---|
+| 09-01 | 10 | 94 033 | yes |
+| 09-02 | 10 | 95 095 | yes |
+| 09-03 | 1 | 9 505 | **no** |
+| 09-04 | 1 | 9 443 | **no** |
+| 09-05 | 1 | 9 | **no** |
+| 09-06 | 10 | 92 457 | yes |
+| 09-07 | 1 | 6 462 | **no** |
+| 09-08 | 10 | 95 004 | yes |
+
+Every day the laptop runs is a ten-key, ~95 000-unit day. Every day it does not
+is a one-key, ~9500-unit day. **The night's key is one of the ten**, not an
+eleventh: it shares a Google Cloud project with `KEY2`
+([ci-nightly-has-one-key](../../.claude/skills/harvest/SKILL.md)), and by the
+time the delayed run wakes, the laptop has been spending that pool since
+midnight Pacific.
+
+So the arithmetic that has been used to plan the tail of a harvest day is wrong.
+The 2026-09-08 report reasoned:
+
+> the nightly fires at 08:30 UTC, i.e. 01:30 PDT, *after* the Pacific reset, so
+> it wakes with a full 9500
+
+and then left a 4636-playlist queue for it. The night that followed crawled
+**one video**. The night of 09-07 — a day the laptop did *not* run — crawled
+80 630.
+
+**What follows for a harvest day:**
+
+- **The day's budget is 95 000, not 104 500.** The night is not additive on a day
+  you are running; it is the same pool arriving late and finding it empty.
+- **Do not hold crawl back to feed it.** Walk the queue with local units. The
+  skill's "stop at ~3200" is insurance for the days the laptop misses — which is
+  about half of them — and mining leaves thousands of `jobs` rows anyway. A row
+  waits for free; a key does not.
+- **Expect the night to land mid-day and republish.** It restores the release,
+  buys nothing, and publishes it back, so the end-of-day `_merge.ts` check is
+  still required — it is just usually a no-op.
+
+The clean fix is still the one that needs a human: an eleventh project's key as
+the runner's secret, so the two machines stop sharing a pool. Nothing an
+unattended day does can create units.
