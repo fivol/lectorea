@@ -1678,3 +1678,38 @@ and then left a 4636-playlist queue for it. The night that followed crawled
 The clean fix is still the one that needs a human: an eleventh project's key as
 the runner's secret, so the two machines stop sharing a pool. Nothing an
 unattended day does can create units.
+
+## Six readers beside a full-throttle crawl stalled all six
+
+The review round is documented as safe to run *beside* other work, and the reason
+given is about the database: readers touch files, not `cache.db`, so they cannot
+be the second writer that kills a crawl. That is true and it is not the whole
+constraint.
+
+On 2026-09-09 six reader subagents were launched while `make refresh` was walking
+7725 playlists. All six failed identically — `Agent stalled: no progress for 600s
+(stream watchdog did not recover)` — each having produced one line ("I'll start
+by reading the three files") and nothing more. Load average at that moment was
+**24.25**.
+
+Nothing was wrong with the batches. They were 150 rows and 28 KB, the same shape
+that had been read successfully twice earlier the same day. The crawl is what
+changed: it runs many concurrent HTTP fetches and writes continuously, and six
+agents each opening a 28 KB batch plus a 26 KB course list on top of it was more
+than the machine would serve.
+
+Re-run with the crawl finished and **three** readers at a time, load ~8, the same
+six batches came back clean.
+
+- **The cap that matters is machine load, not the concurrency limit.** Twenty
+  agents are allowed; three is what a laptop mid-crawl will actually serve.
+- **A stall is not a content failure.** Every one of the six died before reading
+  anything, so re-reading the brief or shrinking `--size` would have fixed
+  nothing. Check `uptime` before blaming the batch.
+- **The work is not lost.** `_review.ts export` writes the batches to disk and
+  reads verdict files back; a stalled reader just leaves its `verdicts-N.json`
+  unwritten, so relaunching that batch alone is the whole repair.
+
+The cheap ordering, when both must happen in one day: run the crawl to
+completion, *then* read. The crawl is bounded by quota and finishes on its own;
+the readers are bounded by nothing and will sit at the timeout.
