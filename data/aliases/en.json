@@ -1,5 +1,10 @@
 {
   "_comment": "The other names a course goes by — what a student would recognise from their own timetable. Unlike keywords these are shown on the card and matched as whole phrases, so only names of the subject belong here. A value written with a leading `?` is search-only: the hunt asks YouTube a question under it, the card never shows it and the rule pass never binds on it. That is for a name that is a good question and a wrong label \u2014 \u00abGroup Theory\u00bb is how a third of the abstract-algebra shelf is worded and would drag every physics playlist in behind it; \u00abStatistical Rethinking\u00bb is the book the material is named after and is nonsense printed under a course.",
+  "course.international-business": ["?Global Business"],
+  "course.supply-chain-management": ["?Logistics Management"],
+  "course.human-computer-interaction": ["?User Interface Design"],
+  "course.dynamical-systems": ["Nonlinear Dynamics"],
+  "course.vlsi-design": ["Integrated Circuit Design", "?Analog Integrated Circuit Design"],
   "course.cloud-computing": ["?Amazon Web Services"],
   "course.materials-science": ["?Material Science"],
   "course.web-development": ["Web Programming"],
@@ -106,7 +111,7 @@
   "course.ocean-engineering": ["Naval Architecture", "Marine Engineering"],
   "course.electrical-circuits": ["Circuit Theory", "Circuits and Electronics", "Electrical Circuits"],
   "course.analog-electronics": ["Electronics", "Analog Circuit Design", "Electronic Circuits"],
-  "course.metrology": ["Metrology"],
+  "course.metrology": ["Metrology", "Engineering Metrology", "?Metrology and Instrumentation"],
 
   "course.film-studies-intro": ["Film Theory", "Introduction to Film Studies"],
   "course.film-history": ["Film History"],
@@ -132,7 +137,7 @@
   "course.labour-law": ["Employment Law", "Labor Law"],
 
   "course.linguistics-intro": ["General Linguistics", "Introduction to Language"],
-  "course.phonetics": ["Phonology"],
+  "course.phonetics": ["Phonology", "?Articulatory Phonetics"],
   "course.morphology": ["Word Structure", "Morphological Theory"],
   "course.syntax": ["Syntactic Theory", "Sentence Structure"],
   "course.semantics": ["Semantics and Pragmatics", "Lexical Semantics"],
@@ -231,7 +236,7 @@
   "course.information-theory": ["Information and Coding Theory", "Coding Theory"],
   "course.random-processes": ["Random Processes"],
   "course.bayesian-statistics": ["Bayesian Methods", "Bayesian Data Analysis", "?Statistical Rethinking"],
-  "course.time-series": ["Forecasting"],
+  "course.time-series": ["Forecasting", "?Time Series Forecasting"],
 
   "course.psychology-intro": ["General Psychology"],
   "course.cognitive-psychology": ["Cognition", "Cognitive Psychology and Neuroscience"],
@@ -266,7 +271,7 @@
   "course.high-performance-computing": ["High Performance Computing", "Parallel Programming", "Parallel Computing"],
   "course.accounting": ["Financial Accounting","Principles of Accounting"],
   "course.entrepreneurship": ["Entrepreneurship","New Venture Creation"],
-  "course.business-communication": ["Business Communication"],
+  "course.business-communication": ["Business Communication", "?Professional Communication"],
 
   "course.power-electronics": ["Power Electronics","Power Converters"]
 }
