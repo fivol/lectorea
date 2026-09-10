@@ -1107,7 +1107,6 @@
     "philosophy of language",
     "wittgenstein",
     "frege",
-    "reference",
     "meaning"
   ],
   "course.ancient-history": [
@@ -1315,8 +1314,7 @@
   "course.archaeology-intro": [
     "archaeology",
     "archeology",
-    "radiocarbon dating",
-    "stratigraphy"
+    "radiocarbon dating"
   ],
   "course.field-archaeology": [
     "field archaeology",
