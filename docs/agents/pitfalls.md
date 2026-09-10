@@ -1713,3 +1713,66 @@ six batches came back clean.
 The cheap ordering, when both must happen in one day: run the crawl to
 completion, *then* read. The crawl is bounded by quota and finishes on its own;
 the readers are bounded by nothing and will sit at the timeout.
+
+## `courseLike` counts playlists of 10+ videos, which is not the same as courses
+
+`_vet.ts` answers "does this channel earn a line in `channels.yaml`" with
+`playlists`, `courseLike` (how many hold 10 or more videos) and `medianItems`,
+and the bar the file states — *several playlists of ~10+ lectures that name a
+subject* — reads as though those numbers settle it. On 2026-09-10, 300 hole
+candidates were vetted for 1127 units, every one of them cleared
+`courseLike >= 10`, and 259 were added on that basis. The crawl behind them
+bought 15 523 playlists, 2170 confident bindings and a review round of 16
+batches.
+
+The first three readers came back at **63%, 61% and 69% refused**, against the
+30–46% the brief cites for a mined day, and all three named the same cause
+without having seen each other's batches:
+
+> «WKB APPROXIMATION ( QUANTUM MECHANICS )» · «DECODER ( DIGITAL ELECTRONICS )»
+> · «Anatomy | The Skeletal System» · «Physical Chemistry | Second Law of
+> Thermodynamics» · «Residue Theorem (Complex Variables)»
+
+**These are units of a course published one playlist each, and a unit clears
+every numeric bar there is.** «WKB Approximation» can hold twelve videos, name a
+subject, and sit on a channel whose median is a healthy 25. `courseLike` cannot
+see the difference, because the difference is not size — it is whether the
+playlist is the *whole* of something.
+
+[Refuse a channel for its unit, not for its
+size](../agents/data-traps.md#refuse-a-channel-for-its-unit-not-for-its-size)
+already said this, and it was still read as a rule about *big* channels. It is
+not. Vidya-mitra fails on the unit by being too coarse — a 3100-video discipline
+bin. Catalyst University fails on the unit by being too fine, and every number
+in the vet output looks better for it.
+
+**The signal was in the vet output the whole time, in the titles rather than the
+counts.** The shape is a *parent subject beside a narrower one*, in parentheses
+or after a pipe: the playlist names the topic and then names the course it is a
+topic of. A channel whose `top` titles do that is filing per unit, and the
+catalogue stores semesters.
+
+So the check to add before accepting a channel, and it is free because
+`_vet.ts` already prints the titles:
+
+1. read `top`, not `courseLike`;
+2. if a title carries a broader subject in brackets or after a pipe while the
+   head of the title is narrower than it, the channel files per unit — refuse it
+   however good the numbers are;
+3. `medianItems` in the semester band is *consistent with* per-unit filing, not
+   evidence against it.
+
+What it cost, once all sixteen batches were read: **2317 bindings judged, 1063
+confirmed and 1254 refused — 54.1%.** The per-batch rate ran 35% to 77% and
+tracked one thing, which channels the batch happened to draw from. So the 51 000
+units the channel seam spent bought 1063 published bindings, about **48 units
+each**, against the 29 the English search seam measures. The channels were real
+teaching and the refusals are correct; the bar simply never asked the question it
+exists to ask.
+
+**And the reading is the bill, not the units.** Sixteen batches of 150 is a
+whole day's second half, and it is spent whatever the refusal rate turns out to
+be — a batch has to be read before anybody knows it was 77% rubbish. Vetting
+that asks the unit question up front is therefore worth more than its own cost
+several times over: it is the only place the 1254 could have been stopped for
+free.
