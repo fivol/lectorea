@@ -1939,7 +1939,7 @@
   lang: en
 - id: UC8VJfY2rcq6Qwx0ySOzJzNQ
   title: ИНФОУРОК
-  providerId: channel
+  providerId: uc8vjfy2rcq6qwx0ysozjznq
   lang: ru
 - id: UCv_0S_X5dD5FTRpAllDV-gg
   title: ArthaPoint -  One Stop Platform For Economics
@@ -1975,7 +1975,7 @@
   lang: en
 - id: UCqKclh2n8KxqtUaBOfXsavA
   title: Видеопособия для школьников
-  providerId: channel2
+  providerId: ucqkclh2n8kxqtuabofxsava
   lang: ru
 - id: UC63URkuUvnugRBeTNqmToKg
   title: Sundeep Saradhi Kanthety
@@ -2075,11 +2075,11 @@
   lang: en
 - id: UCLeHQQsMtvO8xIsetYRG5xw
   title: Онлайн-Школа с 1 по 11 класс
-  providerId: 111
+  providerId: uclehqqsmtvo8xisetyrg5xw
   lang: ru
 - id: UCKdhBPMPTMzcVqfE-ruXBvw
   title: Антон Бойцев
-  providerId: channel3
+  providerId: uckdhbpmptmzcvqfe-ruxbvw
   lang: ru
 - id: UCK3S6aEVksofzX7aZGHrMVA
   title: Slate and Pencil
@@ -2139,7 +2139,7 @@
   lang: en
 - id: UC95pxYA1WsVxh9GKJ59lfpQ
   title: Лекторий ФБМФ
-  providerId: channel4
+  providerId: uc95pxya1wsvxh9gkj59lfpq
   lang: ru
 - id: UCjMIVOcF1x-eimjmSh7yfHQ
   title: Freshmen 2025 | FoE. ASU
@@ -2155,7 +2155,7 @@
   lang: en
 - id: UCNlg8v1uQMhgcvpqqOsq8vA
   title: Школа-семинар Волны
-  providerId: channel5
+  providerId: ucnlg8v1uqmhgcvpqqosq8va
   lang: ru
 - id: UC7xz0iwEqEaOCTBftcGU6HQ
   title: Tending to Infinity
@@ -2259,7 +2259,7 @@
   lang: en
 - id: UCV5PZUpUtELarqYi8JdfDbg
   title: КТП, теория струн и математическая физика
-  providerId: channel6
+  providerId: ucv5pzuputelarqyi8jdfdbg
   lang: ru
 - id: UCcbu9qaBn3MNFYr96mbg72w
   title: SawFin Mathematics
@@ -2283,7 +2283,7 @@
   lang: en
 - id: UCQ6MbPlNKyMhO_tZSF5p8Gw
   title: Запись Лекций КНМО 2022
-  providerId: 2022
+  providerId: ucq6mbplnkymho_tzsf5p8gw
   lang: ru
 - id: UCrN2YGajq0ITaokeOn2LEpQ
   title: Institute of Aeronautical Engineering
@@ -2307,7 +2307,7 @@
   lang: en
 - id: UCQS_6TIx_meYd9BfnpoNcHA
   title: Кафедра ИВМ МФТИ
-  providerId: channel7
+  providerId: ucqs_6tix_meyd9bfnponcha
   lang: ru
 - id: UCQ3jbVA0UCuBJfqTWxOb1aQ
   title: Prime Newtons
@@ -2319,7 +2319,7 @@
   lang: en
 - id: UC4VtfXvBu4d0us1RLf7z-2g
   title: ИАЛТ МФТИ
-  providerId: channel8
+  providerId: uc4vtfxvbu4d0us1rlf7z-2g
   lang: ru
 - id: UC4Ptkh_JssKmYT4aeG6RGvA
   title: EarthTab Business School
@@ -2335,7 +2335,7 @@
   lang: en
 - id: UCY41Iz96tJZMEp1qyLH-LYQ
   title: Центр Архэ
-  providerId: channel9
+  providerId: ucy41iz96tjzmep1qylh-lyq
   lang: ru
 - id: UC12JurNtxj5UK2_Kci-kNIQ
   title: Commerce Class Partner
@@ -2431,7 +2431,7 @@
   lang: en
 - id: UC0_ybc6SWa0o6fE_6sFrKIQ
   title: МИФИст-экономист
-  providerId: channel10
+  providerId: uc0_ybc6swa0o6fe_6sfrkiq
   lang: ru
 - id: UCVUB-lRXnN40I0EXjvVVJDw
   title: P Kalika Maths
@@ -2499,7 +2499,7 @@
   lang: en
 - id: UChu4knf6MBHoZUV2MZtda4A
   title: Данил Лебедев
-  providerId: channel11
+  providerId: uchu4knf6mbhozuv2mztda4a
   lang: ru
 - id: UCgNgdBmRmUFG2SPTyQ5WRUg
   title: e-PG Pathshala
@@ -2799,7 +2799,7 @@
   lang: en
 - id: UCUxxNZNNinjLOFCA5AbAaMA
   title: Алексей Малов (лекции по программированию)
-  providerId: channel12
+  providerId: ucuxxnznninjlofca5abaama
   lang: ru
 - id: UCTMdq_0yOdCcY7llkOg-iWw
   title: MATICA
@@ -2827,7 +2827,7 @@
   lang: en
 - id: UCNC7z7qr5Gc6SqSQ1hWRtbg
   title: ЮРКОЛ
-  providerId: channel13
+  providerId: ucnc7z7qr5gc6sqsq1hwrtbg
   lang: ru
 - id: UCLYIErN1C26Y2ca98ZO19lg
   title: CWG for BCom
@@ -2839,7 +2839,7 @@
   lang: en
 - id: UCJQZGIC2hqFBXNlE9PJfjvw
   title: Втехникум.рф
-  providerId: channel14
+  providerId: ucjqzgic2hqfbxnle9pjfjvw
   lang: ru
 - id: UCJH0sPVFZf_YVYeshngDsqg
   title: Words & Wisdom in the Classroom
@@ -2855,11 +2855,11 @@
   lang: en
 - id: UC5bwYVUNQzTPF7PWI_ijfwQ
   title: Видеоуроки
-  providerId: channel15
+  providerId: uc5bwyvunqztpf7pwi_ijfwq
   lang: ru
 - id: UC54S0ctNQD1Ml9eLhJAlEbw
   title: Лекции ПМИ [18-22]
-  providerId: 1822
+  providerId: uc54s0ctnqd1ml9elhjalebw
   lang: ru
 - id: UC42CaO-AAQhwqa8RGzE3daQ
   title: SciNet HPC at the University of Toronto
@@ -2871,7 +2871,7 @@
   lang: en
 - id: UC1gfk2OuDy_NUzo9zCwsvmQ
   title: Вышка Онлайн
-  providerId: channel16
+  providerId: uc1gfk2oudy_nuzo9zcwsvmq
   lang: ru
 - id: UC1MDkfBpslDKxfhirTnPaBA
   title: 'CH 33:IIT Madras 03: Chemical Engineering....'
