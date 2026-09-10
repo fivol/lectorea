@@ -31,9 +31,29 @@ What fails the bar has nothing to do with production values:
 | Exam prep and homework help | `lib/rules.ts` refuses these outright, so crawling them buys refusals |
 | Re-uploads | the playlist is a real course, but the attribution is wrong and the mirror is what disappears |
 | Subjects outside the catalogue | cooking, fitness, personal finance — good courses, wrong service |
+| **A unit of a course, published as a playlist** | «WKB Approximation ( Quantum Mechanics )», «Anatomy \| The Skeletal System» — one topic out of a syllabus, and the commonest way a channel passes every number and fails the bar |
 
 The shape to look for: **several playlists of roughly ten or more videos whose
 titles name a subject rather than a year, a series or the channel itself.**
+
+**And the shape to refuse, which no count will show you.** The last row above is
+the one that gets through: a unit clears "ten or more videos" easily, names a
+subject, and sits on a channel whose median looks healthy — because the failure
+is not size, it is that the playlist is not the *whole* of anything. On
+2026-09-10, 259 channels were added on `_vet.ts`'s numbers alone and their
+bindings came back **54% refused** against the 30–46% band, all of it this
+([pitfalls.md](agents/pitfalls.md#courselike-counts-playlists-of-10-videos-which-is-not-the-same-as-courses)).
+
+The tell is in the titles `_vet.ts` already prints, and it is free to read: **a
+broader subject in brackets or after a pipe, beside a narrower head.** The
+playlist names the topic and then names the course it is a topic of. Read `top`,
+not `courseLike`.
+
+Channels already looked at and refused are in
+[`data/channels-refused.yaml`](../data/channels-refused.yaml) with a reason each,
+and `_holes.ts` subtracts it, so a candidate list no longer re-proposes them.
+Deleting a line there is how a refusal gets reversed — by reading the titles
+again, not by remembering differently.
 
 ## The economics that decide what is worth reading
 

@@ -9,6 +9,14 @@ one
 list was filled and, just as usefully, what was looked at and refused, so the
 same ground is not covered twice.
 
+**The refusals here are prose; the machine-readable half is
+[`data/channels-refused.yaml`](../data/channels-refused.yaml).** Until
+2026-09-10 they existed only as the paragraphs below, so `_holes.ts` re-proposed
+every one of them each hunt — 15 of that day's 300 top-ranked candidates were
+channels named on this page, and they cost 142 units to re-read because the
+ranking puts the widest shelves first. Add a channel to that file whenever you
+refuse one here.
+
 The bar a candidate has to clear — *a structured course on a subject the
 catalogue has*, which is not the same as a university lecture course — and the
 other seams playlists can be dug out of are in [harvest.md](harvest.md).
