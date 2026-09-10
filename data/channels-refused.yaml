@@ -1,0 +1,226 @@
+# Channels looked at and refused, so they are not looked at again.
+#
+# `_holes.ts` proposes channels the catalogue keeps binding from and never
+# crawls. It knew about `channels.yaml` and nothing else, so every hunt
+# re-proposed the same channels an earlier hunt had already read and rejected —
+# and re-proposed them at the *top*, because the value ranking likes a channel
+# that gives many bindings. On 2026-09-10, 15 of the 300 highest-ranked
+# candidates were refusals already written down in prose in docs/channel-hunt.md,
+# and they were the dearest to re-vet: Vidya-mitra alone is 1455 playlists.
+#
+# A refusal is a judgement about what was seen, not a permanent verdict —
+# docs/channel-hunt.md records Virtual University of Pakistan being reversed
+# after its 466 course-coded playlists were read again. To reverse one, delete
+# its line here and add it to channels.yaml; do that by reading the titles
+# again, not by remembering differently.
+#
+# The prose in docs/channel-hunt.md stays the long form. This file is the part
+# a tool can subtract.
+
+# ── documented in docs/channel-hunt.md before 2026-09-10
+- id: UCCUr096WDp86n62CXBeHlQw
+  title: "Vidya-mitra"
+  reason: doc
+  seen: 2026-09-10
+- id: UCZNNx4KYmCkwxCLdsHyWqQA
+  title: "Unacademy JEE Official"
+  reason: doc
+  seen: 2026-09-10
+- id: UCR3F3TPXHqXpotvmpyqXeQg
+  title: "Unacademy Class 11 & 12"
+  reason: doc
+  seen: 2026-09-10
+- id: UCgbAXZ-3f_saF_G53etfl0Q
+  title: "CSEET Unique Academy For Commerce"
+  reason: doc
+  seen: 2026-09-10
+- id: UCXFxwj7DwumpUu5RNWlznTw
+  title: "Kreatryx GATE - EE, ECE & IN by Unacademy"
+  reason: doc
+  seen: 2026-09-10
+- id: UCNqjUT43Y2kt-OC71URYX-w
+  title: "Unacademy GATE - Chemical"
+  reason: doc
+  seen: 2026-09-10
+- id: UCrpELe0mluSZ8-2saJH5a0A
+  title: "Unacademy GATE - ME, PI, XE"
+  reason: doc
+  seen: 2026-09-10
+- id: UCCYrG-ClLJ1dB-jllboj5QQ
+  title: "МЦМУ МИАН"
+  reason: doc
+  seen: 2026-09-10
+- id: UCltVEZ6GecWntoZ19FvaWhQ
+  title: "Ekeeda"
+  reason: doc
+  seen: 2026-09-10
+- id: UCsvqVGtbbyHaMoevxPAq9Fg
+  title: "Simplilearn"
+  reason: doc
+  seen: 2026-09-10
+- id: UCFWCFYvqnAMT-jcCqTp_SlA
+  title: "Unacademy Computer Science"
+  reason: doc
+  seen: 2026-09-10
+- id: UCuGWIkiNaWjsCqybgxGuxfg
+  title: "GATE Wallah CSE & DA"
+  reason: doc
+  seen: 2026-09-10
+- id: UCI4az-qSkUknB_B1VqReqPA
+  title: "Planet GATE by Unacademy"
+  reason: doc
+  seen: 2026-09-10
+- id: UCSZ4B14ShWqkXiTHk-YOL_w
+  title: "Unacademy GATE CSIT & DA"
+  reason: doc
+  seen: 2026-09-10
+- id: UCl3GtRqDTwVajbFp1SHV6LQ
+  title: "Unacademy GATE English"
+  reason: doc
+  seen: 2026-09-10
+
+# ── exam coaching — lib/rules.ts refuses test review, so crawling buys refusals
+- id: UC8NUVyWPZhRVNtU67c86kEg
+  title: "Let's Crack GATE & ESE - ME"
+  reason: exam
+  seen: 2026-09-10
+- id: UCnaOzPCUym-vNapCjV2p9Pg
+  title: "GATE ACADEMY by Umesh Dhande"
+  reason: exam
+  seen: 2026-09-10
+- id: UCXPwWsvqwU18UKpsZD4bODw
+  title: "PARMAR SSC"
+  reason: exam
+  seen: 2026-09-10
+- id: UCm6-ln5lWmgpOVq_d2vVZcA
+  title: "EXAM DOST - Ankit Goyal"
+  reason: exam
+  seen: 2026-09-10
+- id: UCyvbBJhLJ-5YqwPA884vj0Q
+  title: "GO Classes for GATE CS"
+  reason: exam
+  seen: 2026-09-10
+- id: UCtfGixtwTrTfRn-dTlOTNLw
+  title: "Gate Instructors"
+  reason: exam
+  seen: 2026-09-10
+- id: UCig19yrLt_FuIefxu9m_5vg
+  title: "CSIR-DBT NET Life Science JRF Exam: TLS Online"
+  reason: exam
+  seen: 2026-09-10
+- id: UCJihyK0A38SZ6SdJirEdIOw
+  title: "Gate Smashers"
+  reason: exam
+  seen: 2026-09-10
+- id: UCw2ZoFJ8EmuPeUrRNaszMJA
+  title: "GATE ACADEMY GLOBAL by Umesh Dhande"
+  reason: exam
+  seen: 2026-09-10
+- id: UCw3eyA3edUq3AJkh8HFLD2Q
+  title: "Deewane: IES & GATE Point"
+  reason: exam
+  seen: 2026-09-10
+- id: UCSHDMn0cObDyMhnO5o2UNnQ
+  title: "GATE CSE LECTURES BY AMIT KHURANA"
+  reason: exam
+  seen: 2026-09-10
+
+# ── a vendor: real teaching sold by the course, the unit is a product not a term
+- id: UCgBmfNILAlXmGv3CsJ8oFJA
+  title: "Physics Galaxy"
+  reason: vendor
+  seen: 2026-09-10
+- id: UCVLbzhxVTiTLiVKeGV7WEBg
+  title: "TutorialsPoint"
+  reason: vendor
+  seen: 2026-09-10
+
+# ── a mirror hub — the courses behind it are the candidates, not the hub
+- id: UC6NLcId3-pHAgbUZ52FPPXA
+  title: "Ch-35: IIT Madras: Metallurgical and Others"
+  reason: mirror
+  seen: 2026-09-10
+- id: UCk_8AaEYXaGxXcI-uqEdNhA
+  title: "MY SWAYAM"
+  reason: mirror
+  seen: 2026-09-10
+- id: UCsNuVEx72J2ygzSh1o_FG1w
+  title: "e-Content:Social Science"
+  reason: mirror
+  seen: 2026-09-10
+- id: UCqwz9_4DFQi53iiL8n9EowA
+  title: "e-Content:Languages"
+  reason: mirror
+  seen: 2026-09-10
+- id: UCYOdGY_bgV6cgNdnHZNfEyw
+  title: "Ch-11 Mechanical Engineering & related branches"
+  reason: mirror
+  seen: 2026-09-10
+- id: UC3LYjJBtmmUsC2t-VlcCkJw
+  title: "SWAYAM Prabha IIT Madras Channels"
+  reason: mirror
+  seen: 2026-09-10
+
+# ── fewer than ten playlists of 10+ videos
+- id: UCAlgVIj5awRxtnirshFSauA
+  title: "DU Pariksha"
+  reason: thin
+  seen: 2026-09-10
+- id: UCb8NMDNp6l1YkiJDcl5g8qw
+  title: "Jatin Gupta"
+  reason: thin
+  seen: 2026-09-10
+- id: UCgQZVKe2QBtmg8jD8cLFpdw
+  title: "BeH Solution"
+  reason: thin
+  seen: 2026-09-10
+- id: UCuApJWPyXCDDAaZRl9NjjAQ
+  title: "Monika Verma"
+  reason: thin
+  seen: 2026-09-10
+- id: UCVsMddgZPHRFL8yTs-jt2Pw
+  title: "Даня Меркулов"
+  reason: thin
+  seen: 2026-09-10
+- id: UC-mHG6UrsKvocVeESaZKwmA
+  title: "Кирилл Клименок"
+  reason: thin
+  seen: 2026-09-10
+- id: UCNpFbXsbCZWz1uhqbm4mr3Q
+  title: "PolyMath 2 курс"
+  reason: thin
+  seen: 2026-09-10
+- id: UCCbE9mhSxlDvTbN8eolHRLA
+  title: "Nagarjuna's Tech Academy"
+  reason: thin
+  seen: 2026-09-10
+- id: UCsBZNl55At2N6hCrt10dvSg
+  title: "Cs Crux"
+  reason: thin
+  seen: 2026-09-10
+- id: UCzxDn87aOIwRo5hLrSERlOw
+  title: "Олег Трашков"
+  reason: thin
+  seen: 2026-09-10
+- id: UC6KhislsodQYR4zt-VDyoDQ
+  title: "Михаил Абрамян"
+  reason: thin
+  seen: 2026-09-10
+
+# ── read 2026-09-10 in the first batch, before the ledger ran out
+- id: UC4Yoey1UylRCAxzPGofPiWw
+  title: "Anil Kumar"
+  reason: "topic bins and a personal diary — 724-video SAT bins, \"Nature Along Humber River\""
+  seen: 2026-09-10
+- id: UCVvTyzaUBF6edBhkiVatc1Q
+  title: "Prof . M.THANGA DARWIN"
+  reason: "topic bins — \"DIFFERENCE BETWEEN\" 1537 videos, \"INTERNATIONAL DAYS\" 650"
+  seen: 2026-09-10
+- id: UCGrrw9x3_B_fItUIBMvqAUw
+  title: "GATE Wallah - ME, CE, XE, CH, PI & ES"
+  reason: "exam coaching — \"GATE 2026 Crash Course\", \"Strategy & Guidance Sessions\""
+  seen: 2026-09-10
+- id: UC_o5TkDY4fXJuBrFCicNlfQ
+  title: "Last Minute Lecture"
+  reason: "chapter series — textbook chapter summaries, the unit failure the catalogue is strictest about"
+  seen: 2026-09-10

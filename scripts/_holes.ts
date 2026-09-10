@@ -56,6 +56,21 @@ for (const entry of (parse(fs.readFileSync(path.join(paths.data, 'channels.yaml'
   []) as Array<{ id: string }>)
   listed.add(entry.id.toLowerCase());
 
+/**
+ * A channel already read and rejected is not a candidate, and it used to be
+ * proposed again every hunt — at the *top*, because the ranking likes a channel
+ * that gives many bindings, and a refused one gives them for the same reason it
+ * was refused. Of the 300 highest-ranked candidates on 2026-09-10, 15 were
+ * refusals already written down in docs/channel-hunt.md and they cost 142 units
+ * to re-vet. `data/channels-refused.yaml` is that prose in a form this can
+ * subtract; deleting a line there is how a refusal is reversed.
+ */
+const refusedPath = path.join(paths.data, 'channels-refused.yaml');
+const refused = new Set<string>();
+if (fs.existsSync(refusedPath))
+  for (const entry of (parse(fs.readFileSync(refusedPath, 'utf8')) ?? []) as Array<{ id: string }>)
+    if (entry?.id) refused.add(entry.id.toLowerCase());
+
 const overrides = parse(fs.readFileSync(path.join(paths.data, 'overrides.yaml'), 'utf8')) as {
   matches?: Record<string, string | null>;
 } | null;
@@ -92,7 +107,9 @@ const holes = rows.filter(
   (row) =>
     row.bound >= minimum &&
     !listed.has(row.id.toLowerCase()) &&
-    !(row.handle && listed.has(row.handle.toLowerCase()))
+    !refused.has(row.id.toLowerCase()) &&
+    !(row.handle && listed.has(row.handle.toLowerCase())) &&
+    !(row.handle && refused.has(row.handle.toLowerCase()))
 );
 
 /**
@@ -134,8 +151,9 @@ if (candidates > 0) {
 }
 
 console.log(
-  `${holes.length} channels own ${minimum}+ bound playlists and are not in channels.yaml` +
-    ` (of ${rows.length} channels with any) · ordered by ${orderBy}`
+  `${holes.length} channels own ${minimum}+ bound playlists, are not in channels.yaml` +
+    ` and are not already refused (of ${rows.length} channels with any, ${refused.size} refused)` +
+    ` · ordered by ${orderBy}`
 );
 for (const row of scored) {
   console.log(
