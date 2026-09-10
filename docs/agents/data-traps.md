@@ -961,3 +961,51 @@ So an unattended day should **size this and hand it over**, not spend it. It is
 the one seam where the constraint is neither quota nor rules but somebody's
 attention — which is exactly why it accumulates, and why `overrides.yaml`
 already holds 2328 hand decisions.
+
+## The big refusal buckets are mostly a coverage answer wearing a matching costume
+
+`_refusals.ts` sorts 95 259 refused playlists into five buckets and the largest
+is `no-phrase` at 57 897 — 6640 of them on a channel that has already been
+vetted. That number reads like a matching backlog, and the runbook's advice for
+it (cluster by the longest cleaned clause, a clause repeating across eight
+playlists is one keyword) is what to do about a matching backlog. On 2026-09-10
+the clustering was run over the 5584 of those that sit in the 10–90 video band,
+and almost none of it was one.
+
+What the clusters actually are, by size:
+
+| cluster | what it turned out to be |
+|---|---|
+| `khan academy` 107 | the channel's name, on grade-level bins — not courses |
+| `по курсу` 44 | a Russian format phrase; the subject is in the quotes after it |
+| `noc july` / `noc jan` / `noc january` 66 | NPTEL batch labels |
+| `tms archives`, `tms chapel messages` 25 | a seminary's chapel recordings |
+| `valuation mba`, `valuation undergraduate` 14 | real courses, and real names |
+
+The NPTEL rows are the instructive ones, because they look exactly like a
+prefix-stripping bug and are not. The titles are
+`NOC July 2022 : Aerodynamic Design of Axial Flow Compressors & Fans`, and the
+obvious diagnosis is that `NOC July 2022 :` is drowning the subject. **The
+segmenter already handles it** — it emits `['noc july', 'aerodynamic design
+axial flow compressors fans']`, the subject cleanly on its own. So does it for
+`soil structure interaction`, `six sigma`, `mining machinery`, `methodology of
+educational research`.
+
+They are refused because **the catalogue has no course for any of them**. That
+is a `_gaps.ts` question and a decision about `proposed-courses.yaml`, not a
+keyword, and no amount of clustering will turn it into one.
+
+**The transferable check, before clustering a refusal bucket at all:** read the
+`segments` the tool already prints, not the title. If the subject is sitting
+there as its own clean segment, the rules can see it perfectly well and the
+answer is that nothing in `data/courses` matches — a coverage decision that
+costs a person's judgement, not a phrase. If the subject is *missing* from the
+segments, or welded to a lecturer or a semester, that is the matching problem
+the clustering advice is written for. On this day the ratio was roughly nine to
+one in favour of coverage, which is why the free phase bound almost nothing and
+the day's units went to channels instead.
+
+This does not retire the advice — `valuation mba` is a real name on a real
+shelf, and [the 0.72 tier](#the-072-tier-is-a-holding-pen-and-it-has-a-standing-backlog)
+is a genuine matching backlog. It bounds it: the bucket is big because the
+catalogue is 331 courses wide and YouTube is not.

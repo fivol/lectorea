@@ -1981,3 +1981,41 @@ The cost of getting this wrong is asymmetric, which is why it is worth a shared
 module rather than a comment: an over-count sends a day hunting for a phantom
 round, and an under-count silently drops confirmed bindings that never reach the
 site.
+
+## A candidate list ordered by revealed preference spends its dearest units first
+
+`_holes.ts` ranks the channels the catalogue keeps binding from and never
+crawls, and it ranked them by how many bindings each had already given — the
+revealed preference that makes the tool worth having. Vetting is then done
+top-down, which is the obvious reading and the wrong one, because **the ranking
+key and the price are correlated**: a channel gives many bindings partly by
+being big, and `_vet.ts` charges `1 + known/50`.
+
+On 2026-09-09 that put *Anil Kumar* fourth — 760 known playlists, 44 units — to
+read back a Toronto nature diary, 724-video SAT bins and Grade 8 mathematics,
+while *James Cook Math* («Calculus I: Spring 2024», «Calculus II: Spring 2023»,
+38 playlists, 97% of them semester-shaped) sat below it at 2 units. Eight
+channels emptied the ledger's remaining 126 units and three were usable.
+
+The fix is to rank by **value per unit of looking**, out of signals already on
+disk: bindings already given × the share of the shelf holding 10–90 videos, over
+`1 + known/50`. Anil Kumar moves from 4th to 1120th; the same 126 units now
+reach about sixty candidates instead of eight.
+
+Two things make this safe, and both are the general shape rather than details of
+this tool:
+
+- **It orders, it never refuses.** [A course cannot be told from a topic bin by
+  its size](data-traps.md#a-course-cannot-be-told-from-a-topic-bin-by-its-size)
+  was measured and stands — the distributions either side of a vetted channel
+  are the same. A size signal that *refuses* would cost as much real material as
+  rubbish. The same signal used to decide *what to look at first* costs nothing
+  when it is wrong, because every candidate is still printed and `_vet.ts` still
+  decides against the API.
+- **The cost estimate is a floor and is allowed to be.** `known` counts what
+  this cache has seen, so a partly-crawled channel is under-priced. Erring low
+  on cost errs towards looking, which is the cheap mistake.
+
+The transferable rule: **when a ranking decides what to spend on, the price
+belongs in the ranking.** A list sorted by expected value alone is only correct
+when every row costs the same, and the rows here differ by a factor of twenty.
