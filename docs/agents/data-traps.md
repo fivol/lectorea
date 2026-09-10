@@ -1009,3 +1009,41 @@ This does not retire the advice — `valuation mba` is a real name on a real
 shelf, and [the 0.72 tier](#the-072-tier-is-a-holding-pen-and-it-has-a-standing-backlog)
 is a genuine matching backlog. It bounds it: the bucket is big because the
 catalogue is 331 courses wide and YouTube is not.
+
+### And the `below-threshold` bucket is not a title-cleaning problem either
+
+The sibling hypothesis, tried the same day and refused on its own measurement.
+`below-threshold` holds 31 421 playlists, 4630 of them on a vetted channel, and
+`_gaps.ts` makes it look solvable: `accounting` shows **401 waiting against 153
+taken**, and its keywords already include `financial accounting`,
+`management accounting` and `cost accounting`. So the subject is named, the
+keyword exists, and the binding still does not happen — which points straight at
+coverage, since `NOISE` strips course codes, terms, years and universities but
+has nothing for the Indian and Bangladeshi degree furniture that fills these
+shelves: `B.Com Sem 3`, `Semester-1 B.Com 1st year`, `in Tamil`, `(BBA)`.
+
+Counted over the 4630 before writing a single pattern:
+
+| marker | titles carrying it |
+|---|---|
+| a degree — `b.com`, `bba`, `mba`, `b.tech`, `m.sc`… | **44** |
+| `in <Indian language>` | 6 |
+| `sem`/`semester` + a number | 2 |
+
+About one per cent. Two reasons it feels bigger than it is: `_gaps.ts` prints
+its waiting list **sorted by video count**, so the 211-video topic bins come
+first and read as the whole bucket; and the commonest form of the marker is
+already handled — `(BBA)` sits in parentheses, and parentheses are in `SEGMENT`,
+so it is split into its own clause and never dilutes anything.
+
+**Extending `NOISE` was therefore refused**, and would have been a change to how
+100 000 titles are read in exchange for about forty. The bucket is the
+[0.72 holding pen](#the-072-tier-is-a-holding-pen-and-it-has-a-standing-backlog)
+under another name, and its outlets stay `pnpm data:review` and
+`data:match --llm` — a person's attention or a person's money, neither of which
+an unattended day can spend.
+
+The general lesson is the cheap one: **count the marker across the bucket before
+writing the pattern that strips it.** Both hypotheses here were plausible from
+four titles and dead by the fifth thousand, and both cost a two-minute query to
+kill instead of a probe, a match --force and a review round to undo.
