@@ -147,6 +147,32 @@ Without `--force`, a keyword change reaches nothing already bound — which is
 usually the half it was written to correct. Run it after the pipeline, not
 during.
 
+### The channel seam — `_holes.ts` → `_vet.ts` → readers → `_adopt.ts`
+
+The one seam that has beaten search per published binding (48 units against
+the late English qualifiers' 62–94 on 2026-09-10) and the one that punishes a
+skipped step hardest. `_vet.ts` costs a unit a channel and prints the twelve
+largest playlists; **the decision is made on those titles, never on
+`courseLike`** — a *unit* of a course («WKB Approximation ( Quantum
+Mechanics )») clears every number and is what a reader then refuses at 54%.
+So the vet output is read before a unit of crawl is spent on it:
+
+```bash
+pnpm tsx scripts/_holes.ts 2 --candidates=300 > "$S/holes.txt"        # free: value per unit of looking, vet-ready
+pnpm tsx scripts/_vet.ts "$S/holes.txt" "$S/vetted.json"              # 1 unit a channel — spend expiring units on it
+pnpm tsx scripts/_adopt.ts export "$S/vetted.json" "$S/adopt"         # batches of 48 + courses.txt, exam drill refused mechanically
+# one reader per batch, brief: references/channel-brief.md → verdicts-NNN.json
+pnpm tsx scripts/_adopt.ts import "$S/adopt" --apply                  # → channels.yaml, providers.yaml, channels-refused.yaml
+make discover && make match && make refresh && make match             # then the review round
+```
+
+The readers are free, touch no database, and about half of what `_vet.ts`
+passes is refused on the titles — 342 of 625 on 2026-09-11. A batch that comes
+back mostly accepted wants re-reading. `_adopt.ts import` writes every refusal
+to `channels-refused.yaml` with its reason, so `_holes.ts` never proposes it
+again, and checks that every provider resolves — a channel whose provider is
+missing is filed under `unknown` in silence (UCI Open was, for a fortnight).
+
 ## 3 · The hunt — only on quota the crawl cannot spend
 
 `search.list` is 100 units against a video walk's 2.3, so it is worth it in

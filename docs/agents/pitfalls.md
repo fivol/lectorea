@@ -1776,3 +1776,32 @@ be — a batch has to be read before anybody knows it was 77% rubbish. Vetting
 that asks the unit question up front is therefore worth more than its own cost
 several times over: it is the only place the 1254 could have been stopped for
 free.
+
+## A novel-title count cannot see that two phrasings are one query to YouTube
+
+`_qualifier.ts` forecasts a phrasing by its **novel titles** — confirmed titles
+carrying the candidate and none of the qualifiers already asked — and on
+2026-09-11 `lecture`, the singular, scored **124**: above the 92 that bought
+`playlist`, below only `principles`' 163, and with a sample that was pure
+lecture-hall format («Lecture Collection | Convex Optimization», «Machine
+Learning Lecture WS 2021/22», «Lecture: Photogrammetry I & II»). Every rule the
+tool encodes said rehearse it.
+
+**Assumed:** a word the titles distinguish is a question search distinguishes.
+**It was:** 50 questions, 5000 units, **7 playlists queued — 0.14 per question**,
+against `principles`' 2.24 and `lecture videos`' *refused* 1.38 on the same
+thinnest-first slice. Nearly every answer was a mirror or a bin the cache
+already held, because YouTube stems its query: «X lecture» returns the first
+page «X lectures» bought a fortnight earlier, and the `searches` table — which
+dedupes by the exact string — cannot know that.
+
+**How not to repeat it:** the count measures *titles*; the purchase is a
+*query*, and the two diverge exactly where the search engine normalises —
+plurals, and probably case and hyphens. `_qualifier.ts` now flags a candidate
+whose crude stem is the stem of a qualifier already in the array, and the flag
+is the answer: do not rehearse it. The wider shape is the one
+[`complete course`](data-traps.md#counting-how-a-catalogue-words-itself-two-ways-to-count-it-wrong)
+already taught from the other side — *a word already inside another phrasing
+buys nothing* — extended from containment to inflection. Before trusting any
+count that forecasts a paid question, ask what the *other* party does to the
+string.

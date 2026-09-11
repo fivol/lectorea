@@ -2019,3 +2019,36 @@ this tool:
 The transferable rule: **when a ranking decides what to spend on, the price
 belongs in the ranking.** A list sorted by expected value alone is only correct
 when every row costs the same, and the rows here differ by a factor of twenty.
+
+## A vetted channel is read before it is adopted, and the reading is a tool
+
+`_vet.ts` answers "does this channel own courses" with numbers, and the numbers
+cannot see the one shape that fails the bar most often — a *unit* of a course
+published as its own playlist, which clears "ten or more videos", names a
+subject and leaves the median healthy. On 2026-09-10, 259 channels were adopted
+on `courseLike` alone and the readers refused 54% of what they bought
+([pitfalls.md](pitfalls.md#courselike-counts-playlists-of-10-videos-which-is-not-the-same-as-courses)).
+
+The next morning the other 669 vettings — bought with units that would have
+expired — were handed to fourteen subagents with a brief written around that
+one test: read `top`, refuse a channel whose largest playlists name a topic and
+then the course it is a topic of. **342 of 625 were refused before a unit of
+crawl was spent on them**, and the refusals were exactly the shapes the
+playlist readers had been catching a day late: per-chapter chemistry and
+anatomy shelves, exam coaching, mirror hubs, event archives. The 283 accepted
+carried 11 309 playlists.
+
+That reading is now `scripts/_adopt.ts`, the `_review.ts` of the channel
+seam: `export` cuts a `_vet.ts` report into batches beside `courses.txt` and
+refuses the exam-marker channels mechanically; `import` validates every verdict
+file against its batch and *appends* to the three YAML files — never parses
+them, because they are hand-ordered — writing every refusal into
+`channels-refused.yaml` with its reason and checking that every provider
+resolves. The brief lives in the harvest skill's references.
+
+**Generally:** a paid measurement that produces a list wants a *reading* step
+between it and the purchase it gates, and the reading should be a tool with a
+brief — not a habit — or the third time it is skipped is the day it costs a
+review round. The shape is the same as the playlist readers: the rules are the
+sieve, a reader is the confirmation, and here the confirmation happens to be
+free.

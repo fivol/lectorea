@@ -31,6 +31,15 @@
  *    tell a word that *names* courses from one that *describes their format*, so
  *    a sample is printed and must be read before the number is believed.
  *
+ * 4. **Counting an inflection of a phrasing already asked.** `lecture` scored
+ *    124 novel titles on 2026-09-11 — the largest untried English count on
+ *    record — and bought **0.14 playlists per question** at rehearsal, against
+ *    `principles`' 2.24 on the same slice. YouTube stems its query, so «X
+ *    lecture» returns the page «X lectures» already paid for; the novel-title
+ *    count sees two words where the search engine sees one. A candidate whose
+ *    stem is the stem of a qualifier already in the array is flagged below,
+ *    and the flag is the answer: do not rehearse it.
+ *
  * The course spread is printed too, and it is **not** a reason to refuse. The
  * 163 `principles` titles sit in 20 of 236 courses, 71% of them business, which
  * read as a word that would ask 472 questions to serve twenty courses — and it
@@ -76,6 +85,15 @@ function main(): void {
       (q) => q.toLowerCase() !== word.toLowerCase()
     );
     const carries = (title: string): boolean => baseline.some((q) => bounded(q).test(title));
+
+    // (4) in the docblock: the search engine stems, so `lecture` and `lectures`
+    // are one question to it however differently the titles count.
+    // Crude on purpose: one trailing `s` (not `ss`), then a trailing `e`.
+    const stem = (w: string): string => w.toLowerCase().replace(/(?<!s)s$/, '').replace(/e$/, '');
+    const sameStem = baseline.find((q) => stem(q) === stem(word));
+    if (sameStem) {
+      console.log(`! «${word}» is an inflection of «${sameStem}», already asked — a re-ask to YouTube, whatever it counts`);
+    }
 
     const re = bounded(word);
     const hits = rows.filter((row) => re.test(row.title));

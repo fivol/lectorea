@@ -470,6 +470,8 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_merge.ts <snapshot.db> [--apply]` | free | what this cache and the release each hold alone — and the union of the two, when both have moved |
 | `_yield.ts [ru\|en]` | free | what each *phrasing* of the hunt bought, out of the saved search bodies: marginal ids, bindings, published |
 | `_alias.ts [course] [--lang] [--min]` | free | which *name* a course is missing — the 2- and 3-grams of its own confirmed titles that its search names cannot reach |
+| `_qualifier.ts <word> [--lang]` | free | is a candidate *phrasing* worth 47 200 units — novel titles against the qualifiers already asked, with a sample and a stem check |
+| `_adopt.ts export <vetted.json> <dir>` / `import <dir> --apply` | free | cut a `_vet.ts` report into reader batches, then turn the verdicts into `channels.yaml`, `providers.yaml` and `channels-refused.yaml` |
 
 None are wired into `pnpm`: they are read once or twice a year and the useful
 half of the work is the judgement, not the script. Reach for them in price

@@ -724,6 +724,58 @@ CSIR-NET / IIT-JAM / JEST»). All of them teach, none of them publishes a term.
   called *Mathematics* tells a reader nothing, and the site shows the provider
   under every recording.
 
+## The tenth hunt, 2026-09-10/11 — the holes, vetted on expiring units and read the morning after
+
+`_holes.ts` ranks the channels the catalogue already binds from and never
+crawls, by value per unit of looking, and on 2026-09-10 the day's last 1958
+units — which would have expired — vetted **669** of them. The 300 vetted
+earlier that day had been adopted on `courseLike` alone, and their bindings
+came back **54% refused**, so the 669 were left unread overnight with one
+instruction: read the `top` titles, refuse a channel that files per unit.
+
+Fourteen readers did that the next morning, free. Of the 669, 44 were refused
+before a reader saw them (half or more of `top` carrying an exam marker), and of
+the 625 read, **342 were refused and 283 adopted** — 11 309 playlists between
+them, 250 channels in English and 33 in Russian. Discovery cost 568 units and
+queued 7745 playlists the cache had never walked.
+
+### What was refused, by shape
+
+- **Per-unit shelves**, the shape the day before had paid for: Btech Maths Hub,
+  Ranjan Khatu, Lutfi Al-Sharif, Cory Sheeley, Thinkers Academy, FTCC Geology,
+  Teach Astronomy, TLPhysics, KTC Medicos, Brandon Foltz's numbered `PL##`
+  playlists, anatomy channels filed by body region, electronics channels filed
+  by sub-block. Every one clears `courseLike`; every one names a topic and then
+  the course it is a topic of.
+- **Exam coaching** the regex did not catch — REET, SQE, LEET, JAMB, USMLE,
+  WASSCE, CPET, BPSC, CUET PG, GPAT, PPSC, MAT/PAT/STEP, A-level and IB boards,
+  judiciary and bar review. The brief's rule is that a channel *mostly* this is
+  refused even when two playlists are real.
+- **Mirror and vendor hubs** — QCE, CosmoLearning, Educator.com, Springer, «CH
+  26/CH 31»-style NPTEL re-uploads, Super History Buff, a Russian philosophy
+  aggregator, DrOfEng (refused as torn: a suspected SEO hub, reversible).
+- **Event and institutional archives** — IMSc, IFT-UNESP, ИТПЭ, Serpentine,
+  Biola, Princeton summer schools, political-party archives.
+- **Off-catalogue** — nursing, Greek vocabulary, board-school channels whose
+  subjects `courses.txt` does not carry.
+
+### What was adopted
+
+Mostly what the previous hunts adopted, with the unit test applied: single
+lecturers with semester-coded shelves (Chris Staecker's «Math 3342 (Theory of
+Computation) Spring 2021», Kai Sun's «ECE 421 Full Course», Joseph
+Schuessler's BCIS codes, PCHEM 4448/4449, MAT 5610), department channels
+(Comsats Virtual Campus's 32-lecture course codes, National University BD,
+Anna University in Tamil, Delhi University political science, TIFR, VTU, MIPT,
+SPbPU, kgeorgiy), whole-course teachers in Bangla, Hindi/Urdu, Nepali, Tamil
+and Arabic, and a handful of Russian and Kazakh grade-by-grade school channels.
+
+The refusal rate of the review round that follows is the measurement of
+whether the reading worked; the day-before's 54% is the number to beat. The
+method is `scripts/_adopt.ts` now — `export` a `_vet.ts` report into batches,
+readers with the channel brief, `import --apply` — so the reading is a step
+rather than a resolution.
+
 ## Doing it again
 
 `scripts/_vet.ts` and `scripts/_owners.ts` are the two throwaway scripts this
