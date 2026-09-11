@@ -204,6 +204,19 @@ export const QUALIFIERS: Record<string, string[]> = {
     // Rehearsed 2026-09-08 at 50 questions before the rest was bought, against
     // the same day's `principles` tail at 3.46 playlists queued per question.
     'advanced',
+    // Refused 2026-09-11: `lecture`, the singular. It scored **124 novel
+    // titles** — the largest untried English count on record, above the 92
+    // that bought `playlist` — and the sample was pure lecture-hall format
+    // («Lecture Collection | Convex Optimization», «Machine Learning Lecture
+    // WS 2021/22», «Lecture: Photogrammetry I & II»). Rehearsed at 50
+    // questions on the thinnest-first slice: **7 playlists queued, 0.14 per
+    // question**, against `principles`' 2.24 and `lecture videos`' refused
+    // 1.38 on the same slice. Nearly every answer was a mirror or a bin the
+    // cache already held. The reason is not the count but the *search
+    // engine*: it stems, so «X lecture» returns the first page «X lectures»
+    // already bought. A novel-title count cannot see that two phrasings are
+    // one query to YouTube — an inflection of a phrasing already asked is a
+    // re-ask, whatever the titles say. Check the stem before the count.
   ],
 };
 
