@@ -29,13 +29,28 @@ export type ReviewRow = {
  * Bindings the rules made confidently that nobody has confirmed yet, in the
  * order the batches are cut from.
  *
- * `video_count > 0` sits beside `title IS NOT NULL` for the same reason and was
- * learned the same way: a binding made from a search result before its metadata
- * call has landed carries no count, and the brief leans on the count for three
- * of its refusals — empty playlists, 2–5 video fragments, and the thousand-video
- * bin. An unresolved row is not a hard question, it is an unasked one; it waits
- * for `pnpm data:refresh --metadata` instead.
+ * `video_count >= MIN_VIDEOS` sits beside `title IS NOT NULL` for the same
+ * reason and was learned the same way, twice: a binding made from a search
+ * result before its metadata call has landed carries no count (`0`, not
+ * `NULL`), and the brief leans on the count for three of its refusals — empty
+ * playlists, 2–5 video fragments, and the thousand-video bin. An unresolved row
+ * is not a hard question, it is an unasked one; it waits for
+ * `pnpm data:refresh --metadata` instead. And a row under the floor is not a
+ * question either — the brief's own answer is `not-a-course`, so it is not
+ * asked.
  */
+/**
+ * The floor the whole project uses for "a course, not a fragment" — `_hunt.ts`
+ * refuses a search hit under it, `_refusals.ts` and `_gaps.ts` count from it,
+ * and the reading brief tells a reader that 2–5 videos is `not-a-course`. It
+ * used to be applied by the reader and not by the export, and on 2026-09-11
+ * that was 163 of the first 600 rows read — every one refused, at a reader's
+ * cost each — and 75% of the 2375 sub-8 rows ever judged before that. A row
+ * that gains lectures becomes reviewable at the next export; nothing is lost
+ * by waiting, and an unconfirmed row does not publish.
+ */
+const MIN_VIDEOS = 8;
+
 export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
   // A hand decision already outranks every pass, so it needs no reader; and a
   // row already judged is not asked twice — unless the binding has moved under
@@ -60,9 +75,9 @@ export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
            JOIN matches m ON m.playlist_id = p.id
            LEFT JOIN channels c ON c.id = p.channel_id
           WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
-            AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count > 0`
+            AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count >= ?`
       )
-      .all() as ReviewRow[]
+      .all(MIN_VIDEOS) as ReviewRow[]
   ).filter((r) => {
     if (settled.has(r.id)) return false;
     if (!judged.has(r.id)) return true;

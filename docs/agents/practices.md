@@ -1928,6 +1928,20 @@ that day it was 56% against 16% on adjacent batches of one seam. Whenever a
 refusal rate moves outside its band, check the inputs before concluding anything
 about the seam.
 
+**And a row the brief already answers is not a question either.** The brief
+tells a reader that 2–5 videos is a fragment and 8 is the floor, and the export
+was still handing over every confident binding with a count above zero. On
+2026-09-11 the first 600 rows of a channel day held **163 under eight videos,
+and the readers refused all 163** — a quarter of the reading, at a subagent's
+cost each, spent confirming a rule the brief states; the 2375 sub-8 rows judged
+before that day had been refused at 75%. `reviewableRows()` now applies the
+project's `MIN_VIDEOS = 8` — the same floor `_hunt.ts`, `_refusals.ts` and
+`_gaps.ts` already use — so a row under it never reaches a batch. Nothing is
+lost: an unconfirmed row does not publish, and a playlist that gains its
+eighth lecture becomes reviewable at the next export. The general form is the
+same as the paragraph above, one step further: resolve the inputs, and then
+**ask only what the brief cannot answer on its own.**
+
 ## The review round runs *beside* the hunt, because readers touch files and not the database
 
 The one-writer rule reads like "the day is a queue of writers", and that turns a

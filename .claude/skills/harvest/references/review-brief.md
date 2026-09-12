@@ -69,7 +69,8 @@ sessions, music, documentaries.
 
 A tutorial series by one person. A bootcamp playlist that builds one skill in
 order. A school-level course. A language other than Russian or English. A low
-video count — 8 is the floor and it is deliberate. A course taught to one
+video count — 8 is the floor, the export applies it before a row reaches you,
+so 8–12 videos is a short course and not a fragment. A course taught to one
 university's stream. A course split into «Часть 1 / Часть 2» — each part is a
 course here. NPTEL/IIT course codes and Russian «Лекции по курсу …».
 
