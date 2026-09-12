@@ -4101,3 +4101,7127 @@
   title: "Compilation Error by Ikram"
   providerId: compilationerrorbyikram
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-12  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCge7zkk5sSF-TZ8_K5XNG7g
+  title: "Discourse and Drama"
+  providerId: discourseanddrama
+  lang: en
+- id: UCaFHlSOg83nCUIHlFMlUhPw
+  title: "StudySession"
+  providerId: studysession
+  lang: en
+- id: UC_tZzri2GwpTozFvKWwG5WA
+  title: "Maths with KM"
+  providerId: mathswithkm
+  lang: en
+- id: UCFSgCD7s77pJVfXU_TJiRXg
+  title: "Malik Shahzaib Official"
+  providerId: malikshahzaibofficial
+  lang: en
+- id: UCjROLVxmafOJHsqj0eYXdzw
+  title: "ELECTRICAL HUB"
+  providerId: electricalhub
+  lang: en
+- id: UCeHFoyFD9WSHlPVdkB0g8RA
+  title: "Understand The Math"
+  providerId: understandthemath
+  lang: en
+- id: UCQN29QtaX8AdoebRWBofTAg
+  title: "КарТУ_Энергетические системы"
+  providerId: ucqn29qtax8adoebrwboftag
+  lang: ru
+- id: UCBkBwVL2PqV28qvY64WrqTQ
+  title: "DrWD40"
+  providerId: drwd40
+  lang: en
+- id: UCAbz8gLfOaKQ-kaG9bwCxRg
+  title: "Achyut Khatiwada"
+  providerId: achyutkhatiwada
+  lang: en
+- id: UCAMXreyILTDh2cxRre79Lhg
+  title: "Paul Merritt"
+  providerId: paulmerritt
+  lang: en
+- id: UCscEVrDMA_CLSA54r9eF-ww
+  title: "G and G"
+  providerId: gandg
+  lang: en
+- id: UCKi4Y4poJBs62c4GV0r9AjQ
+  title: "EDVARA ENGINEERS"
+  providerId: edvaraengineers
+  lang: en
+- id: UCMw6iaJHnUon-tQT5AVDPFw
+  title: "Kanhaiya Patel"
+  providerId: kanhaiyapatel
+  lang: en
+- id: UCI2v_Wb4Um0a6CdO07yBbmg
+  title: "Start Practicing"
+  providerId: startpracticing
+  lang: en
+- id: UCvtHWwvUE9zDAciloxoaOoA
+  title: "Bsc maths Aligarh"
+  providerId: bscmathsaligarh
+  lang: en
+- id: UCjBX0XHCKFPl2_114v5dXZw
+  title: "Arfan Shahzad"
+  providerId: arfanshahzad
+  lang: en
+- id: UCfPzRarjPjSPc321yf1UwMw
+  title: "OMega TechEd"
+  providerId: omegateched
+  lang: en
+- id: UCdAyCYlv64XamaT5NW-kgNA
+  title: "Commerce Adhhyan"
+  providerId: commerceadhhyan
+  lang: en
+- id: UCarzCCpJxYavgagK8JUNz7w
+  title: "College Studies DU"
+  providerId: collegestudiesdu
+  lang: en
+- id: UCaNdNu_C1ibmVY8u-oajY4w
+  title: "ВТМ ВМК МГУ"
+  providerId: ucandnu_c1ibmvy8u-oajy4w
+  lang: ru
+- id: UCNbYV__Y_f8swsahMTdlxVA
+  title: "Midocean / جامعة ميدأوشن"
+  providerId: midocean
+  lang: en
+- id: UCMAYZHvN1qP6SJMhDXeh0cw
+  title: "IOE"
+  providerId: ioe
+  lang: en
+- id: UCI6VPEO3J7BOkjlpGCZLTiw
+  title: "Nursing With Farman"
+  providerId: nursingwithfarman
+  lang: en
+- id: UC1WfmMk_jT4JE2PavTcSF8g
+  title: "Satish C J"
+  providerId: satishcj
+  lang: en
+- id: UCoP-TjwCrsM3gDAF3zHK7zQ
+  title: "Prof. Jamshaid Ullah"
+  providerId: profjamshaidullah
+  lang: en
+- id: UCdxVeH-IhSwXx7UjAwIxb6Q
+  title: "MathSlopes with Julia"
+  providerId: mathslopeswithjulia
+  lang: en
+- id: UCEd7uHTV9Xc7IIpUvKrw4Lw
+  title: "EE-Vibes (Electrical Engineering Lessons)"
+  providerId: eevibeselectricalenginee
+  lang: en
+- id: UCLAgWkCsV1TkfCG2XMVpdzQ
+  title: "Tuition From Home"
+  providerId: tuitionfromhome
+  lang: en
+- id: UCDjo998XSG_kfPu77UjC2aQ
+  title: "HORIZON CLASSES"
+  providerId: horizonclasses
+  lang: en
+- id: UC8ieq8iGUMGaEm4bTgbQa_w
+  title: "ClassGenix"
+  providerId: classgenix
+  lang: en
+- id: UCCXF68Da_ndcmvv_9OG75Cw
+  title: "Школа itProger / Программирование"
+  providerId: itproger
+  lang: ru
+- id: UCnooVihOGi-BLP20XdW_vBw
+  title: "физика ОГЭ математика ЕГЭ - Романов Владимир"
+  providerId: ucnoovihogi-blp20xdw_vbw
+  lang: ru
+- id: UCziFyFBmCSc1yUwkRWAOWEQ
+  title: "Professor Derricotte"
+  providerId: professorderricotte
+  lang: en
+- id: UCx6G76LCKLdd7__F0xt5POQ
+  title: "ViaScience"
+  providerId: viascience
+  lang: en
+- id: UCqIAz0B4n8bU63TaXkoJxfg
+  title: "Love Of Wisdom"
+  providerId: loveofwisdom
+  lang: en
+- id: UCpqc5MI75Hd1cb5fNfnWmSg
+  title: "Engineers choice tutor"
+  providerId: engineerschoicetutor
+  lang: en
+- id: UCoBcIq2aNNvnb1EX_NA_efw
+  title: "OnTimeNotes"
+  providerId: ontimenotes
+  lang: en
+- id: UCibRYEVWQnvIQXI-Py8R1HA
+  title: "English with AR Comrade"
+  providerId: englishwitharcomrade
+  lang: en
+- id: UCZun7L2jZG4GY-dGmPYFqkw
+  title: "Education Candle - Anjali Sharma"
+  providerId: educationcandleanjalisha
+  lang: en
+- id: UCNNCFjnB05KE56P69lPsJew
+  title: "Homemade Lessons"
+  providerId: homemadelessons
+  lang: en
+- id: UCM7mu7IVyB2RAHOiyvOKduA
+  title: "تحت الجذر"
+  providerId: ucm7mu7ivyb2rahoiyvokdua
+  lang: en
+- id: UCLk-Oih8VlqF-StidijTUnw
+  title: "Основы анализа данных"
+  providerId: uclk-oih8vlqf-stidijtunw
+  lang: ru
+- id: UCEolhD05JR3QcE1AlVFHIkg
+  title: "Медицинская школа Christovskaya's Medical School"
+  providerId: christovskayasmedicalsch
+  lang: ru
+- id: UCCgGyPD6MYQcHuMIc-Kv-Uw
+  title: "TLMaths"
+  providerId: tlmaths
+  lang: en
+- id: UC5Vu0vDa9mF9NSGBUikwoHQ
+  title: "EasyExamNotes.com"
+  providerId: easyexamnotescom
+  lang: en
+- id: UC484Mpj3SmdBsBRUL7SoXsw
+  title: "Advanced VnPathoinformatics"
+  providerId: advancedvnpathoinformati
+  lang: en
+- id: UC1O72GQfILABWB_w9lnXIyQ
+  title: "Mathematics Helpline"
+  providerId: mathematicshelpline
+  lang: en
+- id: UCRJ-ErtJhBPIIbwtdfrfYHw
+  title: "Caz Academy"
+  providerId: cazacademy
+  lang: en
+- id: UCm4_rUfjicRxAlcnkXoOWzQ
+  title: "Nerchuko Academy"
+  providerId: nerchukoacademy
+  lang: en
+- id: UCjCVgKuaJsfGgkrgEzq5dow
+  title: "XPLAIN"
+  providerId: xplain
+  lang: en
+- id: UCqQRDUrL2GW1XTzFVpfIaSg
+  title: "TekNotes"
+  providerId: teknotes
+  lang: en
+- id: UCB1DP9AnzMoNq1zctg6vg0Q
+  title: "EC Academy"
+  providerId: ecacademy
+  lang: en
+- id: UC0I9DSyosaahZ18SwyQbjxw
+  title: "Jesse Strickland"
+  providerId: jessestrickland
+  lang: en
+- id: UCXISx5Mbzp-uXm0UdUf-H3Q
+  title: "Chemboost :  Chemistry Classes"
+  providerId: chemboostchemistryclasse
+  lang: en
+- id: UCa78JSaCAhXWYEiwuQx962Q
+  title: "EduShine Classes - Arman Ali"
+  providerId: edushineclassesarmanali
+  lang: en
+- id: UCAh6gaPtNIBBW_qNss4flcA
+  title: "Engineering Lectures (Dipendra Sampang)"
+  providerId: engineeringlecturesdipen
+  lang: en
+- id: UCvuaxySasvDWTiV4XQd6FYQ
+  title: "Success GATEway"
+  providerId: successgateway
+  lang: en
+- id: UCJYo6_GHggS9R9mnD_a5MqA
+  title: "Abhijit Pethe"
+  providerId: abhijitpethe
+  lang: en
+- id: UC9qIqkpLGA4xg6Nz6BE4aRA
+  title: "Anton Konushin"
+  providerId: antonkonushin
+  lang: ru
+- id: UCyvxuIjuTz_p0Yh0x1mTYEQ
+  title: "ITMO Mathematical Community"
+  providerId: itmomathematicalcommunit
+  lang: ru
+- id: UCyM1L-k8L61dcqMbhQEGCPA
+  title: "Sukkur IBA University- Mathematics"
+  providerId: sukkuribauniversitymathe
+  lang: en
+- id: UCvLkqJqDpRFuZ96HqOkRCYA
+  title: "Math is my lady"
+  providerId: mathismylady
+  lang: ru
+- id: UCq3JMsTVMelj-vh3a4MFoxw
+  title: "Mustafa S. Aljumaily"
+  providerId: mustafasaljumaily
+  lang: en
+- id: UCm9JCBZ1f6ZUFeJVBY59Ejg
+  title: "AcademicsHub"
+  providerId: academicshub
+  lang: en
+- id: UCiGvOjTcPaOyE89jnPgBZDA
+  title: "CIS Centre of Integrable Systems"
+  providerId: ciscentreofintegrablesys
+  lang: ru
+- id: UCgr0zfSswHx-xEh6N5OeIDg
+  title: "Lakshya Shiksha"
+  providerId: lakshyashiksha
+  lang: en
+- id: UCc49m-4xVUv1Dc6kY2ALx0A
+  title: "Материалы дистанционных занятий"
+  providerId: ucc49m-4xvuv1dc6ky2alx0a
+  lang: ru
+- id: UCbTFpUHffk5x0OsTpSvPdrA
+  title: "Dr. Stats-A-Lot"
+  providerId: drstatsalot
+  lang: en
+- id: UC_ciXuSrFwgeps598cB78vA
+  title: "Anatomy and Physiology Prep"
+  providerId: anatomyandphysiologyprep
+  lang: en
+- id: UCY9KyxnnmBEg8VmWbdd32Ng
+  title: "Dr. Sapna Katiyar"
+  providerId: drsapnakatiyar
+  lang: en
+- id: UCP2Ux1SHQli-LkwE5QVo9YA
+  title: "study mega point"
+  providerId: studymegapoint
+  lang: en
+- id: UCP1F6vgtOdgFDqIzacyMJ0g
+  title: "ECE 25 - FOE ASU"
+  providerId: ece25foeasu
+  lang: en
+- id: UCKPuhRNeF1JwHq8ygB6s_qw
+  title: "wasim sir"
+  providerId: wasimsir
+  lang: en
+- id: UCIJFh3YRq7nVQNJAd68nkOw
+  title: "Faculty of Bioengineering and Bioinformatics"
+  providerId: facultyofbioengineeringa
+  lang: ru
+- id: UCGZms8pgHmOc9v_77CkGJpQ
+  title: "MathIsFunDaily"
+  providerId: mathisfundaily
+  lang: en
+- id: UCDOjERZ3U-99Yjd7FNqG1wA
+  title: "Senior 1 EPM ASU 2023"
+  providerId: senior1epmasu2023
+  lang: en
+- id: UCBQe8QmqX9HQGPVXSJCmW_A
+  title: "Сопромех"
+  providerId: ucbqe8qmqx9hqgpvxsjcmw_a
+  lang: ru
+- id: UCAvOBYcmktdCaz8XhvPC1zw
+  title: "Universal education point"
+  providerId: universaleducationpoint
+  lang: en
+- id: UCzfNxhRupTsClb5DtFX4WuQ
+  title: "The Trefoil"
+  providerId: thetrefoil
+  lang: en
+- id: UCzcEN2OZnOsZwomTZqQP6Vg
+  title: "Suresh Govindarajan"
+  providerId: sureshgovindarajan
+  lang: en
+- id: UCzZwrB62yhPvDsQAV66AdFw
+  title: "Physics Guide"
+  providerId: physicsguide
+  lang: en
+- id: UCzYjlK5Tapnzh483gvCPlYA
+  title: "Marwan Torki"
+  providerId: marwantorki
+  lang: en
+- id: UCzYLzs6mZhCKy97098mENFw
+  title: "Sampurna Engineering"
+  providerId: sampurnaengineering
+  lang: en
+- id: UCzUzuc66yJcuGMUkBlfq2rA
+  title: "Mary McQuilkin, NP, MPH"
+  providerId: marymcquilkinnpmph
+  lang: en
+- id: UCzCRfWDmN6ZE6gQ4WasKTNA
+  title: "CAN Education"
+  providerId: caneducation
+  lang: en
+- id: UCz93D1qEi7BPvgXcLdTgPNw
+  title: "N Sijwali Mathematics"
+  providerId: nsijwalimathematics
+  lang: en
+- id: UCz8wTZHlyqFZVVEs8Vhiz3Q
+  title: "ngitkmec01"
+  providerId: ngitkmec01
+  lang: en
+- id: UCyyiQXC6N_jLDUM3-vdwvcw
+  title: "Bad Device"
+  providerId: baddevice
+  lang: ru
+- id: UCytizpfZWZN0VhUGFTYjl5g
+  title: "LUMS Electrodynamics"
+  providerId: lumselectrodynamics
+  lang: en
+- id: UCypp9doKNelxqEChTRRcBOA
+  title: "Viraj Buddhika"
+  providerId: virajbuddhika
+  lang: en
+- id: UCyOZmV5gC74-1m3iQFUC6DQ
+  title: "Andre Szameitat"
+  providerId: andreszameitat
+  lang: en
+- id: UCyEh9xG-yKVPDMsxq3M59jA
+  title: "Андрей Вяземский"
+  providerId: ucyeh9xg-ykvpdmsxq3m59ja
+  lang: ru
+- id: UCxa7s1AMj8h9jHw6yi2QXUA
+  title: "Dr. Bisher M. Iqelan"
+  providerId: drbishermiqelan
+  lang: en
+- id: UCxWAqBZ52CSOpaj1FQQU5XQ
+  title: "M.Sc_MATHS lectures in tamil"
+  providerId: mscmathslecturesintamil
+  lang: en
+- id: UCx3VG19M0TCUlFJYeDzM3Zw
+  title: "NMIMS Distance MBA (NGASCE)"
+  providerId: nmimsdistancembangasce
+  lang: en
+- id: UCwwnCtzXfnqTtDTE1kzBEGQ
+  title: "Adv.Mansur Sohel"
+  providerId: advmansursohel
+  lang: en
+- id: UCwXwm18LG3TLLl7o7_-j_Vg
+  title: "Macroeconomics & Microeconomics"
+  providerId: macroeconomicsmicroecono
+  lang: en
+- id: UCwXC_KbHveYQP1oYV2QD3ew
+  title: "Lina Abdelqader"
+  providerId: linaabdelqader
+  lang: en
+- id: UCw7Ad4a6ZVNO4n_D8ncx4cQ
+  title: "EC Learning"
+  providerId: eclearning
+  lang: en
+- id: UCw5oHOR47--t_PHGtwtxSUA
+  title: "Mohammed Alser"
+  providerId: mohammedalser
+  lang: en
+- id: UCw3wGtV93m4114TrTNWsWqQ
+  title: "Евгений Дергунов"
+  providerId: ucw3wgtv93m4114trtnwswqq
+  lang: ru
+- id: UCvdNWhKtYfedqPrPnOWVinA
+  title: "KTU Computer Science Tutor"
+  providerId: ktucomputersciencetutor
+  lang: en
+- id: UCvIiRCqHt11wwJY8t8btZmw
+  title: "Problemathic"
+  providerId: problemathic
+  lang: en
+- id: UCvFCwq3F8xuuFn3H-tWUcjA
+  title: "MathWithMrC"
+  providerId: mathwithmrc
+  lang: en
+- id: UCv1jKM6r7HNBh6My9LBduNw
+  title: "Siddha Raj Bhatta"
+  providerId: siddharajbhatta
+  lang: en
+- id: UCuwlXn_sA0kZW5l5nt1hxnA
+  title: "experience Learning"
+  providerId: experiencelearning
+  lang: en
+- id: UCujNqXPgS9ZGcBWgT7G-rZg
+  title: "Tp Easy Solution"
+  providerId: tpeasysolution
+  lang: en
+- id: UCugqHj8umj1NAclPf2Ie67A
+  title: "Горбатый И.Н."
+  providerId: ucugqhj8umj1naclpf2ie67a
+  lang: ru
+- id: UCuaOKTJsLCYM7EOtdZfOawQ
+  title: "Bradley Boehmke"
+  providerId: bradleyboehmke
+  lang: en
+- id: UCuYhKIlbzpOoJpXPqUN2v2A
+  title: "Ubinam"
+  providerId: ubinam
+  lang: en
+- id: UCuJ5gmZvUwIaDsccojam_8w
+  title: "S. Drake"
+  providerId: sdrake
+  lang: en
+- id: UCtzSz8GEdcaeQZTAHoHln3Q
+  title: "Михаил Мышкин"
+  providerId: uctzsz8gedcaeqztahohln3q
+  lang: ru
+- id: UCtt-YJAwJMqHpAZHYWs09vA
+  title: "Wilson Wan"
+  providerId: wilsonwan
+  lang: en
+- id: UCtgu8i2WD-WSZuOuI9ZJukQ
+  title: "Electrical Engineering Academy"
+  providerId: electricalengineeringaca
+  lang: en
+- id: UCtaoUo8OSAYzwKLXbrBfLGg
+  title: "Mr. Wheaton's Teaching Videos"
+  providerId: mrwheatonsteachingvideos
+  lang: en
+- id: UCt_Zs78KhUMthZG6mgmgJcw
+  title: "Mona Nasery"
+  providerId: monanasery
+  lang: en
+- id: UCt_IozMkvGosNUjvdDh35FQ
+  title: "MathLawes"
+  providerId: mathlawes
+  lang: en
+- id: UCtWF9b1QcW4r1rBZBkbNvYA
+  title: "Primera Physics - by Saket"
+  providerId: primeraphysicsbysaket
+  lang: en
+- id: UCtN3iU0RdiVl19ipJG025SQ
+  title: "Dr. Mervat Mikhail - FOE"
+  providerId: drmervatmikhailfoe
+  lang: en
+- id: UCt5hXiyzibCKjCHfgSK69Xw
+  title: "Nikita Jain Insights"
+  providerId: nikitajaininsights
+  lang: en
+- id: UCsjYSTWnG7dyH_n4UkoZ3JA
+  title: "Chandra Shekhar (Math)"
+  providerId: chandrashekharmath
+  lang: en
+- id: UCsdA-C9HAhmKt4yNw9FhsDg
+  title: "Saleh Rehman"
+  providerId: salehrehman
+  lang: en
+- id: UCs9etzMF6ujkMT2mnqkdtZg
+  title: "Lashkari's Research Group"
+  providerId: lashkarisresearchgroup
+  lang: en
+- id: UCrgSli9gKZHv9dHPTHa896Q
+  title: "Nisha Prakash"
+  providerId: nishaprakash
+  lang: en
+- id: UCrBpE2nvieRjjxonvQKy94g
+  title: "RAU classworks"
+  providerId: rauclassworks
+  lang: ru
+- id: UCquMhi4Icoo9gZMWAFBsVhQ
+  title: "Rising Stars by M.J.Z."
+  providerId: risingstarsbymjz
+  lang: en
+- id: UCqqISS-PyCnhjbpXqhclvaQ
+  title: "CryptoFun [ IT ]"
+  providerId: cryptofunit
+  lang: ru
+- id: UCqjKtC1barf_c1x_Y3JZk4g
+  title: "Greeshma G S"
+  providerId: greeshmags
+  lang: en
+- id: UCqbW_Mzqypp6wlfJkjlSV4Q
+  title: "Inhinyerong Mekanikal"
+  providerId: inhinyerongmekanikal
+  lang: en
+- id: UCqH6NH5EyHxzGBcUliCyceA
+  title: "ZOOLOGY NOTES"
+  providerId: zoologynotes
+  lang: en
+- id: UCpypNBeFCiEmUQU2RA7ymTQ
+  title: "два + два пять"
+  providerId: ucpypnbefciemuqu2ra7ymtq
+  lang: ru
+- id: UCptPwdatSMCH55IGgC36CIg
+  title: "Bilkent Online Courses"
+  providerId: bilkentonlinecourses
+  lang: en
+- id: UCpstfRqosUXCJ-t6oS_ZC-Q
+  title: "CED Engineering Academy"
+  providerId: cedengineeringacademy
+  lang: en
+- id: UCpq8KRPXInwrPgrvw9M0bkg
+  title: "Dr. Kevin Coghlan"
+  providerId: drkevincoghlan
+  lang: en
+- id: UCpm_ZBsczBc1b3X2DiEgomQ
+  title: "HIT EDUCATION"
+  providerId: hiteducation
+  lang: en
+- id: UCpk2aa5hSVtCbcXt22WXQQw
+  title: "Светлана Горбатова"
+  providerId: ucpk2aa5hsvtcbcxt22wxqqw
+  lang: ru
+- id: UCpj9MfPlWDUbmE-NGrrZ46g
+  title: "Denis Antipov"
+  providerId: denisantipov
+  lang: ru
+- id: UCpGa4iwhDevwNxn-vHmm7mw
+  title: "𝙰𝚔𝚜𝚑𝚊𝚢 𝚃𝚑𝚊𝚔𝚞𝚛⚡"
+  providerId: akshaythakur
+  lang: en
+- id: UCp4PY14p-zim26ACwfCzTvQ
+  title: "NYCU OCW"
+  providerId: nycuocw
+  lang: en
+- id: UCord5zYtBGRhQC5bn1i1G-A
+  title: "Raza Latif"
+  providerId: razalatif
+  lang: en
+- id: UConkIf5n_iCpr_ufhcfUWCA
+  title: "يوسف عبد الهادي"
+  providerId: uconkif5n_icpr_ufhcfuwca
+  lang: en
+- id: UCoaRllpyKsUqDGNIwWUXnlg
+  title: "Waleed Saudi, M.D."
+  providerId: waleedsaudimd
+  lang: en
+- id: UCoTkVKJ9_1mJNFk5fG8mTwQ
+  title: "Анья Илненков"
+  providerId: ucotkvkj9_1mjnfk5fg8mtwq
+  lang: ru
+- id: UCoPNWWacDTftzCGiPwVk1FA
+  title: "Prof. J. Dana Trent"
+  providerId: profjdanatrent
+  lang: en
+- id: UCoNjhUEAv_dbFn3sZ9So_ig
+  title: "Janux"
+  providerId: janux
+  lang: en
+- id: UCoBZzcVCOIwlZfZ9g4d1l5w
+  title: "Techytronicz - Tech World"
+  providerId: techytronicztechworld
+  lang: en
+- id: UCo8XtRgy3FJJs83NNN0Cn7g
+  title: "Linda Hanson"
+  providerId: lindahanson
+  lang: en
+- id: UCo7lkNZS4ttee-T108l_DQQ
+  title: "UDDESHYA COMMERCE ACADEMY"
+  providerId: uddeshyacommerceacademy
+  lang: en
+- id: UCo2lTJyJ9qvDu9ultY42N7Q
+  title: "Shekhawat Sir"
+  providerId: shekhawatsir
+  lang: en
+- id: UCnrk6zX2TK9QfkmIMOY4JWQ
+  title: "Mike Jonas Econometrics"
+  providerId: mikejonaseconometrics
+  lang: en
+- id: UCnhcwf_lYsB_aFu8BxpIVnA
+  title: "Anirban Bhattacharya"
+  providerId: anirbanbhattacharya
+  lang: en
+- id: UCndokcu54AfFxGdhfvFpuJg
+  title: "Learning Chemistry with Dr. P"
+  providerId: learningchemistrywithdrp
+  lang: en
+- id: UCnUSxFrdwm2G6Irofuxunnw
+  title: "ВШГА МГУ"
+  providerId: ucnusxfrdwm2g6irofuxunnw
+  lang: ru
+- id: UCnR8CZlSx1fKI3qNOvBGkrA
+  title: "Study Table"
+  providerId: studytable
+  lang: en
+- id: UCnR0-dz-eN9D60SVxh9g0bQ
+  title: "OUR CLASSROOM"
+  providerId: ourclassroom
+  lang: en
+- id: UCnPf2MR-DyWkELKMvsqYgew
+  title: "NextGen Learners"
+  providerId: nextgenlearners
+  lang: en
+- id: UCnCTlVw0DkkrRi4XeuepRgw
+  title: "Eng.Mohamed Reda (online سكشن)"
+  providerId: engmohamedredaonline
+  lang: en
+- id: UCn2msdkpufSakkuGqDM1xtw
+  title: "Karan sir Mathematics"
+  providerId: karansirmathematics
+  lang: en
+- id: UCmnR_sc_QfhGMa5Hy2LPXzA
+  title: "Lakshitha Perera"
+  providerId: lakshithaperera
+  lang: en
+- id: UCmWDlvMYYEbW42B8JyxFBcA
+  title: "NullPointer Exception"
+  providerId: nullpointerexception
+  lang: en
+- id: UCmLaGsHsKShP084RpVX29Gg
+  title: "Question Solutions"
+  providerId: questionsolutions
+  lang: en
+- id: UCmJzuCIYy_2fRdq3xHYxsOQ
+  title: "Павел Усанов"
+  providerId: ucmjzuciyy_2frdq3xhyxsoq
+  lang: ru
+- id: UCm0Kudqbls9N08Cyuag2rPg
+  title: "The NyQuil Economist"
+  providerId: thenyquileconomist
+  lang: en
+- id: UCltl-pEHMt0b-o_AlEigCEA
+  title: "Contemporary History"
+  providerId: contemporaryhistory
+  lang: en
+- id: UClrLF4qnMhsg1GSuJefMJ6w
+  title: "Практический менеджмент для Вашего бизнеса"
+  providerId: uclrlf4qnmhsg1gsujefmj6w
+  lang: ru
+- id: UClgBWcLKDna-joUuUxjOqhA
+  title: "Sergeevich 2"
+  providerId: sergeevich2
+  lang: ru
+- id: UCldM-aK_sDMHitBmawZnmqw
+  title: "NTNU Undervisning"
+  providerId: ntnuundervisning
+  lang: en
+- id: UClb0Nay4cDfiJ2zv7Mo48SA
+  title: "Higher geometry"
+  providerId: highergeometry
+  lang: ru
+- id: UClXgh8MMFg8vzOTbwurYEXw
+  title: "ODTÜ Matematik Bölümü"
+  providerId: odtumatematikbolumu
+  lang: en
+- id: UClODe3Nc_Lf_yoIdIw8fQrg
+  title: "Benyamin Ghojogh"
+  providerId: benyaminghojogh
+  lang: en
+- id: UClBY06opdqV9Skb2vWMmsjw
+  title: "Lifostudy"
+  providerId: lifostudy
+  lang: en
+- id: UCl7uh8V9IRitflOXktkbUhA
+  title: "Academic English Courses"
+  providerId: academicenglishcourses
+  lang: en
+- id: UCl2u5p4WV9daVSzZYPbwkLQ
+  title: "Telford Work"
+  providerId: telfordwork
+  lang: en
+- id: UCktw_bKshmipG9QH_pgMkLw
+  title: "Kevin Perry"
+  providerId: kevinperry
+  lang: en
+- id: UCkmWUeTGNLI260tCBBYIGhQ
+  title: "Satheesh Puthanpurayil"
+  providerId: satheeshputhanpurayil
+  lang: en
+- id: UCkOMGfxvcDmkHGVHCCCeA7Q
+  title: "BRAIn Lab"
+  providerId: brainlab
+  lang: ru
+- id: UCkN3tRk2q6BnowTRt-30iXA
+  title: "MNS Department"
+  providerId: mnsdepartment
+  lang: en
+- id: UCkMz1qkYI8leLaGCKtHVtkg
+  title: "Mathematics by Dr. D. N. Garain"
+  providerId: mathematicsbydrdngarain
+  lang: en
+- id: UCkE-psWixBqxCEwGoz2e2Zg
+  title: "Cihangir Tezcan"
+  providerId: cihangirtezcan
+  lang: en
+- id: UCk3ZA9ZWXn3MmyEow7zlNbg
+  title: "Frédéric Godin - Concordia"
+  providerId: fredericgodinconcordia
+  lang: en
+- id: UCjtJoX2zfEcuYVLAeXRAmgA
+  title: "CS and IT Lectures By Usman Khan"
+  providerId: csanditlecturesbyusmankh
+  lang: en
+- id: UCjea2j7f9_-aNXLAFdjxXdg
+  title: "Basic Math Point"
+  providerId: basicmathpoint
+  lang: en
+- id: UCj_mgg5tXbJ7oi_fGKtPvEg
+  title: "Calculus with Dr. Marchese"
+  providerId: calculuswithdrmarchese
+  lang: en
+- id: UCjKQNf6FvmiWSy7mPj5bj5g
+  title: "DEEBA KANNAN"
+  providerId: deebakannan
+  lang: en
+- id: UCjHebnevF2qBc_npduwqxBQ
+  title: "Lakshyamath"
+  providerId: lakshyamath
+  lang: en
+- id: UCj9laPsFiKK6o2gIA8p879w
+  title: "NWTU"
+  providerId: nwtu
+  lang: ru
+- id: UCiuBMJcMb7hKPprScrR0Big
+  title: "The Geography Center"
+  providerId: thegeographycenter
+  lang: en
+- id: UCitwtp2wPJMipOCE0z6AB4w
+  title: "Krishna institute of Law Jindal Nagar Ghaziabad"
+  providerId: krishnainstituteoflawjin
+  lang: en
+- id: UCioEKuUPF73159G0LyQvM7g
+  title: "Институт программных систем I Йошкар-Ола"
+  providerId: ucioekuupf73159g0lyqvm7g
+  lang: ru
+- id: UCinIRizJO27YnKSE5HxcWBA
+  title: "Mai Kuha"
+  providerId: maikuha
+  lang: en
+- id: UCiPt-kXFKvtmg3GF8anN2rg
+  title: "Dr. Sharaf Alkibsi"
+  providerId: drsharafalkibsi
+  lang: en
+- id: UCiLHUYKXmIdNPiX4UPhSKag
+  title: "Travis Ross"
+  providerId: travisross
+  lang: en
+- id: UCiEwHCvxieQi0Q-SAEtoa1A
+  title: "Alexander Mayatin"
+  providerId: alexandermayatin
+  lang: ru
+- id: UChxQSDl9-bSeUX8N0z9ZQ4A
+  title: "Людмила Кинжибало"
+  providerId: uchxqsdl9-bseux8n0z9zq4a
+  lang: ru
+- id: UCht69dyLU1srMw80Fae5Miw
+  title: "Andrew Kozyrev"
+  providerId: andrewkozyrev
+  lang: ru
+- id: UChcd0tVAcaRpIBg7h-LcBKg
+  title: "Govind Menon"
+  providerId: govindmenon
+  lang: en
+- id: UChU_1SBps0awdMWPrZJDj9Q
+  title: "Alex Reynolds, PhD"
+  providerId: alexreynoldsphd
+  lang: en
+- id: UChISOJBaPaMPLHHoI8Dbo1Q
+  title: "Nathaniel Johnston"
+  providerId: nathanieljohnston
+  lang: en
+- id: UChA66U69YIfrhedlWtOUwfw
+  title: "Philosophy Simplified"
+  providerId: philosophysimplified
+  lang: en
+- id: UCh8vqoipwZT9vIDHyLcoQlA
+  title: "BayCollegeOnlineMath"
+  providerId: baycollegeonlinemath
+  lang: en
+- id: UCh2VzfqUoYUai5FdHX7V3Vw
+  title: "Andrew McCrady"
+  providerId: andrewmccrady
+  lang: en
+- id: UCgv91ehb7hfyOnzpIxUYe3Q
+  title: "RSL Lecture Series"
+  providerId: rsllectureseries
+  lang: en
+- id: UCgjfxlFJlyh_MJOnpyTK4ZA
+  title: "STEM Benefits"
+  providerId: stembenefits
+  lang: en
+- id: UCg_Rsye6e1unRvbA13ZdCeg
+  title: "ElCoM HU"
+  providerId: elcomhu
+  lang: en
+- id: UCg1VLN9BpFldXH-isaB6WcA
+  title: "Taylor Squared"
+  providerId: taylorsquared
+  lang: en
+- id: UCffyZLX-srOLmRqzBqggK-w
+  title: "Jyothi G K"
+  providerId: jyothigk
+  lang: en
+- id: UCfHGmNlFfO3TCnlwjgEa9jg
+  title: "Adam Mohd"
+  providerId: adammohd
+  lang: en
+- id: UCfD944oDzMI4hom3V1MwMtw
+  title: "Sinorbit Academy"
+  providerId: sinorbitacademy
+  lang: en
+- id: UCf6iElx1W_O29y5lf-eWwaA
+  title: "HPC4AI"
+  providerId: hpc4ai
+  lang: en
+- id: UCeyyChn5D_2rJpN-2VF6HaA
+  title: "Department of Mathematics IIT Bombay"
+  providerId: departmentofmathematicsi
+  lang: en
+- id: UCeyMoRbhIKCAxqykVxxS_GQ
+  title: "Ala' Qadomi"
+  providerId: alaqadomi
+  lang: en
+- id: UCepKcg7x3K0pzLnzKYU66Pw
+  title: "Noah Charles"
+  providerId: noahcharles
+  lang: en
+- id: UCekZUWSJkX9kHuvfPbt_gvg
+  title: "Lindsey Kuper"
+  providerId: lindseykuper
+  lang: en
+- id: UCeIg_PnAoyd1w6y8BelLdiQ
+  title: "Ziverge"
+  providerId: ziverge
+  lang: en
+- id: UCeGObkc7YZwZFDQGp-eN3Tg
+  title: "Rajnish Sharma Classes"
+  providerId: rajnishsharmaclasses
+  lang: en
+- id: UCe5Pc6gX9KC74UY973PiWbA
+  title: "drjasonjcampbell"
+  providerId: drjasonjcampbell
+  lang: en
+- id: UCd5rV7XwTrR5hsApHVuLOwg
+  title: "Dr. Mohammed Khader"
+  providerId: drmohammedkhader
+  lang: en
+- id: UCd1f3MgRP_sZjzOGLkTJKfg
+  title: "MITRC LECTURE"
+  providerId: mitrclecture
+  lang: en
+- id: UCcod9rszdguv5QYlDpJfo3A
+  title: "Alp Uzman"
+  providerId: alpuzman
+  lang: en
+- id: UCcnYree4kVfWkbxVr8qWnMg
+  title: "LUMS Physics Department"
+  providerId: lumsphysicsdepartment
+  lang: en
+- id: UCclO7NQ1vSa-CuRtF2C3Sqg
+  title: "Лекторий ФРКТ"
+  providerId: ucclo7nq1vsa-curtf2c3sqg
+  lang: ru
+- id: UCcd6QZlCyaiYwSo3AuXWbBg
+  title: "Skip UNI"
+  providerId: skipuni
+  lang: en
+- id: UCcUErVOz_HBrSBCL0kurarg
+  title: "MiHellSan"
+  providerId: mihellsan
+  lang: ru
+- id: UCcFNTI4EJA0Ju7Yhmtsx4-g
+  title: "Mechanical Engineering E-Learning"
+  providerId: mechanicalengineeringele
+  lang: en
+- id: UCbnJUMlqdmOf5wICoGZGjWw
+  title: "Calculus Craze"
+  providerId: calculuscraze
+  lang: en
+- id: UCba8X165LRgI0B0nEcqcz7g
+  title: "Brian Mulford"
+  providerId: brianmulford
+  lang: en
+- id: UCbSPq798iaOt2xRTV2A1pwQ
+  title: "11+ Academy"
+  providerId: 11academy
+  lang: en
+- id: UCbL5k4FnxnUTWg8amIl3cAw
+  title: "HRI Allahabad Official"
+  providerId: hriallahabadofficial
+  lang: en
+- id: UCbIS5fx62U-98-g0EybDYVw
+  title: "Bioethics on Demand"
+  providerId: bioethicsondemand
+  lang: en
+- id: UCbBLtDRVbysk2qZTisY1XtA
+  title: "Bioinf School"
+  providerId: bioinfschool
+  lang: ru
+- id: UCbASDVRKAJByMa5rz6Uv_lw
+  title: "chembiyan T"
+  providerId: chembiyant
+  lang: en
+- id: UCb9okJF6NGPDUGgAQxu3TcA
+  title: "WIT Solapur - Professional Learning Community"
+  providerId: witsolapurprofessionalle
+  lang: en
+- id: UCayTCcS2nsLWdcVLnYW2O9w
+  title: "Santanu Kar"
+  providerId: santanukar
+  lang: en
+- id: UCaa5TH7NrvIC8OKOG4lAQGQ
+  title: "Abdullah | عَبْدُاللهِ"
+  providerId: abdullah
+  lang: en
+- id: UCaO8LnAe5ms67qmpyEhbC7A
+  title: "Easy Semester"
+  providerId: easysemester
+  lang: en
+- id: UC_rosQx0hFBv7END3e6-uhQ
+  title: "Bright Business and Leadership Academy"
+  providerId: brightbusinessandleaders
+  lang: en
+- id: UC_P_sBNKnhOm1giiMrFxZ5Q
+  title: "BIT By Earth University College"
+  providerId: bitbyearthuniversitycoll
+  lang: en
+- id: UC_P34wOb9D1kVcHnoEet30A
+  title: "Точки Лагранжа"
+  providerId: uc_p34wob9d1kvchnoeet30a
+  lang: ru
+- id: UC_OCUq98SnEsB0-wa0cj6UQ
+  title: "Prof. Mohammad Abdulwahhab"
+  providerId: profmohammadabdulwahhab
+  lang: en
+- id: UC_MihenA-GMvq9AOFENRFBw
+  title: "Kutay Hoca"
+  providerId: kutayhoca
+  lang: en
+- id: UC_9DwiZENDMzdW8kWjdVhng
+  title: "Gharana"
+  providerId: gharana
+  lang: en
+- id: UCZw2AHlInezvydiN3V1rxGg
+  title: "Dr Myo Thida"
+  providerId: drmyothida
+  lang: en
+- id: UCZ_HHuwxpqXGlTOFx1veVdw
+  title: "Winston Ou"
+  providerId: winstonou
+  lang: en
+- id: UCZJbD_DThlmJa94tpuHbXzQ
+  title: "SinaLab"
+  providerId: sinalab
+  lang: en
+- id: UCZ-kTK2F7_skshgVwZ2j6IA
+  title: "Gilbert Peralta"
+  providerId: gilbertperalta
+  lang: en
+- id: UCYyv6BQgVYHQjSvTO4bJ23g
+  title: "Yusuf Oc"
+  providerId: yusufoc
+  lang: en
+- id: UCYqC5Sgbb1DOy3-4BWY5Pbw
+  title: "Computer Science Conquerors"
+  providerId: computerscienceconqueror
+  lang: en
+- id: UCYbniJjooBxGg4_z4-CO8uA
+  title: "YG Law"
+  providerId: yglaw
+  lang: en
+- id: UCYZbh0dNb_7dexIAP4N67Bw
+  title: "VIBGYOR"
+  providerId: vibgyor
+  lang: en
+- id: UCYQBA4qWqV8xSDJV9-80hgg
+  title: "Marketing Analytics by Prof Swag"
+  providerId: marketinganalyticsbyprof
+  lang: en
+- id: UCY7wbZkheTtXAkWYUktJp-g
+  title: "Gyeongsik Moon"
+  providerId: gyeongsikmoon
+  lang: en
+- id: UCY2-8CeJDn1mzqtmxDfaeHw
+  title: "Institute for Advanced Physics"
+  providerId: instituteforadvancedphys
+  lang: en
+- id: UCX_n13qwS7DLpaXtcjhVUGg
+  title: "Jeanne Slattery"
+  providerId: jeanneslattery
+  lang: en
+- id: UCXUx8HMa8U9onG6LCCHnO7Q
+  title: "Padmasri Naban"
+  providerId: padmasrinaban
+  lang: en
+- id: UCXSgI8WqoDNa9seqhY_RReA
+  title: "Maria Albert"
+  providerId: mariaalbert
+  lang: en
+- id: UCXRPte3P0vxp_r6q73ELXXA
+  title: "Rustam Ali"
+  providerId: rustamali
+  lang: en
+- id: UCXPdQXEAF2lkKlSg6JUbDkA
+  title: "Dr Bob The Rox Dok"
+  providerId: drbobtheroxdok
+  lang: en
+- id: UCXGbTt5x9BkIYjybktEhEXQ
+  title: "Robert Gardner"
+  providerId: robertgardner
+  lang: en
+- id: UCWkOeg1qVVR43ITFlcGbPQQ
+  title: "Надежда Трушина"
+  providerId: ucwkoeg1qvvr43itflcgbpqq
+  lang: ru
+- id: UCVq9c23MkI8_kWJlpeZvNkA
+  title: "CASE Chemistry"
+  providerId: casechemistry
+  lang: en
+- id: UCVpOvxP24670-3veCitujOw
+  title: "Information Technology"
+  providerId: informationtechnology
+  lang: en
+- id: UCVXN1JVK9n_KwmSnnKS3o5Q
+  title: "Biology Basics-CJ"
+  providerId: biologybasicscj
+  lang: en
+- id: UCVRgZBX3EzHimLQ7EnbBFtA
+  title: "Achi Kundu"
+  providerId: achikundu
+  lang: en
+- id: UCVL0SZIiGq3GjlpHRtCaXiA
+  title: "BlackTshirtMathProfessor"
+  providerId: blacktshirtmathprofessor
+  lang: en
+- id: UCVDHdN8OAaJxwFJhxiefHfA
+  title: "anu sharma"
+  providerId: anusharma
+  lang: en
+- id: UCV2S-DVUK2N04BLz6ztkVmg
+  title: "Ayatallah Salem"
+  providerId: ayatallahsalem
+  lang: en
+- id: UCUqtn77ghXPzolO4Ies1cKA
+  title: "Dr. Ahmad Al-Subhi"
+  providerId: drahmadalsubhi
+  lang: en
+- id: UCUpk233zQ7p9vCqgHyJ5Huw
+  title: "Rohini CSE Tech Talk (RCTT)"
+  providerId: rohinicsetechtalkrctt
+  lang: en
+- id: UCUECYSr5Lb_MHjQbX_1EyDA
+  title: "Paladinsane: Mind & Methods"
+  providerId: paladinsanemindmethods
+  lang: en
+- id: UCU2F7lsWZgMqKWWv9nTjxXA
+  title: "Pharmchemistry SamSMU"
+  providerId: pharmchemistrysamsmu
+  lang: ru
+- id: UCTp91O_mEZCZB6sTR5GSAVw
+  title: "Adaptive Agents Laboratory"
+  providerId: adaptiveagentslaboratory
+  lang: en
+- id: UCTFTddIY22X6hqEFCNOZ7EQ
+  title: "Axomia Bio"
+  providerId: axomiabio
+  lang: en
+- id: UCTDyJ9nPEz7cRS39yTP26_Q
+  title: "Brian Bernard"
+  providerId: brianbernard
+  lang: en
+- id: UCSc8lYlSyXiKeYhlIop8Ykg
+  title: "Study Hall"
+  providerId: studyhall
+  lang: en
+- id: UCSc0OLaM8shvqmeq5Qa2wpQ
+  title: "FOG Accountancy Tutorials"
+  providerId: fogaccountancytutorials
+  lang: en
+- id: UCSYrSQ_eCjw5lL2rP3a5wAg
+  title: "Tamer Elsayed"
+  providerId: tamerelsayed
+  lang: en
+- id: UCSVt8iFhgmxsXKK8Nq6Fvxw
+  title: "Hosam Fakher"
+  providerId: hosamfakher
+  lang: en
+- id: UCSKZFFRpd2EV0exFsdM7CBw
+  title: "The Mathematics and Physics Channel"
+  providerId: themathematicsandphysics
+  lang: en
+- id: UCSJQCWXlrhar3i7rc-HFUfQ
+  title: "Bonn-Aachen International Center for Information Technology"
+  providerId: bonnaacheninternationalc
+  lang: en
+- id: UCS6gQ-bCGodgcxFJO8F8jmw
+  title: "CH 28: IIT KANPUR 05 : Visual communications.."
+  providerId: ch28iitkanpur05visualcom
+  lang: en
+- id: UCS59NValZv7eJ_sniRJVevw
+  title: "Filippo Morabito"
+  providerId: filippomorabito
+  lang: en
+- id: UCRyMupO7ZYlncEfE0uAPdSA
+  title: "Clean Physics"
+  providerId: cleanphysics
+  lang: en
+- id: UCRtOndmmoH4im9_ucrBsGcQ
+  title: "Lecture By Vikas Kumar"
+  providerId: lecturebyvikaskumar
+  lang: en
+- id: UCRgIM2IJM9-Tj31sbLBeQlg
+  title: "Joseph Ansong"
+  providerId: josephansong
+  lang: en
+- id: UCRMdLGDCnJ7fNFbIjYCiYeQ
+  title: "Karen Wicka"
+  providerId: karenwicka
+  lang: en
+- id: UCQt-w5xOlBfOeUrzPjCbRKg
+  title: "Republic of Physics"
+  providerId: republicofphysics
+  lang: en
+- id: UCQhSiZCFyfEt2vOcUFdf0lw
+  title: "SIM Protein"
+  providerId: simprotein
+  lang: en
+- id: UCQWn0DXlANgE2qh3gWZilxA
+  title: "VALUE FOR TIME"
+  providerId: valuefortime
+  lang: en
+- id: UCQMT5i_2Kvembb7D5RlxZPQ
+  title: "Discuss and Discover With Dr. Imran"
+  providerId: discussanddiscoverwithdr
+  lang: en
+- id: UCQC4i8MlCMCefJmPz7PmDMw
+  title: "HumanoidRobots"
+  providerId: humanoidrobots
+  lang: en
+- id: UCQAH_da2cv9FLUQW7z60Tng
+  title: "Мария Юденкова"
+  providerId: ucqah_da2cv9fluqw7z60tng
+  lang: ru
+- id: UCPt3HgjinKK2iCKDNfUInKg
+  title: "Yuri Kazantsev"
+  providerId: yurikazantsev
+  lang: ru
+- id: UCPpeQx342JlfHG9aGDPIVuA
+  title: "Karim Banawan"
+  providerId: karimbanawan
+  lang: en
+- id: UCPkQfpY-Py6iAtl5AM6vvzw
+  title: "Елена Юрьевна Ермишина"
+  providerId: ucpkqfpy-py6iatl5am6vvzw
+  lang: ru
+- id: UCPWnhR29VHTAk7rZUEDQdDQ
+  title: "Uppsala Algebra"
+  providerId: uppsalaalgebra
+  lang: en
+- id: UCPP6h3-9oqs6YZzLWjrCv8Q
+  title: "Mrs. Marcos Math"
+  providerId: mrsmarcosmath
+  lang: en
+- id: UCPMqFJf_4c2nJhLUoGFBsqg
+  title: "P SUMALATHA"
+  providerId: psumalatha
+  lang: en
+- id: UCPKYnvKzFkVW5DeyBfXEIcw
+  title: "Charleston Dale Ambatali"
+  providerId: charlestondaleambatali
+  lang: en
+- id: UCP9tBufbo0gHpnU2cRMM7Tg
+  title: "The Dr. Claude Kershner Show"
+  providerId: thedrclaudekershnershow
+  lang: en
+- id: UCP52gXMh5TmDejBvbQub8zw
+  title: "Эдуард Понуждаев"
+  providerId: ucp52gxmh5tmdejbvbqub8zw
+  lang: ru
+- id: UCOxRKsbh1DpnGR13rrhSzFA
+  title: "physics"
+  providerId: physics
+  lang: ru
+- id: UCOvoOn00Q_21zxRPALpIw-A
+  title: "Lex Talks LTS"
+  providerId: lextalkslts
+  lang: en
+- id: UCOsA9l0m8Y_SfDrGj6TGnkA
+  title: "Jhevon Smith"
+  providerId: jhevonsmith
+  lang: en
+- id: UCOfLm6gZGt3vwTMKRg-irhg
+  title: "For the Love of Physics"
+  providerId: fortheloveofphysics
+  lang: en
+- id: UCOZy_IYvhNEYPCZpm4iSREA
+  title: "Dr. SMak Biology"
+  providerId: drsmakbiology
+  lang: en
+- id: UCOMdNZW5zLMMyUeUxfZbm2A
+  title: "Physics World"
+  providerId: physicsworld
+  lang: en
+- id: UCOKgHeZNZkBVpSLWMjIlX4w
+  title: "Mathematics with Rohit"
+  providerId: mathematicswithrohit
+  lang: en
+- id: UCO9ZmLCnIh669tYaPRsg4_w
+  title: "Лекции одного дата-шрушера"
+  providerId: uco9zmlcnih669tyaprsg4_w
+  lang: ru
+- id: UCNtOZ1eR5LUzu5DS_dGrxdw
+  title: "ThatMathThing"
+  providerId: thatmaththing
+  lang: en
+- id: UCNhpTl8Bdn-IDAAI46yqsMA
+  title: "KTU Computer Science Tutorials"
+  providerId: ktucomputersciencetutori
+  lang: en
+- id: UCNYg-P4IdqJk0PkVD8UrilA
+  title: "The Lecture Flask with Sami Varjosaari"
+  providerId: thelectureflaskwithsamiv
+  lang: en
+- id: UCNRDHREdA0q0OlaexrhHo9A
+  title: "Jove Jim Sanchez Aguas"
+  providerId: jovejimsanchezaguas
+  lang: en
+- id: UCN7GJIVMvmMQgbTfREIt3Pw
+  title: "Dr. Hurt"
+  providerId: drhurt
+  lang: en
+- id: UCMzm4J0gp-z8Jmmf2xf1h1Q
+  title: "Professor Eman"
+  providerId: professoreman
+  lang: en
+- id: UCMrPZyt8CPJpj-jcRnWYt0w
+  title: "Joshua Price"
+  providerId: joshuaprice
+  lang: en
+- id: UCMmcSOscPZ17trhHnf3yhNw
+  title: "AG Technical"
+  providerId: agtechnical
+  lang: en
+- id: UCMeFkIuKwrO2zDg12Wly6NA
+  title: "Capsule Notes"
+  providerId: capsulenotes
+  lang: en
+- id: UCMWkAaet7YZ8mC2aNdEcWEQ
+  title: "Biotechnology by Dr. Swati Upadhyay"
+  providerId: biotechnologybydrswatiup
+  lang: en
+- id: UCMHp0P4zVrEi8wsWxncnJrw
+  title: "Jamseena P"
+  providerId: jamseenap
+  lang: en
+- id: UCM8OtIfykIeOcM9sYSX00Fg
+  title: "Mentors Homey"
+  providerId: mentorshomey
+  lang: en
+- id: UCM-1wz30mquFupTmBvqyXWg
+  title: "itechnica"
+  providerId: itechnica
+  lang: en
+- id: UCLyLOxgfbDmUYw49O6Q5IWA
+  title: "Dr. Valerie Hower"
+  providerId: drvaleriehower
+  lang: en
+- id: UCL20lsbPlem4iMX3ySHtt3w
+  title: "UCCSMathOnline"
+  providerId: uccsmathonline
+  lang: en
+- id: UCKkNmo5fAvpEdYphlOqFJQw
+  title: "Paul Mason"
+  providerId: paulmason
+  lang: en
+- id: UCKjM9Ce6vqsi7tgDViqKdvA
+  title: "Ludmila Korenugina"
+  providerId: ludmilakorenugina
+  lang: ru
+- id: UCKIw5NT5fhHa6MRZ5AZr7Bw
+  title: "Rodgir Cohen, PhD, PsyD"
+  providerId: rodgircohenphdpsyd
+  lang: en
+- id: UCKHB_7yyU5msrTyDqZkbBRw
+  title: "Prof. Dr. Noor Zaman Jhanjhi"
+  providerId: profdrnoorzamanjhanjhi
+  lang: en
+- id: UCK9k_qL8Io1sht5j_iQM38A
+  title: "MIT Mysore CSE"
+  providerId: mitmysorecse
+  lang: en
+- id: UCK9_GOjyfbwVXznIi7kzTSA
+  title: "Dr. Daniel N. Clay"
+  providerId: drdanielnclay
+  lang: en
+- id: UCK9ZYba9_n5fg9McLezYDNA
+  title: "Voice of Malinki"
+  providerId: voiceofmalinki
+  lang: en
+- id: UCJzGgeJIep-YcfNcH3KBLQA
+  title: "MathemAddicts"
+  providerId: mathemaddicts
+  lang: en
+- id: UCJrggqRknFpVu1Z63gFLMTA
+  title: "Open Education Edinburgh"
+  providerId: openeducationedinburgh
+  lang: en
+- id: UCJnJfo9inz-TosIp_4SWaKg
+  title: "Bruce Armbrust LTCC lecture series"
+  providerId: brucearmbrustltcclecture
+  lang: en
+- id: UCJll21tIkkkjdWcRSaAWEQA
+  title: "KMR Script"
+  providerId: kmrscript
+  lang: en
+- id: UCJiq-hQijemX8B7oRifPIZw
+  title: "Blackstone School of Law"
+  providerId: blackstoneschooloflaw
+  lang: en
+- id: UCJbxGJIcJ05wopiopFhQbHQ
+  title: "Prachi Mishra"
+  providerId: prachimishra
+  lang: en
+- id: UCJHziIFvvM2hKf9Z7Y9fQMA
+  title: "Reasonable Dan - Law Videos"
+  providerId: reasonabledanlawvideos
+  lang: en
+- id: UCJHMi5yno8qbM2C8qEBRFXA
+  title: "Richard Trull"
+  providerId: richardtrull
+  lang: en
+- id: UCJFw_4dma9uAgrt1Lt0MXXQ
+  title: "The Computer Science Engineer"
+  providerId: thecomputerscienceengine
+  lang: en
+- id: UCJDiwFE-JAuNR-PaQ3pre8A
+  title: "Кафедра уголовного права ЮЗГУ"
+  providerId: ucjdiwfe-jaunr-paq3pre8a
+  lang: ru
+- id: UCJ7_L7tal5ZBh985m0idEwg
+  title: "Mark Peterson"
+  providerId: markpeterson
+  lang: en
+- id: UCIkL_TD6P3mVcp-V9FCicUw
+  title: "Dr. Muhammad Imran Mirza"
+  providerId: drmuhammadimranmirza
+  lang: en
+- id: UCIOZgtaJTsPY3lHi0Rky2wA
+  title: "Zelda Kerawalla"
+  providerId: zeldakerawalla
+  lang: en
+- id: UCIMhZDVqixBrKxu9nzysaAg
+  title: "Faraday Jr"
+  providerId: faradayjr
+  lang: en
+- id: UCIKzKdRxAu9-M2_TrOqGaLA
+  title: "Полина Лунева"
+  providerId: ucikzkdrxau9-m2_troqgala
+  lang: ru
+- id: UCHnqiUbUk0qFa4MkJdK5dkw
+  title: "Shadi M. Shaqaqha"
+  providerId: shadimshaqaqha
+  lang: en
+- id: UCHZaQiF-tXey7m3MC7vNn1w
+  title: "CIVIL A/B WRC"
+  providerId: civilabwrc
+  lang: en
+- id: UCHWnZ1NtJ4WvE5AHmNVXziw
+  title: "Taylor Dupuy"
+  providerId: taylordupuy
+  lang: en
+- id: UCHSzAv-fKzniJqCPBQSrRkQ
+  title: "Muhammad Musarrat Nawaz"
+  providerId: muhammadmusarratnawaz
+  lang: en
+- id: UCHIhSWrOLNd4pn8sEockBiA
+  title: "DrHasbullahLectures"
+  providerId: drhasbullahlectures
+  lang: en
+- id: UCH9_sRBRdIBCAkr_wevHAxw
+  title: "Terrace Out"
+  providerId: terraceout
+  lang: en
+- id: UCH29-yWkNo2OrAn5KOzF85Q
+  title: "The Lingua Loom"
+  providerId: thelingualoom
+  lang: en
+- id: UCGwheAd7--BjP2zNPzWvgEQ
+  title: "Pangotra Online Classes for MSc Mathematics"
+  providerId: pangotraonlineclassesfor
+  lang: en
+- id: UCGoAfDtevk_GfF01MocldIA
+  title: "Dave Sands"
+  providerId: davesands
+  lang: en
+- id: UCGjffKRVS20oXi90VODjt5g
+  title: "Aya Mohamed"
+  providerId: ayamohamed
+  lang: en
+- id: UCGjWUI3cY33tr1VF-N9ssnw
+  title: "Michael Bailey"
+  providerId: michaelbailey
+  lang: en
+- id: UCGOTkqgnKS5a3bzzp1zU2Uw
+  title: "webis"
+  providerId: webis
+  lang: en
+- id: UCGMlgz77oZb3YKxaAorq78g
+  title: "Izzat El Hajj"
+  providerId: izzatelhajj
+  lang: en
+- id: UCGMXBK4X-276GfPQDYNygug
+  title: "Mathematics Department\\ Mustansiriyah University"
+  providerId: mathematicsdepartmentmus
+  lang: en
+- id: UCG-KXsLzjZMQaDBER5ddx0Q
+  title: "Anita R"
+  providerId: anitar
+  lang: en
+- id: UCFvwe86iPNLd63ncvt4vJpA
+  title: "Вячеслав «NeonFox»"
+  providerId: neonfox
+  lang: ru
+- id: UCFjmCpynijFzLSdPsIkpp9g
+  title: "SREE Tutorials"
+  providerId: sreetutorials
+  lang: en
+- id: UCFjVIEm27hEYi5u2ua-26cg
+  title: "HPC Education"
+  providerId: hpceducation
+  lang: en
+- id: UCFi3r-uW0qf-paHt7KK6-ng
+  title: "Математика 5+"
+  providerId: ucfi3r-uw0qf-paht7kk6-ng
+  lang: ru
+- id: UCFga7KwXcBofeutfKsUICmw
+  title: "College adda"
+  providerId: collegeadda
+  lang: en
+- id: UCFS_EnwXR7m_c1IyePCPhYA
+  title: "Engineer4Free"
+  providerId: engineer4free
+  lang: en
+- id: UCFHcJ483EkKZCzCkKeLi3IQ
+  title: "Competitive Exams TechPrep"
+  providerId: competitiveexamstechprep
+  lang: en
+- id: UCFEX6h3JS0WM4faSwPigosQ
+  title: "MessMath"
+  providerId: messmath
+  lang: en
+- id: UCFEP86Lxr9m4MVss1ZzR27A
+  title: "Philip Welch"
+  providerId: philipwelch
+  lang: en
+- id: UCFB4N7RHBOV5O-3UsAZKXXQ
+  title: "Naufal’s Electrical Hour"
+  providerId: naufalselectricalhour
+  lang: en
+- id: UCF4l3PECq1JkJJbj5HQJ3xA
+  title: "CSE IIT Madras"
+  providerId: cseiitmadras
+  lang: en
+- id: UCF1rX6zc6tfJbv_PtSrOqvw
+  title: "Stanislaw Jarecki"
+  providerId: stanislawjarecki
+  lang: en
+- id: UCEyvnOWFUmiaJrKdrow3-TA
+  title: "Mujeeb Kalathingal"
+  providerId: mujeebkalathingal
+  lang: en
+- id: UCErLELnXehsJ7ycW4OJgfQQ
+  title: "Harpreet Bedi"
+  providerId: harpreetbedi
+  lang: en
+- id: UCEmBUvaW0UhAbPz4IiscKgw
+  title: "Jordan Edmunds Chetty"
+  providerId: jordanedmundschetty
+  lang: en
+- id: UCEdKjoNbPz7fV2MWtlbd-Cw
+  title: "Helena Halmari"
+  providerId: helenahalmari
+  lang: en
+- id: UCEEiHkCblNJEsibsuPYNKDA
+  title: "Dr. Julie Wells (Orange Coast College)"
+  providerId: drjuliewellsorangecoastc
+  lang: en
+- id: UCDrxA9Sdwf7_29NurzFof5w
+  title: "Project Zero - المشروع صفر"
+  providerId: projectzero
+  lang: en
+- id: UCDlLFge-ipoa3UNMCplbGhw
+  title: "KMU Nursing Lectures(Ahmad)"
+  providerId: kmunursinglecturesahmad
+  lang: en
+- id: UCDifWwN2SldFsBFQnNLnWjw
+  title: "Sergei S"
+  providerId: sergeis
+  lang: en
+- id: UCDQ-n659gyOGHIj8qH8FFEQ
+  title: "Dr Chris Tisdell"
+  providerId: drchristisdell
+  lang: en
+- id: UCDFPTAxtQK9oyPgM3VupNsw
+  title: "The College Prep School"
+  providerId: thecollegeprepschool
+  lang: en
+- id: UCCW34TVt0WB80MA4W2E1ZFA
+  title: "Abhishek Gupta"
+  providerId: abhishekgupta
+  lang: en
+- id: UCBrX6bn1vo7yNG6A7hPpVaQ
+  title: "Mark Wickert"
+  providerId: markwickert
+  lang: en
+- id: UCBlvrlD8V8I_JBSXm6cMXLw
+  title: "Theoretical Computer Science"
+  providerId: theoreticalcomputerscien
+  lang: en
+- id: UCBRXKHigR0q6fRUIZR7V5Bg
+  title: "Doing Philosophy"
+  providerId: doingphilosophy
+  lang: en
+- id: UCBJiUakMqbPoLTqQ-psCQIQ
+  title: "Tech Tips With Ozifa"
+  providerId: techtipswithozifa
+  lang: en
+- id: UCBCCxk-1JgAARTOaWIAWgnA
+  title: "Amir H. Ashouri"
+  providerId: amirhashouri
+  lang: en
+- id: UCBBIT0PAZ_YhDRssHUzqqFQ
+  title: "Mostafa Elsheshtawy"
+  providerId: mostafaelsheshtawy
+  lang: en
+- id: UCB-Ltjy6JGl81IDGljz6YWQ
+  title: "Juraz - Enhance Your Commerce Skills With Us"
+  providerId: jurazenhanceyourcommerce
+  lang: en
+- id: UCA_ura8NOs0bA2mqSm_BY7g
+  title: "Vladimir Korolev"
+  providerId: vladimirkorolev
+  lang: ru
+- id: UCAJgSQwOnzdB_simaSYJqQw
+  title: "IGNOU Pathshala"
+  providerId: ignoupathshala
+  lang: en
+- id: UCA9UwCzOOow9r8D5zmxm6LQ
+  title: "Global Management Academy"
+  providerId: globalmanagementacademy
+  lang: en
+- id: UC9rqTDMhhffjCnX9FYKz6cw
+  title: "Yuris Alkhalifi YAK"
+  providerId: yurisalkhalifiyak
+  lang: en
+- id: UC9kBrKZQfjxDCLac2yZXvNg
+  title: "Smart Work Zone"
+  providerId: smartworkzone
+  lang: en
+- id: UC9PpTX0rDSSM-czUH-wPZQA
+  title: "Rania Shaqboua"
+  providerId: raniashaqboua
+  lang: en
+- id: UC9IuVRWohqJibK1Kr95n36A
+  title: "The Calculus God"
+  providerId: thecalculusgod
+  lang: en
+- id: UC9B1IZeTE7hvo6dj_zIB-yQ
+  title: "RoughKhata [রাফখাতা]"
+  providerId: roughkhata
+  lang: en
+- id: UC92i6gbIdRU3MGY8ABaPw3Q
+  title: "Dan Cutchen"
+  providerId: dancutchen
+  lang: en
+- id: UC92JxNnMz3yGDbxI__qht2g
+  title: "Dr. Manoj K. Moharana"
+  providerId: drmanojkmoharana
+  lang: en
+- id: UC8yppHPzS66RysfGgqWho9g
+  title: "LUMSx"
+  providerId: lumsx
+  lang: en
+- id: UC8wlQOUZ0bkskyIceWpjC0A
+  title: "Mikhail Khoretonenko"
+  providerId: mikhailkhoretonenko
+  lang: en
+- id: UC8ijW5H2cQagJm1LXUgLmYQ
+  title: "Nursing with Sajid ullah"
+  providerId: nursingwithsajidullah
+  lang: en
+- id: UC8i_v6fdPg6-K9Ukl1UZsWA
+  title: "Learning Star Videos"
+  providerId: learningstarvideos
+  lang: en
+- id: UC8dvwmAYV67YLI3umj0N7pg
+  title: "Vishnu Namboothiri K"
+  providerId: vishnunamboothirik
+  lang: en
+- id: UC8WeWFYLQ2ah1liGMr1uisg
+  title: "Kshitiz Verma"
+  providerId: kshitizverma
+  lang: en
+- id: UC8LB_ER5pORYJS6cYYSzQqw
+  title: "NKB Lectures on Physical Chemistry"
+  providerId: nkblecturesonphysicalche
+  lang: en
+- id: UC8HY8ZugnJ5q-GpJoS1Khig
+  title: "LearnBiologyWell"
+  providerId: learnbiologywell
+  lang: en
+- id: UC818M5zOE_uTCnVjXEVTz-w
+  title: "Yousef Salah"
+  providerId: yousefsalah
+  lang: en
+- id: UC7nBCDUZH__HqSfy5SwesbA
+  title: "X09 NIBIRU"
+  providerId: x09nibiru
+  lang: ru
+- id: UC7barmwL9yp72FywMC8_Q9g
+  title: "LAW91"
+  providerId: law91
+  lang: en
+- id: UC7V7kTrqlqRNHI_qqavLAbQ
+  title: "Katja Maria Vogt I Columbia University"
+  providerId: katjamariavogticolumbiau
+  lang: en
+- id: UC7MnH62iMB-d_uf9DoU6-TA
+  title: "CodeSage"
+  providerId: codesage
+  lang: en
+- id: UC7FztPFye6LNjKsxV6k-0hg
+  title: "GNT Academy"
+  providerId: gntacademy
+  lang: en
+- id: UC7-BcziKumqtmeqV8nDzX3Q
+  title: "Владимир Шмидт"
+  providerId: uc7-bczikumqtmeqv8ndzx3q
+  lang: ru
+- id: UC6q5olQaGXzk8AGjn9J2yPg
+  title: "Dr.Mohamed Ibrahim"
+  providerId: drmohamedibrahim
+  lang: en
+- id: UC6UFlMGGag4_9AI-6kH8-gw
+  title: "Евгений Герасименко"
+  providerId: uc6uflmggag4_9ai-6kh8-gw
+  lang: ru
+- id: UC6GZtFV7VA2-rcLW8xRRW8g
+  title: "Wolfram U"
+  providerId: wolframu
+  lang: en
+- id: UC6Aa5t0vHN8uj_BCbgrRZcQ
+  title: "RobEdwards"
+  providerId: robedwards
+  lang: en
+- id: UC6ACfcXbCSbTWOYBZZbpDDw
+  title: "Ядро Человека || Образовательный проект"
+  providerId: uc6acfcxbcsbtwoybzzbpddw
+  lang: ru
+- id: UC5phgJPr6Z7blYnpECvRgiw
+  title: "ilyoup"
+  providerId: ilyoup
+  lang: en
+- id: UC5p9aILVdKGNuODHMoqJ6qQ
+  title: "Engineering Theory"
+  providerId: engineeringtheory
+  lang: en
+- id: UC5gufuYHPSsJA-jul-iwyXA
+  title: "Andrey Sozykin"
+  providerId: andreysozykin
+  lang: ru
+- id: UC5CDyd-vZrZAeU9TI9QXIMw
+  title: "Vineet Kumar NET/JRF"
+  providerId: vineetkumarnetjrf
+  lang: en
+- id: UC5AnDhY8PIIjgiz-NeBDpmA
+  title: "Engineer Being"
+  providerId: engineerbeing
+  lang: en
+- id: UC52c9qC4SgnvxusSQrMF2UQ
+  title: "APC Bible College"
+  providerId: apcbiblecollege
+  lang: en
+- id: UC4x1Og054F2PR1pucdDXi7g
+  title: "Upali Siriwardane"
+  providerId: upalisiriwardane
+  lang: en
+- id: UC4wfYzh5cstu1EvCuHELoCg
+  title: "Dr. Seema Singh"
+  providerId: drseemasingh
+  lang: en
+- id: UC4YPubdSxnqU4e3hc0tm_vw
+  title: "Dmitry Ilinskiy"
+  providerId: dmitryilinskiy
+  lang: ru
+- id: UC4NSBhQZv9AkCtD4ujX3rLQ
+  title: "Preethi J"
+  providerId: preethij
+  lang: en
+- id: UC4M2rflkIDnJgXdXQeNHx0w
+  title: "Lectures on College Mathematics"
+  providerId: lecturesoncollegemathema
+  lang: en
+- id: UC4DVMZBDDIYUO67LyN39CkA
+  title: "Видеолекции ЮЗГУ"
+  providerId: uc4dvmzbddiyuo67lyn39cka
+  lang: ru
+- id: UC45Y5oz2OOk0_w3VDfAxyBQ
+  title: "Prof_Ourihane Physique"
+  providerId: profourihanephysique
+  lang: en
+- id: UC3zKy0dXjfwgT2YiYUWldIg
+  title: "Nivaanmaths  Academy"
+  providerId: nivaanmathsacademy
+  lang: en
+- id: UC3wos4z94S2Jm8p3DbORlNg
+  title: "Univa"
+  providerId: univa
+  lang: en
+- id: UC3bYH0QokGO5_YTm_gea2lg
+  title: "Tariq Butt lectures"
+  providerId: tariqbuttlectures
+  lang: en
+- id: UC3azrunn8fgNUod-nVEde3w
+  title: "Learn IT easy with Mehbooba"
+  providerId: learniteasywithmehbooba
+  lang: en
+- id: UC3YL6MDbGLxYlHGRBERMg-w
+  title: "Maths with Asif Khan"
+  providerId: mathswithasifkhan
+  lang: en
+- id: UC3Xq27nQFit8bWPvbYRHwoQ
+  title: "VCET CSE"
+  providerId: vcetcse
+  lang: en
+- id: UC3VPKbkYbI6_g3E69jXqKqg
+  title: "Mathematics with Naveed"
+  providerId: mathematicswithnaveed
+  lang: en
+- id: UC3UqSSm7OIlkGfEdOaGw3vQ
+  title: "Max feldman"
+  providerId: maxfeldman
+  lang: en
+- id: UC3UWHtGUrneBPh4M4SwqaSg
+  title: "CRR MECH IIIY- I SEM"
+  providerId: crrmechiiiyisem
+  lang: en
+- id: UC3IBMh699qT5wawP3nHRItg
+  title: "MSP — Strathclyde"
+  providerId: mspstrathclyde
+  lang: en
+- id: UC3AD2-agUgS0SXtkyXFle9A
+  title: "Oketch MathsLab"
+  providerId: oketchmathslab
+  lang: en
+- id: UC39F7FsRG1eEknPB8namZqw
+  title: "Prof. C. E. Cotton"
+  providerId: profcecotton
+  lang: en
+- id: UC2w3BxpE2BLRldl7fnqLDLw
+  title: "Dr. Janibul Bashir"
+  providerId: drjanibulbashir
+  lang: en
+- id: UC2uPYwwoAbGdjBre9i7DsbA
+  title: "Emre Sermutlu"
+  providerId: emresermutlu
+  lang: en
+- id: UC2rglgO6U-gTilCOxBGOBKg
+  title: "MATHEMATICS by Dr. Meenu"
+  providerId: mathematicsbydrmeenu
+  lang: en
+- id: UC2ctaqN-x1LORqbTROwbBZA
+  title: "Dr. Ahmed Hassan Elbatahgy"
+  providerId: drahmedhassanelbatahgy
+  lang: en
+- id: UC2SGD6TpPI_eUJWL4FoEjAw
+  title: "FOE ASU COMM"
+  providerId: foeasucomm
+  lang: en
+- id: UC25Hwz1jT_gwAJU4YEiO6Rg
+  title: "Sidheshwar Bellale"
+  providerId: sidheshwarbellale
+  lang: en
+- id: UC233GPW6cIrrWS3LRVm1VMg
+  title: "Jordan Webster"
+  providerId: jordanwebster
+  lang: en
+- id: UC1v49A8-55_h-Re9RRWjyWA
+  title: "Allan Di Donato"
+  providerId: allandidonato
+  lang: en
+- id: UC1gu4NqQ9uvmnVR7kvYFrJw
+  title: "Hicham Elmongui"
+  providerId: hichamelmongui
+  lang: en
+- id: UC1ecPyOvHfVnq4JEbSbR0dA
+  title: "Instrumentation and Control"
+  providerId: instrumentationandcontro
+  lang: ru
+- id: UC1aGpDJgvGNNS5Yymk12FCg
+  title: "Math with Tuesday"
+  providerId: mathwithtuesday
+  lang: en
+- id: UC1_hcFrLjKMAWvS1anZ13Zg
+  title: "UNDERGRAD PHYSICS"
+  providerId: undergradphysics
+  lang: en
+- id: UC1Kg7_JCn5zRATcRObVAXrg
+  title: "Hon's Math Lovers"
+  providerId: honsmathlovers
+  lang: en
+- id: UC1-U6vzBq621F_5ESSES4Qg
+  title: "ECO-PHILIA"
+  providerId: ecophilia
+  lang: en
+- id: UC0vRB08PPFjJj5eDiCp3DrQ
+  title: "Инженерная и компьютерная графика AutoCAD"
+  providerId: autocad
+  lang: ru
+- id: UC0gty0jom28f9_5nfplGcPA
+  title: "Е В Понамарев"
+  providerId: uc0gty0jom28f9_5nfplgcpa
+  lang: ru
+- id: UC0VzbuupDkOzcaiAB1FU_yw
+  title: "The Business Academy"
+  providerId: thebusinessacademy
+  lang: en
+- id: UC0RRLUaFy35gRx2gUroO85Q
+  title: "Philipp Plotnikov"
+  providerId: philippplotnikov
+  lang: ru
+- id: UC-sDCyhI75gVwLNwbn4razA
+  title: "Dr. S Physics"
+  providerId: drsphysics
+  lang: en
+- id: UC-kLkUjd5VA9SgqwIOxBzVA
+  title: "Math Courses by Dr. Ebrahimian"
+  providerId: mathcoursesbydrebrahimia
+  lang: en
+- id: UC-i6lEbnQoGW0qLy3JflerA
+  title: "Hernandez Math Videos"
+  providerId: hernandezmathvideos
+  lang: en
+- id: UC-ZccGbf6oo0hKnH6wrF7xQ
+  title: "Physics From Home"
+  providerId: physicsfromhome
+  lang: en
+- id: UC--F9uvQfk_rooC98O5zFyQ
+  title: "Unicas - Ingegneria"
+  providerId: unicasingegneria
+  lang: en
+- id: UCT9ME2x6FR2B_vGUM83UyfA
+  title: "Technical Guftgu"
+  providerId: technicalguftgu
+  lang: en
+- id: UC0ORQn1Fa_EleBJLDBglqFg
+  title: "At A Glance!"
+  providerId: ataglance
+  lang: en
+- id: UCmPpa4SATE1e9c0VjXWGirg
+  title: "Explore Electronics"
+  providerId: exploreelectronics
+  lang: en
+- id: UCw9X6tJ8WpqE63fNVykS1XA
+  title: "Catholic Thinkers"
+  providerId: catholicthinkers
+  lang: en
+- id: UCvmhJBxOCFE9Ehv137EJKtg
+  title: "SAYPhysics"
+  providerId: sayphysics
+  lang: en
+- id: UCnum3jEypVr65CZXvxvSUgg
+  title: "Padhai Ka Safar"
+  providerId: padhaikasafar
+  lang: en
+- id: UCmlwhoMM26-XRSMf1LbeM3w
+  title: "Kokab Manzoor"
+  providerId: kokabmanzoor
+  lang: en
+- id: UCkQcbTJ0jbibX-ZJBOKeJng
+  title: "ACADEMY OF MATHEMATICAL SCIENCES"
+  providerId: academyofmathematicalsci
+  lang: en
+- id: UC9m3LNu_7ZVfSMw6TWADWGA
+  title: "Learn Mech Tech"
+  providerId: learnmechtech
+  lang: en
+- id: UCcuwJDp2u3BOTve8KlaLflg
+  title: "Mathematics"
+  providerId: mathematics
+  lang: en
+- id: UCdMglTkDYCincuFnkNcDi7w
+  title: "Technical Tutorials"
+  providerId: technicaltutorials
+  lang: en
+- id: UCYiFHFwFNnqc2BpYO7hkS5g
+  title: "SCI BASICS ZOOLOGY"
+  providerId: scibasicszoology
+  lang: en
+- id: UCYFSf2FfHX4uhvEJ9PVq_eQ
+  title: "LatinPerDiem"
+  providerId: latinperdiem
+  lang: en
+- id: UCHPYP_CE9cTuAJWAcEJbvHQ
+  title: "Professor kartik"
+  providerId: professorkartik
+  lang: en
+- id: UC7rNzgC2fEBVpb-q_acpsmw
+  title: "Pepcoding"
+  providerId: pepcoding
+  lang: en
+- id: UC4j76024sH_kZ1iCwQxmcCg
+  title: "STUDY FOR KNOWLEDGE"
+  providerId: studyforknowledge
+  lang: en
+- id: UCMetQ85EwblR-PK_b2ivGEA
+  title: "Kapil Joshi Tutorials"
+  providerId: kapiljoshitutorials
+  lang: en
+- id: UCw8crfCGhEMdA2zaR79F0MA
+  title: "Shah Academy"
+  providerId: shahacademy
+  lang: en
+- id: UCK648pglhSO-rjVvznIXDdg
+  title: "Simplistics (QuantPsych)"
+  providerId: simplisticsquantpsych
+  lang: en
+- id: UC0KjIJ7bcyqXgZV8u6IEJiA
+  title: "Manas Patnaik"
+  providerId: manaspatnaik
+  lang: en
+- id: UCwYrHYknAh4sCEjA3BABX1w
+  title: "All About Biology"
+  providerId: allaboutbiology
+  lang: en
+- id: UCpFCEuJ1c16ZjR5y0cFKsQw
+  title: "Easy Computer Programming"
+  providerId: easycomputerprogramming
+  lang: en
+- id: UCbDEqLW4-VkEwOfvGE3UL_Q
+  title: "S R Pharmacy"
+  providerId: srpharmacy
+  lang: en
+- id: UCaaz_owsI22bu2Z3wgFKPvA
+  title: "MedicoMedics"
+  providerId: medicomedics
+  lang: en
+- id: UCUpBkBie8VfM1wgE7gtZfdQ
+  title: "Sagar Choudhary"
+  providerId: sagarchoudhary
+  lang: en
+- id: UCP1Ojnsb50ZTIMivhKXGJYQ
+  title: "your mathematics"
+  providerId: yourmathematics
+  lang: en
+- id: UCOjjhlMi0O2WSIPEn9TDZ5Q
+  title: "Math with Dr Saeed"
+  providerId: mathwithdrsaeed
+  lang: en
+- id: UCS2s5iJxWrUy5xErJhi7aJw
+  title: "MathPod"
+  providerId: mathpod
+  lang: en
+- id: UCndA6Bsdq2xodfp4VidMiaA
+  title: "Easy StatMath"
+  providerId: easystatmath
+  lang: en
+- id: UClaNrdafSau1lvBuCLYz1Pg
+  title: "Data Dissection"
+  providerId: datadissection
+  lang: en
+- id: UCkLie1ejAROcwwm-8aaW5-w
+  title: "The Security Buddy"
+  providerId: thesecuritybuddy
+  lang: en
+- id: UCiAa3D1GBhz9Jq-dTOm-7Vw
+  title: "Prof Jamil Baig"
+  providerId: profjamilbaig
+  lang: en
+- id: UC_URqw9Xbed5V3r86OEeuGg
+  title: "Mind of Engineer"
+  providerId: mindofengineer
+  lang: en
+- id: UCSX3MR0gnKDxyXAyljWzm0Q
+  title: "Computer Science Lessons"
+  providerId: computersciencelessons
+  lang: en
+- id: UCD2Jnkcs5iduy1OOaUrCujw
+  title: "Юрий Гапанюк"
+  providerId: ucd2jnkcs5iduy1ooaurcujw
+  lang: ru
+- id: UC6_EvueG70trb4sV61L8w5Q
+  title: "Ben Zamzow"
+  providerId: benzamzow
+  lang: en
+- id: UC0K_Bl9UgkYIdiWR4WuLxog
+  title: "MasterME"
+  providerId: masterme
+  lang: en
+- id: UCnnQ3ybuyFdzvgv2Ky5jnAA
+  title: "Abhishek.Veeramalla"
+  providerId: abhishekveeramalla
+  lang: en
+- id: UCd2o-DLrCfFkX4Y4WFEzfZA
+  title: "Школа Православия София"
+  providerId: ucd2o-dlrcffkx4y4wfezfza
+  lang: ru
+- id: UCcI_jpAZtOsdlKV_AEqxcVw
+  title: "Philoso FAQ"
+  providerId: philosofaq
+  lang: ru
+- id: UCJGZli0VhF5AwTU6YTi8OFA
+  title: "Ashley Hodgson"
+  providerId: ashleyhodgson
+  lang: en
+- id: UCJ8kRdm6cgh5fCo_oZwFRZQ
+  title: "Learn EC Learn"
+  providerId: learneclearn
+  lang: en
+- id: UCJ0XPdlMAhbHiOYaS2R5wZA
+  title: "#Study Vista 2021"
+  providerId: studyvista2021
+  lang: en
+- id: UCIaneB2P9WaB4jZufKIiHIg
+  title: "RESEARCH MADE EASY WITH HIMMY KHAN"
+  providerId: researchmadeeasywithhimm
+  lang: en
+- id: UCIUDjXuv9JukWbzd_D-OXbw
+  title: "BOSCOCAMPUSVISION"
+  providerId: boscocampusvision
+  lang: en
+- id: UCHUHV6wpFRf--8OkmplIR-Q
+  title: "Theory of Stochastic Processes"
+  providerId: theoryofstochasticproces
+  lang: ru
+- id: UCFBNL38M9CxcQE2ZNHkv3UQ
+  title: "GNL Project"
+  providerId: gnlproject
+  lang: en
+- id: UC7nOT-2s6YPZ8_wP36VRG7A
+  title: "Legaldais"
+  providerId: legaldais
+  lang: en
+- id: UC3a479aJny8I9yGyBWyCwrw
+  title: "Ayushi Mehta"
+  providerId: ayushimehta
+  lang: en
+- id: UC2CeQ7U0YCqm9RxO-F_IVfw
+  title: "COMPUTER SCIENCE WITH BHASKAR SIR"
+  providerId: computersciencewithbhask
+  lang: en
+- id: UC-wKVcV1c-bLob5nKaGGsmA
+  title: "MOG Economics"
+  providerId: mogeconomics
+  lang: en
+- id: UC-VuLHRR-rfC2frhdt14NuA
+  title: "Microb Talk"
+  providerId: microbtalk
+  lang: en
+- id: UCKQD9WP7Feqb8TskvdFrFGw
+  title: "Learn to Know (Dr. Pawan Mishra)"
+  providerId: learntoknowdrpawanmishra
+  lang: en
+- id: UCAZKtYcE5Jgd6hVL-RHv6Vw
+  title: "JoAnn's School"
+  providerId: joannsschool
+  lang: en
+- id: UCa9LIz1V4XndAeHvUirq5iQ
+  title: "Ohood Alrohili | عهود الرحيلي"
+  providerId: ohoodalrohili
+  lang: en
+- id: UCx-pEBWwwrxEDi6yPXxIzLA
+  title: "C4"
+  providerId: ucx-pebwwwrxedi6ypxxizla
+  lang: en
+- id: UCrq5fKuVoLM0sEYP6VcbIIg
+  title: "Computer Panthulu"
+  providerId: computerpanthulu
+  lang: en
+- id: UCpRLdX6Dn5kO0FzUBpyiOGw
+  title: "Ape Kuppiya by J'Pura Management"
+  providerId: apekuppiyabyjpuramanagem
+  lang: en
+- id: UCXPs9qk3-DP9dXu9spqw8Tw
+  title: "Dr. Ayesha Butalia"
+  providerId: drayeshabutalia
+  lang: en
+- id: UCTbI4vFSVYsUQVIFfECaqRg
+  title: "Less Boring Lectures"
+  providerId: lessboringlectures
+  lang: en
+- id: UCSeGBMZ2peVYzsTQ3YdRXwg
+  title: "SimplePsychology (Простая психология)"
+  providerId: simplepsychology
+  lang: ru
+- id: UCRRGsxvR3r0SB1tsSzappIw
+  title: "Usha Choudhary Tech Easy"
+  providerId: ushachoudharytecheasy
+  lang: en
+- id: UCN0J18wn-gF826nmMh3xZzw
+  title: "Professor Amber Abels"
+  providerId: professoramberabels
+  lang: en
+- id: UCLcRa2GaUCFBYZty6eyhulg
+  title: "S.N. Math Tuitorials"
+  providerId: snmathtuitorials
+  lang: en
+- id: UC1KV5WfubHTV6E7sVCnTidw
+  title: "The Random Professor"
+  providerId: therandomprofessor
+  lang: en
+- id: UCzoTAGtUe2T9yyYl9f8HiDQ
+  title: "Easy Learning Economics"
+  providerId: easylearningeconomics
+  lang: en
+- id: UCw_GRohNMfXkxnL-OBBnk-Q
+  title: "Lecturelia - CSE বাংলা টিউটোরিয়াল"
+  providerId: lectureliacse
+  lang: en
+- id: UCuXwflbvbldutbD96sPSBmQ
+  title: "ITSM Dao. Лекции по IT"
+  providerId: itsmdaoit
+  lang: ru
+- id: UCmRbK4vlGDht-joOQ5g0J2Q
+  title: "mathTalent – Lectures & Songs"
+  providerId: mathtalentlecturessongs
+  lang: en
+- id: UChgFCuykPoDswE-izsl4OGA
+  title: "Aastha sharma"
+  providerId: aasthasharma
+  lang: en
+- id: UCf9T51_FmMlfhiGpoes0yFA
+  title: "Piyush Garg"
+  providerId: piyushgarg
+  lang: en
+- id: UCaRnVZILi0q_N6WoJgN9rDw
+  title: "Gate Rankers by Dr. Prity Rani"
+  providerId: gaterankersbydrprityrani
+  lang: en
+- id: UC_9GSoivsn3xWVPnetuY97A
+  title: "Statistically Human"
+  providerId: statisticallyhuman
+  lang: en
+- id: UCEzaicpX5x1_qfhSslhUzvw
+  title: "Anna Ladneva"
+  providerId: annaladneva
+  lang: ru
+- id: UCDNV_icoEH_3bE7VUz8NS0w
+  title: "Thomas Mennella"
+  providerId: thomasmennella
+  lang: en
+- id: UCAGmF0s-qoHJzzh8nmFK4pQ
+  title: "Justin Ryan"
+  providerId: justinryan
+  lang: en
+- id: UC0hKhIdypJCtITQi-ftEL0g
+  title: "Manasi's Maths Solution"
+  providerId: manasismathssolution
+  lang: en
+- id: UCvuY904el7JvBlPbdqbfguw
+  title: "Гоша Дударь"
+  providerId: ucvuy904el7jvblpbdqbfguw
+  lang: ru
+- id: UCdg6XAd99GNK1oNzSmF2wjA
+  title: "Study With Comfort"
+  providerId: studywithcomfort
+  lang: en
+- id: UCUSqKFDbRaaWQTaMN3r4Pbg
+  title: "Programming w/ Professor Sluiter"
+  providerId: programmingwprofessorslu
+  lang: en
+- id: UCJsrLlNibLrNCdYh4HWaK-A
+  title: "Theja Tulabandhula"
+  providerId: thejatulabandhula
+  lang: en
+- id: UCp7ewPoZph6AW1w3YYyKDmw
+  title: "Honours-Chemistry Solution"
+  providerId: honourschemistrysolution
+  lang: en
+- id: UC5LzPegzDqx3okttGIQesiQ
+  title: "Waseem Khan"
+  providerId: waseemkhan
+  lang: en
+- id: UCJx5KoiObrds_8hEp6lHZjA
+  title: "Noah Zerbe"
+  providerId: noahzerbe
+  lang: en
+- id: UCzThCSAjnxUCuB_9ZF2MiLA
+  title: "The Statistics Teacher"
+  providerId: thestatisticsteacher
+  lang: en
+- id: UCwEexLER1Ee0Ya2LzsZkqng
+  title: "RACEVA ENGINEERING"
+  providerId: racevaengineering
+  lang: en
+- id: UCu5skTMo30a13n3G0zvSXXw
+  title: "ИЭЭ 2020"
+  providerId: ucu5sktmo30a13n3g0zvsxxw
+  lang: ru
+- id: UCtA7SNWundS1ErRSCvb4iUg
+  title: "Jonathan Walters"
+  providerId: jonathanwalters
+  lang: en
+- id: UCrUktB6wiV7Mzs9NToc7RhA
+  title: "Physics with Todd Springer"
+  providerId: physicswithtoddspringer
+  lang: en
+- id: UCpUkAZfpeUBMmA_zAAERyZw
+  title: "Chemistry Unleashed"
+  providerId: chemistryunleashed
+  lang: en
+- id: UCoVxVMgbq0GwPHz7kPL0COA
+  title: "Bright Mind"
+  providerId: brightmind
+  lang: en
+- id: UCnJKxtW4I-_z_ldJbA2qVKg
+  title: "Learning Orbis"
+  providerId: learningorbis
+  lang: en
+- id: UCjEdZqED4MuFDKf4iSQ3SiA
+  title: "Qverse Learning"
+  providerId: qverselearning
+  lang: en
+- id: UCfvByhh4sICjTS6L8HqZ2mw
+  title: "HalfPace Legal"
+  providerId: halfpacelegal
+  lang: en
+- id: UC_LtbK9pzAEI-4yVprLOcyA
+  title: "Kody Simpson"
+  providerId: kodysimpson
+  lang: en
+- id: UCZ1RnYhsJN-fFieuW0m4n7Q
+  title: "Dr.Jayaudhaya ,Simple and Easy Way"
+  providerId: drjayaudhayasimpleandeas
+  lang: en
+- id: UCXNynVMSGlwXXLWhNyrtGXw
+  title: "AIE students"
+  providerId: aiestudents
+  lang: en
+- id: UCTwPKsxH2c3GMOfg49o_iIw
+  title: "Hayashi Manabu"
+  providerId: hayashimanabu
+  lang: en
+- id: UCSu-VThaGs8YW5in5Dbl37A
+  title: "Летний Математический Лекторий"
+  providerId: ucsu-vthags8yw5in5dbl37a
+  lang: ru
+- id: UCRBLbygoPJ4wuM5HvNLmnSQ
+  title: "Quantum Computing, TCAD, Semicond by Hiu-Yung Wong"
+  providerId: quantumcomputingtcadsemi
+  lang: en
+- id: UCN1u2-muQiEFk_vdfT3nYlw
+  title: "Darya Melnikova"
+  providerId: daryamelnikova
+  lang: ru
+- id: UCMar_sOc9TrOoZnQLyVScYA
+  title: "Easy Dentistry, Dr Pranali Satpute"
+  providerId: easydentistrydrpranalisa
+  lang: en
+- id: UCKtpVQHFhic_apIDgTbtf7A
+  title: "BioChemistry Club"
+  providerId: biochemistryclub
+  lang: en
+- id: UCKgKhaeAmbfuIwz2xTfkNkA
+  title: "The Center for Pure Mathematics"
+  providerId: thecenterforpuremathemat
+  lang: en
+- id: UCJf7SAIhS-m097hI5HIgAXw
+  title: "NAPHTALI MUHUMUZA- Medical Science"
+  providerId: naphtalimuhumuzamedicals
+  lang: en
+- id: UCJ5zVJ1tZ7XixgGswR7wjtA
+  title: "Seif Fateen"
+  providerId: seiffateen
+  lang: en
+- id: UCINcsz2tcPRj800GuO_ZFMA
+  title: "Uzzal Gupta"
+  providerId: uzzalgupta
+  lang: en
+- id: UCHop44BlEUYZhpIkYhigjwg
+  title: "Kirsanov2011"
+  providerId: kirsanov2011
+  lang: ru
+- id: UCHB9Pt0TnOErls3sMAqdvyw
+  title: "Mohamed Taha"
+  providerId: mohamedtaha
+  lang: en
+- id: UCFHlmu-3RH6GmsGKjBfkiSg
+  title: "MannuBhaiya"
+  providerId: mannubhaiya
+  lang: en
+- id: UCE9ZmYdm6IfFPRUwfYFCvYA
+  title: "Dr. Osama Elshazly Habib"
+  providerId: drosamaelshazlyhabib
+  lang: en
+- id: UCDYDsnf5-sljDu8s4GEvJPw
+  title: "SAURABH DAHIVADKAR"
+  providerId: saurabhdahivadkar
+  lang: en
+- id: UCAYF5jJkUBcmn1cor50yDOg
+  title: "Z. Cliffe Schreuders"
+  providerId: zcliffeschreuders
+  lang: en
+- id: UCAMJacZuZE_FDpXwZc0R1eg
+  title: "Ehtisham Rasheed"
+  providerId: ehtishamrasheed
+  lang: en
+- id: UC9lbQ5Kkad4yI338WcdQ1SQ
+  title: "Geoffrey Messier"
+  providerId: geoffreymessier
+  lang: en
+- id: UC66vDzZ_Jvwj53-CEpTmvRw
+  title: "Фармацевтический техникум ФГБОУ ВО СПХФУ"
+  providerId: uc66vdzz_jvwj53-ceptmvrw
+  lang: ru
+- id: UC1TXJOk7BOIDUsvXF5NMz1Q
+  title: "Department of Economics"
+  providerId: departmentofeconomics
+  lang: en
+- id: UC-PD4Qh4BUK3pVzO2qwZOBg
+  title: "Dr. Krishan Kumar, Gurukul Kangri University"
+  providerId: drkrishankumargurukulkan
+  lang: en
+- id: UCFqjqgczJRkG4YppiPjMGaw
+  title: "Dr.Santosh Tondare Engineering Tutorials"
+  providerId: drsantoshtondareengineer
+  lang: en
+- id: UCa6JtNtsRqIOSaQ3rLFp2Jw
+  title: "ASU Electrical '24"
+  providerId: asuelectrical24
+  lang: en
+- id: UCQH2okUVmbDCchemFUYIogg
+  title: "ECE VIDEOS"
+  providerId: ecevideos
+  lang: en
+- id: UCK_VqVDoCM6vYSzJsVhyEkQ
+  title: "Mechnotech Brijesh Pokar"
+  providerId: mechnotechbrijeshpokar
+  lang: en
+- id: UCkcgKyyaJ5vk8YZEJ4v8aeQ
+  title: "Nucleotides Biology Discuss"
+  providerId: nucleotidesbiologydiscus
+  lang: en
+- id: UCG8ps0-Dhwn_qXs-dXOD_UQ
+  title: "Glass Box Computing"
+  providerId: glassboxcomputing
+  lang: en
+- id: UCGsjkRKf0Jh2eimML3Pj6wA
+  title: "Interview Questions with Sharma Ji"
+  providerId: interviewquestionswithsh
+  lang: en
+- id: UCFrPD9wfcrzMtn07qkFSkOQ
+  title: "Mech Proverse"
+  providerId: mechproverse
+  lang: en
+- id: UCELUxzcXY1yQwxt2nxLZaNA
+  title: "Lash Class"
+  providerId: lashclass
+  lang: en
+- id: UCDyMe_iLz-ifHu-JLwqfUXA
+  title: "Prof Sivakumar Rajagopalan"
+  providerId: profsivakumarrajagopalan
+  lang: en
+- id: UCeO0uR2acSj_bjmbNCAW2xw
+  title: "LAW WITH NADEEM HAIDAR"
+  providerId: lawwithnadeemhaidar
+  lang: en
+- id: UCZWzscnjXOO0pFic9xSqgWg
+  title: "Luvreet Sangha"
+  providerId: luvreetsangha
+  lang: en
+- id: UCRIWbkCk60HPs9wW6Bl8ZJg
+  title: "R K Classes"
+  providerId: rkclasses
+  lang: en
+- id: UCoZvCKG2634XKtd8jxGX1aw
+  title: "MHM Academy"
+  providerId: mhmacademy
+  lang: en
+- id: UClyvlWXEoCtJtReRav93Ftg
+  title: "Ramees Jannath Lectures"
+  providerId: rameesjannathlectures
+  lang: en
+- id: UCRo9oS3khpFlHV6Rq7qkx1A
+  title: "I Tech World (AKTU)"
+  providerId: itechworldaktu
+  lang: en
+- id: UCG1nSJPHZV7mdUzVSetq_-g
+  title: "Simplify AI"
+  providerId: simplifyai
+  lang: en
+- id: UC05dVHzxl85JKbmgZUhe1Gg
+  title: "Dr. Brad Musil"
+  providerId: drbradmusil
+  lang: en
+- id: UCs5AJ7xSYelDBHcme1FU10w
+  title: "Chetan Academy"
+  providerId: chetanacademy
+  lang: en
+- id: UCcV1UDAvkP21JJ7ETc1bzTA
+  title: "Phystry With me"
+  providerId: phystrywithme
+  lang: en
+- id: UC9F-C4lR2gVPokZnLwSzg6w
+  title: "Finally Learn"
+  providerId: finallylearn
+  lang: en
+- id: UCfPegalq0ddctcLXWpq4b-Q
+  title: "LAW IS LIFE"
+  providerId: lawislife
+  lang: en
+- id: UCrc6qQUv2irPWD_1nT5lSmA
+  title: "Legalization sir"
+  providerId: legalizationsir
+  lang: en
+- id: UCO0KFz5_gtZt-AfyIV2sAkw
+  title: "codeitup"
+  providerId: codeitup
+  lang: en
+- id: UCIIzV1CL8Gdt9FLJGfceejw
+  title: "MEKTEП OnLine MATEMATИKA"
+  providerId: mekteonlinematematka
+  lang: ru
+- id: UCvNNYz10k7i3TdYo-phoCpA
+  title: "Classic Times"
+  providerId: classictimes
+  lang: en
+- id: UCfMxgCREcaASR4dJjODholw
+  title: "Econ Zone"
+  providerId: econzone
+  lang: en
+- id: UCZsfwDwbuvvrWpjkhxy8U_w
+  title: "Птичка Химичка -Химия с Нуля-"
+  providerId: uczsfwdwbuvvrwpjkhxy8u_w
+  lang: ru
+- id: UCUSJQQDHnSc9IZBeypdjtKA
+  title: "Electrical '25 | FOE. ASU"
+  providerId: electrical25foeasu
+  lang: en
+- id: UCOSK7BOX_onFvQiyj6Z_WrQ
+  title: "Павел Шестопалов"
+  providerId: ucosk7box_onfvqiyj6z_wrq
+  lang: ru
+- id: UCJ19vKRZtt_4roiVwQdJ46A
+  title: "Learning Sessions with RV"
+  providerId: learningsessionswithrv
+  lang: en
+- id: UCD5jtcbIgTmnfTZJHEIGjSA
+  title: "Уроки Математики"
+  providerId: ucd5jtcbigtmnftzjheigjsa
+  lang: ru
+- id: UCB5O3HgNnn2VynBW8_2ki4A
+  title: "Просто об искусстве"
+  providerId: ucb5o3hgnnn2vynbw8_2ki4a
+  lang: ru
+- id: UCAG2u2KEkkGy4yWGeKa_u7Q
+  title: "GVSUmath"
+  providerId: gvsumath
+  lang: en
+- id: UC3m7HrHkpnjM_R5AikTM1-A
+  title: "Химическое образование в России + психология"
+  providerId: uc3m7hrhkpnjm_r5aiktm1-a
+  lang: ru
+- id: UCzRF-OFuv8os-bGzANpQGqg
+  title: "Edspira"
+  providerId: edspira
+  lang: en
+- id: UCxeTHBItbsrZwOX06lpC-UA
+  title: "Purdue Open Online Courses"
+  providerId: purdueopenonlinecourses
+  lang: en
+- id: UCwmN5lmbQUkwi-_oXPfh3SQ
+  title: "Белый Кофе / Біла Кава"
+  providerId: ucwmn5lmbqukwi-_oxpfh3sq
+  lang: ru
+- id: UCwB6ukOjbD2t3L0Pt_W74_A
+  title: "Irfan Khan"
+  providerId: irfankhan
+  lang: en
+- id: UCvxl4FWzdvRq0FZ1zGQ-PHA
+  title: "Easy Philosophy"
+  providerId: easyphilosophy
+  lang: en
+- id: UCuwDA7d6Qe3mhYXyO5e3I8Q
+  title: "Salaar Khan"
+  providerId: salaarkhan
+  lang: en
+- id: UCuZkXak6qRWh0Krs-lR-DBQ
+  title: "TheSoftwareJourney"
+  providerId: thesoftwarejourney
+  lang: en
+- id: UCuTtPhNQ2_v2E-spY2jsSWA
+  title: "DR. WOON KAI LIN"
+  providerId: drwoonkailin
+  lang: en
+- id: UCu5cg_Jd9XSJL_CHUskgkGw
+  title: "Elliot Nicholson"
+  providerId: elliotnicholson
+  lang: en
+- id: UCt_BwZxtFH7-loQeFxAr8bg
+  title: "Durga MicroBiology"
+  providerId: durgamicrobiology
+  lang: en
+- id: UCrxXae25jiovLV6qEQVicag
+  title: "PHYSICS LEARNER"
+  providerId: physicslearner
+  lang: en
+- id: UCrStWnLSUJxVvU3IfYEQMlA
+  title: "Dr. Shahid Raza"
+  providerId: drshahidraza
+  lang: en
+- id: UComzIryV0BbSDdWQS-trN-g
+  title: "Sabahat Qadeer"
+  providerId: sabahatqadeer
+  lang: en
+- id: UClKBd-4xFVodFmK3bZfJAAQ
+  title: "BUders Boğaziçiliden Özel Ders"
+  providerId: budersbogazicilidenozeld
+  lang: en
+- id: UClCsQSk_Zx4QLyqEO14lzKg
+  title: "ЛЭТИ САПР '21"
+  providerId: uclcsqsk_zx4qlyqeo14lzkg
+  lang: ru
+- id: UCjPhiPJRZ2BcIhf8coNbr5g
+  title: "Bs English Literature Notes"
+  providerId: bsenglishliteraturenotes
+  lang: en
+- id: UCgSBnHJss03DHInpuVk3NJg
+  title: "Dr Burrows Lectures"
+  providerId: drburrowslectures
+  lang: en
+- id: UCex_5sz-cgATAaZbEsjFxpw
+  title: "Minakshi Goswami (NLU Gold Medalist)"
+  providerId: minakshigoswaminlugoldme
+  lang: en
+- id: UCdgkU9tAYwgtwvb9Vt4jLOA
+  title: "asb Lectures"
+  providerId: asblectures
+  lang: en
+- id: UCd02pSRrecAVFOPjB-bfv-Q
+  title: "Dietterich Labs"
+  providerId: dietterichlabs
+  lang: en
+- id: UCcNzVWTGJTl9R5qeNv1iw2g
+  title: "Nick Dale"
+  providerId: nickdale
+  lang: en
+- id: UCc6ZRyMbOiOwvC57VMvTvMA
+  title: "Transport Phenomena"
+  providerId: transportphenomena
+  lang: en
+- id: UCbxXjaP__DEjALvdSS_CJyQ
+  title: "Ahmad Abu-awwad"
+  providerId: ahmadabuawwad
+  lang: en
+- id: UCa-fTIpXKUAK9W55MwAwtBg
+  title: "Legal Mindset at The Bar"
+  providerId: legalmindsetatthebar
+  lang: en
+- id: UC_DW5sJ7RyYDnxz0Bfetu3w
+  title: "Smart Finance Academy"
+  providerId: smartfinanceacademy
+  lang: en
+- id: UCZjkSZsyIdrsW_kOapy9EpQ
+  title: "Engineering Mathematics djganit"
+  providerId: engineeringmathematicsdj
+  lang: en
+- id: UCZ-8u03N9hqxQLqyV0aK9lQ
+  title: "Stats4Everyone"
+  providerId: stats4everyone
+  lang: en
+- id: UCXoJ72jTYepUuPn70cPYgBQ
+  title: "Studies Studio"
+  providerId: studiesstudio
+  lang: en
+- id: UCXkhrKB74N60cjkvVO9rkPg
+  title: "Tech Vault"
+  providerId: techvault
+  lang: en
+- id: UCUrO79WCnqGIlS8iGhJmcnw
+  title: "Abdulla Eid"
+  providerId: abdullaeid
+  lang: en
+- id: UCUkISod6tzaYaG6Z_vMDOuQ
+  title: "commerce with Sanjeev sir"
+  providerId: commercewithsanjeevsir
+  lang: en
+- id: UCTJmZQDkQ8gpHYjAn0OLEww
+  title: "Math with Dr. Claire"
+  providerId: mathwithdrclaire
+  lang: en
+- id: UCSF-lCd0YAFNkhKFIJ1P22w
+  title: "Rega Surya Rao"
+  providerId: regasuryarao
+  lang: en
+- id: UCRXNujZm1FKjO2BbwvTN3jw
+  title: "Galton College"
+  providerId: galtoncollege
+  lang: en
+- id: UCQ8YVQe6X9pdi0IXKezsZHQ
+  title: "The Law Classes by Satish Panday"
+  providerId: thelawclassesbysatishpan
+  lang: en
+- id: UCPZK-O2tWkQGhX6rSqvRHaA
+  title: "Mercy Famila"
+  providerId: mercyfamila
+  lang: en
+- id: UCOGUcNOCLVo8dtgNdJpHDbg
+  title: "Артур Дыдров"
+  providerId: ucogucnoclvo8dtgndjphdbg
+  lang: ru
+- id: UCOCsYwq6kO3FFuikuRnuA5g
+  title: "DBMP Education"
+  providerId: dbmpeducation
+  lang: ru
+- id: UCMyNomwx3XRN7mCWyRSHGRQ
+  title: "Chris Bourke"
+  providerId: chrisbourke
+  lang: en
+- id: UCJOOabd9wxYzoExs_1FrPew
+  title: "Partho Sutra Dhor"
+  providerId: parthosutradhor
+  lang: en
+- id: UCJ0hzlRndX73isQxJCIJbPg
+  title: "ELECTRICAL NEST"
+  providerId: electricalnest
+  lang: en
+- id: UCIyNrypJ94XUL2RKGJUm1Rw
+  title: "Sourish Das"
+  providerId: sourishdas
+  lang: en
+- id: UCILzTfVDj-Ja7L0fCpSwDxw
+  title: "Law by Vansh Batra"
+  providerId: lawbyvanshbatra
+  lang: en
+- id: UCHA_UEophtu-B712MJF_3CA
+  title: "EPE 26 - Cairo University Faculty of Engineering"
+  providerId: epe26cairouniversityfacu
+  lang: en
+- id: UCGgj3luxrvNMfBYEXSun6Cw
+  title: "RACEVA SEMESTER"
+  providerId: racevasemester
+  lang: en
+- id: UCF6bcC9p3LSIymqFw0HVHyw
+  title: "Firefly Lectures"
+  providerId: fireflylectures
+  lang: en
+- id: UCEJd3u_NAIFnX1Dzpmj6VYg
+  title: "Fredrik Nordvall Forsberg"
+  providerId: fredriknordvallforsberg
+  lang: en
+- id: UCDE8CCItwoV_pGutjJ5BO1Q
+  title: "Niyaz Nigmatullin"
+  providerId: niyaznigmatullin
+  lang: ru
+- id: UCDCg5AAslixldHh5D7Nu6-g
+  title: "Hussain Biology"
+  providerId: hussainbiology
+  lang: en
+- id: UCD6MuUFZGsWNi4E2Vtep_cw
+  title: "Ali Salah"
+  providerId: alisalah
+  lang: en
+- id: UCCdoO-bqBjWdvjhCAqopH1Q
+  title: "Ivan Habernal"
+  providerId: ivanhabernal
+  lang: en
+- id: UC9nSq_5gCGfwz5vNRpDsTVg
+  title: "LondonPhD"
+  providerId: londonphd
+  lang: en
+- id: UC8ZkYcIShqzPQEurjdP0SZA
+  title: "ohubrismine"
+  providerId: ohubrismine
+  lang: en
+- id: UC8YFcjYTpFnrfQlKNzTRdkQ
+  title: "Arnab Chakraborty"
+  providerId: arnabchakraborty
+  lang: en
+- id: UC7gT2JhVv2w7yDPGyp6OTww
+  title: "Asher Roberts"
+  providerId: asherroberts
+  lang: en
+- id: UC5Y47p9QvXyu6Mh0yUo2EAQ
+  title: "Динка Светлова"
+  providerId: uc5y47p9qvxyu6mh0yuo2eaq
+  lang: ru
+- id: UC4NxO29qlOEjrmxth8lBo0g
+  title: "KP Hart"
+  providerId: kphart
+  lang: en
+- id: UC3jZNfZ7iDlCCuIOJrBxOow
+  title: "Epic Networks Lab"
+  providerId: epicnetworkslab
+  lang: en
+- id: UC3aX7MTOUt9HTDO3WIKzBSw
+  title: "Lectures Z3343"
+  providerId: lecturesz3343
+  lang: ru
+- id: UC1BeXVjIP6jt_-i1wJHBBhg
+  title: "Anand Seetharam"
+  providerId: anandseetharam
+  lang: en
+- id: UC0Wpk3MckLhz47TOhFbcfjg
+  title: "Sav"
+  providerId: sav
+  lang: ru
+- id: UC0L6cgzblz0U39EIyK7ioRw
+  title: "Nifty Newmonics LLC"
+  providerId: niftynewmonicsllc
+  lang: en
+- id: UC-EI0Fjynh0vxdZInjpVgeA
+  title: "TecHno RayZ"
+  providerId: technorayz
+  lang: en
+- id: UCcwe0u-5wjn8RPGkkDeVzZw
+  title: "Lectures by Shreedarshan K"
+  providerId: lecturesbyshreedarshank
+  lang: en
+- id: UCozwPApCagin2SwdFlRD4gA
+  title: "EDU IN TAMIL"
+  providerId: eduintamil
+  lang: en
+- id: UCrJ1Ty_WsV3hxcXlbXyBfUA
+  title: "Dopamine"
+  providerId: dopamine
+  lang: en
+- id: UC_WNVrL5IR5_eUDbACxHOkg
+  title: "Eqbal Ahmad Centre for Public Education"
+  providerId: eqbalahmadcentreforpubli
+  lang: en
+- id: UC_ABJRhYn_W-atwn8o4OKjQ
+  title: "Numberbender"
+  providerId: numberbender
+  lang: en
+- id: UCW23GKMLDtUgzeqAs4bahuA
+  title: "Examine Earth"
+  providerId: examineearth
+  lang: en
+- id: UCVeBEytHjJ1aHOVQdSerCrg
+  title: "Fizy Easy (Pappu Sir)"
+  providerId: fizyeasypappusir
+  lang: en
+- id: UCFJjfwRP5CaKWxpbxjMzjsw
+  title: "Семинары по истории Александра Макарова"
+  providerId: ucfjjfwrp5cakwxpbxjmzjsw
+  lang: ru
+- id: UCd05PXeUpbwM58HCBLBxvaw
+  title: "CodeWithWilliamJiamin"
+  providerId: codewithwilliamjiamin
+  lang: en
+- id: UCSBh5MqdSdB-J6fhwk9hWwA
+  title: "JK Math"
+  providerId: jkmath
+  lang: en
+- id: UC7ctu5bxvqyF759_54mHSyw
+  title: "Simon Cushing"
+  providerId: simoncushing
+  lang: en
+- id: UCl8x4Pn9Mnh_C1fue-Yndig
+  title: "Wisdomers - Computer Science and Engineering"
+  providerId: wisdomerscomputerscience
+  lang: en
+- id: UCHf1pH6ghdApN1aC3jLuL5A
+  title: "Dr Juan Klopper"
+  providerId: drjuanklopper
+  lang: en
+- id: UC8_RM6lR8zMbpN7LXcVGX0A
+  title: "Elmi Online Academy"
+  providerId: elmionlineacademy
+  lang: en
+- id: UCytlnOq_-UA2fv_9i_9-XHw
+  title: "Папа Лёхи"
+  providerId: ucytlnoq_-ua2fv_9i_9-xhw
+  lang: ru
+- id: UCq4dDGacPMF-6H_M5Yvb3ZQ
+  title: "Физика"
+  providerId: ucq4ddgacpmf-6h_m5yvb3zq
+  lang: ru
+- id: UCh92wSfy6t0k2u-LjTgh2Ig
+  title: "Wessam Mesbah"
+  providerId: wessammesbah
+  lang: en
+- id: UC_Yk8xGdDgy-5HkZjlkEFqQ
+  title: "ACCOUNTING WITH MADAM MUMBI"
+  providerId: accountingwithmadammumbi
+  lang: en
+- id: UCEw2Axp6YAumZycMIjJBbsw
+  title: "BYU-Idaho Academic Support"
+  providerId: byuidahoacademicsupport
+  lang: en
+- id: UC8zsWA2Na9nw5wm-oHrzlFw
+  title: "Literature with W.B"
+  providerId: literaturewithwb
+  lang: en
+- id: UC449aYrrHA-ZfEzAu-JGOmw
+  title: "Wayne Grudem"
+  providerId: waynegrudem
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-12  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCwYmTp8xoYlhDW-nT8iWXlQ
+  title: "Secret Education"
+  providerId: secreteducation
+  lang: en
+- id: UCB5mp5B3C951yvlSPNGMkNA
+  title: "Dr. Parjanya Shukla & Dr. M. P. Singh Classes"
+  providerId: drparjanyashukladrmpsing
+  lang: en
+- id: UCwtRYX-OsUj4VHLic2XQYog
+  title: "LBSocial"
+  providerId: lbsocial
+  lang: en
+- id: UCOqJK3D8QJueADAZrmAXpBQ
+  title: "ALU FOUNDATION"
+  providerId: alufoundation
+  lang: en
+- id: UCMvCJW3l5SK5-nF71ItSatQ
+  title: "Maths by Naresh ji Sir"
+  providerId: mathsbynareshjisir
+  lang: en
+- id: UCswQ4iCG56YIVQtJanlMvyw
+  title: "Геология и разведка МПИ"
+  providerId: ucswq4icg56yivqtjanlmvyw
+  lang: ru
+- id: UCynaHas-XyaZniL7Zi94cUQ
+  title: "DrAzevedoEcon"
+  providerId: drazevedoecon
+  lang: en
+- id: UCtXbt4HHxcPu76z44uXCq4w
+  title: "TAS Updates : College"
+  providerId: tasupdatescollege
+  lang: en
+- id: UCV8KPl_Zrqq8uPuI8aKmWaQ
+  title: "The Perfect Study"
+  providerId: theperfectstudy
+  lang: en
+- id: UCOCLXisw46INr_6RCyPGpkw
+  title: "Maad Coding"
+  providerId: maadcoding
+  lang: en
+- id: UCAkyj2N9kd0HtKhCrejsYWQ
+  title: "Ryan O'Connell, CFA, FRM"
+  providerId: ryanoconnellcfafrm
+  lang: en
+- id: UC3ArArRlFe-aAM-I4SbfvsQ
+  title: "EASY LATIN"
+  providerId: easylatin
+  lang: en
+- id: UC2cUSdWmFdf7VKnqVM_PbjQ
+  title: "a2z Media"
+  providerId: a2zmedia
+  lang: en
+- id: UCw00EgOEbp3Z8qrpVoL0ZWA
+  title: "Disha Maths"
+  providerId: dishamaths
+  lang: en
+- id: UCgpQgWLXEZWSplxs1eB9Gvw
+  title: "Bruce Land"
+  providerId: bruceland
+  lang: en
+- id: UCgS7zY8JdEr7v9KEpN19OpQ
+  title: "UC Davis Academics"
+  providerId: ucdavisacademics
+  lang: en
+- id: UCbpq8SU-0rru6iu4cKKZxWw
+  title: "Law with Hamza"
+  providerId: lawwithhamza
+  lang: en
+- id: UCbKf5pfRYdF9GNrX75Y_VXw
+  title: "TeacherOfPhilosophy"
+  providerId: teacherofphilosophy
+  lang: en
+- id: UCF-6TiYtX-aMCsbsVfLMUgQ
+  title: "Pure maths with Usama"
+  providerId: puremathswithusama
+  lang: en
+- id: UCBkSjfw2uHaqDzheomnrT5g
+  title: "Learn at one click"
+  providerId: learnatoneclick
+  lang: en
+- id: UCAqJXvVoSR0N5TcP-GZpRNQ
+  title: "ИШКЕРДИКТИ КОЛДОО БОРБОРУ | ЦПП"
+  providerId: ucaqjxvvosr0n5tcp-gzprnq
+  lang: ru
+- id: UC4yCfsXSPWwufT7VgBrImyw
+  title: "Neuro Splash (Telugu)"
+  providerId: neurosplashtelugu
+  lang: en
+- id: UCzxXaaxcfAO7P2Fh8Xolm5Q
+  title: "Arfa Mathematics"
+  providerId: arfamathematics
+  lang: en
+- id: UCy0wlsZLFgwMxtsCpD9dlhQ
+  title: "Tech Unlock"
+  providerId: techunlock
+  lang: en
+- id: UCuQquxRwHOaV6arByTvZcPQ
+  title: "SYMPHONY OF PINK AND PURPLE💜DR. Eman Khalid,MD"
+  providerId: symphonyofpinkandpurpled
+  lang: en
+- id: UClKevSwDIU8NTyF2DAK0G0Q
+  title: "CircuitBread"
+  providerId: circuitbread
+  lang: en
+- id: UClHxi-ei0TXjC-0A0QXwMpg
+  title: "Miles Chen"
+  providerId: mileschen
+  lang: en
+- id: UCjndmNIFm5AYUzdYwPGeyGQ
+  title: "CH 19: IIT BOMBAY 03: Electrical Engineering"
+  providerId: ch19iitbombay03electrica
+  lang: en
+- id: UChSIHpSGZDWhdgi6dpQZIhw
+  title: "MAFarooqi"
+  providerId: mafarooqi
+  lang: en
+- id: UCh0mEvucWzz3VUin7Bc9gnA
+  title: "Kay Rand Morgan"
+  providerId: kayrandmorgan
+  lang: en
+- id: UCelK85maPtsvZJjzX2H67ug
+  title: "Learn with Sneha"
+  providerId: learnwithsneha
+  lang: en
+- id: UCczmKxjwIMOgktnOlCsiPJQ
+  title: "UNM CQuIC"
+  providerId: unmcquic
+  lang: en
+- id: UCYugh1nB_QAL6wVtID1i2-A
+  title: "Anchal Soni lectures"
+  providerId: anchalsonilectures
+  lang: en
+- id: UCXMwA830XrYmJxeriHzbk5g
+  title: "EMMRC - EFLU, HYDERABAD"
+  providerId: emmrcefluhyderabad
+  lang: en
+- id: UCR4R-Aub7btO0I5-0sbB7tQ
+  title: "Symbolic Logic and Argumentation Skills (Critical Thinking)"
+  providerId: symboliclogicandargument
+  lang: en
+- id: UCQFISDzqsv4_T4mRQMr_9Og
+  title: "محمد داود Mohammad Dawoud"
+  providerId: mohammaddawoud
+  lang: en
+- id: UCQ80LDBHpAkNvabf_T0uiww
+  title: "Николай Ларионов - RaZOOMNick"
+  providerId: razoomnick
+  lang: ru
+- id: UCPHDYACCpiCMbjmeOmS7-0A
+  title: "Ted Hildebrandt  Biblicalelearning"
+  providerId: tedhildebrandtbiblicalel
+  lang: en
+- id: UCMdihazndR0f9XBoSXWqnYg
+  title: "Statistics of DOOM"
+  providerId: statisticsofdoom
+  lang: en
+- id: UCK5d3n3kfkzlArMccS0TTXA
+  title: "alishev"
+  providerId: alishev
+  lang: ru
+- id: UCJzMBtJiPtGAqYJbBAp7F7A
+  title: "Happy-Literature"
+  providerId: happyliterature
+  lang: en
+- id: UCEQzbxiWPiNPZaBS6CA2FBA
+  title: "ccretney333"
+  providerId: ccretney333
+  lang: en
+- id: UCE8sHfGgm8EKxWvtQ90Hl8w
+  title: "Mahapatro Tutorials by Dr. Pushpa Mahapatro"
+  providerId: mahapatrotutorialsbydrpu
+  lang: en
+- id: UC9hPne6hLUJI0HeqdjZkL-Q
+  title: "Swapna Gowda  tutorial"
+  providerId: swapnagowdatutorial
+  lang: en
+- id: UC9baihpbIxqtEYeYE_9_W9w
+  title: "Dr. Hoover"
+  providerId: drhoover
+  lang: en
+- id: UC7cLFGuJ9nocb-aYH-jOr0Q
+  title: "MECHCIV"
+  providerId: mechciv
+  lang: en
+- id: UC4I_N8mU5clQgQL6wMPA4jg
+  title: "Stephen Remillard"
+  providerId: stephenremillard
+  lang: en
+- id: UC3lp1Pk33sziERUwvmiNBqQ
+  title: "Studio IIT Bombay"
+  providerId: studioiitbombay
+  lang: en
+- id: UC--8GAOjPP8FEBaSATglT3w
+  title: "Dept. of ECE MITMysore"
+  providerId: deptofecemitmysore
+  lang: en
+- id: UCyrG4DMbhz2uMhyU1qmnSVw
+  title: "Learn with Thasni"
+  providerId: learnwiththasni
+  lang: en
+- id: UCx-WPLPkReLowCu95gclUZg
+  title: "Viji Vishnudas"
+  providerId: vijivishnudas
+  lang: en
+- id: UCtvMVcx826MsRNZhEgtmrDg
+  title: "SimpleScience (менеджмент и другие науки)"
+  providerId: simplescience
+  lang: ru
+- id: UCtgRgxmtEGOH9N0o4P407rg
+  title: "David Fazzino"
+  providerId: davidfazzino
+  lang: en
+- id: UCtdqBItZRVYa2gMXXd3Idjw
+  title: "MATH POINT ACADEMY"
+  providerId: mathpointacademy
+  lang: en
+- id: UCrordWUlVuETOOz3qtFHoTg
+  title: "MBS Guide"
+  providerId: mbsguide
+  lang: en
+- id: UCrm3Nkw_0wPJxjOolmZe5iA
+  title: "Introduction to Atmospheric Dynamics"
+  providerId: introductiontoatmospheri
+  lang: en
+- id: UCrGygXsbXpyDrllUr6DpJIg
+  title: "Iqura- Your Edupartner"
+  providerId: iqurayouredupartner
+  lang: en
+- id: UCrAhJWACV9UFfmGgAQQ6_0A
+  title: "It's Not Rocket Science"
+  providerId: itsnotrocketscience
+  lang: en
+- id: UCr2yRtNTo149XGSM7_BzEEw
+  title: "Topperly"
+  providerId: topperly
+  lang: en
+- id: UCqwKpI3zc1ykd18_vAeYRSA
+  title: "David L Van Vranken"
+  providerId: davidlvanvranken
+  lang: en
+- id: UCpAM7AhRZAnUV3q_CNcEF1A
+  title: "WanderTutor"
+  providerId: wandertutor
+  lang: en
+- id: UCnpYbzw7a2Ud-uPl61g6tRQ
+  title: "COMPUTER SCIENCE HUB"
+  providerId: computersciencehub
+  lang: en
+- id: UCmVAIqvL7852sE23K5D1ldg
+  title: "Logic & Philosophy"
+  providerId: logicphilosophy
+  lang: en
+- id: UCkkbyeQWnVXpsUO0znRQP9A
+  title: "Fit Pharma"
+  providerId: fitpharma
+  lang: en
+- id: UCked3SDwWEbDZOmR9DNOEZw
+  title: "MBA Education by Nikhil Sir"
+  providerId: mbaeducationbynikhilsir
+  lang: en
+- id: UCkRM-SiO2X0j3joyircdglw
+  title: "Aditya Classes Bikaner"
+  providerId: adityaclassesbikaner
+  lang: en
+- id: UCjZK90z6fhpjzD81USrivAA
+  title: "Donald Laboratory"
+  providerId: donaldlaboratory
+  lang: en
+- id: UCiTEsLqDsAPp1pAJ2DhFSDQ
+  title: "Channel 16"
+  providerId: channel16
+  lang: en
+- id: UChTQPyfHvQrnTV8MqRHnJOA
+  title: "@mafiramul МАИ8"
+  providerId: mafiramul8
+  lang: ru
+- id: UCh0jXTMUowMYMlK3Z8aOu4w
+  title: "Special Math Lecture"
+  providerId: specialmathlecture
+  lang: en
+- id: UCh-6IjHbCgagsh3ltPJPubw
+  title: "Prof. Dr. Md Shamsuzzaman"
+  providerId: profdrmdshamsuzzaman
+  lang: en
+- id: UCgHJAhcNwMInU0KuPfEAP1g
+  title: "Matt McCormick, Professor in Philosophy, CSUS"
+  providerId: mattmccormickprofessorin
+  lang: en
+- id: UCcZ2Eqp6cYngl9VLAkmNu9Q
+  title: "Physics with Dr ziauddin"
+  providerId: physicswithdrziauddin
+  lang: en
+- id: UCcW2ICI0vvKJyK0QuHkIwPQ
+  title: "Law Geek"
+  providerId: lawgeek
+  lang: en
+- id: UCbZxfwNWMRbZuFCn7LoMM-Q
+  title: "TechTalkz"
+  providerId: techtalkz
+  lang: en
+- id: UCbRkmztZvtcFRhG78xSwKLQ
+  title: "David Leitner"
+  providerId: davidleitner
+  lang: en
+- id: UCalkpg6gyuebqdCFnLqkz8w
+  title: "Видеолекции. Электронный университет e-Shakarim"
+  providerId: eshakarim
+  lang: ru
+- id: UCaXqhYDfDv-9p-51UKeVMjA
+  title: "Emmanuel Okwara"
+  providerId: emmanuelokwara
+  lang: en
+- id: UC_oIvLGiP7wt_vZZswqYLpQ
+  title: "Rinu. S .Vijayan"
+  providerId: rinusvijayan
+  lang: en
+- id: UCYo9tz7kv64DZezarVlK9Gg
+  title: "Professor Bryce"
+  providerId: professorbryce
+  lang: en
+- id: UCYcZZHXEEpjLfOKzSlP7T8w
+  title: "Ehsan Karim"
+  providerId: ehsankarim
+  lang: en
+- id: UCYSW6ZTG8orrna1zJdl5wTQ
+  title: "Adam Rosenfeld"
+  providerId: adamrosenfeld
+  lang: en
+- id: UCXqcCK2x8w5VvNIz44TEBvQ
+  title: "Физтех-Live"
+  providerId: live
+  lang: ru
+- id: UCX2Dop_X6MtbcmEVkbjMpSA
+  title: "Kris Jordan"
+  providerId: krisjordan
+  lang: en
+- id: UCU80BUdsdQSoGcqTCA7pp3w
+  title: "Professor Moser"
+  providerId: professormoser
+  lang: en
+- id: UCTph67fen4dhn3FRaUDtNXw
+  title: "Jason Fleischer"
+  providerId: jasonfleischer
+  lang: en
+- id: UCQVCsX1CcZQr0oUMZg6szIQ
+  title: "Dynamic Vision and Learning Group"
+  providerId: dynamicvisionandlearning
+  lang: en
+- id: UCQE35oHoXrF581qU1tB4-oA
+  title: "The Learning Academy Education"
+  providerId: thelearningacademyeducat
+  lang: en
+- id: UCQ8aQDVjcbmPmN6Ek_5-QKA
+  title: "Education World By Sanjay Mishra"
+  providerId: educationworldbysanjaymi
+  lang: en
+- id: UCPsFIhJamFDJ_GHx5AHCDzA
+  title: "Al Amin Sir BBA"
+  providerId: alaminsirbba
+  lang: en
+- id: UCOyCU9u03zxrfn_Vm-XpIiw
+  title: "Windows of Wisdom"
+  providerId: windowsofwisdom
+  lang: en
+- id: UCOUePqBPTY6xAEXSvA3gQqQ
+  title: "Math Root"
+  providerId: mathroot
+  lang: en
+- id: UCOKtBGblWKlkE-KIf-S0Fvg
+  title: "Polimi OpenKnowledge"
+  providerId: polimiopenknowledge
+  lang: en
+- id: UCNQ8DIVG9m1Kpw4h4l1O6TQ
+  title: "Dan Collins Lectures in Computing"
+  providerId: dancollinslecturesincomp
+  lang: en
+- id: UCMVDVf8Uz6gZyBYhTnZJquQ
+  title: "Yu-Xiang Wang"
+  providerId: yuxiangwang
+  lang: en
+- id: UCLqXAH6NdkrOpQ-95LIpsyQ
+  title: "Srinivasan Rajendran"
+  providerId: srinivasanrajendran
+  lang: en
+- id: UCKJNzy_GuvX3SAg3ipaGa8A
+  title: "Data Science Courses"
+  providerId: datasciencecourses
+  lang: en
+- id: UCJ1aVpup_0Byy4XLNXsE6uA
+  title: "ACE IUCAA"
+  providerId: aceiucaa
+  lang: en
+- id: UCIEhBkXoknpLZhYYfXaxWRQ
+  title: "PROF. ABRAHAM ANSONG"
+  providerId: profabrahamansong
+  lang: en
+- id: UCGNfd7TDZ5N2YyKuwa_wGnw
+  title: "Heather Davis"
+  providerId: heatherdavis
+  lang: en
+- id: UCG4y29nn_cUgyeYFK5PsqVg
+  title: "Brunei Math Club"
+  providerId: bruneimathclub
+  lang: en
+- id: UCE9MJ4t9WOFHqR4zCVF-fqQ
+  title: "Management e Learning : Shivanjali Singh"
+  providerId: managementelearningshiva
+  lang: en
+- id: UCB2f6a9AcaG850RswH5MUtw
+  title: "kangmo Abel"
+  providerId: kangmoabel
+  lang: en
+- id: UCAgHznd9w8RNIsjwzWNCr2Q
+  title: "RIGHTWAY classes"
+  providerId: rightwayclasses
+  lang: en
+- id: UC9iDZfOyvm7MRyzbOPlF0yg
+  title: "- rwmoore"
+  providerId: rwmoore
+  lang: en
+- id: UC6t-tA8c0_De55ujvrqESjQ
+  title: "Tansel Yucelen"
+  providerId: tanselyucelen
+  lang: en
+- id: UC5_B6cdvk0NfGU4O8vsuJRQ
+  title: "Dr. Venoo Kakar"
+  providerId: drvenookakar
+  lang: en
+- id: UC5RnOIDZLyiu42mAy6V2gaA
+  title: "Dirree Barnootaa"
+  providerId: dirreebarnootaa
+  lang: en
+- id: UC35Ko1qwKoa_DR_pXSgqO0A
+  title: "EcoMinds by Kanishka"
+  providerId: ecomindsbykanishka
+  lang: en
+- id: UC1j6b__lPAHyH5bejctNsYg
+  title: "Unexplored Literature"
+  providerId: unexploredliterature
+  lang: en
+- id: UC1DSMlxBYjP1tJMCK0c0GCA
+  title: "Dr. Prinson P Samuel"
+  providerId: drprinsonpsamuel
+  lang: en
+- id: UC-p_sNuTPxObuhDNlNygL0g
+  title: "Kody Powell"
+  providerId: kodypowell
+  lang: en
+- id: UCzneBY6JY9zAkJeeQV0cwcA
+  title: "Engr. Palmer De Leon"
+  providerId: engrpalmerdeleon
+  lang: en
+- id: UCzO8FFsWxGdzr1rMAPtbUog
+  title: "Francisco Iacobelli"
+  providerId: franciscoiacobelli
+  lang: en
+- id: UCzHA_tbtB4LnOBXDeQAuUGQ
+  title: "Darwin School"
+  providerId: darwinschool
+  lang: ru
+- id: UCz-eYJAUgSE-mqzKtit7m9g
+  title: "Tinkr Academy"
+  providerId: tinkracademy
+  lang: en
+- id: UCyoh2u1UTU_dH0N89XPD7lw
+  title: "Prof. J. Xu's Virtual Lecture Hall"
+  providerId: profjxusvirtuallectureha
+  lang: en
+- id: UCyiTNJIOxZ5fnRq_lwXi9Ug
+  title: "John Kleinig"
+  providerId: johnkleinig
+  lang: en
+- id: UCyE7GuREXp16ynmgmE58Hdg
+  title: "GodLAWYER"
+  providerId: godlawyer
+  lang: en
+- id: UCxDmW9HWWPRs07ioPqXsfqA
+  title: "Luke Postle"
+  providerId: lukepostle
+  lang: en
+- id: UCwmR7qxiwqRDsHVo_GFKQTg
+  title: "Abhishek Mishra – Mathematics & TCS"
+  providerId: abhishekmishramathematic
+  lang: en
+- id: UCwcOt7EU9EKZg20h-pAlAag
+  title: "Andrew Kramer"
+  providerId: andrewkramer
+  lang: en
+- id: UCwIyAg_6DX75Po0pTOLpENg
+  title: "The Maths Gallery"
+  providerId: themathsgallery
+  lang: en
+- id: UCwG1CdAh6Me3-UeZsyVytLw
+  title: "Abolfazl Mohammadijoo"
+  providerId: abolfazlmohammadijoo
+  lang: en
+- id: UCwFUfCAXzBTmJAx4KmRw0xw
+  title: "Prof. Jiří Lebl"
+  providerId: profjirilebl
+  lang: en
+- id: UCwAI5DT2uEw5q7JMSIPyFLA
+  title: "Education Arena"
+  providerId: educationarena
+  lang: en
+- id: UCw4XU32g2NBolYXPehk0HZw
+  title: "Addition Team"
+  providerId: additionteam
+  lang: en
+- id: UCvtSRwUhQyx1qcedvL6vQlQ
+  title: "Physical Chemistry (PChem)"
+  providerId: physicalchemistrypchem
+  lang: en
+- id: UCvqMAne3xaVXkSZ7JHfOhxQ
+  title: "Карданова И.В. - ТП и ПСО"
+  providerId: ucvqmane3xavxksz7jhfohxq
+  lang: ru
+- id: UCvWIXd0wwx0rf831xqJehYw
+  title: "RF Design Basics"
+  providerId: rfdesignbasics
+  lang: en
+- id: UCvUiiEcx548AwYNLPhNHPhA
+  title: "Sharif Commerce Academy"
+  providerId: sharifcommerceacademy
+  lang: en
+- id: UCuu3YKcY-rcBkqnftRdhAsQ
+  title: "Abhay Kumar JNU"
+  providerId: abhaykumarjnu
+  lang: en
+- id: UCuhZBvs4Zidpv5xsp9LvNuQ
+  title: "Yiheng Wang"
+  providerId: yihengwang
+  lang: en
+- id: UCuBP5noByZUS1505JRrflaQ
+  title: "Ralf Becker"
+  providerId: ralfbecker
+  lang: en
+- id: UCtzBtOIgQBXVUaw_AT60-pw
+  title: "Maths & Life with Dr Dibya Jyoti Saikia"
+  providerId: mathslifewithdrdibyajyot
+  lang: en
+- id: UCtV47V7R-FLso2Gx47OJpkw
+  title: "SRUTHI"
+  providerId: sruthi
+  lang: en
+- id: UCtSWmOqKc3fIwjlouZMjfNg
+  title: "Anas Abu Zahra"
+  providerId: anasabuzahra
+  lang: en
+- id: UCsxAsHTZPOgDg5uEwhGfObQ
+  title: "Amir Goharshady"
+  providerId: amirgoharshady
+  lang: en
+- id: UCsrZohfuXiIQpeqm8FbTUGQ
+  title: "Shanti-Peace for Mathematics"
+  providerId: shantipeaceformathematic
+  lang: en
+- id: UCsmzRF7QUsrgzq6EZc5QNeA
+  title: "Wael Hashlamoun"
+  providerId: waelhashlamoun
+  lang: en
+- id: UCsi5-meDM5Q5NE93n_Ya7GA
+  title: "Nick"
+  providerId: nick
+  lang: en
+- id: UCsKyB2at4WptSk2ljlLtGTQ
+  title: "College Physics"
+  providerId: collegephysics
+  lang: en
+- id: UCsGVUza6hGkYhgxRMTQXiNw
+  title: "Computer Science Theory Explained"
+  providerId: computersciencetheoryexp
+  lang: en
+- id: UCsAf6LLRnF1SbKZ7cV2pP2Q
+  title: "Учебные фильмы"
+  providerId: ucsaf6llrnf1sbkz7cv2pp2q
+  lang: ru
+- id: UCrnj-K18eAzQgazgNw-mRqg
+  title: "SB Tech Tuts"
+  providerId: sbtechtuts
+  lang: en
+- id: UCqpo1ekKomzZY0YbN5LD0Ng
+  title: "Dr. D Explains Stuff"
+  providerId: drdexplainsstuff
+  lang: en
+- id: UCqkaidGezZrm464rK0SgZmA
+  title: "Mubasher"
+  providerId: mubasher
+  lang: en
+- id: UCqEyLCXstEjoDV-eMyUVWJw
+  title: "Prof. Vittal Rao"
+  providerId: profvittalrao
+  lang: en
+- id: UCq7mQU6UGGrAtyKgdRKTUJg
+  title: "St Patrick's Philosophy"
+  providerId: stpatricksphilosophy
+  lang: en
+- id: UCq6_ZNp7r8g8Eovf63-eXeg
+  title: "Cangliang Shen"
+  providerId: cangliangshen
+  lang: en
+- id: UCpv5syHn8YewDdiW6L6lrRQ
+  title: "Shahzada Khurram"
+  providerId: shahzadakhurram
+  lang: en
+- id: UCppKZHHujh3iMcN3_I9sR6w
+  title: "Bart Baesens (DataMiningApps)"
+  providerId: bartbaesensdataminingapp
+  lang: en
+- id: UCpSeJrkCi0xieScGWd5RGpw
+  title: "R. J. Birmingham"
+  providerId: rjbirmingham
+  lang: en
+- id: UCpGgqP5XMSNcAaqlYBmidIQ
+  title: "Mobile Media Group"
+  providerId: mobilemediagroup
+  lang: en
+- id: UCpF4vxxa8NLZKrI4WlIKBlQ
+  title: "Ramy Osama"
+  providerId: ramyosama
+  lang: en
+- id: UCp4lEV1j8dn0qfOnDtsjb-w
+  title: "MCS School of Computing"
+  providerId: mcsschoolofcomputing
+  lang: en
+- id: UCoJUCJw9SpQ3vUHyChKmvPA
+  title: "Tanya Bilsbury"
+  providerId: tanyabilsbury
+  lang: en
+- id: UCnx3S1cGGBF5vKWE6AWo9rw
+  title: "S . A. Soman"
+  providerId: sasoman
+  lang: en
+- id: UCnifQ8yhZjrF4DuqJpbhMWA
+  title: "РАФ ДО 4 курс ПИ"
+  providerId: ucnifq8yhzjrf4duqjpbhmwa
+  lang: ru
+- id: UCnfiO-Aa8YWNALVfK0zrmqA
+  title: "Mihir Shah"
+  providerId: mihirshah
+  lang: en
+- id: UCnWueEBI2LSK5F4hEec8Udw
+  title: "Read Electric Vehicle"
+  providerId: readelectricvehicle
+  lang: en
+- id: UCnBmAlGuKZ5feu8nv-BQC3Q
+  title: "Digital World"
+  providerId: digitalworld
+  lang: ru
+- id: UCmgm_nlOFcyMKOUpCMKPlOw
+  title: "Eric Severson"
+  providerId: ericseverson
+  lang: en
+- id: UCm0-ewu_y78cHa3UZjFTC_A
+  title: "Dmitry V. Naumov | Hit by Neutrino"
+  providerId: dmitryvnaumovhitbyneutri
+  lang: ru
+- id: UClyv0ZpZTPKirBJEeM3zsHQ
+  title: "V. Hunter Adams"
+  providerId: vhunteradams
+  lang: en
+- id: UClNIhs0blvx7xw9cYCUSs6A
+  title: "Etihad IT HU"
+  providerId: etihadithu
+  lang: en
+- id: UClJqX9AHO8PtYhO2Qn_X6Ng
+  title: "CodeHS"
+  providerId: codehs
+  lang: en
+- id: UClIDGBlb6a9mw5kjJ4894vQ
+  title: "Chauhan Institute"
+  providerId: chauhaninstitute
+  lang: en
+- id: UCkuzGLn9nxFwlS0lY2ruuJg
+  title: "Dr. Daniel Soper"
+  providerId: drdanielsoper
+  lang: en
+- id: UCkVUOd7yDi9kPVl73wvseFg
+  title: "George “Dr.G” Cornwall"
+  providerId: georgedrgcornwall
+  lang: en
+- id: UCkQ5dusAivKJ66hb3EDeBZg
+  title: "Ted Pavlic"
+  providerId: tedpavlic
+  lang: en
+- id: UCkHxtX3vP_8QUkPQ3bAPTYA
+  title: "Armchair Professor"
+  providerId: armchairprofessor
+  lang: en
+- id: UCkBWz-xDRrpYb7-jvklqIKA
+  title: "Ozan Keysan"
+  providerId: ozankeysan
+  lang: en
+- id: UCk5puEN8urgc0Zxp0EYhF8w
+  title: "Chiranjeev Rao"
+  providerId: chiranjeevrao
+  lang: en
+- id: UCjvdXCXarKUTOCfEYetQRnA
+  title: "The Literary Mind"
+  providerId: theliterarymind
+  lang: en
+- id: UCjsuKyjpnqlW-ZrXEQe8CAw
+  title: "Brittany Hamfeldt"
+  providerId: brittanyhamfeldt
+  lang: en
+- id: UCjjYaOuix0GOFtWiY49L27w
+  title: "Ibrahem Okkeh"
+  providerId: ibrahemokkeh
+  lang: en
+- id: UCj9QBxuxasYjXBgXFCAtzig
+  title: "The English Ambassador"
+  providerId: theenglishambassador
+  lang: en
+- id: UCj-lj5RGH2v_y8gTKRdwVYg
+  title: "Mohammed Hammori"
+  providerId: mohammedhammori
+  lang: en
+- id: UCipmF5lmOAs4NuE4IpgSn3Q
+  title: "Pavel Galashin"
+  providerId: pavelgalashin
+  lang: en
+- id: UCi_ljbl9zaZPa3wcykYvWLA
+  title: "臺大開放式課程 NTU OCW"
+  providerId: ntuocw
+  lang: en
+- id: UChtTXipsV0WNR_KX_Y4LxRg
+  title: "CDR(Commerce Department with Raghu)"
+  providerId: cdrcommercedepartmentwit
+  lang: en
+- id: UChZnXxRmjG8ujEMpaqXCkjQ
+  title: "jatin kumar"
+  providerId: jatinkumar
+  lang: en
+- id: UCgxVRnVVhhIuOzdOwJrW_gQ
+  title: "AllAboutCSIT"
+  providerId: allaboutcsit
+  lang: en
+- id: UCgW_mBPwB9wy30zsVDQbcAw
+  title: "Jeshua Rajan"
+  providerId: jeshuarajan
+  lang: en
+- id: UCgEt8O4SVdgOO82HKwOT4OA
+  title: "Science Lectures"
+  providerId: sciencelectures
+  lang: en
+- id: UCfWSItlpPuCxEIkeUSaSdZA
+  title: "rula mohammad"
+  providerId: rulamohammad
+  lang: en
+- id: UCf3vS_ctbZSMNEg_q1y0Y0A
+  title: "«Русская вера»"
+  providerId: ucf3vs_ctbzsmneg_q1y0y0a
+  lang: ru
+- id: UCei0e9tkPQywGIpc6E7Ud0Q
+  title: "Sanjay Vidhyadharan"
+  providerId: sanjayvidhyadharan
+  lang: en
+- id: UCeN7p1kp5mK3Mt7H2MFaKDg
+  title: "Carlhei TV"
+  providerId: carlheitv
+  lang: en
+- id: UCeIJfaZa1soSgLnXF2dW4fQ
+  title: "Brain XL"
+  providerId: brainxl
+  lang: en
+- id: UCe7rd4o8i5YBqrQjIcSpkUQ
+  title: "Tyler Wallace"
+  providerId: tylerwallace
+  lang: en
+- id: UCdtmVJnRpT7Gcq37W1OQdMg
+  title: "Prof MacFarlane"
+  providerId: profmacfarlane
+  lang: en
+- id: UCdgkiYDHNqJMHZOJXuTUnug
+  title: "Yi-Zen Chu (瞿怡仁 Qu Yiren)"
+  providerId: yizenchuquyiren
+  lang: en
+- id: UCdJN-70DPKdJeM1ellssAEw
+  title: "Dave Jones"
+  providerId: davejones
+  lang: en
+- id: UCd9bK021bEguMvXSGc1Ce1Q
+  title: "statisticsmatt"
+  providerId: statisticsmatt
+  lang: en
+- id: UCcYiags7CnxFmyZwo_E_myg
+  title: "KP COLLEGE AHORE"
+  providerId: kpcollegeahore
+  lang: en
+- id: UCcY6LFZNgZHR2skk4K_-PKw
+  title: "Евгений Разинков"
+  providerId: uccy6lfzngzhr2skk4k_-pkw
+  lang: ru
+- id: UCby92DxMdZFjksMKgmnMgdQ
+  title: "Dr. ABDISAMAD HASHI"
+  providerId: drabdisamadhashi
+  lang: en
+- id: UCbfjtUg6PYRvwzB3FHU39jw
+  title: "Prof Staecker"
+  providerId: profstaecker
+  lang: en
+- id: UCb_gBIoAwd8b2PPuDzN22jw
+  title: "Meetraj Mahida"
+  providerId: meetrajmahida
+  lang: en
+- id: UCbDkcePUo9nu08-J76mFmxg
+  title: "Storm"
+  providerId: storm
+  lang: ru
+- id: UCaykYxFZsPQ84TasNFY4hXQ
+  title: "Power Systemz"
+  providerId: powersystemz
+  lang: en
+- id: UCar16QyAY5ebyjLwuDfwKxQ
+  title: "Prof. G.C Nandi"
+  providerId: profgcnandi
+  lang: en
+- id: UCaXshcqXU058ASlAPU5d2wA
+  title: "TFF - Teacher From Finland"
+  providerId: tffteacherfromfinland
+  lang: en
+- id: UCaBKBRqqsYnbv7SVhUCo0Ag
+  title: "Mustafa Hamed"
+  providerId: mustafahamed
+  lang: en
+- id: UC_pIYvRGUc2VqZGomCtp_nQ
+  title: "Chimie Chemistry"
+  providerId: chimiechemistry
+  lang: en
+- id: UCZwAtKvewm78WSwiKUPqxlA
+  title: "Kaushik Mitra"
+  providerId: kaushikmitra
+  lang: en
+- id: UCZr9beTJcBgvW_02kRW9SpQ
+  title: "Dr. Bev Knox - Psychology Lectures"
+  providerId: drbevknoxpsychologylectu
+  lang: en
+- id: UCZovC61jTNT1aQ_JDFoeZwQ
+  title: "JensenMath"
+  providerId: jensenmath
+  lang: en
+- id: UCZQqrFW2VkirBF2a-aV1Fdw
+  title: "TileStats"
+  providerId: tilestats
+  lang: en
+- id: UCZ9ZF-lOVnCXExtWDkwAfaQ
+  title: "Bandeira, ETH Zurich"
+  providerId: bandeiraethzurich
+  lang: en
+- id: UCYtojgaSgXZWIIrYHbIgZ_Q
+  title: "Young&&Yandex"
+  providerId: youngyandex
+  lang: ru
+- id: UCYJzLh1E8i_itRcJHVMnRZQ
+  title: "The Spectator Club"
+  providerId: thespectatorclub
+  lang: en
+- id: UCY9JR8j_MIEPWJ8E4nT4fwA
+  title: "Dr. Bill Schlosser (Resource Econometrics)"
+  providerId: drbillschlosserresourcee
+  lang: en
+- id: UCY6FZtfEVLuvO--SyfQucSA
+  title: "Mathematics by Dr. Gebran"
+  providerId: mathematicsbydrgebran
+  lang: en
+- id: UCY4aGwoMb270uvWGq2uS-MQ
+  title: "CS & IT Engineering Gyan"
+  providerId: csitengineeringgyan
+  lang: en
+- id: UCXJcqG4SIT5pvwk1SIUs79Q
+  title: "MJ SCHOOL OF MINING AND GEOLOGY"
+  providerId: mjschoolofminingandgeolo
+  lang: en
+- id: UCXC7UDcVBkGhr3y4BTSvIPQ
+  title: "Иван Мирный"
+  providerId: ucxc7udcvbkghr3y4btsvipq
+  lang: ru
+- id: UCX5TG-7z7M9Xs2lRur5Yzmw
+  title: "tea4erman"
+  providerId: tea4erman
+  lang: en
+- id: UCWujQF7ug6UKeLpBwlRjNmw
+  title: "Law and Laughter"
+  providerId: lawandlaughter
+  lang: en
+- id: UCWniGHmdof-19YB4pQJFyXA
+  title: "Антон Фролов"
+  providerId: ucwnighmdof-19yb4pqjfyxa
+  lang: ru
+- id: UCVkNe7DB6dK5fWUyoEiK-Vw
+  title: "Nate Wymer (Prof_Nate)"
+  providerId: natewymerprofnate
+  lang: en
+- id: UCVQ2aOg0xSstqEShexQmI5Q
+  title: "Chad Ryan Thomas"
+  providerId: chadryanthomas
+  lang: en
+- id: UCVN6Ssi9GE8NeTCbjeky01g
+  title: "Psych Explained"
+  providerId: psychexplained
+  lang: en
+- id: UCV8xwSUaSoVCOHSdrcG7aBw
+  title: "Anet Jose"
+  providerId: anetjose
+  lang: en
+- id: UCV3AiuLEzm2-YozkgVJeytA
+  title: "Department of Geography, Dhaka College"
+  providerId: departmentofgeographydha
+  lang: en
+- id: UCUg-q09ENTiMSy2FC6mwDqQ
+  title: "Randall Eggert, University of Utah Linguistics"
+  providerId: randalleggertuniversityo
+  lang: en
+- id: UCUf_GAFDoyRE8bbccfOTYcQ
+  title: "GHC Biology"
+  providerId: ghcbiology
+  lang: en
+- id: UCUNtck5QjhBLyPveRYtdaGw
+  title: "Ali Muqaibel"
+  providerId: alimuqaibel
+  lang: en
+- id: UCTlmdJ3UcwYSR43l3TGog4w
+  title: "Brian Storey"
+  providerId: brianstorey
+  lang: en
+- id: UCThFaq8pWAhdaQQ9xku4tvA
+  title: "Rakibul Hasan Official"
+  providerId: rakibulhasanofficial
+  lang: en
+- id: UCTcHnxB5Ixf_ScVOOirPzuA
+  title: "Курсы Дистант"
+  providerId: uctchnxb5ixf_scvooirpzua
+  lang: ru
+- id: UCTYQkbaADo3jk_jiAfkjT2w
+  title: "CSU Mathematics"
+  providerId: csumathematics
+  lang: en
+- id: UCTUKbIv-A3qlNWB2ujsRu9w
+  title: "IIUC EEE ACADEMY"
+  providerId: iiuceeeacademy
+  lang: en
+- id: UCT6lLmR9nNLElrqVzl2-lEA
+  title: "good to think with"
+  providerId: goodtothinkwith
+  lang: en
+- id: UCSzae1ITUdw9DCdELMduaQw
+  title: "Digital Media - Imperial College London"
+  providerId: digitalmediaimperialcoll
+  lang: en
+- id: UCSifaCZt1HmnZJ3440AOf8g
+  title: "Shadmehr Lab"
+  providerId: shadmehrlab
+  lang: en
+- id: UCSOaF2ShceHfnxlCcT0As8g
+  title: "Shravan Vasishth"
+  providerId: shravanvasishth
+  lang: en
+- id: UCSGXH7XOL9jT6gnSnF9wTOg
+  title: "KADE Lab LUMS"
+  providerId: kadelablums
+  lang: en
+- id: UCS9CFdjdEcq_NhaSFb_P-yA
+  title: "Computer Graphics at TU Wien"
+  providerId: computergraphicsattuwien
+  lang: en
+- id: UCS1f-yyBaP4vjvdfcwHgH4g
+  title: "Mentor Tutorial Kargil Ladakh"
+  providerId: mentortutorialkargillada
+  lang: en
+- id: UCRTt6VHbQNbjaFCLMYgng6w
+  title: "Agha Ali Raza - Youtube Channel"
+  providerId: aghaalirazayoutubechanne
+  lang: en
+- id: UCRGnjSuqDqYPtf5yMP-uXOg
+  title: "Dynamic Science Lectures"
+  providerId: dynamicsciencelectures
+  lang: en
+- id: UCR0GC33weK5gGw-vC9g8A3w
+  title: "Dr. Ravi Kant"
+  providerId: drravikant
+  lang: en
+- id: UCQxvHHGFOgDyAa-7u8oN6sg
+  title: "Dr. Vineeta Negi Maths"
+  providerId: drvineetanegimaths
+  lang: en
+- id: UCQrq6AMQQJvM2Cq_7Zl1teg
+  title: "Ignatev Mikhail"
+  providerId: ignatevmikhail
+  lang: ru
+- id: UCQpbvkGKaG5zNxytZtRz-0w
+  title: "Алексей Мак"
+  providerId: ucqpbvkgkag5znxytztrz-0w
+  lang: ru
+- id: UCQobnzrw_Gd57AL6lUNN7xA
+  title: "Matt Deaton"
+  providerId: mattdeaton
+  lang: en
+- id: UCQh4MZjjf97VtNR6l1daj5w
+  title: "Dr. Sumer Dirbude (PhD)"
+  providerId: drsumerdirbudephd
+  lang: en
+- id: UCQdIkkrsUvsruRQaov27tpw
+  title: "Fazil khans Tutorial"
+  providerId: fazilkhanstutorial
+  lang: en
+- id: UCQNFIRUR5mWc3lO5nj1qQxw
+  title: "Richard Gallenstein"
+  providerId: richardgallenstein
+  lang: en
+- id: UCP2F8Wv27VRejNg9AVMQ9AQ
+  title: "С. З. Свердлов. Учебные материалы"
+  providerId: ucp2f8wv27vrejng9avmq9aq
+  lang: ru
+- id: UCOvIu2-c291QHvITvfjRsJw
+  title: "Dr. Ikjyot Singh Kohli"
+  providerId: drikjyotsinghkohli
+  lang: en
+- id: UCOuStCtvrBEg56rhSeXfCNQ
+  title: "Learning with sheikh amir"
+  providerId: learningwithsheikhamir
+  lang: en
+- id: UCOmE1lmsiKDexeBAka7byvA
+  title: "Эдуард Клышинский"
+  providerId: ucome1lmsikdexebaka7byva
+  lang: ru
+- id: UCOUp_hXUssoQSHBtEbP27hQ
+  title: "Rabia kanwal"
+  providerId: rabiakanwal
+  lang: en
+- id: UCNXmUtfcEgEwSNWbHXPnztg
+  title: "Saman Habibi Esfahani"
+  providerId: samanhabibiesfahani
+  lang: en
+- id: UCNEZig5uGHbBTXraRGwV-lw
+  title: "advance physics"
+  providerId: advancephysics
+  lang: en
+- id: UCN266O0K4rd9AB5HAmO0q9w
+  title: "AI Stha"
+  providerId: aistha
+  lang: en
+- id: UCMrXkqBzR71QsTxuwIJalGg
+  title: "Sayef Reyadh – Programming Made Simple"
+  providerId: sayefreyadhprogrammingma
+  lang: en
+- id: UCMqUl4U_8LwHiXT09_ouzxQ
+  title: "Learn With Arif"
+  providerId: learnwitharif
+  lang: en
+- id: UCMnX5yrIUsv4Vde8-i5oxVA
+  title: "Steve Spicklemire"
+  providerId: stevespicklemire
+  lang: en
+- id: UCMaH-kcCO1KbUkDB-vgBnjg
+  title: "Dr. Suraj Sharma"
+  providerId: drsurajsharma
+  lang: en
+- id: UCM5cUUo5Asa-QgFrBu9L7EQ
+  title: "Tom Nurkkala"
+  providerId: tomnurkkala
+  lang: en
+- id: UCLt2zD9Uxah_2_PA_Nr3WBw
+  title: "Mathematics Department St Aloysius College Thrissur"
+  providerId: mathematicsdepartmentsta
+  lang: en
+- id: UCLrXYcSgmlRdFM3ob8Q4Wnw
+  title: "IFE - TU Graz"
+  providerId: ifetugraz
+  lang: en
+- id: UCLb4JpapJIPFtonNTGeAaBQ
+  title: "DrNat13"
+  providerId: drnat13
+  lang: en
+- id: UCKqiJUQna-5RzNE5a_SY0Ig
+  title: "Chemical Engineering Department_LJIET"
+  providerId: chemicalengineeringdepar
+  lang: en
+- id: UCKjez6BZkNgOsMGSShOzSeQ
+  title: "Dibyajyoti Das"
+  providerId: dibyajyotidas
+  lang: en
+- id: UCJtfEdiDshk2y41Nq6NunmQ
+  title: "Engineering Assignments by Dr Nitha C Velayudhan"
+  providerId: engineeringassignmentsby
+  lang: en
+- id: UCJcOMc0qlcRxtUzauOCq_LQ
+  title: "Meganne Rosen"
+  providerId: megannerosen
+  lang: en
+- id: UCJ9qXW39CcNcyuzwyvZQzew
+  title: "Julian Spencer-Churchill"
+  providerId: julianspencerchurchill
+  lang: en
+- id: UCIxpNmS8MaT7bGwb5ghd-qg
+  title: "Simple n Easy Learning"
+  providerId: simpleneasylearning
+  lang: en
+- id: UCIAPET1gmda-n2tCi8yuxRQ
+  title: "Лингвозавр"
+  providerId: uciapet1gmda-n2tci8yuxrq
+  lang: ru
+- id: UCHnkzpkM73cOGbhOyYhZSeg
+  title: "Craig Webb"
+  providerId: craigwebb
+  lang: en
+- id: UCHjLtIISxuvj2QDKTS_UYcg
+  title: "Andrew Beveridge"
+  providerId: andrewbeveridge
+  lang: en
+- id: UCHiYfPo0rS0A8ou22LxuLVA
+  title: "BIOINFORMATICS with Mary Aksa"
+  providerId: bioinformaticswithmaryak
+  lang: en
+- id: UCHJybZyp7cAiJKOMQXVDnhA
+  title: "Dr Ahsan Abdullah"
+  providerId: drahsanabdullah
+  lang: en
+- id: UCH4NmlrJzOqwFzd7KKbYjNw
+  title: "Mech Learn 360"
+  providerId: mechlearn360
+  lang: en
+- id: UCGfv0KhxnkugqA9sVafKitQ
+  title: "Hausdorff"
+  providerId: hausdorff
+  lang: en
+- id: UCG7d4MyhUgi5JsafXoTzc-g
+  title: "Nimmy Raju"
+  providerId: nimmyraju
+  lang: en
+- id: UCFt9RknSbiIydUIFlfSy4_g
+  title: "Sunday Oluwafemi Gbodogbe"
+  providerId: sundayoluwafemigbodogbe
+  lang: en
+- id: UCFrgCaO0Sx-6oPFaoDfRcMA
+  title: "Cryptography 101"
+  providerId: cryptography101
+  lang: en
+- id: UCFlwjmnLD-zkHgCEqQ5cqDQ
+  title: "TechnoSNHub"
+  providerId: technosnhub
+  lang: en
+- id: UCFLXDAAQpTj9W-uLUjicT5w
+  title: "Ludwig Krippahl"
+  providerId: ludwigkrippahl
+  lang: en
+- id: UCF73X2owBFSt5bSq56OCgvw
+  title: "Physicsbymudita"
+  providerId: physicsbymudita
+  lang: en
+- id: UCEsbfnZjJiTlXXd5O9fmEuA
+  title: "Liju Alex"
+  providerId: lijualex
+  lang: en
+- id: UCENCNqlczDPfs4jJPJczT9A
+  title: "Sir Chua's Accounting Lessons PH"
+  providerId: sirchuasaccountinglesson
+  lang: en
+- id: UCDwQyS5DHm5X3RGKSTQjjAA
+  title: "Logan Kelly"
+  providerId: logankelly
+  lang: en
+- id: UCDCQojYW0kBjfwlzp4IK0Wg
+  title: "Learn Computer Science from Engr. Dr. MHM"
+  providerId: learncomputersciencefrom
+  lang: en
+- id: UCCp23rO_HZOKNY8ME9wMRag
+  title: "Aidcom"
+  providerId: aidcom
+  lang: en
+- id: UCCVduz91G0J1emHBNHO68WA
+  title: "JU BME 2024"
+  providerId: jubme2024
+  lang: en
+- id: UCCTzz_n84-ekgPKt8z0SvKA
+  title: "E Connect Jain College of Engineering"
+  providerId: econnectjaincollegeofeng
+  lang: en
+- id: UCC6DGLvV7K8S7C2mz7a9V5g
+  title: "Mohan sir's lecture 01"
+  providerId: mohansirslecture01
+  lang: en
+- id: UCByZwUCT0WRKvSO-0wv22Kg
+  title: "Sanjay Pathak"
+  providerId: sanjaypathak
+  lang: en
+- id: UCBy4T5q9PEGu-stJi6mjIEQ
+  title: "Сергей Горбунов"
+  providerId: ucby4t5q9pegu-stji6mjieq
+  lang: ru
+- id: UCBvYE6CBaBbtiq-r_N0gKoA
+  title: "Math Meth"
+  providerId: mathmeth
+  lang: ru
+- id: UCBsxtweka6NEITJXPOEGirw
+  title: "ML & AI: Foundations & Methods"
+  providerId: mlaifoundationsmethods
+  lang: en
+- id: UCBomuV-uop9Kr3XVOhGGAoA
+  title: "Justice Yap"
+  providerId: justiceyap
+  lang: en
+- id: UCBXXYOUknzS20zVYkURJAZA
+  title: "Maher Masood - Archive"
+  providerId: mahermasoodarchive
+  lang: en
+- id: UCBMRsvbl5-NcJ5dsIoY9ZcQ
+  title: "Andrew Xia"
+  providerId: andrewxia
+  lang: en
+- id: UCB4veBGpMbWXnAoPRsjtj3Q
+  title: "EarlyOrbit Math"
+  providerId: earlyorbitmath
+  lang: en
+- id: UCAwE23-Ccb6ccm8lxMJnisA
+  title: "Phoenix Institute of Higher Mathematics"
+  providerId: phoenixinstituteofhigher
+  lang: en
+- id: UCAfaNvg_t-37wTUYmeIjb6w
+  title: "Physics That Makes Sense!"
+  providerId: physicsthatmakessense
+  lang: en
+- id: UCACsrdYRiMyX5BbUSEH_5Ug
+  title: "The Accounting Professor"
+  providerId: theaccountingprofessor
+  lang: en
+- id: UC9l5vIx87dym98rWTIh6Bdw
+  title: "ThePenguinProf"
+  providerId: thepenguinprof
+  lang: en
+- id: UC9cRjQifhooEpFw-8j1IVSw
+  title: "RH Mathematics"
+  providerId: rhmathematics
+  lang: en
+- id: UC8zQR20djmRlTeWeZaKekHQ
+  title: "Fatima Asad Lakho"
+  providerId: fatimaasadlakho
+  lang: en
+- id: UC8wqMjG6rQNN_1EGLmOfNnA
+  title: "CVRP Lab at NUS"
+  providerId: cvrplabatnus
+  lang: en
+- id: UC8pET8XeaJuIjhYPVol42fA
+  title: "Роман Пономарев"
+  providerId: uc8pet8xeajuijhypvol42fa
+  lang: ru
+- id: UC8ewIOzX7q4tJYcKkg1rAAg
+  title: "KS Academy [ IPU ACADEMY ]"
+  providerId: ksacademyipuacademy
+  lang: en
+- id: UC8Jmj0869byUnsSRu_F5m9A
+  title: "KAIST Concurrency and Parallelism Laboratory"
+  providerId: kaistconcurrencyandparal
+  lang: en
+- id: UC8CRAdY22R65wep0_CyKexA
+  title: "MIT Mysore CIVIL"
+  providerId: mitmysorecivil
+  lang: en
+- id: UC8Apao7-H632npz67Fo1o1Q
+  title: "Raziuddin Siddiqui"
+  providerId: raziuddinsiddiqui
+  lang: en
+- id: UC7y6YlgBv2zdwhSwY-Xdkjg
+  title: "Артур Загидуллин"
+  providerId: uc7y6ylgbv2zdwhswy-xdkjg
+  lang: ru
+- id: UC7jV1acqrvhrrqyATonyWJQ
+  title: "Jonathan Miller"
+  providerId: jonathanmiller
+  lang: en
+- id: UC7OaJXukBpnIu4QYL02kJ5w
+  title: "Nelly Litvak"
+  providerId: nellylitvak
+  lang: en
+- id: UC6vo4K1YcGNzMSSEaFWF4Ww
+  title: "Matt Bartos"
+  providerId: mattbartos
+  lang: en
+- id: UC6gh0_3I7tWVqUFfaXRP1DQ
+  title: "Shiksha Dham BCom classes"
+  providerId: shikshadhambcomclasses
+  lang: en
+- id: UC5tFy_C0B8AFl3qlJuvRnSA
+  title: "Manta Institute for Mathematics"
+  providerId: mantainstituteformathema
+  lang: en
+- id: UC5gLtR4Y2iDOzWQ66I7u-fw
+  title: "Ella Shnirelman"
+  providerId: ellashnirelman
+  lang: en
+- id: UC5_E9pyC4QgVPCcffNtLkPQ
+  title: "Louis Montano"
+  providerId: louismontano
+  lang: en
+- id: UC5YQ8cA7Oik9HleTVzfm8bA
+  title: "Md. Ebrahim Hossain"
+  providerId: mdebrahimhossain
+  lang: en
+- id: UC5XYBWaMqXjunj3-TzzZ80g
+  title: "avmmsu"
+  providerId: avmmsu
+  lang: ru
+- id: UC5JSSwYSgHjKPJXUG61aLhw
+  title: "Dr. Mohammed Moanes Ezzaldean"
+  providerId: drmohammedmoanesezzaldea
+  lang: en
+- id: UC5FtcUlkmJdVrMW7y6jGvxA
+  title: "Learn Diploma Civil"
+  providerId: learndiplomacivil
+  lang: en
+- id: UC5ADicXXCrNJgfeyzdcdBDQ
+  title: "Ahmad Qawasmeh"
+  providerId: ahmadqawasmeh
+  lang: en
+- id: UC55CbFd5PvnTIkk9424OEPg
+  title: "Biswabandan (Biswa@IITB)"
+  providerId: biswabandanbiswaiitb
+  lang: en
+- id: UC52UPvdhIvQjKQgFBONSX8g
+  title: "Shine in Law with Dr. Mithun"
+  providerId: shineinlawwithdrmithun
+  lang: en
+- id: UC4u5C9nZbqkHbeDoYBSwGMA
+  title: "Maitreya Law"
+  providerId: maitreyalaw
+  lang: en
+- id: UC4aroGYDPVE7d9tORwxhCMw
+  title: "Japura Marketing Api"
+  providerId: japuramarketingapi
+  lang: en
+- id: UC4XmEpSP44Gi3kcfOt5GNVQ
+  title: "iMooX at"
+  providerId: imooxat
+  lang: en
+- id: UC4NCt9DSuMa0KlygRO7GxdA
+  title: "Mr. Kwon"
+  providerId: mrkwon
+  lang: en
+- id: UC3uiGkssfgG7ABSrs2-xLbw
+  title: "Chakrit Pongkitivanichkul"
+  providerId: chakritpongkitivanichkul
+  lang: en
+- id: UC3kB4DXd6tcIU5UMQ8rQ2aQ
+  title: "Ravi Narayanan S"
+  providerId: ravinarayanans
+  lang: en
+- id: UC3eCvFUR5yZ0-J-j2Y-lOBg
+  title: "CSProfKGD"
+  providerId: csprofkgd
+  lang: en
+- id: UC3bxOgXRIFYrtMWwYfxf21w
+  title: "Ashraf Mohamed"
+  providerId: ashrafmohamed
+  lang: en
+- id: UC2KCuNpaUCfFid0UBddFk6Q
+  title: "Armin Trost"
+  providerId: armintrost
+  lang: en
+- id: UC29iFudxEzPuwjLz6OD4Uyw
+  title: "Daniel Storage"
+  providerId: danielstorage
+  lang: en
+- id: UC2-fQCW8gJzn9lr9U2ajE6g
+  title: "Binary Board"
+  providerId: binaryboard
+  lang: en
+- id: UC1ymMLWMVxrR07G7sSDJOeQ
+  title: "Centre for Teaching and Learning (CTL) UPNM"
+  providerId: centreforteachingandlear
+  lang: en
+- id: UC1I8qiYPI7wW5x-fXgL0xnA
+  title: "Rajeev's pathshala"
+  providerId: rajeevspathshala
+  lang: en
+- id: UC1DZG3jYNNNqX9lCjpAoRqg
+  title: "IOE Free Lectures"
+  providerId: ioefreelectures
+  lang: en
+- id: UC1-r668CZOwbXVpgfmZTpuw
+  title: "NEXT Campus"
+  providerId: nextcampus
+  lang: en
+- id: UC0b7e8IxomywzllarL3M44g
+  title: "DOTE Diploma E-lectures"
+  providerId: dotediplomaelectures
+  lang: en
+- id: UC0Jj0V0o0i7RWfwDgRwe4rg
+  title: "Benjamin McKay"
+  providerId: benjaminmckay
+  lang: en
+- id: UC0JI0TlUz0ap1URWXNgUZMQ
+  title: "Kurdoctors"
+  providerId: kurdoctors
+  lang: en
+- id: UC-JBpINVZxxcTnHAx01XhwA
+  title: "DRIZ Teaches"
+  providerId: drizteaches
+  lang: en
+- id: UC-1XYbvvzXuOIgUhquQ2g4A
+  title: "Rob Berger"
+  providerId: robberger
+  lang: en
+- id: UCzywTbwcGXbKNLe_nYU9zaw
+  title: "Antonie Smith"
+  providerId: antoniesmith
+  lang: en
+- id: UCzqC8ymqFn02ESovRyzudiw
+  title: "Learning with Luke"
+  providerId: learningwithluke
+  lang: en
+- id: UCzq5Y_djvfGJ37axVSJC--g
+  title: "Dr. Divya Jyoti Chawla"
+  providerId: drdivyajyotichawla
+  lang: en
+- id: UCzo4vAfG-pFy-CtMP33UU6g
+  title: "M D"
+  providerId: uczo4vafg-pfy-ctmp33uu6g
+  lang: en
+- id: UCzgptFLoPOYP5NvOXgxCo6g
+  title: "Leonid Volkanin"
+  providerId: leonidvolkanin
+  lang: ru
+- id: UCzfQQ0xP6t8qKmmH3KL03Xw
+  title: "BILAL AHMED"
+  providerId: bilalahmed
+  lang: en
+- id: UCzehZiLJXdyJLMo2CgpmROQ
+  title: "Prof. Ajeet Kumar"
+  providerId: profajeetkumar
+  lang: en
+- id: UCzcawlBfejDxjqgoNq-yciw
+  title: "Physics of the Universe"
+  providerId: physicsoftheuniverse
+  lang: en
+- id: UCzYgAyyZTLfnLFjQexOKxbQ
+  title: "Dr. Ahmed Hagag"
+  providerId: drahmedhagag
+  lang: en
+- id: UCzWE7Aq9H-DjBWHkaRpRGVQ
+  title: "DIC IIT Bhubaneswar Official"
+  providerId: diciitbhubaneswarofficia
+  lang: en
+- id: UCzRm1w20MGk5FG9LUJvmYBA
+  title: "Multi D Audio"
+  providerId: multidaudio
+  lang: en
+- id: UCzPrJyzIJK1zZrzZsFLQDSA
+  title: "CS Lectures"
+  providerId: cslectures
+  lang: en
+- id: UCzOHacTtzlYTshXKK3om8QQ
+  title: "Beautiful Mind Phifer"
+  providerId: beautifulmindphifer
+  lang: en
+- id: UCzM2ctM5INBHlVWsP-QRB6Q
+  title: "David Sutera"
+  providerId: davidsutera
+  lang: en
+- id: UCzKVXuPuc9BiNDvc0U66-BQ
+  title: "AGRAWAL GUIDANCE"
+  providerId: agrawalguidance
+  lang: en
+- id: UCzGktqTCSv6JCMEw8J4NNQw
+  title: "Dr. Marwan Khaled"
+  providerId: drmarwankhaled
+  lang: en
+- id: UCz9jJOBplzBG3ZoS3oItPMQ
+  title: "Chris Marriott - Computer Science"
+  providerId: chrismarriottcomputersci
+  lang: en
+- id: UCz9Ub3MEu5akdTPnJaDia8A
+  title: "Hamza Avaz"
+  providerId: hamzaavaz
+  lang: en
+- id: UCz5VqbCb1nIi_Wy78Oaa2IQ
+  title: "Abhijeet Kedar"
+  providerId: abhijeetkedar
+  lang: en
+- id: UCyx0nEaoA0MM1s4EXoSzrbA
+  title: "GTU STUDENTS"
+  providerId: gtustudents
+  lang: en
+- id: UCywvKNn20pWuK9o-a5O48Ow
+  title: "coachmath3"
+  providerId: coachmath3
+  lang: en
+- id: UCyvirMpSnKe_u3Q55BqJ3Jw
+  title: "AAST E-Learning"
+  providerId: aastelearning
+  lang: en
+- id: UCyoESxxf4sHPP0F11ehpv4Q
+  title: "Rebecca  Blocksome"
+  providerId: rebeccablocksome
+  lang: en
+- id: UCyi9oZubfJoc6NML9rsFBjA
+  title: "Disha College"
+  providerId: dishacollege
+  lang: en
+- id: UCygrpMqaUpatIscVop5qqbA
+  title: "Professor Fin"
+  providerId: professorfin
+  lang: en
+- id: UCydux2BAP1174A4oSifcBew
+  title: "Оксана Еськова. Основы программирования"
+  providerId: ucydux2bap1174a4osifcbew
+  lang: ru
+- id: UCydYJplH_n0PvEzpxPe1AdA
+  title: "Amelia McNamara"
+  providerId: ameliamcnamara
+  lang: en
+- id: UCybe0OEgeqaoEwVRbUuN38w
+  title: "Rezhna M. Hussein"
+  providerId: rezhnamhussein
+  lang: en
+- id: UCyaLYOykOu2pHLNfLeTfhtw
+  title: "KIAssaf"
+  providerId: kiassaf
+  lang: en
+- id: UCyVY7U5kQE7f0w-g-PY1Fhw
+  title: "Лекторий ИТФ"
+  providerId: ucyvy7u5kqe7f0w-g-py1fhw
+  lang: ru
+- id: UCyRtASmypNiiqcYXGQL4wlw
+  title: "Rizk Tawfik"
+  providerId: rizktawfik
+  lang: en
+- id: UCyPfLBhVZ9BWVcWujKGgoEA
+  title: "Math Help Videos"
+  providerId: mathhelpvideos
+  lang: en
+- id: UCyDlqHaMjFsOF47cysBRwQA
+  title: "Sreya Banerjee"
+  providerId: sreyabanerjee
+  lang: en
+- id: UCy7POYYosbRGu8cnKJ-9kiQ
+  title: "Ahmad Mugbil"
+  providerId: ahmadmugbil
+  lang: en
+- id: UCy6M_RlgdboH7ffwoWeAQdw
+  title: "Physics Lectures"
+  providerId: physicslectures
+  lang: en
+- id: UCy6-DqZZUNYN_5Iaue3InlA
+  title: "Биология Химия Медицина"
+  providerId: ucy6-dqzzunyn_5iaue3inla
+  lang: ru
+- id: UCy12eOXZzkcyVszk-xVlEwA
+  title: "Prof. Naresh Kori"
+  providerId: profnareshkori
+  lang: en
+- id: UCxwY8Dx6jV9U0ejFP2uyZIg
+  title: "Muhammad Saad"
+  providerId: muhammadsaad
+  lang: en
+- id: UCxrItxVYLVd0bywAMKbceJw
+  title: "Bipars.ru - Онлайн обучение"
+  providerId: biparsru
+  lang: ru
+- id: UCxp0Bj3NAhXQgKQ2I1klJOg
+  title: "Malori Redman"
+  providerId: maloriredman
+  lang: en
+- id: UCxnG5_rrjLtXmSDxM05c7Bw
+  title: "Professor Insight"
+  providerId: professorinsight
+  lang: en
+- id: UCxmoqm-mAVVXXcOKDG6OpNQ
+  title: "Cyber School"
+  providerId: cyberschool
+  lang: en
+- id: UCxjq8CcqkgZpEK8hc3eR6zw
+  title: "Shiloh Class Video's"
+  providerId: shilohclassvideos
+  lang: en
+- id: UCxiec52h7670xPJc9hPZtZA
+  title: "Reetwik Bhadra"
+  providerId: reetwikbhadra
+  lang: en
+- id: UCxhocvgrgcWlgNUyfftJzDw
+  title: "Madhura N K"
+  providerId: madhurank
+  lang: en
+- id: UCxewtt7O19A71A1t-WOkLJA
+  title: "Pawan Malani"
+  providerId: pawanmalani
+  lang: en
+- id: UCxebjZ4MC0x19nxPqaHHVgA
+  title: "FCIS Encapsulation"
+  providerId: fcisencapsulation
+  lang: en
+- id: UCxbacxYfkKV51fGUSL97NxA
+  title: "Laura Appleton"
+  providerId: lauraappleton
+  lang: en
+- id: UCxUcCSweVphQROu-E0iCSuw
+  title: "Sk Golam Zillani"
+  providerId: skgolamzillani
+  lang: en
+- id: UCxS9oeVFvcbjuAEvugEWt9A
+  title: "Dramani online maths"
+  providerId: dramanionlinemaths
+  lang: en
+- id: UCxPzbmvNlrAzixCsCSPM1SA
+  title: "Artificial iNtelligence"
+  providerId: artificialintelligence
+  lang: en
+- id: UCxP77kNgVfiiG6CXZ5WMuAQ
+  title: "Minsuk Heo 허민석"
+  providerId: minsukheo
+  lang: en
+- id: UCxKjrelY6mtQhXmKGlW90jw
+  title: "dr.KTOvbin"
+  providerId: drktovbin
+  lang: ru
+- id: UCxIiVoqfSm0-M9fMvm4trCQ
+  title: "प्रोफेसर की पाठशाला"
+  providerId: ucxiivoqfsm0-m9fmvm4trcq
+  lang: en
+- id: UCxHOeM_05Zb-34a8G2GXc2w
+  title: "Dynamic Politics"
+  providerId: dynamicpolitics
+  lang: en
+- id: UCxGgWwPnpmeOUdn4XSRmOGg
+  title: "Jerome Heaven"
+  providerId: jeromeheaven
+  lang: en
+- id: UCxAS_EWaqNJTOx_oUqjF5Pw
+  title: "OrgTube"
+  providerId: orgtube
+  lang: en
+- id: UCx7h4YXy1th0y7AirkhJ0uw
+  title: "EduLiberate"
+  providerId: eduliberate
+  lang: en
+- id: UCx2jPqk3B27fAIYL7cia9xA
+  title: "Electro Sensei"
+  providerId: electrosensei
+  lang: en
+- id: UCx2F_eui75G_VxG44mIDvOQ
+  title: "นิธิพัฒน์ พลชัย"
+  providerId: ucx2f_eui75g_vxg44midvoq
+  lang: en
+- id: UCx-wTAdwSDdpe1xYyC0OvOQ
+  title: "Linda Al-Hmoud, PhD"
+  providerId: lindaalhmoudphd
+  lang: en
+- id: UCwxS40ZbL40IsVms_4BPdzQ
+  title: "The Hudson School of Mathematics"
+  providerId: thehudsonschoolofmathema
+  lang: en
+- id: UCwvwTTJl74HdNiBTFQNvp0g
+  title: "EhabJo"
+  providerId: ehabjo
+  lang: en
+- id: UCwuizQJVnGEh-rsQe7kCUjw
+  title: "Sasthra"
+  providerId: sasthra
+  lang: en
+- id: UCwt9wz1NQ9nvCELvocnYXsA
+  title: "Dr.P.V.Yeswanth"
+  providerId: drpvyeswanth
+  lang: en
+- id: UCwrNuojgTmMZknSeD23Vk8A
+  title: "Safwa FCDS"
+  providerId: safwafcds
+  lang: en
+- id: UCwjhCaqvvq_NxHv7Mv0a5Ww
+  title: "Dhanushka Gunawardhana"
+  providerId: dhanushkagunawardhana
+  lang: en
+- id: UCwbf6L5EyqT3Hctdlav3REQ
+  title: "Dr Ang Kiang Long"
+  providerId: drangkianglong
+  lang: en
+- id: UCwar6rL7ckuv7NvW7wCrBDg
+  title: "Hassan Tariq"
+  providerId: hassantariq
+  lang: en
+- id: UCw_pUvt_cUaiDiJnXjxgLNA
+  title: "Santhosh Kumar N"
+  providerId: santhoshkumarn
+  lang: en
+- id: UCwYO0Z_EHi_ifFj6JMJ5YkA
+  title: "MATH WITH MR. ABBAS"
+  providerId: mathwithmrabbas
+  lang: en
+- id: UCwPmq-wKpA294vYdVcB28pQ
+  title: "Jasensei"
+  providerId: jasensei
+  lang: en
+- id: UCwP_ysNMRev-Hos6yqzPSHA
+  title: "Dr. Joseph Holbrook"
+  providerId: drjosephholbrook
+  lang: en
+- id: UCwKcWDIKcCnHCHtRt1H_XlA
+  title: "Professor Galvan"
+  providerId: professorgalvan
+  lang: en
+- id: UCwJqdzxu6j_vC-vxWB9A7cw
+  title: "Open Courses"
+  providerId: opencourses
+  lang: en
+- id: UCwJdQrcW0s0NvY5mN3YC8yQ
+  title: "Adam D. Richardson, Ph.D."
+  providerId: adamdrichardsonphd
+  lang: en
+- id: UCwEJ-fKNoblAwTGMPcZXt_w
+  title: "VISHNU AUDIO VISUAL CENTRE BVRIT"
+  providerId: vishnuaudiovisualcentreb
+  lang: en
+- id: UCwAu5I6guVFQcRXyfXsmsjw
+  title: "RAGI RAJAN"
+  providerId: ragirajan
+  lang: en
+- id: UCw8s2ptHwJpkhLap_EChD7A
+  title: "Economics Graduate"
+  providerId: economicsgraduate
+  lang: en
+- id: UCw2rJSyJTLhP2khIDlGYYiQ
+  title: "Mihai Nica Lectures"
+  providerId: mihainicalectures
+  lang: en
+- id: UCw1nCTa6moIqqM3E7SmH3TQ
+  title: "Ярослав Муренков"
+  providerId: ucw1ncta6moiqqm3e7smh3tq
+  lang: ru
+- id: UCw09n1_-XBo9iiOP9OHesQQ
+  title: "Technistry Lab"
+  providerId: technistrylab
+  lang: en
+- id: UCvxfvnFsR6EcP5Bn5woDBDw
+  title: "Ali Academy"
+  providerId: aliacademy
+  lang: en
+- id: UCvmzeIgmMjUw2K_FGdh5FjQ
+  title: "Kohl James"
+  providerId: kohljames
+  lang: en
+- id: UCvlJGLllf8wCuPPatbQ7BGw
+  title: "Anatomy Tanta F. Medicine"
+  providerId: anatomytantafmedicine
+  lang: en
+- id: UCvil_sAXwRoK_DbXgDUBeRA
+  title: "Professor Rossing Video Lectures"
+  providerId: professorrossingvideolec
+  lang: en
+- id: UCvgwUffPf_B7lbh9l-BNPJg
+  title: "Groom with Nadeem"
+  providerId: groomwithnadeem
+  lang: en
+- id: UCve0FIC-PwIJhWjWixoCyZQ
+  title: "INSSR"
+  providerId: inssr
+  lang: en
+- id: UCve-AdA59r5MVHY7LIq_V5Q
+  title: "Daniel Miranda"
+  providerId: danielmiranda
+  lang: en
+- id: UCvc6iDIMh2sjLH7CgDDNIlg
+  title: "Dr. B. Dilip Kumar"
+  providerId: drbdilipkumar
+  lang: en
+- id: UCvS0qsWsL-2GnFfwK4ruWrA
+  title: "Carlos Oscar Sánchez Sorzano"
+  providerId: carlososcarsanchezsorzan
+  lang: en
+- id: UCvQGqr33fKnFQOpYcPlOjRg
+  title: "Dr. Vikramathithan A C"
+  providerId: drvikramathithanac
+  lang: en
+- id: UCvKNkqhfCU2wDQiOGcwRoJQ
+  title: "Fazludheen Chemmala"
+  providerId: fazludheenchemmala
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-12  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCvBNHVWMUhlbT7odzfM6v_Q
+  title: "Steve Crow"
+  providerId: stevecrow
+  lang: en
+- id: UCvAb7KyD6tRZsW1aPZplbtg
+  title: "Dr. Ashok Kumar"
+  providerId: drashokkumar
+  lang: en
+- id: UCv9JLw6fLpaAS1dMEe2syGw
+  title: "Utkal Study Plus 3"
+  providerId: utkalstudyplus3
+  lang: en
+- id: UCv5joYwWoFngSLrYgcMKRJQ
+  title: "Gani Math Academy"
+  providerId: ganimathacademy
+  lang: en
+- id: UCv2izfVh9K-hGeYn3N64SsA
+  title: "HYICSL"
+  providerId: hyicsl
+  lang: en
+- id: UCuwIrMd0oLCTLg44Wa8PzbQ
+  title: "Terry Eyland"
+  providerId: terryeyland
+  lang: en
+- id: UCutTyDdt7C-uFZrJy_SuvcQ
+  title: "Learn With Rohit Sir"
+  providerId: learnwithrohitsir
+  lang: en
+- id: UCumru10lp5ZQdgw3HH2IkwA
+  title: "Nuchelle Chance, Ph.D."
+  providerId: nuchellechancephd
+  lang: en
+- id: UCuj0jF-4K6hbsYIrSnEZOEw
+  title: "Computer Science Fundamentals"
+  providerId: computersciencefundament
+  lang: en
+- id: UCudPUgw1wkDCOZgVTAMJ3HA
+  title: "Apex Academy by Dr. Deepti Arora"
+  providerId: apexacademybydrdeeptiaro
+  lang: en
+- id: UCucx7IWaZnc6QLqTvPclpeg
+  title: "Deepakalyani Sankar"
+  providerId: deepakalyanisankar
+  lang: en
+- id: UCuUXuX3NTgYDOqfhM7rv0zg
+  title: "Egyanpathshaala"
+  providerId: egyanpathshaala
+  lang: en
+- id: UCuMGTanVYCNTEibQ2ATj5jA
+  title: "Tyler Watts"
+  providerId: tylerwatts
+  lang: en
+- id: UCuIODK8ZGsvR-KW5R4TnaKQ
+  title: "Gaston Fermandois"
+  providerId: gastonfermandois
+  lang: en
+- id: UCuH0FBbvahxKmWb6HdvNdRA
+  title: "Electrical Engineering"
+  providerId: electricalengineering
+  lang: en
+- id: UCuGdXciWhG7siUZqfx02OuA
+  title: "William Hoff"
+  providerId: williamhoff
+  lang: en
+- id: UCu3idEBChkBqz4TBnMnShDA
+  title: "Aorta"
+  providerId: aorta
+  lang: en
+- id: UCu0o3xDjbCL_KwaV8tozeKA
+  title: "Snell Bros. Math"
+  providerId: snellbrosmath
+  lang: en
+- id: UCtujK23pMI3UGc4t0gL3YPA
+  title: "Anchal Chaudhary"
+  providerId: anchalchaudhary
+  lang: en
+- id: UCtq4LQ8ZRU6Kj45rpYDwT_A
+  title: "Vinay Ribeiro"
+  providerId: vinayribeiro
+  lang: en
+- id: UCto7t7dQbUtPPAiE2oWRyYQ
+  title: "Enjoy Your Universe"
+  providerId: enjoyyouruniverse
+  lang: en
+- id: UCtmnZdfsUBkF5eNjK675eTA
+  title: "Clinical Pharmacology & Public Health"
+  providerId: clinicalpharmacologypubl
+  lang: en
+- id: UCtjlSXA5Df39wgu2BxhjgeA
+  title: "Justin Tran"
+  providerId: justintran
+  lang: en
+- id: UCthSs6lctOK4i3Adn9LakBg
+  title: "Business Law Institute"
+  providerId: businesslawinstitute
+  lang: en
+- id: UCtcbRU-ugiKjx363AA3HOvg
+  title: "MBA Planet"
+  providerId: mbaplanet
+  lang: en
+- id: UCtbrntp_3yqWAj0Pbd8FmNw
+  title: "Coding For All"
+  providerId: codingforall
+  lang: en
+- id: UCtbP5_thPC6e2R7uV4Kt_rQ
+  title: "Ryan Dougherty"
+  providerId: ryandougherty
+  lang: en
+- id: UCt_k7I0RCyiac2IJm2XPX3g
+  title: "Learn with Haroon"
+  providerId: learnwithharoon
+  lang: en
+- id: UCtYo2LPFmX4w97CpEhqA2aQ
+  title: "Professor Heather Pierce"
+  providerId: professorheatherpierce
+  lang: en
+- id: UCtXttUrOLMGA9uPUzSgPhqQ
+  title: "Suma Study Centre"
+  providerId: sumastudycentre
+  lang: en
+- id: UCtSA0hwAU8Z4O2gYDtyBfNA
+  title: "Muhammad Umar Siddiqui, PhD (Mechanical)"
+  providerId: muhammadumarsiddiquiphdm
+  lang: en
+- id: UCtRpYyUDuWrl9HzxtfjKaKg
+  title: "SOWProgramming"
+  providerId: sowprogramming
+  lang: en
+- id: UCtIPxCqkf3-oLQJLeVssTcg
+  title: "Dr. Ahmed Hassan"
+  providerId: drahmedhassan
+  lang: en
+- id: UCtGnx6pYOZUIYKVieicSrwQ
+  title: "ATHIRA B.KAIMAL"
+  providerId: athirabkaimal
+  lang: en
+- id: UCtGCUwwlMPxMFP7xDy0KMiA
+  title: "Just English"
+  providerId: justenglish
+  lang: en
+- id: UCsz6GM8EcLkaGIauutfSeJg
+  title: "Physics Unsimplified"
+  providerId: physicsunsimplified
+  lang: en
+- id: UCsynJfi0DvBpKlTQr6TheAg
+  title: "Isaac Sabbah"
+  providerId: isaacsabbah
+  lang: en
+- id: UCsxd1Dw0VQSnBpWff8pNRyg
+  title: "tamer kasem"
+  providerId: tamerkasem
+  lang: en
+- id: UCsxPSu3YvEBQpDDYx8X2VyA
+  title: "Marcin Pędich"
+  providerId: marcinpedich
+  lang: en
+- id: UCsVd1oRsbks6oUu3Oo8ZiuQ
+  title: "TechEye"
+  providerId: techeye
+  lang: en
+- id: UCsV_IzjsxwRDO1N-Y9a-S_w
+  title: "CodeEdu"
+  providerId: codeedu
+  lang: en
+- id: UCsRUiz6XfvQNvGfuzHexuRg
+  title: "Stats with Aaheli"
+  providerId: statswithaaheli
+  lang: en
+- id: UCsPsulmg4fZuQlKEljoFZug
+  title: "MathProfessor"
+  providerId: mathprofessor
+  lang: en
+- id: UCsKXpktz6471Dr-LJdpo03A
+  title: "Learning Online"
+  providerId: learningonline
+  lang: en
+- id: UCsKOkJjsatjT5NrZwn_O_YQ
+  title: "Administrative science"
+  providerId: administrativescience
+  lang: en
+- id: UCsJOMZQU7CrXnrphJxpGl7A
+  title: "Scientific Team"
+  providerId: scientificteam
+  lang: en
+- id: UCsGmyOlYmiNcXfmJ3GERSqw
+  title: "syma akther"
+  providerId: symaakther
+  lang: en
+- id: UCsFZ1ysSz15vXkR8XsjFdqQ
+  title: "ETIS"
+  providerId: etis
+  lang: en
+- id: UCsFXA6p3lLWFLNFuMp3nJ7w
+  title: "MathsPark"
+  providerId: mathspark
+  lang: en
+- id: UCsF8X1NOUzl16x7RZQcNHkQ
+  title: "Science Science"
+  providerId: sciencescience
+  lang: en
+- id: UCsEq52f4WjdeOJ-3ouDS-MQ
+  title: "prachi shastri"
+  providerId: prachishastri
+  lang: en
+- id: UCsBOk-YU2VHkhsYyB21tCnw
+  title: "Marc Chee"
+  providerId: marcchee
+  lang: en
+- id: UCs9QB-ccbNQDWvIQIu_RWlQ
+  title: "Smart Team"
+  providerId: smartteam
+  lang: en
+- id: UCs8ECARIcQbecr7hkT1cKqw
+  title: "Dr. Emam Omar"
+  providerId: dremamomar
+  lang: en
+- id: UCs3sbGmfeZjLhDLfEkW7lKw
+  title: "Lady Programmer"
+  providerId: ladyprogrammer
+  lang: en
+- id: UCs1el_ZlQgCTv2NwfKk4M3w
+  title: "Amit Dhomne"
+  providerId: amitdhomne
+  lang: en
+- id: UCs1HybQGQzeejz4dX5oc5eA
+  title: "Dr. Abo Karem - AUM - AUK- MATH"
+  providerId: drabokaremaumaukmath
+  lang: en
+- id: UCrzIQ6YhUPlQHhbe5BQLrSw
+  title: "WWH Academy"
+  providerId: wwhacademy
+  lang: en
+- id: UCroz7JPK0OvdqlF3z0gBOIw
+  title: "Earth and Space Sciences X"
+  providerId: earthandspacesciencesx
+  lang: en
+- id: UCreKBSbaLXjA080coMlGyow
+  title: "Kareem Hegazi | Finance & Business Studies"
+  providerId: kareemhegazifinancebusin
+  lang: en
+- id: UCr_O1sUokNWD2V68_wdE_nQ
+  title: "Panthermath"
+  providerId: panthermath
+  lang: en
+- id: UCrWLmsN8iGBfYDnbmlWCWnA
+  title: "Tinker Tech"
+  providerId: tinkertech
+  lang: en
+- id: UCrW6zPJjBA-Tk2wby2UdlgA
+  title: "Speak with SabaShehroz"
+  providerId: speakwithsabashehroz
+  lang: en
+- id: UCrTs2N3qPqvxS-EW-VdsDlA
+  title: "Upendrakumar malla"
+  providerId: upendrakumarmalla
+  lang: en
+- id: UCrPgI9SBkZ1bOgOvDB1afOA
+  title: "Roberto Lomibao, Jr."
+  providerId: robertolomibaojr
+  lang: en
+- id: UCrH7LOwvp_96aMLmrhHATqg
+  title: "うさぎの世界"
+  providerId: ucrh7lowvp_96amlmrhhatqg
+  lang: en
+- id: UCrEonrM-XXvH-mz8lS-xqGw
+  title: "DR. SWATI JAIN"
+  providerId: drswatijain
+  lang: en
+- id: UCrCqFvTJNXENrvb9JXya9sA
+  title: "Prof. Suman Chakraborty, IIT Kharagpur"
+  providerId: profsumanchakrabortyiitk
+  lang: en
+- id: UCrBq6jBVdGhk3CN7CsEcQSQ
+  title: "Talmid Engineering Academy"
+  providerId: talmidengineeringacademy
+  lang: en
+- id: UCr5LKcQFwPKcLdraw5c946w
+  title: "Boris Shapiro"
+  providerId: borisshapiro
+  lang: en
+- id: UCr0dLpLcHyQD_O2xsG0K--w
+  title: "Dr. Rakesh Yadav"
+  providerId: drrakeshyadav
+  lang: en
+- id: UCqpdcNbEKkZM5BV3EuUfH5g
+  title: "AJ Brother's School"
+  providerId: ajbrothersschool
+  lang: en
+- id: UCqnnentDr30nDcziVxZxPUQ
+  title: "ezygraduation"
+  providerId: ezygraduation
+  lang: en
+- id: UCqbvcIgcu9wurdAkGaYTybw
+  title: "Mohiyudheen Narakassery"
+  providerId: mohiyudheennarakassery
+  lang: en
+- id: UCqVCdyynZHw-r3CSWtufCHg
+  title: "Mr. RAVI GATTI ECE"
+  providerId: mrravigattiece
+  lang: en
+- id: UCqQe8Ymfg72NbXSkYU21XhQ
+  title: "CTH EDUCATION"
+  providerId: ctheducation
+  lang: en
+- id: UCqQ6FQ62fpld40Jp9BFHtDg
+  title: "Mukesh Chinta"
+  providerId: mukeshchinta
+  lang: en
+- id: UCqMRlo3UtSyylewHb2kGStQ
+  title: "Learn Coding and Related Stuff"
+  providerId: learncodingandrelatedstu
+  lang: en
+- id: UCqLYBhc56f_mSM761OZ3lCg
+  title: "Mohamed Saad"
+  providerId: mohamedsaad
+  lang: en
+- id: UCq9I8zvw9LCcwK9Ln1ic5tg
+  title: "CSE Mastery by Arman"
+  providerId: csemasterybyarman
+  lang: en
+- id: UCq8B9KdeiDTFnCBLc1vosKA
+  title: "Bachelor of Management Studies"
+  providerId: bachelorofmanagementstud
+  lang: en
+- id: UCq7lx-luCONo3GuEVc0Ls-Q
+  title: "Prof. A. H. Bhat EED, NIT Srinagar Kashmir"
+  providerId: profahbhateednitsrinagar
+  lang: en
+- id: UCq4yKWlxRw64scq8Hp1fH5w
+  title: "Mhmoudko Network - محمودكو"
+  providerId: mhmoudkonetwork
+  lang: en
+- id: UCq4lqZVHomuPgChlRq5yRtw
+  title: "Prof. Van Buren"
+  providerId: profvanburen
+  lang: en
+- id: UCq1YnDMLJYFpsSObIbCf-XA
+  title: "Dr. Mohamed Sherif Lectures"
+  providerId: drmohamedsheriflectures
+  lang: en
+- id: UCpv65RVqH8OIaJkobXruLEg
+  title: "denish10"
+  providerId: denish10
+  lang: en
+- id: UCpuD3HnxvCV10ucnIZluELg
+  title: "Jack Chessa"
+  providerId: jackchessa
+  lang: en
+- id: UCprcm-hNJDUJW1WEu1f1dxQ
+  title: "EdByte by KN Rao"
+  providerId: edbytebyknrao
+  lang: en
+- id: UCpndT0FGIW4qwZiFRQB6rfQ
+  title: "Sociology NDG"
+  providerId: sociologyndg
+  lang: en
+- id: UCpnIh9xsNO7H78NkrkAC84A
+  title: "Gaurav Bhutani"
+  providerId: gauravbhutani
+  lang: en
+- id: UCpn9sXBerK4-s6z3_YCbIxQ
+  title: "Konstantinos Anagnostopoulos"
+  providerId: konstantinosanagnostopou
+  lang: en
+- id: UCplMo688PXh5jchWogwfnoA
+  title: "Video Lectures - St. Petersburg College"
+  providerId: videolecturesstpetersbur
+  lang: en
+- id: UCpktjlzp6bmZxQkW2I0jZWQ
+  title: "Sarah Pugh"
+  providerId: sarahpugh
+  lang: en
+- id: UCpg4v7lJX0rk4IYFDFsul_Q
+  title: "CODY Lecture"
+  providerId: codylecture
+  lang: en
+- id: UCpeG8Lvjta3HM0uDtZpqy-A
+  title: "Renato Renner"
+  providerId: renatorenner
+  lang: en
+- id: UCpR-prt7QRbTSSzHIALHaTw
+  title: "Novo Ensino Suplementar AL"
+  providerId: novoensinosuplementaral
+  lang: en
+- id: UCpOzm86FK6ykphKwDJxVtZw
+  title: "SIA"
+  providerId: sia
+  lang: en
+- id: UCp7tyTPRDU0sWKLSOvIPRAA
+  title: "The Math Studio | Yasir Ali"
+  providerId: themathstudioyasirali
+  lang: en
+- id: UCoxiQkx17ne5naT9Gt0BRGA
+  title: "The Academic Universe"
+  providerId: theacademicuniverse
+  lang: en
+- id: UCobHLIT_RjMKuwWKIzkp4hw
+  title: "DrBillDoesMath"
+  providerId: drbilldoesmath
+  lang: en
+- id: UCoXRHjAwlIv2cpuEpkZQ_qA
+  title: "Agape Online Bible College"
+  providerId: agapeonlinebiblecollege
+  lang: en
+- id: UCoX2_38HRwmU_q-lMRsvv0Q
+  title: "Rasool Hasan"
+  providerId: rasoolhasan
+  lang: en
+- id: UCoWBoX0ggStd2WdnMbJCgtw
+  title: "Darrel Pasalo"
+  providerId: darrelpasalo
+  lang: en
+- id: UCoS8jqfXxi5Gt7_ZDUlfTkQ
+  title: "geny200 itmo"
+  providerId: geny200itmo
+  lang: ru
+- id: UCoRRx436er-1Bpwd0eK_Ylw
+  title: "Jesse Dodd"
+  providerId: jessedodd
+  lang: en
+- id: UCoNrnG8jXCnARew-j2byvSQ
+  title: "Master in Business Adminisration (SVU)"
+  providerId: masterinbusinessadminisr
+  lang: en
+- id: UCoIRTR-0Mx1soCuoQLfr_rA
+  title: "Mohammed Tahmidul Islam"
+  providerId: mohammedtahmidulislam
+  lang: en
+- id: UCoFseFwaOi-gHS19nVTlBVA
+  title: "Schurz Lectures"
+  providerId: schurzlectures
+  lang: en
+- id: UCoDpMmSogY8KcDnc0MvFBBQ
+  title: "Dr. Chris Thompson"
+  providerId: drchristhompson
+  lang: en
+- id: UCo5hrAuK711PFzgmqDsYLTg
+  title: "Karim Ehab"
+  providerId: karimehab
+  lang: en
+- id: UCo4ZM524-Q76OxvH54TO3xw
+  title: "Home Tutor 55"
+  providerId: hometutor55
+  lang: en
+- id: UCo0jVpXTGkfTypuV8Uwfqjw
+  title: "Easy learning with Roshni"
+  providerId: easylearningwithroshni
+  lang: en
+- id: UCnwGDtNaAyO_hXiYLezdUzA
+  title: "Prof Melko"
+  providerId: profmelko
+  lang: en
+- id: UCnumC7dE8YVbMieo0LVG2Fg
+  title: "Anandha Prabhavathy"
+  providerId: anandhaprabhavathy
+  lang: en
+- id: UCnlwkCFsUuiZ03GyMPt9umQ
+  title: "Paul Hickling"
+  providerId: paulhickling
+  lang: en
+- id: UCnkCvuo8uYZIY-Yok8z1JFA
+  title: "Learn with Dr. Shobha Nikam"
+  providerId: learnwithdrshobhanikam
+  lang: en
+- id: UCniAewde_Rmb355D1I7RPMA
+  title: "MScIT Online"
+  providerId: mscitonline
+  lang: en
+- id: UCnhrVooBAaPnLlwO-ZScsDg
+  title: "Saurabh Kumar"
+  providerId: saurabhkumar
+  lang: en
+- id: UCnbWQ8IFgjnsOu8Wkk5mHAA
+  title: "MBA Online"
+  providerId: mbaonline
+  lang: en
+- id: UCnZmdKdIVuUaIbOufD14w2Q
+  title: "Easy Physics"
+  providerId: easyphysics
+  lang: en
+- id: UCnXy40jl3hSWF_FkBOlNplA
+  title: "Doc B Theory"
+  providerId: docbtheory
+  lang: en
+- id: UCnWPz4ySOc3Mo2WpvgTTirQ
+  title: "Leap of Faith Chloe"
+  providerId: leapoffaithchloe
+  lang: en
+- id: UCnW3uWRI8mkApkHkBmHymTg
+  title: "PAATH History"
+  providerId: paathhistory
+  lang: en
+- id: UCnTQy1sRjB2wX_ULJhat9Sw
+  title: "The Art of Intelligence"
+  providerId: theartofintelligence
+  lang: en
+- id: UCnT1hSLeoeFGluEgLMETfyQ
+  title: "Informatics College Of Health Sciences"
+  providerId: informaticscollegeofheal
+  lang: en
+- id: UCnSz4_R3H-WmB2K6MeCdR1w
+  title: "Manu Vijayakumar"
+  providerId: manuvijayakumar
+  lang: en
+- id: UCnPkiwal2kwoqSN35cFGdPw
+  title: "bpccopencampus"
+  providerId: bpccopencampus
+  lang: en
+- id: UCnOqJcLVQdc7HFykDKXFkXQ
+  title: "Dr. Victoria P. Panna"
+  providerId: drvictoriappanna
+  lang: en
+- id: UCnLXbAkJdDFpVB5RiKQsdHQ
+  title: "CH 39: UoH: Performing Arts"
+  providerId: ch39uohperformingarts
+  lang: en
+- id: UCnLS4Nlvyxj_lphoJe8ST1A
+  title: "MIT FIRST GRADE COLLEGE"
+  providerId: mitfirstgradecollege
+  lang: en
+- id: UCn9OsZSWc8DfBr-SPXtN54A
+  title: "Alquaity Decarbonization Lab (ADL)"
+  providerId: alquaitydecarbonizationl
+  lang: en
+- id: UCn2WBQhWHZ1pIQoDw80G5WA
+  title: "Dr. Ibrahim Zewail"
+  providerId: dribrahimzewail
+  lang: en
+- id: UCmyd3AXU7W-bT-7rUD8AtlQ
+  title: "Sanjeev Nhemhafuki"
+  providerId: sanjeevnhemhafuki
+  lang: en
+- id: UCmmvXVuxxcR8EEmGDdmTQtw
+  title: "Ibtisam Hasan"
+  providerId: ibtisamhasan
+  lang: en
+- id: UCmmr4bmgy3gRvVW3Tyfl1Sg
+  title: "Michael Pemberton"
+  providerId: michaelpemberton
+  lang: en
+- id: UCm_zDMHN0rDdEpw_GwiiaaQ
+  title: "University Mathematics"
+  providerId: universitymathematics
+  lang: en
+- id: UCmXJcMCSl46s4EdDeHfyW9w
+  title: "AI JU"
+  providerId: aiju
+  lang: en
+- id: UCmPoORNdFg5IF2vFAVPlq6w
+  title: "Dr. Omar Zakaria"
+  providerId: dromarzakaria
+  lang: en
+- id: UCmNUdl_ueTStPp--ah4yWNQ
+  title: "Mohsena Ashraf"
+  providerId: mohsenaashraf
+  lang: en
+- id: UCmHi2qDAtlE2K_m_NBnjCfw
+  title: "Prima Facie - Tamil"
+  providerId: primafacietamil
+  lang: en
+- id: UCmB3qir0m8RFw1wZK5CTmlQ
+  title: "TheLongla"
+  providerId: thelongla
+  lang: en
+- id: UCm6fI16V9TrS-sD9kreN06w
+  title: "Henrik先生"
+  providerId: henrik
+  lang: en
+- id: UCm5XI-GloUtNsSNtKsa07bQ
+  title: "ArtHyp - Art History Course"
+  providerId: arthyparthistorycourse
+  lang: en
+- id: UCm40p_PEWU9lk0vNiac9b-Q
+  title: "Pavlos Pavlidis"
+  providerId: pavlospavlidis
+  lang: en
+- id: UCll_nlSRML4SRkKeUW50imA
+  title: "Seattle University Web Development Certificate"
+  providerId: seattleuniversitywebdeve
+  lang: en
+- id: UCllNK1gSoo7yqEdpWNYfC1w
+  title: "Anatomy with Iryna Mcguire"
+  providerId: anatomywithirynamcguire
+  lang: en
+- id: UCleIQVMIQ6rX23enTtkwxqw
+  title: "Prof. Nusrat Shah"
+  providerId: profnusratshah
+  lang: en
+- id: UClQ3OoMO2DwD3zAb0kzjJnw
+  title: "THE O-LEARNERS HUB"
+  providerId: theolearnershub
+  lang: en
+- id: UClP4DDvKBk0rT34DO0TAgqw
+  title: "Quran and Mathematics"
+  providerId: quranandmathematics
+  lang: en
+- id: UClMGZ_0984k-Zdd_z2jtJLw
+  title: "Stuart Gale"
+  providerId: stuartgale
+  lang: en
+- id: UClK38CCN2tAvqwKnn4A1BSw
+  title: "Parmod Kumar"
+  providerId: parmodkumar
+  lang: en
+- id: UClI8OrDeDbsSgbYuZoZYLjw
+  title: "An Antipodal Algebraic Topologist"
+  providerId: anantipodalalgebraictopo
+  lang: en
+- id: UCl9nQLiNEWHSTtgfAH4ensg
+  title: "simondhalliday"
+  providerId: simondhalliday
+  lang: en
+- id: UCl0cA9U32dsjortbfORSJCg
+  title: "Haidar H Eid"
+  providerId: haidarheid
+  lang: en
+- id: UCl-wAga7v3vnwEjVMiZBxHQ
+  title: "SBME 25"
+  providerId: sbme25
+  lang: en
+- id: UCl-P80JEKBOxN1Ensi_UZFw
+  title: "Paul Cartie"
+  providerId: paulcartie
+  lang: en
+- id: UCkzqxZ-74TTMRlMlARbta3g
+  title: "Peter Beal"
+  providerId: peterbeal
+  lang: en
+- id: UCkri7pjuQxPg1AoPUFY-fug
+  title: "Peter Klappa"
+  providerId: peterklappa
+  lang: en
+- id: UCkoNHYAKV40ACzSxSMT2WsQ
+  title: "Chem Engg & Aspen Channel - Dr. M. Haris Hamayun"
+  providerId: chemenggaspenchanneldrmh
+  lang: en
+- id: UCkmdSmApZ1TiIm66AhPksFg
+  title: "smarkidis"
+  providerId: smarkidis
+  lang: en
+- id: UCkeHgzTaHqd5quo7pcSKubg
+  title: "VNR Digital Learning Resource"
+  providerId: vnrdigitallearningresour
+  lang: en
+- id: UCkdFAs15r7SqN2_FB9IGVTw
+  title: "Ramani Boothalingam"
+  providerId: ramaniboothalingam
+  lang: en
+- id: UCkZ0vzqWtPQjzw56bZA3ncw
+  title: "SKDAV GP"
+  providerId: skdavgp
+  lang: en
+- id: UCkW4JD1dq51_lXWfw6VA3XA
+  title: "GJU Lernen"
+  providerId: gjulernen
+  lang: en
+- id: UCkN_3yw7JgxN5o1ogUWy3bg
+  title: "DevDive by Kari"
+  providerId: devdivebykari
+  lang: en
+- id: UCkIab2OJjMnNO5YPk21tKsw
+  title: "Houston We Have a Problem"
+  providerId: houstonwehaveaproblem
+  lang: en
+- id: UCkGbLIHP9TEpqVgBgdlC-WA
+  title: "Dr. Dibya Jyoti Bora"
+  providerId: drdibyajyotibora
+  lang: en
+- id: UCkEvpvrf9x1HoxDocEWJUMg
+  title: "James Schnabel"
+  providerId: jamesschnabel
+  lang: en
+- id: UCkD-kW80VP4ypds2Uoe0pSg
+  title: "BIOLogics by Dr. C"
+  providerId: biologicsbydrc
+  lang: en
+- id: UCkAYtqg5ZOB--bu1zFVYyrA
+  title: "Ahmed A. Elsonbaty"
+  providerId: ahmedaelsonbaty
+  lang: en
+- id: UCk9OchsQgsD4A2Cf4zAwzPQ
+  title: "Darryn"
+  providerId: darryn
+  lang: en
+- id: UCk1m-n6Z3hwTWR3-Ihcj8rg
+  title: "Tariq Aziz"
+  providerId: tariqaziz
+  lang: en
+- id: UCk0rH8zeSVkdmFKcRQB8onw
+  title: "khushi patel"
+  providerId: khushipatel
+  lang: en
+- id: UCjzp2pHTcP-Lm7pwxKOGpHA
+  title: "Manassu Maatu"
+  providerId: manassumaatu
+  lang: en
+- id: UCjvyQX88nMeqDHttOeKyKKw
+  title: "د/ محمد سليمان"
+  providerId: ucjvyqx88nmeqdhttoekykkw
+  lang: en
+- id: UCjvZZOpxkXFg2bIYV6Ugy3A
+  title: "Stats with Torres"
+  providerId: statswithtorres
+  lang: en
+- id: UCjtsswLT4tM7tJdI-WLP49Q
+  title: "Prof. Abdelaziz Abuyamin"
+  providerId: profabdelazizabuyamin
+  lang: en
+- id: UCjrxj4q87Dri8RCSjO6fp5w
+  title: "MATHUTOrial TV"
+  providerId: mathutorialtv
+  lang: en
+- id: UCjmBA8oX3r88Aa4e-eOIByA
+  title: "AAC"
+  providerId: aac
+  lang: en
+- id: UCjXlL4--MPeYY24Sv9qW1uA
+  title: "Hui Liew"
+  providerId: huiliew
+  lang: en
+- id: UCjWtYxj0skisJ3ra45An3Lg
+  title: "ousam2010"
+  providerId: ousam2010
+  lang: en
+- id: UCjVc69AEsZrUop8iupx_NfQ
+  title: "Lectures Club"
+  providerId: lecturesclub
+  lang: en
+- id: UCjTtRd7HGB25ZBY55mHHnqA
+  title: "Dr. On Wheels"
+  providerId: dronwheels
+  lang: en
+- id: UCjSVWcnPUnSKE-fnENHW-Nw
+  title: "jiru piao"
+  providerId: jirupiao
+  lang: en
+- id: UCjPa6_5tc2erDovKqxbi5mQ
+  title: "Timothy Kerswell"
+  providerId: timothykerswell
+  lang: en
+- id: UCjNKkbhN67JcX2KhVuqWxcw
+  title: "Arup Paul"
+  providerId: aruppaul
+  lang: en
+- id: UCjGWTHCZQQsVpOHxRgOlhSA
+  title: "FaithBibleCollege"
+  providerId: faithbiblecollege
+  lang: en
+- id: UCjGV8NjXGJofWAHBQ0_bknA
+  title: "William Knapp"
+  providerId: williamknapp
+  lang: en
+- id: UCjCUFE59i7hK-neHR2hzyxQ
+  title: "Srijan Sengupta"
+  providerId: srijansengupta
+  lang: en
+- id: UCj3gdMIsvIFDhsxJ3h952xg
+  title: "Ahmed Alhabashi"
+  providerId: ahmedalhabashi
+  lang: en
+- id: UCixj6b4P2IzXDB8AQe_sRsA
+  title: "Naveed's Lectures UOS"
+  providerId: naveedslecturesuos
+  lang: en
+- id: UCivdicSWpGjGodWGS8sZKaw
+  title: "S Vell"
+  providerId: svell
+  lang: en
+- id: UCivdgnVNdXtNboL1Fkmhkpg
+  title: "Elankovan A Sundararajan"
+  providerId: elankovanasundararajan
+  lang: en
+- id: UCijQMTA3kHi_HA3x1yujlBA
+  title: "Sana jafar"
+  providerId: sanajafar
+  lang: en
+- id: UCigEA4PDpzY7aNEYqsN96eg
+  title: "Prof. Ranjit Singh"
+  providerId: profranjitsingh
+  lang: en
+- id: UCidCGQ3swF0JCWhGbAEWhUw
+  title: "Lisa Pintok"
+  providerId: lisapintok
+  lang: en
+- id: UCibjJtNCTA_rkkHU3HZA9tw
+  title: "Dr. Muhammad Mosleh Uddin"
+  providerId: drmuhammadmoslehuddin
+  lang: en
+- id: UCi_Dbk9_NcKbh3042SNI8jA
+  title: "Siddhartha Verma"
+  providerId: siddharthaverma
+  lang: en
+- id: UCiVt97G6jk5w5lYNgy81lwA
+  title: "BE Technical"
+  providerId: betechnical
+  lang: en
+- id: UCiU6g5tcOWP-4khTndC_z5A
+  title: "Renjith Varghese"
+  providerId: renjithvarghese
+  lang: en
+- id: UCiSGL4IMx9ivX5JLutRgdmQ
+  title: "Bhavana Khivsara"
+  providerId: bhavanakhivsara
+  lang: en
+- id: UCiK_bFrJ0cSIjVxnEJtbU7A
+  title: "Cody Carlson, Ph.D."
+  providerId: codycarlsonphd
+  lang: en
+- id: UCiH6ifVmDYnoPxCswHczjHw
+  title: "DAVIKA Academy"
+  providerId: davikaacademy
+  lang: en
+- id: UCiCl1uK5Tp_6xHvxTIKUp4A
+  title: "James Miller"
+  providerId: jamesmiller
+  lang: en
+- id: UCiB6vfeytokYlqP1tpEcx7Q
+  title: "Dr. P. M. ASHOK KUMAR"
+  providerId: drpmashokkumar
+  lang: en
+- id: UCi8OCrQwgwWzTaZ0DKLz3AA
+  title: "Physics with Andrés Aragoneses"
+  providerId: physicswithandresaragone
+  lang: en
+- id: UCi6W_5CEiG_gRCtNNhcsX3g
+  title: "gary perks"
+  providerId: garyperks
+  lang: en
+- id: UCi4KIHHWEqHw0YSv4YrK1GQ
+  title: "Masoud Masoumi"
+  providerId: masoudmasoumi
+  lang: en
+- id: UChzPjcmEUzWubCkz17X9I-A
+  title: "CSE & IT Tutorials 4u"
+  providerId: cseittutorials4u
+  lang: en
+- id: UChzNrscXN6F11KeV4EHlHHA
+  title: "Angela Sodemann"
+  providerId: angelasodemann
+  lang: en
+- id: UChqD3ST5xfyT4_u3b3-IDKA
+  title: "Computer Science with Dr. Farooq"
+  providerId: computersciencewithdrfar
+  lang: en
+- id: UChoRSDXiZumneFC5uN_ksCg
+  title: "LECHAALEM TUBE"
+  providerId: lechaalemtube
+  lang: en
+- id: UChnQPkVl-tnN1p7ZrRZKPkw
+  title: "DJBsLectures"
+  providerId: djbslectures
+  lang: en
+- id: UChm89YAIG9q2zp9MB0xqCVg
+  title: "Ayman Elzohairy"
+  providerId: aymanelzohairy
+  lang: en
+- id: UChm7Rvi1h7MGCj-m0WncMfA
+  title: "Chris Potts"
+  providerId: chrispotts
+  lang: en
+- id: UChdWSTQj2Y_q8xULW0wNfJQ
+  title: "EE Lectures with Dr. Shoeb"
+  providerId: eelectureswithdrshoeb
+  lang: en
+- id: UChYulKHXuIw8g8Y6_Et8HcA
+  title: "Jim Wirth"
+  providerId: jimwirth
+  lang: en
+- id: UChWM05__D_h9eCZE0Xbr_-g
+  title: "Roland Martin"
+  providerId: rolandmartin
+  lang: en
+- id: UChVTAFEfV__T0sbHuKjn8Vg
+  title: "Study with Anupama Roya"
+  providerId: studywithanupamaroya
+  lang: en
+- id: UChUcAvAWp3jNiaJ3xY80AUg
+  title: "20විද්‍යාල කුප්පිකරුවන්ගේ සංගමය"
+  providerId: uchucavawp3jniaj3xy80aug
+  lang: en
+- id: UChSuJWWPfv5mq0kI3PyDtfQ
+  title: "Economics Faculty Paktia University"
+  providerId: economicsfacultypaktiaun
+  lang: en
+- id: UChRBQ7coN7cKdkyCQRLv6ow
+  title: "Dr. Rohan Dahivale"
+  providerId: drrohandahivale
+  lang: en
+- id: UChLMZ-Hg-o_2vIGGUJNzt2Q
+  title: "SDIT Academics Online"
+  providerId: sditacademicsonline
+  lang: en
+- id: UChL4059_9N3a70LTYo78-Aw
+  title: "Dr. Waseem Iqbal"
+  providerId: drwaseemiqbal
+  lang: en
+- id: UChKuITW8fuGc9DvaFkxfZWQ
+  title: "Zoila Tovar-Blank"
+  providerId: zoilatovarblank
+  lang: en
+- id: UChIsxMUQuFXejsVeA5P15Ew
+  title: "Minakshi Bajaj"
+  providerId: minakshibajaj
+  lang: en
+- id: UChGqKThssZVMLTkc-VPBRAg
+  title: "Agung Ari - CheE"
+  providerId: agungarichee
+  lang: en
+- id: UChD1_MpZeYrCzlsQbxr2K-A
+  title: "Everyday E-Learning"
+  providerId: everydayelearning
+  lang: en
+- id: UChAPwb9ENvVlUCwcnwnlU7g
+  title: "Professor OH at Vassar"
+  providerId: professorohatvassar
+  lang: en
+- id: UCh6SOP2QQlGmeRbxVcbA9dA
+  title: "Spark Team"
+  providerId: sparkteam
+  lang: en
+- id: UCh6-uBtIx9S1mP_cW7eqWtg
+  title: "Dr. Vinod Kamble"
+  providerId: drvinodkamble
+  lang: en
+- id: UCh6-ecyVC5J6O18aW2PXShg
+  title: "Hochschule Ravensburg-Weingarten University"
+  providerId: hochschuleravensburgwein
+  lang: en
+- id: UCh5M0d8IBwm4w3Xr7mdACsw
+  title: "Prasun Dewan"
+  providerId: prasundewan
+  lang: en
+- id: UCgy_2wNaYu2Ls9gFk3g9akw
+  title: "Dr Andreas Matthias Lectures"
+  providerId: drandreasmatthiaslecture
+  lang: en
+- id: UCgyMIMxCZhZIZz6UzldPPFg
+  title: "Machine Scribbler"
+  providerId: machinescribbler
+  lang: en
+- id: UCgvcq6O7F0bBjOM5BVfkErw
+  title: "VMG Physics"
+  providerId: vmgphysics
+  lang: en
+- id: UCgoLe8rg-Y8CpMOKNDys7gA
+  title: "Dr. Chandra Sekhar Sanaboina"
+  providerId: drchandrasekharsanaboina
+  lang: en
+- id: UCglYyVLcajr_eqxK8i9qFvw
+  title: "Ahmed Abdulmohsen"
+  providerId: ahmedabdulmohsen
+  lang: en
+- id: UCgckm0vRjgC7v0eCKxNhUUw
+  title: "Syed Wajdan Rafay Bukhari"
+  providerId: syedwajdanrafaybukhari
+  lang: en
+- id: UCgbiFF17ezpNb_2vIZ3eAnw
+  title: "khaled M. Soradi"
+  providerId: khaledmsoradi
+  lang: en
+- id: UCgX9PQAvW7BCi8PGFxeGn8Q
+  title: "Dr. K Psychology Science Hub"
+  providerId: drkpsychologysciencehub
+  lang: en
+- id: UCgP8jAWUFR1uPU53-7cj4Rg
+  title: "Automotive ASU 25"
+  providerId: automotiveasu25
+  lang: en
+- id: UCgOIfzKU2eNbEMC5-PPR6Mg
+  title: "Art History & Appreciation in WV"
+  providerId: arthistoryappreciationin
+  lang: en
+- id: UCgFuUhGK2SloT_iiBoNGzpA
+  title: "Dr Vipenpal Singh"
+  providerId: drvipenpalsingh
+  lang: en
+- id: UCgFYx0ew6Kbi7l2Rd2utVhQ
+  title: "منتظر نعيم Muntadher Naeem"
+  providerId: muntadhernaeem
+  lang: en
+- id: UCgCtXTOMuHb5Rg0mbAmP6jA
+  title: "Grascoll Engineering Academy"
+  providerId: grascollengineeringacade
+  lang: en
+- id: UCg6qVT38gaJBUgkAh_WuVFQ
+  title: "Mustafa Elhsanin"
+  providerId: mustafaelhsanin
+  lang: en
+- id: UCg6ettLUMXce9wBxi3te2EQ
+  title: "Mastering Microelectronics"
+  providerId: masteringmicroelectronic
+  lang: en
+- id: UCfxIBZWT16We4_eln3_jeQA
+  title: "Lightle Economics"
+  providerId: lightleeconomics
+  lang: en
+- id: UCfp5lM47smDRlxO4GOKfnKQ
+  title: "tharaneelima"
+  providerId: tharaneelima
+  lang: en
+- id: UCfUjmUC3-VBf7gHQy6sYbAw
+  title: "C language programming [English + Marathi]"
+  providerId: clanguageprogrammingengl
+  lang: en
+- id: UCfThz3vPZPzZXQ-OO6B9O7A
+  title: "Gopal Datt"
+  providerId: gopaldatt
+  lang: en
+- id: UCfPhixXCtwv-rlbjNxQ1coQ
+  title: "OLCAY BOYACIOGLU"
+  providerId: olcayboyacioglu
+  lang: en
+- id: UCfGIWnnZY79KO0b12O57byw
+  title: "Cem Yuksel"
+  providerId: cemyuksel
+  lang: en
+- id: UCfDA_mfXex6e5eTxFFL_yjA
+  title: "Poorolajal Epidemiology Courses"
+  providerId: poorolajalepidemiologyco
+  lang: en
+- id: UCf84VB8DZ6Fshj6FjLx8dxg
+  title: "Elans Grabs (Konnektor)"
+  providerId: elansgrabskonnektor
+  lang: en
+- id: UCf7UEFZZmsHAYOU3q41rzcw
+  title: "Dr. ahmad arafeh"
+  providerId: drahmadarafeh
+  lang: en
+- id: UCf3iwrKJ7P2H1TPa3Dzqocg
+  title: "Study Eat Travel"
+  providerId: studyeattravel
+  lang: en
+- id: UCf3BFFS_B3MGNomTmgbp-Ww
+  title: "OPEN Global Village"
+  providerId: openglobalvillage
+  lang: en
+- id: UCey0bWMo4zPFie6D1yN_DtQ
+  title: "Dr. K Watt"
+  providerId: drkwatt
+  lang: en
+- id: UCeu90RifIzba2y2027zsFIA
+  title: "Mouamena Mallisho"
+  providerId: mouamenamallisho
+  lang: en
+- id: UCepNIQViTnKFb_T4c4gcWlw
+  title: "H2O GROUP"
+  providerId: h2ogroup
+  lang: en
+- id: UCeoRA5QhnMuiJ3Zz8S2CAGA
+  title: "Anil Karanjkar"
+  providerId: anilkaranjkar
+  lang: en
+- id: UCeeBQQYxZwWMt9shzJQw9qQ
+  title: "Dan Mircea Suciu"
+  providerId: danmirceasuciu
+  lang: en
+- id: UCecxE2iEwQQbnE8mbBI8-jA
+  title: "Anatomia Pecs"
+  providerId: anatomiapecs
+  lang: en
+- id: UCe_BKiDdloLidPktFob5DVQ
+  title: "Ning Hou"
+  providerId: ninghou
+  lang: en
+- id: UCeOCrzBWhcoWRHN933rtH0A
+  title: "Sreelakshmi@csit"
+  providerId: sreelakshmicsit
+  lang: en
+- id: UCeKkMyeKBnec9Y3I_eI2BNQ
+  title: "Todd Kemp"
+  providerId: toddkemp
+  lang: en
+- id: UCeBZRfH5jvfxDt8mNGrbxyA
+  title: "Min Seok Jang"
+  providerId: minseokjang
+  lang: en
+- id: UCe1Sf6f8X_0tmgrvZm5Krqg
+  title: "Dr Krunal Patel"
+  providerId: drkrunalpatel
+  lang: en
+- id: UCdwv-wKfVYSArHH_iNQp1KA
+  title: "Dr. Pratiksinh S. Vaghela | MBA Learning Hub"
+  providerId: drpratiksinhsvaghelambal
+  lang: en
+- id: UCdtlGw-lbftbzW5UhKUl1AA
+  title: "Klinger Business"
+  providerId: klingerbusiness
+  lang: en
+- id: UCdU3pH79AQKjnrB1HRxJU7A
+  title: "Chemistry by Sanjay Shukla Sir"
+  providerId: chemistrybysanjayshuklas
+  lang: en
+- id: UCdTXq2Ue_f4rnM9tA8ojzPQ
+  title: "Data science بالعربي"
+  providerId: datascience
+  lang: en
+- id: UCdOR_4tw0Dv07XhsMlmpaFw
+  title: "Learning Network & Information Theories"
+  providerId: learningnetworkinformati
+  lang: en
+- id: UCdI6Sm5kHXaWyHhnK-WC4Lw
+  title: "Antoun Yaacoub"
+  providerId: antounyaacoub
+  lang: en
+- id: UCd9-M7UnYZpUENdRd_6yR6A
+  title: "Dr. Ahmed Hamdy"
+  providerId: drahmedhamdy
+  lang: en
+- id: UCd89o9gbPmK5D_9whSGV5TQ
+  title: "Sajid Saleem"
+  providerId: sajidsaleem
+  lang: en
+- id: UCd7t_vtxG5gTbj102Gk4OXg
+  title: "Blitzerine Codes"
+  providerId: blitzerinecodes
+  lang: en
+- id: UCd1jkigUwMZRclyHsy8v4kA
+  title: "CSE-IT ज्ञान गृह"
+  providerId: cseit
+  lang: en
+- id: UCcxjPI8vKKgwYulJOw0SNEg
+  title: "Danilo Diedrichs"
+  providerId: danilodiedrichs
+  lang: en
+- id: UCcbbGM5m22rYXvridpm1qUg
+  title: "Engineering Thoughts"
+  providerId: engineeringthoughts
+  lang: en
+- id: UCcWmB_FIohR3TbP2rtwoggg
+  title: "Melissa Buice"
+  providerId: melissabuice
+  lang: en
+- id: UCcMnzsjr19y209NJoGtod_Q
+  title: "Kolya Rice"
+  providerId: kolyarice
+  lang: en
+- id: UCcJqIhMkKEQCC5kZVdgP97g
+  title: "Muhammad Abdullah"
+  providerId: muhammadabdullah
+  lang: en
+- id: UCcCb_m72XWsE0elHWBZBxIw
+  title: "Kenneth M. Monks"
+  providerId: kennethmmonks
+  lang: en
+- id: UCc7S6QttkP5mvbcjVpzTf1Q
+  title: "Amol Jumde"
+  providerId: amoljumde
+  lang: en
+- id: UCc6bUwXOab26h5Kotrjw-0A
+  title: "Taleem Ghar Pe"
+  providerId: taleemgharpe
+  lang: en
+- id: UCc6JswkXRRgs7HbMoIkUZ_A
+  title: "Adeel Sabir"
+  providerId: adeelsabir
+  lang: en
+- id: UCc1mGUkguB_R3zHlb9ugcNg
+  title: "MaTH University"
+  providerId: mathuniversity
+  lang: en
+- id: UCbxooLZi1PQmGOmjs0500yg
+  title: "Mrs. Igo's Classroom"
+  providerId: mrsigosclassroom
+  lang: en
+- id: UCbu3NYXm17oDPpDPSRj22Kg
+  title: "Joshua Gregory"
+  providerId: joshuagregory
+  lang: en
+- id: UCbtSmZ84I5RF0icrMRqduYQ
+  title: "Tamer Mostafa Abdelkader"
+  providerId: tamermostafaabdelkader
+  lang: en
+- id: UCbqtMBewNON1ZaJ4xeXXdjA
+  title: "Richard Mangold Psychology Instructor"
+  providerId: richardmangoldpsychology
+  lang: en
+- id: UCbndT3Yjo72smFSSFuaFN2A
+  title: "MeanThat"
+  providerId: meanthat
+  lang: en
+- id: UCbmKp5owoyHB5Vzygtu8PGg
+  title: "Biological Sciences with Sole"
+  providerId: biologicalscienceswithso
+  lang: en
+- id: UCbi2rUBrZdy0_1cpSuC5T9w
+  title: "William A. Edmundson"
+  providerId: williamaedmundson
+  lang: en
+- id: UCbdIDla0m3RFVfmXWrrYR-g
+  title: "Dr. William P. Patterson"
+  providerId: drwilliamppatterson
+  lang: en
+- id: UCb_h7JXxtfEjWLGcGIuIrMQ
+  title: "Lynn"
+  providerId: lynn
+  lang: en
+- id: UCbQDkFIubx4SAqBOW1MQ9mQ
+  title: "Seunghwan Baek"
+  providerId: seunghwanbaek
+  lang: en
+- id: UCbCfUhd3l3zLf32Xh1IvGpA
+  title: "Rebeka Ferreira | Philosop-HER"
+  providerId: rebekaferreiraphilosophe
+  lang: en
+- id: UCbBD_znoT5x6yGvhSz4ZHlQ
+  title: "Khaled Sallam"
+  providerId: khaledsallam
+  lang: en
+- id: UCb3TZhVsfXwtojCZdOpZ51Q
+  title: "vkART Channel"
+  providerId: vkartchannel
+  lang: en
+- id: UCapQ7-V5wRlvatPIizTDung
+  title: "Commerce Class Room"
+  providerId: commerceclassroom
+  lang: en
+- id: UCamKve8qjd4C3tDBft85Oyw
+  title: "IJS Law Classes (Inderjeet Santoshi)"
+  providerId: ijslawclassesinderjeetsa
+  lang: en
+- id: UCal03PyqEzbxLHmzPYSAKjQ
+  title: "Maths Study Point"
+  providerId: mathsstudypoint
+  lang: en
+- id: UCakbSW-diA3EV9w2SEqufvQ
+  title: "Andrew D. Lewis"
+  providerId: andrewdlewis
+  lang: en
+- id: UCakOAc8YC2vn67oGKrhEb4A
+  title: "최광훈"
+  providerId: ucakoac8yc2vn67ogkrheb4a
+  lang: en
+- id: UCafLtYXQoDe7jf7DH30swUA
+  title: "Khalil Mohammed_خليل محمد"
+  providerId: khalilmohammed
+  lang: en
+- id: UCadrPXpdB1n2xfC9Dr93N8A
+  title: "Timothy Larey"
+  providerId: timothylarey
+  lang: en
+- id: UCad9oE0UQ4ZC6SRSCY0AIcw
+  title: "jg88"
+  providerId: jg88
+  lang: en
+- id: UCacDZsdFg8fQRVfzOV1TrKA
+  title: "Chem Pinoy"
+  providerId: chempinoy
+  lang: en
+- id: UCac64YCkn5W6QXyxuPQ4MOA
+  title: "BillBird"
+  providerId: billbird
+  lang: en
+- id: UCaR62JsZJ8EAVvTyjDIVROg
+  title: "Online Learning at GCC"
+  providerId: onlinelearningatgcc
+  lang: en
+- id: UCaMKUzguaMm_7vRRiOtp8sg
+  title: "sim sim"
+  providerId: simsim
+  lang: en
+- id: UCaHkUFZrkt04bTZOedS91VA
+  title: "Tutorials - Mechanical Engineering"
+  providerId: tutorialsmechanicalengin
+  lang: en
+- id: UCa885azMHaNWAEEVeJHTjHw
+  title: "chandar-lab"
+  providerId: chandarlab
+  lang: en
+- id: UCa3a4yAqD0byinx7GQ1loGw
+  title: "BD Math"
+  providerId: bdmath
+  lang: en
+- id: UC_tQ5fAumXHR1Yt0kiRc2kg
+  title: "Hans Dooremalen"
+  providerId: hansdooremalen
+  lang: en
+- id: UC_mdyRtg6bzBLPw3xcjGStw
+  title: "BNU Econtent Psychology"
+  providerId: bnuecontentpsychology
+  lang: en
+- id: UC_kfF9q3TGZWmvm_HV6LFFA
+  title: "One for All All for One"
+  providerId: oneforallallforone
+  lang: en
+- id: UC_jIvEJwJ3tfDu7ZlInHiAw
+  title: "Erik Insko"
+  providerId: erikinsko
+  lang: en
+- id: UC_fgyw3VrvOqJwyPHVLLLEQ
+  title: "Abid Talks"
+  providerId: abidtalks
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-12  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCglzHA7gFpZR9Qxqa5tzqlQ
+  title: "Brefat"
+  providerId: brefat
+  lang: en
+- id: UCvC7_VeVoXe1y5nPhA4StmQ
+  title: "Yahia Elattar"
+  providerId: yahiaelattar
+  lang: en
+- id: UCuAm4YE3N_R8BcNV843jjsA
+  title: "SG Lectures"
+  providerId: sglectures
+  lang: en
+- id: UCtFi3Kejitu0ZGvoeLWeNiQ
+  title: "LAW Notes"
+  providerId: lawnotes
+  lang: en
+- id: UCstqsx-5ErquJeV6s7rdRyg
+  title: "The Medieval Historian"
+  providerId: themedievalhistorian
+  lang: en
+- id: UCsaXGkXSVBriaVSv45U0abA
+  title: "PRIMECHEM"
+  providerId: primechem
+  lang: en
+- id: UCsNLiYoMyalk_dWaytVlcoA
+  title: "Anjuman Degree College"
+  providerId: anjumandegreecollege
+  lang: en
+- id: UCsGDW9y0Q7exPCwVLeIPmtQ
+  title: "Social Studies & History Simplified"
+  providerId: socialstudieshistorysimp
+  lang: en
+- id: UCrsQ_LmJQif2T3PNzvidmyA
+  title: "Math with Dr Qamar"
+  providerId: mathwithdrqamar
+  lang: en
+- id: UCqz8yM2C15StNWOPZwKJDOA
+  title: "Dr Nitin Naik - Aston University, UK"
+  providerId: drnitinnaikastonuniversi
+  lang: en
+- id: UCqtajARIOl0QFRzrcvDsYDA
+  title: "Heather Triplett"
+  providerId: heathertriplett
+  lang: en
+- id: UCqofAL4qwImIwgYrwb0Z39Q
+  title: "BSC Mistress"
+  providerId: bscmistress
+  lang: en
+- id: UCqS9xhg12Yb9KY44gVtTXKQ
+  title: "Anisa Zafar"
+  providerId: anisazafar
+  lang: en
+- id: UCpWt3ZAjd1L8zqoj8dFwyNw
+  title: "Nature Vetenskappen - Scientia et Natura"
+  providerId: naturevetenskappenscient
+  lang: en
+- id: UCpM_k3AeooiCG7xDV8EPa3g
+  title: "Study With VAV"
+  providerId: studywithvav
+  lang: en
+- id: UCovwR9WgYLJRFdhOSmfaTKA
+  title: "National business college"
+  providerId: nationalbusinesscollege
+  lang: en
+- id: UCosCMpBuS0Li7-JoD4T1sKw
+  title: "Aurangzeb Official"
+  providerId: aurangzebofficial
+  lang: en
+- id: UCo97QFTfJEtunBb_yis6NkA
+  title: "Prof Steph"
+  providerId: profsteph
+  lang: en
+- id: UCnHqZ43l6S1Ksd9di4VXNbQ
+  title: "Mecharithm - Robotics and Mechatronics"
+  providerId: mecharithmroboticsandmec
+  lang: en
+- id: UCmj0yZeN3dMfRKtNSgT0P6g
+  title: "Full Marks Classes"
+  providerId: fullmarksclasses
+  lang: en
+- id: UCmeb6TAIIrMKGIX_9DkkYqw
+  title: "Rug of knowledge"
+  providerId: rugofknowledge
+  lang: en
+- id: UCmZHLG90qFCvC7GHxM7GkHg
+  title: "Mathsupport"
+  providerId: mathsupport
+  lang: en
+- id: UCmDWet2aDgLgN-Fa5RwwDVg
+  title: "IMRAN MD JELAS"
+  providerId: imranmdjelas
+  lang: en
+- id: UClocrqpFo1qm24GNnEULlzg
+  title: "bodirsky"
+  providerId: bodirsky
+  lang: en
+- id: UClhu4NIVSL7Y2p3FoGjZD_A
+  title: "HAMZA MUNEER ADVOCATE (H Series Notes)"
+  providerId: hamzamuneeradvocatehseri
+  lang: en
+- id: UClJ-OMXITm6fqCVlp8_4VXw
+  title: "Weagle Studio"
+  providerId: weaglestudio
+  lang: en
+- id: UCl5hBVt65s8fEE7B5P-PuXw
+  title: "কেমিস্ট হাব - Chemist Hub NU"
+  providerId: chemisthubnu
+  lang: en
+- id: UCkbK1w9qfTs-Qa4IWnjL6YA
+  title: "Literature Hub"
+  providerId: literaturehub
+  lang: en
+- id: UCkDicHMdLaJQ3OIly7B6wug
+  title: "Kyle Broder"
+  providerId: kylebroder
+  lang: en
+- id: UCk6Vu0LiAXWLZY0YWWN98xw
+  title: "PIE CHEMISTRY"
+  providerId: piechemistry
+  lang: en
+- id: UCjkapH_YOxJ-Gd2n6CVSbvQ
+  title: "VidhyaLine Education"
+  providerId: vidhyalineeducation
+  lang: en
+- id: UCjiFLUz8yDgPs45vBPXVXIw
+  title: "Dr Vikram Pratap Singh"
+  providerId: drvikrampratapsingh
+  lang: en
+- id: UCjU47QrPO6CUfdAQW4VPhKg
+  title: "Ahmed Younes"
+  providerId: ahmedyounes
+  lang: en
+- id: UCiohQ8unbQitDITRxKnnxHg
+  title: "Learn Engineering Online"
+  providerId: learnengineeringonline
+  lang: en
+- id: UChat-UXm1bLSRn_VeXi31mw
+  title: "Shah Academy - Business and Management"
+  providerId: shahacademybusinessandma
+  lang: en
+- id: UChHf6R0fXnymGVeNMpHvljg
+  title: "WorldWideScience"
+  providerId: worldwidescience
+  lang: en
+- id: UCg-NRsP2oYv6Zsn9uAl7nDA
+  title: "KSKV Solutions"
+  providerId: kskvsolutions
+  lang: en
+- id: UCff7XW1LaHr2LoiuWW8tY-g
+  title: "Habib Lafi - حبيب لافي"
+  providerId: habiblafi
+  lang: en
+- id: UCeCg8euhEu9z_-ZbeyCo22A
+  title: "Randika Hapugoda"
+  providerId: randikahapugoda
+  lang: en
+- id: UCcOZZlupvk0ONZL5_2gUwcw
+  title: "Ram Mohan Rao P"
+  providerId: rammohanraop
+  lang: en
+- id: UCbp7_wInpNiIVPq5vedMz8g
+  title: "Process Engineering Fundamentals (Kevin Harding)"
+  providerId: processengineeringfundam
+  lang: en
+- id: UCbm1KU6zmmmhSgCIZn9Cikw
+  title: "BioinfoBytes"
+  providerId: bioinfobytes
+  lang: en
+- id: UCbHNY-P12P6D3awfO0UrAww
+  title: "Jerzy Baranowski"
+  providerId: jerzybaranowski
+  lang: en
+- id: UCbDxjEO4sJQQM0yIotFQg4w
+  title: "Reg Brigham"
+  providerId: regbrigham
+  lang: en
+- id: UCa7WMjFdPmj2udYjBwaFt9g
+  title: "Abdelrahman Abdelaal"
+  providerId: abdelrahmanabdelaal
+  lang: en
+- id: UCa3nhQYjIIH7H3OpcHecMTw
+  title: "sglabkaist"
+  providerId: sglabkaist
+  lang: en
+- id: UC_Xi2xWmK_vvvThc6t17Xiw
+  title: "SICS Chitrakoot"
+  providerId: sicschitrakoot
+  lang: en
+- id: UC_WKoeLRtltpT8iHi4DiiSQ
+  title: "Engineering Classroom: Electrical Engineering"
+  providerId: engineeringclassroomelec
+  lang: en
+- id: UC_Vd-1GhARk7dMva3aoPBaw
+  title: "Engineering Pioneers"
+  providerId: engineeringpioneers
+  lang: en
+- id: UC_RvYyY4YXCSq-tQ-czK6rA
+  title: "Dr. Akhilesh Arora"
+  providerId: drakhilesharora
+  lang: en
+- id: UC_R2KYwEJdUiJWs-61NvbQw
+  title: "Dharender singh"
+  providerId: dharendersingh
+  lang: en
+- id: UC_O54tXlt0jR11qykuIXhrQ
+  title: "LEGAL KNOWLEDGE UNCENSORED"
+  providerId: legalknowledgeuncensored
+  lang: en
+- id: UC_MFyHv1nUTGEJuxbT4Gf-A
+  title: "Gecj Youtube"
+  providerId: gecjyoutube
+  lang: en
+- id: UC_JeAxw3UR9I5Xn8zMsx4Fw
+  title: "Barley Lens"
+  providerId: barleylens
+  lang: en
+- id: UC_DpqN1zCpDpjKUnGs3RcDA
+  title: "Thomas Wilk"
+  providerId: thomaswilk
+  lang: en
+- id: UC_1xfuJ49mdtZJXJ9X_mmPw
+  title: "bunthan chea"
+  providerId: bunthanchea
+  lang: en
+- id: UC_-nTz3WkHWOFRGmc6eAl-w
+  title: "sivabio"
+  providerId: sivabio
+  lang: en
+- id: UCZdKoAJyuXnQF97H2Ne6ttw
+  title: "NU Zoology Class"
+  providerId: nuzoologyclass
+  lang: en
+- id: UCZWotytKL3eEUxU3Jhx9P-Q
+  title: "Matt Farrell"
+  providerId: mattfarrell
+  lang: en
+- id: UCZWlj4ZoZ7ECFCtrl5F6t7w
+  title: "Comprendre l'informatique"
+  providerId: comprendrelinformatique
+  lang: en
+- id: UCZTEGPRx2rZKQgRNNSSSe0A
+  title: "IC-ResQ Lab"
+  providerId: icresqlab
+  lang: en
+- id: UCZScjkZuVuvwa-JVA3mHO3w
+  title: "CPPMechEngTutorials"
+  providerId: cppmechengtutorials
+  lang: en
+- id: UCZPFjMe1uRSirmSpznqvJfQ
+  title: "Valerio Velardo - The Sound of AI"
+  providerId: valeriovelardothesoundof
+  lang: en
+- id: UCZNYdH5OoULCyCPnjML51qA
+  title: "Tarek Elboghdady"
+  providerId: tarekelboghdady
+  lang: en
+- id: UCZKboZLFdrj7SoN4J2Ltodg
+  title: "Dr. Hitesh Shrimali"
+  providerId: drhiteshshrimali
+  lang: en
+- id: UCZK-3qSsN8HwPieL-XKVmVw
+  title: "Monroe de Guzman"
+  providerId: monroedeguzman
+  lang: en
+- id: UCZIPnHtBzLFDGoU9y1LFmjA
+  title: "Pen and Paper Economics"
+  providerId: penandpapereconomics
+  lang: en
+- id: UCZDjYuBEkAXNFyTpj4_dqGg
+  title: "Dr. VDB"
+  providerId: drvdb
+  lang: en
+- id: UCZ8oN3ru2CEIk71jjqlBj_Q
+  title: "biotechnology batch"
+  providerId: biotechnologybatch
+  lang: en
+- id: UCZ8PmO1RNdNTe6u8FicnRVQ
+  title: "Eng. Alshimaa"
+  providerId: engalshimaa
+  lang: en
+- id: UCZ50_jFV4Ef3Nqy1l0Ajr0w
+  title: "Frank M. LoSchiavo"
+  providerId: frankmloschiavo
+  lang: en
+- id: UCZ2ESW3se7j40i-bRYmBWGw
+  title: "Eric Gerlach"
+  providerId: ericgerlach
+  lang: en
+- id: UCZ0XQAELu-I6DOe3thcHV7w
+  title: "אלעד עטייא"
+  providerId: ucz0xqaelu-i6doe3thchv7w
+  lang: en
+- id: UCYwjhZa5B2pQSRCsNsBL-bA
+  title: "Mark Paradis"
+  providerId: markparadis
+  lang: en
+- id: UCYuzmPpG94mKUyNoxToMv-w
+  title: "Intellectual AI"
+  providerId: intellectualai
+  lang: en
+- id: UCYtdfmZdLOK5JthZlUQuKjA
+  title: "Marta S"
+  providerId: martas
+  lang: en
+- id: UCYivJHJvvJo7ghBJvbQQb9A
+  title: "Dr. Faheem Mushtaq"
+  providerId: drfaheemmushtaq
+  lang: en
+- id: UCYdt8gaE24BIenfnvqADD4A
+  title: "Dr. STEMLY"
+  providerId: drstemly
+  lang: en
+- id: UCYbFf_wuuIq3tiia5fSB2GA
+  title: "Alberto Centelles"
+  providerId: albertocentelles
+  lang: en
+- id: UCY_bAaBmMD0Hhk-R-oGPSmA
+  title: "Hack Dentistry"
+  providerId: hackdentistry
+  lang: en
+- id: UCYZcV6IbN6FeUxaAKTQXNIA
+  title: "E-Learning"
+  providerId: elearning
+  lang: en
+- id: UCYZOSKfnF7afOICj6bn3b4w
+  title: "Josh Evan Barker"
+  providerId: joshevanbarker
+  lang: en
+- id: UCYY0uKwn38b6F4t1QYKifCg
+  title: "Accounting Space"
+  providerId: accountingspace
+  lang: en
+- id: UCYQAzpvc1JEWTWPWHqnOl1w
+  title: "math.salima.m"
+  providerId: mathsalimam
+  lang: en
+- id: UCYLV_RBVYFkBtkx9nfDmi_w
+  title: "منصة التعليم الذاتي"
+  providerId: ucylv_rbvyfkbtkx9nfdmi_w
+  lang: en
+- id: UCYJgPerIeSixzceOoOarvYw
+  title: "Adam Gaweda, Dr. Sensei"
+  providerId: adamgawedadrsensei
+  lang: en
+- id: UCYFVcZ5oRd1jFcaMdzMtSAw
+  title: "Adam Glesser"
+  providerId: adamglesser
+  lang: en
+- id: UCYBlXLcTrP02OCEv9KqgvGA
+  title: "Ahmed Hussin"
+  providerId: ahmedhussin
+  lang: en
+- id: UCY8XCswt2Fu1xBDZAleRQYQ
+  title: "Mamatha ajay"
+  providerId: mamathaajay
+  lang: en
+- id: UCY6ghOkb-yEORSLOEdvWVZQ
+  title: "Managerial Mindscape"
+  providerId: managerialmindscape
+  lang: en
+- id: UCY35805jEse1fvOGQ3hz9Fg
+  title: "Nadiya Dara Patel"
+  providerId: nadiyadarapatel
+  lang: en
+- id: UCXy-rHRRs533ET7zMi2wG_Q
+  title: "John Scofield"
+  providerId: johnscofield
+  lang: en
+- id: UCXvx3xYzJQ45fw5sQyRoOYg
+  title: "Wake Forest Law Curriculum"
+  providerId: wakeforestlawcurriculum
+  lang: en
+- id: UCXuiTZqJ05JtFelBZD9uglg
+  title: "crrit2y 2021"
+  providerId: crrit2y2021
+  lang: en
+- id: UCXtEPAdNAOJHO3gbsKh2vGw
+  title: "CCE, IIT Mandi"
+  providerId: cceiitmandi
+  lang: en
+- id: UCXqnUUYCyPI7wk9-GdKN9zQ
+  title: "Grant Wiedenfeld"
+  providerId: grantwiedenfeld
+  lang: en
+- id: UCXpQAZJXMINr2jCjLxkU7Zg
+  title: "Dr. Abdus Sattar"
+  providerId: drabdussattar
+  lang: en
+- id: UCXa-3kz_c90HzEP1ZpFTw7w
+  title: "Ahmad hajras"
+  providerId: ahmadhajras
+  lang: en
+- id: UCXWViPgwlFFVTh_LhJQMWZg
+  title: "Kushal Classes"
+  providerId: kushalclasses
+  lang: en
+- id: UCXTSbRTLCr9r8Ne_7ElnZQQ
+  title: "jotajotavm"
+  providerId: jotajotavm
+  lang: en
+- id: UCXLRz1sYkPmRE_IA1WH0YKg
+  title: "Ari Yani"
+  providerId: ariyani
+  lang: en
+- id: UCXL4YpxvYUrKQb17_8Y7Y0A
+  title: "John Buck"
+  providerId: johnbuck
+  lang: en
+- id: UCXEnJBeaJx3P87A_UfZpd0Q
+  title: "Yong Wang"
+  providerId: yongwang
+  lang: en
+- id: UCX8EI8ZnhJuvtgefnJ4ATiA
+  title: "CMP 28"
+  providerId: cmp28
+  lang: en
+- id: UCX3UXDJ4mTKKXyuSuGBxQsQ
+  title: "The Titan"
+  providerId: thetitan
+  lang: en
+- id: UCX2t_Svdj7B-BhxVUN6f3nw
+  title: "Roshan Gupta"
+  providerId: roshangupta
+  lang: en
+- id: UCWvt8mOV_TkYlXnOyswFy6Q
+  title: "LY"
+  providerId: ucwvt8mov_tkylxnoyswfy6q
+  lang: en
+- id: UCWp_47O1Sjxlf9MXSD-BqRQ
+  title: "Chad's Prep"
+  providerId: chadsprep
+  lang: en
+- id: UCWgft2voRlc1CG7vYgQDkfw
+  title: "Ahmed Taha"
+  providerId: ahmedtaha
+  lang: en
+- id: UCWXxIQ5keIZMCQe8gP4Ogag
+  title: "Law Education Volunteer Dr. Kashinath Neharkar"
+  providerId: laweducationvolunteerdrk
+  lang: en
+- id: UCWMzGbsrLu3RJvND2pzD0tw
+  title: "Psychologists UK"
+  providerId: psychologistsuk
+  lang: en
+- id: UCWM2HCzaTxJIhYjFR2IvnVw
+  title: "KN Prasad Academy (NITian)"
+  providerId: knprasadacademynitian
+  lang: en
+- id: UCWLOPwlcH7swQEVHqYAA64Q
+  title: "Khawaja Science Academy"
+  providerId: khawajascienceacademy
+  lang: en
+- id: UCWK9bPcSp7_MMs8SEbxTYaQ
+  title: "Physics College Lectures"
+  providerId: physicscollegelectures
+  lang: en
+- id: UCWInYc2Ej8AmPLkjB7suU1Q
+  title: "Dr. Dulai"
+  providerId: drdulai
+  lang: en
+- id: UCWHfEnMwFBA-lXfyIhuiRAg
+  title: "Dr. K. KANNAN"
+  providerId: drkkannan
+  lang: en
+- id: UCWFrFKBh2aGrzyUOSO_9Gvw
+  title: "Kiersti Ford"
+  providerId: kierstiford
+  lang: en
+- id: UCWBdmsClhNlSoqbgjKPADlg
+  title: "Peter Bolland"
+  providerId: peterbolland
+  lang: en
+- id: UCWA3Zjn4nzrkt6aEpEItzZg
+  title: "Unlock Mathematics"
+  providerId: unlockmathematics
+  lang: en
+- id: UCW9WtJpk4V2hSEpEn067u2A
+  title: "Samir Nashaat"
+  providerId: samirnashaat
+  lang: en
+- id: UCW41pLMBhPcXOhLvEpmbDWQ
+  title: "Dr. Vanessa"
+  providerId: drvanessa
+  lang: en
+- id: UCVyVFy184JF_-LvxijGr65A
+  title: "William Obenauer"
+  providerId: williamobenauer
+  lang: en
+- id: UCVxU-07Tt-lIXC1z-5oIURA
+  title: "Ejaz Ashraf"
+  providerId: ejazashraf
+  lang: en
+- id: UCVv_jeXyoaUX89DW9zTOcCg
+  title: "Archana's Academy"
+  providerId: archanasacademy
+  lang: en
+- id: UCVlOFRSBK3FIKMyMkyHABCg
+  title: "Stat Legend"
+  providerId: statlegend
+  lang: en
+- id: UCVjpeU5psVJZOQ6rLwa8bGw
+  title: "Biology with Jess"
+  providerId: biologywithjess
+  lang: en
+- id: UCViFpDAqnzS5Y3pR2pXCu7Q
+  title: "Anas AlMajali"
+  providerId: anasalmajali
+  lang: en
+- id: UCVbfSvtfcHHrstfK0YS7K0Q
+  title: "Rebecca Clark"
+  providerId: rebeccaclark
+  lang: en
+- id: UCVbOxdSPFlSI8U7qL_19r4Q
+  title: "Beth Seacord"
+  providerId: bethseacord
+  lang: en
+- id: UCVTVdE1ydOOnuZ3OXpOCgFg
+  title: "asifmaths"
+  providerId: asifmaths
+  lang: en
+- id: UCVLe0OR2DHp6nGB7mnF0Zuw
+  title: "RAMACHANDRAN P.T."
+  providerId: ramachandranpt
+  lang: en
+- id: UCVLWk3jc-IOipA0Numk_D2g
+  title: "e4chip"
+  providerId: e4chip
+  lang: en
+- id: UCVJnlQEfsEYlKrFZVRktAZA
+  title: "richard pates"
+  providerId: richardpates
+  lang: en
+- id: UCVHC2hJcU-XcWDipymHn1-Q
+  title: "Thatti Sreenivasulu Reddy"
+  providerId: thattisreenivasulureddy
+  lang: en
+- id: UCVEmGAaF3JHSka9nfXjxaKQ
+  title: "Matthew Morrison"
+  providerId: matthewmorrison
+  lang: en
+- id: UCVEkcPEVIw9p5uWy5emEA9w
+  title: "Basil Alabdullah"
+  providerId: basilalabdullah
+  lang: en
+- id: UCVDD9Rs8F0R8PbZBoeyNG1A
+  title: "Md Irshad"
+  providerId: mdirshad
+  lang: en
+- id: UCVBdX0YF-5f46TerVF2-9Xg
+  title: "Mona Mumtaz"
+  providerId: monamumtaz
+  lang: en
+- id: UCVAUvZ6YZ0lSJpjyNUrtXfw
+  title: "Nilesh Raykar"
+  providerId: nileshraykar
+  lang: en
+- id: UCV818PsZYqVmIWo1YU_sjgg
+  title: "Channel 17"
+  providerId: channel17
+  lang: en
+- id: UCV3lTrmAs8aLQG9YOZ66iuw
+  title: "Mayada Hadhoud"
+  providerId: mayadahadhoud
+  lang: en
+- id: UCV-LXbCFXGQ78ar97_JfjcA
+  title: "Moritz Baumgärtel"
+  providerId: moritzbaumgartel
+  lang: en
+- id: UCUr2IfMd5xaABtnIm0v139g
+  title: "Vishal Waghmare"
+  providerId: vishalwaghmare
+  lang: en
+- id: UCUh7vW2Ux6oEd9-wVPIgmWA
+  title: "Wetzel Education Services"
+  providerId: wetzeleducationservices
+  lang: en
+- id: UCUh-EwGKO_BDIOAc9yGIICw
+  title: "SMIKSM"
+  providerId: smiksm
+  lang: en
+- id: UCUghFWFJt6jcGvE8RL6O5SQ
+  title: "Kevin Marquez"
+  providerId: kevinmarquez
+  lang: en
+- id: UCUfl2-xaefZmUDDL2eIe3yQ
+  title: "EngiNerd"
+  providerId: enginerd
+  lang: en
+- id: UCUf3j8ZgwXEhlp3phbnPTNA
+  title: "Mark Hertzberg"
+  providerId: markhertzberg
+  lang: en
+- id: UCU_e-KBSdbCSNSv_hpA9SFg
+  title: "Sunandan Gangopadhyay"
+  providerId: sunandangangopadhyay
+  lang: en
+- id: UCUZZ41mst4Aafs6Q0zeWi2A
+  title: "Zachary Rhodenizer"
+  providerId: zacharyrhodenizer
+  lang: en
+- id: UCUZ3s24bdCbkGNqkakNAsqg
+  title: "Doc Wallace"
+  providerId: docwallace
+  lang: en
+- id: UCUTnR0B1uHb2uZVpGQ4zOiw
+  title: "Electronic Waves"
+  providerId: electronicwaves
+  lang: en
+- id: UCUTSESi3GjJUUWs5c5t6f7A
+  title: "Prof. Jyotirmoy Mallik"
+  providerId: profjyotirmoymallik
+  lang: en
+- id: UCUOmyrdM1rs-e773ytJLErQ
+  title: "ProfessorPerezTV"
+  providerId: professorpereztv
+  lang: en
+- id: UCUN0ttYlhwhBhs9-r1OPcrw
+  title: "Creative Engineering Solutions"
+  providerId: creativeengineeringsolut
+  lang: en
+- id: UCUMNLA9Q-gdzYvivokCdJyw
+  title: "Iris Franz"
+  providerId: irisfranz
+  lang: en
+- id: UCUHO6vj9lznrKwskNOoHQ_Q
+  title: "Ihab A. AGHA"
+  providerId: ihabaagha
+  lang: en
+- id: UCUE1GE5GYzoEg9gnoZ6-P6w
+  title: "Savanna Schuermann"
+  providerId: savannaschuermann
+  lang: en
+- id: UCUD3CVe_3z-5-Cl2N_aewUw
+  title: "Jenna Schneck"
+  providerId: jennaschneck
+  lang: en
+- id: UCU82CI3zfRRVsVklx4Le2dA
+  title: "Daniel Lametti"
+  providerId: daniellametti
+  lang: en
+- id: UCU41p6fnEKPCi1LZn544UbQ
+  title: "Rk Study 2.0"
+  providerId: rkstudy20
+  lang: en
+- id: UCU3R0r33_Z2my1gNMQ8TeZg
+  title: "Scholar's Academy"
+  providerId: scholarsacademy
+  lang: en
+- id: UCU2l0T2SvdZVJqW2jGMUJfg
+  title: "Sunny Chauhan"
+  providerId: sunnychauhan
+  lang: en
+- id: UCU2j1TmzAZ_GklhHlPYRuhg
+  title: "Dan McConnell"
+  providerId: danmcconnell
+  lang: en
+- id: UCU2Rkhw_Yk2Xa10nKAFmUHw
+  title: "فِكرة-Fikra"
+  providerId: fikra
+  lang: en
+- id: UCTzX-6mPRIM76WOvvw11JpQ
+  title: "Dr. Sudip Mandal"
+  providerId: drsudipmandal
+  lang: en
+- id: UCTqd2vJGF5ff2oYUuc4UyCg
+  title: "meriSTEM Education"
+  providerId: meristemeducation
+  lang: en
+- id: UCTgzHdCy047Qbvud-eFnwnA
+  title: "Mohammed Elmogy"
+  providerId: mohammedelmogy
+  lang: en
+- id: UCTXDvekzAflCNaW_bgLUsug
+  title: "Demigedu"
+  providerId: demigedu
+  lang: en
+- id: UCTU_lRXlIBduBKaNNqRzT4w
+  title: "Arabsera"
+  providerId: arabsera
+  lang: en
+- id: UCTQChiZ6bL9p3RU6hfxGQVQ
+  title: "Keah Schuenemann"
+  providerId: keahschuenemann
+  lang: en
+- id: UCTOMQYBGPzMxMYmw1y7xkSg
+  title: "Dr. Ali Asghar"
+  providerId: draliasghar
+  lang: en
+- id: UCTLfNXqZyRLAQ5QWx5TEuLw
+  title: "Education Material Music"
+  providerId: educationmaterialmusic
+  lang: en
+- id: UCTJ-pewlLemPHGpyfUQbqjA
+  title: "Super Academy ሱፐር አካዳሚ"
+  providerId: superacademy
+  lang: en
+- id: UCTHa_IX7iDgGOVqy7uO3X9g
+  title: "LOLcano R"
+  providerId: lolcanor
+  lang: en
+- id: UCTCRlrlnItH6ebWSgYnl1NQ
+  title: "Freemath Zone"
+  providerId: freemathzone
+  lang: en
+- id: UCT6BRw3wfDOKQ82XDRicGtg
+  title: "Rachel Menzies"
+  providerId: rachelmenzies
+  lang: en
+- id: UCT4byUtfsMjdxlgCcFu1MnA
+  title: "Phil Lord"
+  providerId: phillord
+  lang: en
+- id: UCT0pXwAsMNOilXEl2BBjzdw
+  title: "Steel Team"
+  providerId: steelteam
+  lang: en
+- id: UCT0TvIE_eByWutSijB_eOeg
+  title: "Muhammad Ozair"
+  providerId: muhammadozair
+  lang: en
+- id: UCT0OBLqgTXZEaaAMUeZUgvw
+  title: "Kaiju Mathematics"
+  providerId: kaijumathematics
+  lang: en
+- id: UCSyxPogzsYXooG4x-m4D9Xw
+  title: "David Reynolds"
+  providerId: davidreynolds
+  lang: en
+- id: UCSyf0qGLoZjb2YgnXaDbJOw
+  title: "Drake Olejniczak"
+  providerId: drakeolejniczak
+  lang: en
+- id: UCStmrCcbeCm1vWQ6U25SDxg
+  title: "Liam Kahmeyer"
+  providerId: liamkahmeyer
+  lang: en
+- id: UCSqdcsa-Tml04U27kSulTfg
+  title: "Drew Macha, PhD"
+  providerId: drewmachaphd
+  lang: en
+- id: UCSpdPtLBC8ktwLz7-jODKmw
+  title: "Mastering Physics (Nazir)"
+  providerId: masteringphysicsnazir
+  lang: en
+- id: UCSl8wjaNOBvm77KiLSUTVfA
+  title: "Education Life Made Easy"
+  providerId: educationlifemadeeasy
+  lang: en
+- id: UCSgf1Cc2dokT_uU9JQZVxHw
+  title: "Jacqueline Tardif"
+  providerId: jacquelinetardif
+  lang: en
+- id: UCSfgqfxDnAXFesikvHAi7fw
+  title: "ChemSTEM"
+  providerId: chemstem
+  lang: en
+- id: UCSehZy20EPRqgV0uiTzJkEA
+  title: "Science and Beyond"
+  providerId: scienceandbeyond
+  lang: en
+- id: UCSToA6VTdMJatoi4mWgcw_g
+  title: "Electrical Lab"
+  providerId: electricallab
+  lang: en
+- id: UCSHhQpZ75AUocZWgcG1LYwg
+  title: "Code2Win"
+  providerId: code2win
+  lang: en
+- id: UCSBcJI13-08-kwwCugphUGw
+  title: "The Chemist's Den"
+  providerId: thechemistsden
+  lang: en
+- id: UCSBYwzZtMtKVpMsDNMgyEaw
+  title: "Aditya University E - Learning"
+  providerId: adityauniversityelearnin
+  lang: en
+- id: UCS7KMVr0vBol8fuwWkzkPLQ
+  title: "Ramakrishna M B"
+  providerId: ramakrishnamb
+  lang: en
+- id: UCS6Zv33bQ1Cfj-hF2OHW2Lw
+  title: "Tobin Porterfield"
+  providerId: tobinporterfield
+  lang: en
+- id: UCS2FUwfik1RshI9jbIBL3kg
+  title: "The Academician"
+  providerId: theacademician
+  lang: en
+- id: UCRp4t9XzzALSWDSPU8U5DOg
+  title: "Debra Pierce"
+  providerId: debrapierce
+  lang: en
+- id: UCRlkew53Y5ryu9cEALA4gIA
+  title: "Accounting Standards"
+  providerId: accountingstandards
+  lang: en
+- id: UCRk36l8jiWzDoUuxwBbppPw
+  title: "Athulya Ratnayake"
+  providerId: athulyaratnayake
+  lang: en
+- id: UCRjUzCOnptJUM-yzAo4awkg
+  title: "Edray Goins"
+  providerId: edraygoins
+  lang: en
+- id: UCRiqtjTqpIAgYV21p-pHzgg
+  title: "Electical Engineering with Sanjib SIR"
+  providerId: electicalengineeringwith
+  lang: en
+- id: UCRfMhLi5z_o-8cuQ9m6TePQ
+  title: "Burkemper Lectures"
+  providerId: burkemperlectures
+  lang: en
+- id: UCRY47TDYI10RUL8Mk0Fue8Q
+  title: "Po Chen"
+  providerId: pochen
+  lang: en
+- id: UCRU3L7WFTPQ43PLPkGDi_og
+  title: "Talking Philosophy 45"
+  providerId: talkingphilosophy45
+  lang: en
+- id: UCRPPaLsLrbvT88t9QLu3rAQ
+  title: "Xiaojing Ye (August)"
+  providerId: xiaojingyeaugust
+  lang: en
+- id: UCRJyvz_aLmJLFimTZ9kH1Lg
+  title: "Chris Bilder"
+  providerId: chrisbilder
+  lang: en
+- id: UCRF5czyUnmUohadtrslWBiQ
+  title: "Civil | FoE ASU - 2025"
+  providerId: civilfoeasu2025
+  lang: en
+- id: UCRCdl2SXma02BG384RuZPqg
+  title: "Engineering with Prof. Kim"
+  providerId: engineeringwithprofkim
+  lang: en
+- id: UCRA_2nYgg7LIMg_9s_5c2rA
+  title: "e-DEOlogy"
+  providerId: edeology
+  lang: en
+- id: UCR7nPAjVSkwj4gMCC5WVUAA
+  title: "UofL Physics Department"
+  providerId: uoflphysicsdepartment
+  lang: en
+- id: UCR14-ck0KBC-V--DEG4mZeQ
+  title: "UnibsOpenCourses"
+  providerId: unibsopencourses
+  lang: en
+- id: UCR08Q6uQGy4DYjF5xXRJEXg
+  title: "Awais Younus"
+  providerId: awaisyounus
+  lang: en
+- id: UCR05ME_YBl7DtowHPNxF39w
+  title: "imran uddin"
+  providerId: imranuddin
+  lang: en
+- id: UCR-2SicdB2luIIWPwfh1vdg
+  title: "Ahmad Shanti"
+  providerId: ahmadshanti
+  lang: en
+- id: UCQvn4NaFRQ_IZGyhQUinYYg
+  title: "PhilosophyVajda"
+  providerId: philosophyvajda
+  lang: en
+- id: UCQtfDCE8wyk68lFbtgiSSyg
+  title: "Husam El-Nasser"
+  providerId: husamelnasser
+  lang: en
+- id: UCQp0IBc5It0nGZ6CCHAy7yg
+  title: "Jalpa Thacker"
+  providerId: jalpathacker
+  lang: en
+- id: UCQo0Vwku75tUTx_F3scoIHw
+  title: "AKH"
+  providerId: akh
+  lang: en
+- id: UCQly2ZxY-CHqwG7pO-xOy5Q
+  title: "Bob Laramee"
+  providerId: boblaramee
+  lang: en
+- id: UCQXYn9RF8ctNZ9pC1y-Zuew
+  title: "Maths tutor1276"
+  providerId: mathstutor1276
+  lang: en
+- id: UCQTmpJO_RCs9Nv3gDoSPbAA
+  title: "Samuel John"
+  providerId: samueljohn
+  lang: en
+- id: UCQK_jRKkF4iZRnCDVwic3gw
+  title: "Syed Abdul Rahman Kashif"
+  providerId: syedabdulrahmankashif
+  lang: en
+- id: UCQJbNP0LGLGbFx997K0HCvA
+  title: "sajlouni"
+  providerId: sajlouni
+  lang: en
+- id: UCQDoX1aXEojCaE3m-_MhWBg
+  title: "ECE Tanta"
+  providerId: ecetanta
+  lang: en
+- id: UCQDbE675nSN26hRGg_TOxFw
+  title: "Lectures on Thermodynamics and CFD"
+  providerId: lecturesonthermodynamics
+  lang: en
+- id: UCQBeVMpdDV2278xigJKLKCw
+  title: "Alex Scavone"
+  providerId: alexscavone
+  lang: en
+- id: UCQ2pa8MbKerA0saQmc9rI6Q
+  title: "WISLABi (Wislabi.com)"
+  providerId: wislabiwislabicom
+  lang: en
+- id: UCQ2JfT5ntInJQ-ZOLDyCa6A
+  title: "Path Finders Acad."
+  providerId: pathfindersacad
+  lang: en
+- id: UCQ1B0vgiYwkvQa2jbto-7xQ
+  title: "Sidra Memon"
+  providerId: sidramemon
+  lang: en
+- id: UCQ-4HDxzovhrfVOglzLMyXA
+  title: "Angel Poling"
+  providerId: angelpoling
+  lang: en
+- id: UCPylYFSYSfaAIMZHqQrV_gQ
+  title: "Prof. Aaron Lee"
+  providerId: profaaronlee
+  lang: en
+- id: UCPxm0THRlMBZelYuiYzafSw
+  title: "MUSchoolofPsychology"
+  providerId: muschoolofpsychology
+  lang: en
+- id: UCPwTkz0kx_6EE0lcparQeHg
+  title: "Smart Learn Zone"
+  providerId: smartlearnzone
+  lang: en
+- id: UCPuq126c8JXJXWRgusJTu9g
+  title: "Pirate Bugbear"
+  providerId: piratebugbear
+  lang: en
+- id: UCPf2a41_USNfgwkg_eXhf4Q
+  title: "Engr Pogs"
+  providerId: engrpogs
+  lang: en
+- id: UCPdJlOq_TZ6UtkScGpQNRpw
+  title: "ULLE Records"
+  providerId: ullerecords
+  lang: en
+- id: UCP_X33yxRXiRndoqK52v55A
+  title: "Shareef k"
+  providerId: shareefk
+  lang: en
+- id: UCPZAR_hviHl3GyKR4aTWDuw
+  title: "Algo-rindam"
+  providerId: algorindam
+  lang: en
+- id: UCPV247s6mrls_CRvrfckRQA
+  title: "ياسين السعيد / كيمياء"
+  providerId: ucpv247s6mrls_crvrfckrqa
+  lang: en
+- id: UCPK8dQLsRp5-TzNLb-rnw9A
+  title: "Abhiz Math e-Pathshala"
+  providerId: abhizmathepathshala
+  lang: en
+- id: UCPGuQ1dOVv4Ww8qVjPO-L0Q
+  title: "Engineering Pathshala"
+  providerId: engineeringpathshala
+  lang: en
+- id: UCP4QInl1VJIIde9hi9CGkjA
+  title: "praveen raj"
+  providerId: praveenraj
+  lang: en
+- id: UCP4FdpKGf8dJnt0MGr9baxw
+  title: "DTK TV"
+  providerId: dtktv
+  lang: en
+- id: UCP26dEI5nBLwt8xQk0LdnWg
+  title: "Ed Boone"
+  providerId: edboone
+  lang: en
+- id: UCOzivLwwzSKfdYOz-18evvw
+  title: "IamPraveenReddy"
+  providerId: iampraveenreddy
+  lang: en
+- id: UCOrGki4pvvU4sJKqrXIKyng
+  title: "Elaine Garcia CACT College Kalinga"
+  providerId: elainegarciacactcollegek
+  lang: en
+- id: UCOqw2ihkGbOPkctUtXnAgDg
+  title: "Tu đoàn Thừa Sai Các Thánh Tông Đồ - Việt Nam"
+  providerId: tuoanthuasaicacthanhtong
+  lang: en
+- id: UCOqQWIT2eTV9tg4za876mWg
+  title: "Professor Shumaker"
+  providerId: professorshumaker
+  lang: en
+- id: UCOnMBnQxuxfp55SY9-yME2A
+  title: "HRISHIKESH RANE"
+  providerId: hrishikeshrane
+  lang: en
+- id: UCOmBVqLRAEEqFlcym9fW6Dw
+  title: "Ways of Mathematics"
+  providerId: waysofmathematics
+  lang: en
+- id: UCOj01AiKoTcKZG-wOhWvr3g
+  title: "URDUIT Academy"
+  providerId: urduitacademy
+  lang: en
+- id: UCOc8XMn4RwoIytmPUIHgCjg
+  title: "Pooja Gupta Maths"
+  providerId: poojaguptamaths
+  lang: en
+- id: UCOZInvky-Yc99_qom_1OXyw
+  title: "Dr. Davis"
+  providerId: drdavis
+  lang: en
+- id: UCOXk3HA6RQHANNdvt6HulNw
+  title: "Travis Rogers Jr"
+  providerId: travisrogersjr
+  lang: en
+- id: UCOMLn0iRaEejbuT1qXe5j2A
+  title: "Mr. Clark Science"
+  providerId: mrclarkscience
+  lang: en
+- id: UCOIh5rBEL5yRQOsyd5j3EKA
+  title: "BahnsenSeries"
+  providerId: bahnsenseries
+  lang: en
+- id: UCOE0nk79Om-FeiGkMx2C-XQ
+  title: "Sophomore Mechanical 2022 FOEASU"
+  providerId: sophomoremechanical2022f
+  lang: en
+- id: UCO7SDTkC0rrhgzXXmkfPUgw
+  title: "Statistics and Mathematics tutor"
+  providerId: statisticsandmathematics
+  lang: en
+- id: UCO6PEOWTdyuEBPRKSj4ccJA
+  title: "Zeeshan Academy"
+  providerId: zeeshanacademy
+  lang: en
+- id: UCO4j8ilXiKXdssLSTn7QJ0Q
+  title: "Bed Bachelor of Education"
+  providerId: bedbachelorofeducation
+  lang: en
+- id: UCO0mrEUTWadrky_B--FsPCQ
+  title: "CSE, IIT Kharagpur"
+  providerId: cseiitkharagpur
+  lang: en
+- id: UCNytjx2T9lfwE9UVJNzolnw
+  title: "ignousocis"
+  providerId: ignousocis
+  lang: en
+- id: UCNuJA2Hdba0ZO1aPmAPV8mA
+  title: "College of Eng. & Tech, Institute of Basic Science"
+  providerId: collegeofengtechinstitut
+  lang: en
+- id: UCNsFnCUnoaCw3LfaCyoza6A
+  title: "OldProf-Genetics"
+  providerId: oldprofgenetics
+  lang: en
+- id: UCNqwZM3gqmkl_6KC0Yc5DMg
+  title: "Roy Kamida"
+  providerId: roykamida
+  lang: en
+- id: UCNl80n-XgkxSPwOGE_ldwiQ
+  title: "Jonathan Evans"
+  providerId: jonathanevans
+  lang: en
+- id: UCNgBSW4LSj1lEkDvFZ-2SqA
+  title: "Let us Explore"
+  providerId: letusexplore
+  lang: en
+- id: UCNfaQk8bwFhbRGVPw2TbLTQ
+  title: "ahmed said"
+  providerId: ahmedsaid
+  lang: en
+- id: UCNdiIvgE3SPSGROpcU-lWww
+  title: "Ye Hu"
+  providerId: yehu
+  lang: en
+- id: UCNcy-w_Gc2VRH8Ot_et-phA
+  title: "DEITC EC3"
+  providerId: deitcec3
+  lang: en
+- id: UCNTj4IOTgGYvfsiFrxn_LTg
+  title: "J DeRosa"
+  providerId: jderosa
+  lang: en
+- id: UCNQsm_PPL5jZhcuoowPZDQA
+  title: "OER Project"
+  providerId: oerproject
+  lang: en
+- id: UCNFWG4a6yKPgEV2fsIzFgog
+  title: "Edu Purpose"
+  providerId: edupurpose
+  lang: en
+- id: UCNCiCP-5xsIwiLRm8JkwMYA
+  title: "Zubair Khalid"
+  providerId: zubairkhalid
+  lang: en
+- id: UCN9xxRXOGPFP8Q9wEQLN2gg
+  title: "Wu-chang Feng"
+  providerId: wuchangfeng
+  lang: en
+- id: UCN6K-SCC3q3gJBgv0B7-EJw
+  title: "Brian Priest"
+  providerId: brianpriest
+  lang: en
+- id: UCN467rK0qMqNwV31zJYUb_Q
+  title: "عبادة الهباهبة | Captain Calculus"
+  providerId: captaincalculus
+  lang: en
+- id: UCMyeOeZbqlXlifvb5vczsmA
+  title: "Kelly Fitzsimmons Burton"
+  providerId: kellyfitzsimmonsburton
+  lang: en
+- id: UCMyXi6nGAOpr78IM8MRbN4g
+  title: "StatSphere with Dr. Sajjad"
+  providerId: statspherewithdrsajjad
+  lang: en
+- id: UCMsaNtPH2WPV8CCGqem8PQQ
+  title: "Senior 2 EPM 2024"
+  providerId: senior2epm2024
+  lang: en
+- id: UCMpcAgbMZzYhpMRfRzXvQMQ
+  title: "Simplified By Sahitya"
+  providerId: simplifiedbysahitya
+  lang: en
+- id: UCMlnFoQib8_TR__RjZH_TVg
+  title: "Sepinoud Azimi"
+  providerId: sepinoudazimi
+  lang: en
+- id: UCMkHJEx7-RXWqE38q2sn5_g
+  title: "Aman_Maths"
+  providerId: amanmaths
+  lang: en
+- id: UCMkGpqqRFZbYmGNWUR-c8VQ
+  title: "Susan Brooks"
+  providerId: susanbrooks
+  lang: en
+- id: UCMhH3jtdvLzkOIc98U5-OWw
+  title: "Jason Walker"
+  providerId: jasonwalker
+  lang: en
+- id: UCMaJWYIWV52STKb1GeMHJZA
+  title: "rayryeng"
+  providerId: rayryeng
+  lang: en
+- id: UCM_VEHqcKVzQQwCpOYLd-dw
+  title: "UZMA MUCHALE"
+  providerId: uzmamuchale
+  lang: en
+- id: UCMXbcgbBSt95W4ACNP0so0g
+  title: "AMU Chemistry"
+  providerId: amuchemistry
+  lang: en
+- id: UCMNh43rr4EJZffKzTqUWACw
+  title: "MATHIO WAY"
+  providerId: mathioway
+  lang: en
+- id: UCML2cyMOdCjr3Cx3h-vA0WA
+  title: "Programming For Everyone"
+  providerId: programmingforeveryone
+  lang: en
+- id: UCMGDKvc8-06jmxRrhYLr1_g
+  title: "Equitable Equations"
+  providerId: equitableequations
+  lang: en
+- id: UCMEQFEKrsRFBXnUIreTACxg
+  title: "Machine Learning Study Groups"
+  providerId: machinelearningstudygrou
+  lang: en
+- id: UCMCwJrlpnxrPuSP-kpViR1g
+  title: "L' Univers du commerce"
+  providerId: luniversducommerce
+  lang: en
+- id: UCMC0Yr8JoxzDd4z7TzO7V7Q
+  title: "Learn CSE Malayalam"
+  providerId: learncsemalayalam
+  lang: en
+- id: UCM87OGludMpGrFBxxQCRgzQ
+  title: "Dr. Taylor Fernholz"
+  providerId: drtaylorfernholz
+  lang: en
+- id: UCM6ByDpONhWQue7tTc9TUpA
+  title: "DrQuinty"
+  providerId: drquinty
+  lang: en
+- id: UCM5bHDmlsugTXR1BS26kt5w
+  title: "Marketing and Business"
+  providerId: marketingandbusiness
+  lang: en
+- id: UCM5XZ3cmPooGJ4SZvnnc5MA
+  title: "Abdussalam"
+  providerId: abdussalam
+  lang: en
+- id: UCM4RajlOX2E5tnSpZ4efAlQ
+  title: "Yannis Smaragdakis"
+  providerId: yannissmaragdakis
+  lang: en
+- id: UCM0Sb9kSkM8ohPP1y6AjsgQ
+  title: "Coffee with Mehmet"
+  providerId: coffeewithmehmet
+  lang: en
+- id: UCLrdNnRx4-BaeVUGAWjcNoQ
+  title: "James Battat"
+  providerId: jamesbattat
+  lang: en
+- id: UCLoJdSjJxG1lZjMRQcLO-jQ
+  title: "ZG Feng"
+  providerId: zgfeng
+  lang: en
+- id: UCLoIE5qH0Mn8wShasj6ePoQ
+  title: "Via Latina"
+  providerId: vialatina
+  lang: en

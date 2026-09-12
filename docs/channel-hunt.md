@@ -776,6 +776,88 @@ method is `scripts/_adopt.ts` now — `export` a `_vet.ts` report into batches,
 readers with the channel brief, `import --apply` — so the reading is a step
 rather than a resolution.
 
+## The eleventh hunt, 2026-09-11/12 — the rest of the holes, two thousand of them
+
+The 09-11 session took `_holes.ts` further down the same list — 2001 more
+candidates, vetted for about 4000 units that would otherwise have expired —
+and was killed before it could read them. The reading happened the next
+morning, from the previous session's scratchpad, and cost nothing: 118 were
+refused mechanically on exam markers by `_adopt.ts export`, and **forty
+readers read the other 1882 and refused 1177 — 62.5%; 705 were adopted**
+(519 teaching in English, 94 in Russian, 92 in other languages), carrying
+18 516 known playlists between them. With the 09-11 round that is 2626
+candidates read in two mornings, 988 adopted.
+
+The acceptance rate fell down the list exactly as `_holes.ts`'s ordering
+predicts: the first ten batches accepted 20 of 48 on average, the last five
+accepted 3–9. The tail of the value-per-unit ranking is where the ranking is
+most right, and where a hunt should stop when a day's reading is short.
+
+### What was refused, by the readers' own reasons
+
+Counted off the `reason` field of the 1177 verdicts, by the shape each names:
+
+| shape | refused |
+|---|---|
+| bins, archives, podcasts, shorts, event and news channels | 357 |
+| exam coaching the regex did not catch — NET/JRF, UPSC, CUET, GATE, NEET, MDCAT, CSS/PMS, REET, judiciary MCQs, board classes | 345 |
+| per-unit shelves — «DBMS Unit 4», anatomy by body region, physiology by system, KTU/GTU module files, «Learn ML \| topic» | 266 |
+| fragments and thin channels — two to five videos dominating `top` | 66 |
+| vendors, mirror hubs and re-upload collections — Stepik and Susskind re-uploaders, NPTEL hubs, Kenhub, Skillbox, Educator.com | 49 |
+| off-catalogue — sermons, recipes, real estate, RC cars, jazz collections, line dancing, pronunciation, self-help | 48 |
+
+The first two rows together are 60% of the refusals, and neither is the shape
+the 09-10 lesson was about. A hole list built from the catalogue's own bindings
+is full of *popular Indian channels one course happened to bind from* — a
+coaching brand with one real playlist, a topic bin with one real course — and
+the reading is what separates the one from the shelf.
+
+### What was adopted
+
+The same shape as the tenth hunt, deeper into the long tail: single lecturers
+with course-coded semesters (BYU-Idaho, Bilkent, NYCU OCW, Janux, GVSU, Purdue,
+SJSU EE, KFUPM EE, Anna University EEE, IIT Bombay, IIT Kanpur, LUMS, BRAC,
+b-it, Columbia philosophy), whole-course teachers in Telugu, Bengali, Tamil,
+Nepali, Somali, Amharic and Arabic, Russian student-recorded lecture courses
+and school math/physics/chemistry, and a dozen US community-college biology
+and anatomy channels whose playlists are semesters rather than systems.
+
+### The same day, the single-binding tier — two more rounds
+
+With every channel of two or more bindings read, `_holes.ts` had 9725 left
+holding one, and a quarter of those held nothing but a reader's refusal (the
+tool now subtracts them — see
+[practices.md](agents/practices.md#a-candidate-list-ordered-by-revealed-preference-spends-its-dearest-units-first)).
+The remaining 7305 were ordered two ways, because a single binding orders
+nothing: first by how many semester-shaped playlists the channel already had
+on disk, then — when that ran out after six hundred — by whether the bound
+playlist was titled in Latin script and sized like a semester (`--lang=en`
+now). Three rounds of 1200, vetted at 2 units each and read by 68 readers:
+
+| round | vetted | refused mechanically | read | accepted | of which English |
+|---|---|---|---|---|---|
+| 2 — shelf evidence first | 1194 | 19 (exam markers) | 1174 | **443 (38%)** | 340 |
+| 3 — Latin-script, semester-sized | 1200 | 169 (exam markers, or one course-like playlist at most) | 1030 | **323 (31%)** | 264 |
+| 4 — `--lang=en`, on the day's last units | 1200 | 212 | 986 | **304 (31%)** | 256 |
+
+Round four was vetted with the day's last 2750 units and discovered for 625
+more; its 4356 playlists are the queue tomorrow's pipeline walks first.
+
+The acceptance held up far better than the tail of the multi-binding list
+had (26% on its last five batches), which says the ordering matters more than
+the binding count once the count is one. The refusals in this tier are a
+different mixture from the morning's: **personal collector channels** — a
+«Favorites» or «Liked videos» bin beside the one saved course that bound —
+and **single-course channels whose one playlist is already the binding**, a
+shape every reader described in the same words and which is now refused
+before a reader sees it (`courseLike ≤ 1`).
+
+What the tier is worth per unit is in the review rounds: the 705 channels of
+the morning bound 1793 playlists and the readers refused **21%**; the 443 of
+round two bound 818 and the readers refused **15%** — against 54% on the
+unread channels of 09-10 and 46% on the read ones of 09-11. Reading the
+channel first is the whole difference.
+
 ## Doing it again
 
 `scripts/_vet.ts` and `scripts/_owners.ts` are the two throwaway scripts this
