@@ -13,6 +13,7 @@
  *   pnpm tsx scripts/_holes.ts [minimum]
  *   pnpm tsx scripts/_holes.ts 2 --by=bound      # the old order, revealed preference alone
  *   pnpm tsx scripts/_holes.ts 2 --candidates=60 # a vet-ready file on stdout
+ *   pnpm tsx scripts/_holes.ts 1 --lang=en       # the single-binding tier, English shelves first
  *
  * **The order is a spending decision, not a verdict.** `_vet.ts` costs
  * `1 + known/50` units a channel, so vetting the list top-down by `bound`
@@ -49,6 +50,15 @@ const orderBy = (flags.find((f) => f.startsWith('--by='))?.slice(5) ?? 'value') 
   | 'bound';
 /** `--candidates=N` prints N ids with the title as a note — the shape _vet.ts reads. */
 const candidates = Number(flags.find((f) => f.startsWith('--candidates='))?.slice(13) ?? 0);
+/**
+ * `--lang=en` puts channels whose bound playlists are titled in Latin script
+ * first. `playlists.lang` is null on most rows, so the script of the title is
+ * the proxy — crude, and enough to aim a launch-season day at English shelves:
+ * once the list is down to single bindings nothing else separates 6000
+ * candidates, and on 2026-09-12 the tier ordered this way accepted 38% and
+ * 31% against the 26% its unordered tail had read at the day before.
+ */
+const lang = flags.find((f) => f.startsWith('--lang='))?.slice(7);
 const db = openDb({ readonly: true });
 
 const listed = new Set<string>();
@@ -82,6 +92,15 @@ const decided = Object.entries(overrides?.matches ?? {})
  * Bound means bound by a person or confidently by a pass — a weak guess is not
  * a preference, it is a coin toss, and counting it would rank the channels the
  * rules are worst at rather than the ones the catalogue wants.
+ *
+ * And a binding a reader has since refused is not a preference either — it is
+ * the catalogue saying no, in the one table that outranks the pass. On
+ * 2026-09-12, once every channel with two or more confident bindings had been
+ * vetted and read, 9725 channels were left holding one; **2436 of them held
+ * nothing but a `not-a-course` verdict**, and this query ranked each of them
+ * beside a channel whose one binding a reader had confirmed. A hand decision
+ * in overrides.yaml still counts whatever the verdicts table says, because it
+ * outranks that too.
  */
 const rows = db
   .prepare(
@@ -89,14 +108,17 @@ const rows = db
      FROM matches m
      JOIN playlists p ON p.id = m.playlist_id
      JOIN channels c ON c.id = p.channel_id
+     LEFT JOIN verdicts v ON v.playlist_id = m.playlist_id
      WHERE p.alive = 1 AND m.course_id IS NOT NULL
        AND (m.reviewed = 1 OR m.confidence >= ? OR m.playlist_id IN (${decided
          .map(() => '?')
          .join(',') || "''"}))
+       AND (v.verdict IS NULL OR v.verdict IN ('ok', 'wrong-course')
+            OR m.playlist_id IN (${decided.map(() => '?').join(',') || "''"}))
      GROUP BY c.id
      ORDER BY bound DESC`
   )
-  .all(MATCH_THRESHOLD, ...decided) as Array<{
+  .all(MATCH_THRESHOLD, ...decided, ...decided) as Array<{
   id: string;
   title: string | null;
   handle: string | null;
@@ -126,6 +148,20 @@ const shapeOf = db.prepare(
    FROM playlists WHERE channel_id = ? AND alive = 1`
 );
 
+/** The titles the channel is bound by — what `--lang` reads the script off. */
+const boundTitles = db.prepare(
+  `SELECT p.title FROM matches m JOIN playlists p ON p.id = m.playlist_id
+    WHERE p.channel_id = ? AND p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= ?`
+);
+const latinShare = (channelId: string): number => {
+  const titles = (boundTitles.all(channelId, MATCH_THRESHOLD) as Array<{ title: string | null }>)
+    .map((r) => r.title ?? '')
+    .filter(Boolean);
+  if (!titles.length) return 0;
+  const latin = titles.filter((t) => /[A-Za-z]/.test(t) && !/[\u0400-\u04FF]/.test(t)).length;
+  return latin / titles.length;
+};
+
 const scored = holes.map((row) => {
   const s = shapeOf.get(SEMESTER_MIN, SEMESTER_MAX, row.id) as {
     known: number;
@@ -138,10 +174,27 @@ const scored = holes.map((row) => {
   // page of fifty playlists. `known` understates a channel the crawl has only
   // partly seen, so this is a floor — which is the right side to err on.
   const cost = 1 + Math.ceil(known / 50);
-  return { ...row, known, shape, biggest: s.biggest ?? 0, cost, value: (row.bound * shape) / cost };
+  return {
+    ...row,
+    known,
+    shape,
+    semesters: s.semesters ?? 0,
+    biggest: s.biggest ?? 0,
+    cost,
+    value: (row.bound * shape) / cost,
+    latin: lang === 'en' ? latinShare(row.id) : 0,
+  };
 });
 
-scored.sort((a, b) => (orderBy === 'bound' ? b.bound - a.bound : b.value - a.value));
+// Equal value is common once the list is down to single bindings — every
+// «1 bound, 1 known, in band» scores the same — so the channel whose known
+// shelf holds more semester-shaped playlists goes first: more evidence of a
+// shelf, for the same unit of vetting.
+scored.sort((a, b) =>
+  orderBy === 'bound'
+    ? b.bound - a.bound
+    : b.latin - a.latin || b.value - a.value || b.semesters - a.semesters
+);
 
 if (candidates > 0) {
   for (const row of scored.slice(0, candidates))

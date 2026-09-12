@@ -32,6 +32,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { parse } from 'yaml';
 import { paths } from './lib/config.js';
 import { reportRunError } from './lib/exit.js';
 import { loadSources } from './lib/sources.js';
@@ -90,7 +91,12 @@ function today(): string {
 
 /** A YAML double-quoted scalar. */
 function yq(s: string): string {
-  return '"' + s.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  // Line breaks and other control characters are folded to spaces rather than
+  // escaped: a YAML double-quoted scalar may span lines, but the blank lines a
+  // channel title can carry («Arshadchogata • 3M Views • 20 hour ago\n\n\n.»,
+  // 2026-09-12) broke the parse of channels-refused.yaml for every tool that
+  // reads it, and a title is a label — nothing in it needs the newline.
+  return '"' + s.replace(/[\p{Cc}\s]+/gu, ' ').trim().replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 }
 
 function exportBatches(vettedFile: string, dir: string, size: number): void {
@@ -123,6 +129,20 @@ function exportBatches(vettedFile: string, dir: string, size: number): void {
       });
       continue;
     }
+    // The bar is *several* whole courses, and a channel with at most one
+    // playlist of ten or more videos cannot clear it whatever the titles say —
+    // by the time it reaches this list that one playlist is usually the
+    // binding the catalogue already holds. On 2026-09-12 the single-binding
+    // tier of `_holes.ts` was a fifth such channels, and every reader who met
+    // one refused it with the same sentence.
+    if ((v.courseLike ?? 0) <= 1) {
+      mechanical.push({
+        id: v.id,
+        title: v.title,
+        reason: `thin: ${v.courseLike ?? 0} playlist of 10+ videos among ${v.playlists ?? 0} — nothing beyond the binding already held`,
+      });
+      continue;
+    }
     rows.push({
       id: v.id,
       title: v.title,
@@ -140,7 +160,7 @@ function exportBatches(vettedFile: string, dir: string, size: number): void {
     fs.writeFileSync(file, JSON.stringify(rows.slice(at, at + size), null, 1));
   }
   console.log(`· ${rows.length} channels to read → ${n} batches of ${size} in ${dir}`);
-  console.log(`· ${mechanical.length} refused on exam markers, ${skipped} already in a channel file`);
+  console.log(`· ${mechanical.length} refused mechanically (exam markers, or one course-like playlist at most), ${skipped} already in a channel file`);
   console.log(`· the brief: .claude/skills/harvest/references/channel-brief.md · verdicts go to ${dir}/verdicts-NNN.json`);
 }
 
@@ -228,7 +248,7 @@ function importVerdicts(dir: string, apply: boolean): void {
   }
 
   console.log(
-    `· accept ${accepted.length} (${playlists} playlists) · refuse ${refused.length} + ${mech.length} on exam markers`
+    `· accept ${accepted.length} (${playlists} playlists) · refuse ${refused.length} + ${mech.length} mechanically`
   );
   if (!apply) {
     console.log(ch.slice(0, 14).join('\n'));
@@ -240,6 +260,13 @@ function importVerdicts(dir: string, apply: boolean): void {
     fs.appendFileSync(PROVIDERS, pr.join('\n') + '\n');
   }
   if (refused.length + mech.length) fs.appendFileSync(REFUSED, rf.join('\n') + '\n');
+
+  // Parse back what was appended before anything else trusts it. loadSources()
+  // covers channels.yaml and providers.yaml; channels-refused.yaml is read only
+  // by _holes.ts and export above, which is how one title with line breaks in
+  // it sat unparseable until the next hunt went looking (2026-09-12).
+  const refusedBack = parse(fs.readFileSync(REFUSED, 'utf8')) as unknown[] | null;
+  if (!Array.isArray(refusedBack)) throw new Error(`${REFUSED} does not parse back as a list`);
 
   // The check practices.md calls not optional: a channel whose provider does
   // not resolve is filed under `unknown` without a word.

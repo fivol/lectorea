@@ -2034,6 +2034,25 @@ The transferable rule: **when a ranking decides what to spend on, the price
 belongs in the ranking.** A list sorted by expected value alone is only correct
 when every row costs the same, and the rows here differ by a factor of twenty.
 
+**And a refusal is not a preference, in either direction.** The same ranking
+counted every confident binding as a vote for its channel, and by 2026-09-12 —
+with every channel of two or more bindings vetted and read — 9725 channels
+were left holding one. **2436 of those held nothing but a `not-a-course`
+verdict**: a reader had already said the one playlist was not a course, and
+the tool still ranked the channel beside one whose one binding a reader had
+confirmed. `_holes.ts` now joins `verdicts` and counts only bindings that are
+unread or confirmed (a hand decision in `overrides.yaml` counts regardless,
+because it outranks the verdicts too), and breaks the ties that a single
+binding leaves by how many semester-shaped playlists the channel already has
+on disk. The list went from 9725 to 7305, and the top of it changed from
+whichever id sorted first to channels with twenty known playlists in the
+semester band.
+
+The general form is the one `matches` versus `overrides.yaml` already taught
+([data-traps.md](data-traps.md#matches-is-not-the-record--overridesyaml-is)):
+**a tool that ranks by the catalogue's own decisions has to read every table
+those decisions live in**, and `verdicts` is the one that says no.
+
 ## A vetted channel is read before it is adopted, and the reading is a tool
 
 `_vet.ts` answers "does this channel own courses" with numbers, and the numbers
@@ -2066,3 +2085,30 @@ brief — not a habit — or the third time it is skipped is the day it costs a
 review round. The shape is the same as the playlist readers: the rules are the
 sieve, a reader is the confirmation, and here the confirmation happens to be
 free.
+
+## A killed session leaves its work on disk, and the next one files it before buying anything
+
+The scheduled harvest runs unattended and is killed without warning — the
+2026-09-11 session ended with `Exit code 137` 1.3 h after it woke, mid-round,
+with nine readers' verdict files written and `_review.ts import` never run,
+2000 channels vetted for 4000 units and never read, and three source edits
+never committed. Nothing about the tree said so: `git status` showed three
+modified files that could have been anyone's, `_day.ts` counted 916
+unconfirmed bindings as if nobody had read them, and `.stats/harvest/` simply
+had no `2026-09-11.md`.
+
+The missing report is the signal, and the scratchpad is the handover. Every
+tool that hands work to readers writes its batches *and* reads their answers
+from a directory — `_review.ts`, `_adopt.ts` — so a round interrupted between
+the two halves is finished by pointing `import` at the same directory a day
+later. On 2026-09-12 that was 1251 verdicts imported in four seconds (678 ok,
+488 not-a-course, 59 wrong-course, 26 unsure), and the 916 "unconfirmed" the
+ledger promised fell to **one**; the vetted channels went to `_adopt.ts export`
+as they were.
+
+**Generally:** when a step is expensive on one side and free on the other,
+write the expensive side to disk *before* the free side starts, and make the
+free side re-runnable from the file — then an interruption costs the free half
+only. And when a scheduled run wakes to a day with no report, the previous
+session's scratchpad is read before the ledger is spent, because the cheapest
+material of the day is what somebody already paid for.

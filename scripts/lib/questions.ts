@@ -204,6 +204,25 @@ export const QUALIFIERS: Record<string, string[]> = {
     // Rehearsed 2026-09-08 at 50 questions before the rest was bought, against
     // the same day's `principles` tail at 3.46 playlists queued per question.
     'advanced',
+    // Refused 2026-09-12: `videos`. 104 confirmed titles carry it and 75
+    // carry none of the other twelve — above the 69 that bought `advanced` —
+    // and the sample was format («Calculus 3 (Full Length Videos)», «All
+    // Control System Lecture Videos»), with no stem collision. Rehearsed at
+    // 50 questions on the thinnest-first slice: **105 playlists queued, 2.1
+    // per question** — which read as a pass, between `lecture videos`' 1.38
+    // and `principles`' 2.24. Walked and read the same afternoon it was not:
+    // 71 of the 105 fell under the confidence bar once their metadata landed,
+    // and of the 34 that reached a reader 17 were refused, 4 unsure, **13
+    // published — 0.26 a question, roughly 400 units a binding** against the
+    // channel seam's 35. The readers named the shape: one-word bins
+    // («Archaeology», «Modern Art», «Ethnomusicology») and homonyms
+    // (excavation safety, ancient recipes, SPICE kernels). «X videos» is the
+    // bare name to the search engine, and the bare name was left out for
+    // exactly this. Two lessons: the queued count is not the yield — read the
+    // rehearsal's rows through to verdicts before buying the rest — and a
+    // format word that adds no *kind* (lectures, semester, principles all
+    // say what the recording is; videos says only that it is a video) buys
+    // the topic bin.
     // Refused 2026-09-11: `lecture`, the singular. It scored **124 novel
     // titles** — the largest untried English count on record, above the 92
     // that bought `playlist` — and the sample was pure lecture-hall format

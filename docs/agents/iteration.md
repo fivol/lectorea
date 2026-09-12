@@ -458,7 +458,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_noisy.ts [min]` | free | which keywords claim and never win |
 | `_probe.ts [gained\|lost\|changed]` | free | what would a rule change do to the whole catalogue |
 | `_reachable.ts <link> [--course] [--meta] [--ask]` | free / 1 unit / 100 a question | would this catalogue ever have found this playlist by itself, and at which of the four gates it stopped |
-| `_holes.ts [min]` | free | which channels does the catalogue keep choosing but never crawl |
+| `_holes.ts [min] [--lang=en] [--candidates=N]` | free | which channels does the catalogue keep choosing but never crawl — ranked by value per unit of vetting, reader-refused bindings not counted; `--lang=en` puts Latin-script shelves first |
 | `_vet.ts in.txt out.json` | 1 unit/channel | does this candidate own courses |
 | `_hunt.ts out.json [--min\|--courses] [--variant=all] [--apply]` | 100 units/query | what does YouTube itself have for the thinnest courses — and whose channel is it really. Never asks a question the `searches` table already holds |
 | `_owners.ts mined.json out.json` | 1 unit/50 ids | which channels are behind a set of playlist ids |

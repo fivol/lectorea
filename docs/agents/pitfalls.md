@@ -1805,3 +1805,60 @@ already taught from the other side — *a word already inside another phrasing
 buys nothing* — extended from containment to inflection. Before trusting any
 count that forecasts a paid question, ask what the *other* party does to the
 string.
+
+## A channel title with line breaks in it was appended to a YAML file, and every reader of the file died
+
+`_adopt.ts import` appends to `channels.yaml`, `providers.yaml` and
+`channels-refused.yaml` as text, quoting titles as YAML double-quoted scalars
+— backslashes and quotes escaped, nothing else. On 2026-09-12 one refused
+channel was titled «Arshadchogata • 3M Views • 20 hour ago» followed by eight
+empty lines and a full stop, and the file it landed in stopped parsing:
+`YAMLParseError: Missing closing "quote`. `_holes.ts` printed nothing at all
+(its error went to stderr, which the `> holes.txt` redirect did not capture),
+and the next `_adopt.ts export` would have refused to start. The two files
+`loadSources()` reads happened to be spared only because no *accepted* channel
+carried the character.
+
+**Assumed:** escaping the two characters YAML's double-quoted form reserves
+makes any string safe inside it.
+**It was:** a double-quoted scalar may span lines, but the blank lines inside
+one are folding rules the writer never meant to invoke — and a title is a
+label, so the newline carried no information worth preserving.
+
+**How not to repeat it:** `yq()` now folds every control character and run of
+whitespace to one space before quoting. The general form: **a string that
+comes from the outside and goes into a hand-maintained text file is normalised
+for the file's grammar, not only escaped for it** — and a tool that writes a
+file another tool parses is verified by parsing the file back
+(`parse(fs.readFileSync(...))`) in the same sitting, which is one line and
+would have caught this at import time rather than at the next read.
+
+## A rehearsal was read off its queued count, and the queued count was not the yield
+
+`videos` scored 75 novel titles on 2026-09-12, cleared every check
+`_qualifier.ts` makes, and was rehearsed at 50 questions: **105 playlists
+queued, 2.1 per question**. Read against the benchmarks in the same units —
+`lecture videos` refused at 1.38, `principles` rehearsed at 2.24 — that is a
+pass, and the docblock was written as one.
+
+**Assumed:** playlists queued per question is the rehearsal's yield.
+**It was:** the top of a funnel with two more stages in it. Once the 105 were
+walked and their metadata landed, 71 fell under the confidence bar; of the 34
+that reached a reader, 17 were `not-a-course`, 4 `unsure`, **13 published —
+0.26 a question, about 400 units a binding**. The readers named the shape
+without being asked: one-word bins («Archaeology», «Modern Art»,
+«Ethnomusicology») and homonyms (excavation safety, ancient recipes, SPICE
+kernels). «X videos» is the bare course name to the search engine, and the bare
+name was left out of `QUALIFIERS` for exactly this reason.
+
+**How not to repeat it:** a rehearsal is read through to *verdicts*, not to
+the queue. The day has the machinery for it — the rehearsal's playlists ride
+the same crawl and the same review round as everything else, and one join of
+the report's `accept: 'yes'` ids against `verdicts` prices the phrasing in
+published bindings per question before the other 420 are bought. The queued
+count is still the first filter (it killed `lecture` at 0.14 in minutes), but
+a phrasing that passes it has passed only the rule pass, and the rule pass is
+the sieve, not the confirmation. And the wording lesson, for the next
+candidate: a qualifier that names a *kind* of recording (`lectures`,
+`semester`, `principles`) buys semesters; one that names only the medium
+buys the bin.

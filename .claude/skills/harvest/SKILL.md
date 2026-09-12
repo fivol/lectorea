@@ -59,6 +59,26 @@ questions are still unasked, how many bindings wait on a reader, whether the
 release is a generation this cache does not descend from — and then names the
 next move for each.
 
+**If yesterday has no report, yesterday's session died — read its scratchpad
+before spending.** The scheduled session is killed without warning (exit 137
+on 2026-09-11, 1.3 h in), and what it leaves behind is not lost, only
+unfiled: `verdicts-*.json` its readers wrote and `_review.ts import` never
+ran, a `vetted*.json` bought with units and never read, an export nobody
+handed out. On 2026-09-12 the previous scratchpad held **1251 verdicts and
+2000 vetted channels** — a reading round and 4000 units, free for the
+importing. The scratchpads are session-keyed:
+
+```bash
+ls -lt ~/.claude/projects/-Users-fiobond-Documents-Projects-lectorea/*.jsonl | head -3   # the last session's uuid
+ls /private/tmp/claude-501/-Users-fiobond-Documents-Projects-lectorea/<uuid>/scratchpad/  # its verdicts, vetted, review, adopt
+```
+
+`_review.ts import <dir>` and `_adopt.ts export <vetted.json> <dir>` read
+them as they are; both validate against the batch files beside them. Also
+check `git status --short` for the edits it never committed — they are the
+harvest's own, documented in `docs/agents/`, and belong in the day's commit
+once `pnpm typecheck` passes.
+
 **If the release has moved, settle that before spending a unit.** `pull`
 deletes the playlists a search bought here; `publish` deletes the videos the
 nights walked; both do it silently. When both sides hold rows the other lacks
@@ -167,11 +187,26 @@ make discover && make match && make refresh && make match             # then the
 ```
 
 The readers are free, touch no database, and about half of what `_vet.ts`
-passes is refused on the titles — 342 of 625 on 2026-09-11. A batch that comes
-back mostly accepted wants re-reading. `_adopt.ts import` writes every refusal
-to `channels-refused.yaml` with its reason, so `_holes.ts` never proposes it
-again, and checks that every provider resolves — a channel whose provider is
-missing is filed under `unknown` in silence (UCI Open was, for a fortnight).
+passes is refused on the titles — 342 of 625 on 2026-09-11, 1177 of 1882 on
+09-12. A batch that comes back mostly accepted wants re-reading. `_adopt.ts
+import` writes every refusal to `channels-refused.yaml` with its reason, so
+`_holes.ts` never proposes it again, and checks that every provider resolves —
+a channel whose provider is missing is filed under `unknown` in silence (UCI
+Open was, for a fortnight).
+
+**When the multi-binding list is spent, the single-binding tier is next, and
+it is worth it ordered.** `_holes.ts 1 --lang=en` ranks the channels holding
+one confirmed binding by shelf evidence and Latin-script titles; on 2026-09-12
+two rounds of 1200 accepted 38% and 31%, and the bindings they bought were
+refused at 21% and 15% by the playlist readers — the seam's whole day came to
+about 20 units a published binding. Three things keep it that cheap: a
+reader-refused binding no longer counts as a hole, a channel with one
+course-like playlist at most is refused before a reader sees it, and the
+verdict files are validated back through YAML before anything trusts them.
+The loop is `_holes.ts 1 --lang=en --candidates=1200 → _vet.ts (≈2500 units)
+→ _adopt.ts export → readers → import --apply → make pipeline`, about ninety
+minutes a round, and a round vetted on the day's last units is tomorrow's
+first discovery.
 
 ## 3 · The hunt — only on quota the crawl cannot spend
 
