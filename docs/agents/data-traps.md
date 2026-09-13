@@ -626,6 +626,45 @@ rule [above](#a-loose-keyword-costs-nothing-visible-and-plenty-invisible)
 already states from the other side — under about six characters, English
 keywords are dangerous — and the reason is the same tolerance.
 
+## An ampersand is a conjunction, and the fix is a second phrase, not a shorter one
+
+`normalize` turns `&` into a space, so «Signals & Systems» reaches the matcher
+as «signals systems» and a keyword written «signals and systems» never sees it.
+Nothing in the refusal buckets says so: the playlist is `no-phrase`, filed next
+to the ones that genuinely name no course, and the only way to notice is to
+cluster `_refusals.ts no-phrase` by the longest clause and wonder why
+«signals systems» (21), «laplace transform», «anatomy physiology» are refused
+when the alias file spells all three out. On 2026-09-13 it was **255 titles**
+naming a course of this catalogue in its own words — 48 for `anatomy`, 43 for
+`probability`, 27 for `signal-processing`, 23 for `metrology` — and a Bangladeshi
+university's whole «Probability & Statistics (CSE) … (Fall-2023)» shelf among
+them.
+
+Two fixes look equivalent and are not, and the cheaper-looking one is wrong:
+
+| fix | gained | lost | why |
+|---|---|---|---|
+| treat `and` as noise, on both sides | 579 | **66** | the phrase shrinks against whatever noise stays in the clause: «18EE54 Signals and Systems» measures 0.82 as written and 0.68 without its `and`, because `18ee54` is not a course code the noise pass knows |
+| replace `&` with `and` in titles | 251 | **154** | the mirror image: «Information Theory & Coding» is 0.88 as «information theory coding» and 0.72 as «information theory and coding» |
+| **index the conjunction-less form beside the written one** | **255** | **9** | the written phrase still scores the written title; the short one scores the ampersand; nothing it lost was right (`mechanics` on «Physics I - Oscillations & Waves», `graph-theory` on «Design & Analysis of Algorithms») |
+
+Coverage is measured in characters, so anything that changes the *length* of a
+phrase changes the score of every title that phrase already binds — and a
+variant added to the index changes nothing that was already matching. That is
+the general shape: **when a keyword needs to reach a second spelling, add the
+spelling; do not rewrite the first.** The 66 and the 154 were read off a
+readonly side-by-side of two indexes before either was allowed near
+`cache.db`, which is how a probe of a rules change should be run beside a crawl
+(see the scratch pattern in practices.md).
+
+The siblings were measured the same afternoon and **refused**: `+` as a
+conjunction (1734 titles, +2 / −54 — `normalize` keeps `+` as a token, so
+«Physics + Chemistry» already splits on it and rewriting it only lengthens
+clauses), ` / ` (1689 titles, +4 / −209, it is a `SEGMENT` separator and
+should stay one), and ` n ` (30 titles, +1). The ampersand was the one case
+because it is the one character `normalize` *deletes* between two words that a
+keyword joins with a word of its own.
+
 ## A keyword can lose its meaning to the noise pass and keep matching
 
 «full stack» was written into `keywords/en.json` for the new `web-development`

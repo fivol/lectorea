@@ -183,6 +183,20 @@ export function buildKeywordIndex(sources: Sources): KeywordIndex {
       const singular = singularOf(base);
       if (singular) phrases.add(singular);
     }
+    // An ampersand is how half of engineering writes its conjunctions —
+    // «Signals & Systems», «Anatomy & Physiology», «Probability & Statistics»
+    // — and `normalize` turns it into a space, so the title arrives as
+    // «signals systems» and a keyword written «signals and systems» never
+    // finds it. Measured on 2026-09-13: 255 titles that named a course of this
+    // catalogue in exactly its own words and were refused as `unclaimed`.
+    // The conjunction-less form is indexed *beside* the written one rather
+    // than replacing it: dropping «and» from both sides shrinks the phrase
+    // against whatever noise is left in the clause («18EE54 Signals and
+    // Systems» fell from 0.82 to 0.68 that way) and lost 66 real bindings.
+    for (const base of [...phrases]) {
+      if (!/ (?:and|и) /.test(base)) continue;
+      phrases.add(base.replace(/ (?:and|и) /g, ' '));
+    }
     for (const phrase of phrases) {
       if (phrase.length >= MIN_PHRASE) index.push({ courseId: course.id, phrase });
     }

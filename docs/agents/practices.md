@@ -2112,3 +2112,47 @@ free side re-runnable from the file — then an interruption costs the free half
 only. And when a scheduled run wakes to a day with no report, the previous
 session's scratchpad is read before the ledger is spent, because the cheapest
 material of the day is what somebody already paid for.
+
+The one tool that broke the rule was `_vet.ts`: it held every verdict in
+memory and wrote the file once, at the end, so the 2000 channels of 09-11
+survived only because the process finished before the session was killed. On
+2026-09-13 a 6000-channel run had to be stopped after 454 to let a crawl
+through, and those 454 — about 1100 units — were simply gone. Since then it
+flushes every twenty channels and, on start, reads its own output back and
+skips what is already there: the same command resumes, and the list stays the
+input while the file is the ledger.
+
+## A rules change is probed side by side, read-only, and the crawl keeps running
+
+`_probe.ts` is the right instrument for a keyword change and the wrong one for
+a change to `lib/rules.ts` under a running crawl, for two reasons that compound:
+it opens the cache writable (a second writer beside the crawl), and it diffs
+against `matches` — so with a crawl mid-flight it reports the crawl's own new
+bindings as the rule's, which is the trap in
+[pitfalls.md](pitfalls.md#a-probe-run-after-a-crawl-reports-the-crawl-and-calls-it-your-rule-change).
+Stashing the edit does not help when the thing under test is the module, not
+the data.
+
+The shape that worked on 2026-09-13, while `make pipeline` was walking 2295
+playlists in the background:
+
+1. **Copy `rules.ts` into the scratchpad with the candidate edit** and its
+   three relative imports rewritten to absolute paths.
+2. **One script imports both modules**, builds an index from each, and runs
+   `matchByRules` twice over every live titled playlist of 8+ videos from a
+   `openDb({ readonly: true })` connection. `gained` / `lost` / `changed` are
+   then a fact about the two rules and nothing else — the stored `matches`
+   never enter it, so the crawl cannot leak in.
+3. **Read `lost` before `gained`.** Both candidate fixes for the ampersand
+   gained hundreds; only the lost column separated them (66 and 154 against 9,
+   [data-traps.md](data-traps.md#an-ampersand-is-a-conjunction-and-the-fix-is-a-second-phrase-not-a-shorter-one)).
+4. When the change is only to the index — a variant phrase, a generated form —
+   step 1 is unnecessary: build the index once with the real module, append
+   the variants, re-sort longest-first, and compare the two indexes with one
+   `matchByRules`.
+
+Three minutes a run over 169 000 rows, no unit spent, no writer opened. The
+`make match FORCE=1` that lands the change still waits for the pipeline to end
+— and it has to be `FORCE=1`, because a refusal is a recorded decision and the
+plain pass never revisits one
+([matching.md](../scripts/matching.md#a-refusal-is-an-answer-and-is-written-down)).

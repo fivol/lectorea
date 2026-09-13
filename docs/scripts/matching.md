@@ -174,6 +174,20 @@ The same stripping runs over the keywords themselves. Both sides have to agree,
 or a keyword written «theory of computation» stops matching every title that has
 just had its `of` taken out.
 
+**An ampersand is a conjunction.** `normalize` turns `&` into a space, so
+«Signals & Systems», «Anatomy & Physiology», «Probability & Statistics» reach
+the matcher as «signals systems» and a keyword written «signals and systems»
+never finds them. Half of engineering writes its course names that way, and on
+2026-09-13 that was 255 titles naming a course of this catalogue in its own
+words, every one refused as `unclaimed`. So the index carries the
+conjunction-less form of every `and` / «и» phrase *beside* the written one —
+«signals and systems» and «signals systems», both owned by `signal-processing`.
+Beside and not instead: dropping the conjunction from both sides was tried first
+and lost 66 real bindings, because the phrase shrinks against whatever noise the
+clause still carries — «18EE54 Signals and Systems» went from 0.82 to 0.68 while
+saying exactly the same thing
+([data-traps.md](../agents/data-traps.md#an-ampersand-is-a-conjunction-and-the-fix-is-a-second-phrase-not-a-shorter-one)).
+
 **A title is read in clauses.** «Дискретная математика | Роман Глинских | осень
 2021» is a subject, a lecturer and a term, and coverage is asked of the first
 alone. Commas, brackets, pipes, dashes and a full stop before a word all divide;
