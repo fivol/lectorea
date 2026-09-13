@@ -472,6 +472,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_alias.ts [course] [--lang] [--min]` | free | which *name* a course is missing — the 2- and 3-grams of its own confirmed titles that its search names cannot reach |
 | `_qualifier.ts <word> [--lang]` | free | is a candidate *phrasing* worth 47 200 units — novel titles against the qualifiers already asked, with a sample and a stem check |
 | `_adopt.ts export <vetted.json> <dir>` / `import <dir> --apply` | free | cut a `_vet.ts` report into reader batches, then turn the verdicts into `channels.yaml`, `providers.yaml` and `channels-refused.yaml` |
+| `_searched.ts [--lang=en] [--candidates=N --skip=M]` | free | the channels every `--kind=channel` question already bought and nobody read — out of the saved bodies, minus both channel files, ranked by courses that returned them, vet-ready |
 
 None are wired into `pnpm`: they are read once or twice a year and the useful
 half of the work is the judgement, not the script. Reach for them in price

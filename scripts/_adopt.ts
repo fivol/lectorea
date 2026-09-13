@@ -34,6 +34,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parse } from 'yaml';
 import { paths } from './lib/config.js';
+import { openDb } from './lib/db.js';
 import { reportRunError } from './lib/exit.js';
 import { loadSources } from './lib/sources.js';
 
@@ -85,6 +86,29 @@ function idsIn(file: string): Set<string> {
   return ids;
 }
 
+/**
+ * The oldest lines of channels.yaml name a channel by its handle — `'@mitocw'`
+ * — and a candidate arrives from `_vet.ts` under its `UC…` id, so the two
+ * never meet as strings. `_holes.ts` resolves the handle through the
+ * `channels` table before it proposes anything, which is why the seam never
+ * noticed; a list that reaches this file by any other road (the channel ids
+ * a search bought, 2026-09-13) would have put MIT OpenCourseWare in front of
+ * a reader and, on «accept», given it a second line. Read-only, so it is safe
+ * beside a crawl.
+ */
+function withHandlesResolved(ids: Set<string>): Set<string> {
+  const handles = [...ids].filter((id) => id.startsWith('@')).map((h) => h.toLowerCase());
+  if (!handles.length) return ids;
+  const db = openDb({ readonly: true });
+  const out = new Set(ids);
+  for (const row of db
+    .prepare(`SELECT id FROM channels WHERE lower(handle) IN (${handles.map(() => '?').join(',')})`)
+    .all(...handles) as Array<{ id: string }>) {
+    out.add(row.id);
+  }
+  return out;
+}
+
 function today(): string {
   return new Date().toISOString().slice(0, 10);
 }
@@ -101,7 +125,7 @@ function yq(s: string): string {
 
 function exportBatches(vettedFile: string, dir: string, size: number): void {
   const vetted = JSON.parse(fs.readFileSync(vettedFile, 'utf8')) as Vetted[];
-  const known = new Set([...idsIn(CHANNELS), ...idsIn(REFUSED)]);
+  const known = withHandlesResolved(new Set([...idsIn(CHANNELS), ...idsIn(REFUSED)]));
   const sources = loadSources();
 
   fs.mkdirSync(dir, { recursive: true });
@@ -115,11 +139,21 @@ function exportBatches(vettedFile: string, dir: string, size: number): void {
   const mechanical: Array<{ id: string; title: string; reason: string }> = [];
   let skipped = 0;
   for (const v of vetted) {
-    if (!v.id || !v.title || !v.top) continue;
-    if (known.has(v.id) || known.has(v.candidate)) {
+    if (known.has(v.id ?? '') || known.has(v.candidate)) {
       skipped += 1;
       continue;
     }
+    // A candidate the API no longer resolves — a terminated channel whose
+    // playlists still sit in the cache — is a hole `_holes.ts` would name every
+    // morning and `_vet.ts` would spend a unit on every time. Three of the 3839
+    // vetted on 2026-09-13 were, and two of them had headed the list since the
+    // day before. Filed as refused, with the API's own reason, so the list
+    // stops proposing them.
+    if (v.error) {
+      mechanical.push({ id: v.candidate, title: v.title ?? v.candidate, reason: `api: ${v.error}` });
+      continue;
+    }
+    if (!v.id || !v.title || !v.top) continue;
     const exam = v.top.filter((p) => EXAM_RE.test(p.title)).length;
     if (exam * 2 >= v.top.length) {
       mechanical.push({
@@ -160,7 +194,7 @@ function exportBatches(vettedFile: string, dir: string, size: number): void {
     fs.writeFileSync(file, JSON.stringify(rows.slice(at, at + size), null, 1));
   }
   console.log(`· ${rows.length} channels to read → ${n} batches of ${size} in ${dir}`);
-  console.log(`· ${mechanical.length} refused mechanically (exam markers, or one course-like playlist at most), ${skipped} already in a channel file`);
+  console.log(`· ${mechanical.length} refused mechanically (exam markers, one course-like playlist at most, or unresolved by the API), ${skipped} already in a channel file`);
   console.log(`· the brief: .claude/skills/harvest/references/channel-brief.md · verdicts go to ${dir}/verdicts-NNN.json`);
 }
 
@@ -198,7 +232,7 @@ function importVerdicts(dir: string, apply: boolean): void {
       }>)
     : [];
 
-  const known = new Set([...idsIn(CHANNELS), ...idsIn(REFUSED)]);
+  const known = withHandlesResolved(new Set([...idsIn(CHANNELS), ...idsIn(REFUSED)]));
   const providerIds = idsIn(PROVIDERS);
   const day = today();
 

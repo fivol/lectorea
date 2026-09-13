@@ -9,7 +9,8 @@
  *   pnpm tsx scripts/_vet.ts candidates.txt out.json
  *
  * One channel costs 1 unit plus 1 per 50 playlists, and the spend goes through
- * the same ledger as the crawl.
+ * the same ledger as the crawl. The report is flushed every twenty channels
+ * and resumed from on the next run, so a killed vet keeps what it bought.
  */
 import fs from 'node:fs';
 import { openDb } from './lib/db.js';
@@ -17,16 +18,6 @@ import { createClient } from './lib/youtube.js';
 import { NotFoundError, QuotaExceededError } from './lib/youtube.js';
 
 const [input, output] = process.argv.slice(2);
-
-// `UC…  # why it is here` — the note is for the reader, the id is for the API.
-const candidates = fs
-  .readFileSync(input, 'utf8')
-  .split('\n')
-  .map((line) => line.split('#')[0].trim())
-  .filter(Boolean);
-
-const db = openDb();
-const api = createClient(db);
 
 type Verdict = {
   candidate: string;
@@ -39,9 +30,36 @@ type Verdict = {
   error?: string;
 };
 
-const results: Verdict[] = [];
+// The report is written every few channels and read back on start, so a run
+// that is killed — the session on 2026-09-11, a 6000-channel tail stopped by
+// hand on 09-13 to let a crawl through — keeps what it paid for, and the same
+// command picks up where it left off. A unit spent on a channel is not spent
+// again; the list stays the input and the output file is the ledger.
+const results: Verdict[] = fs.existsSync(output)
+  ? (JSON.parse(fs.readFileSync(output, 'utf8')) as Verdict[])
+  : [];
+const done = new Set(results.map((r) => r.candidate));
+const FLUSH_EVERY = 20;
+const flush = () => fs.writeFileSync(output, JSON.stringify(results, null, 2));
 
+// `UC…  # why it is here` — the note is for the reader, the id is for the API.
+const candidates = fs
+  .readFileSync(input, 'utf8')
+  .split('\n')
+  .map((line) => line.split('#')[0].trim())
+  .filter(Boolean)
+  .filter((c) => !done.has(c));
+if (done.size) console.log(`· ${done.size} already in ${output}, ${candidates.length} to go`);
+
+const db = openDb();
+const api = createClient(db);
+
+let since = 0;
 for (const candidate of candidates) {
+  if (++since >= FLUSH_EVERY) {
+    flush();
+    since = 0;
+  }
   try {
     const channel = await api.channel(candidate);
     if (!channel) {
@@ -86,6 +104,6 @@ for (const candidate of candidates) {
   }
 }
 
-fs.writeFileSync(output, JSON.stringify(results, null, 2));
+flush();
 console.log(`· quota spent today: ${api.spent()}`);
 db.close();

@@ -534,6 +534,33 @@ and hand back a list whose next step costs one unit a line. A day that spends
 everything on search and nothing on `_vet.ts` buys a list it cannot read, and
 the list keeps: the ids do not go stale the way an unspent key does.
 
+**And the list did keep — for three weeks.** The 770 English channel questions
+asked between 08-21 and 09-02 had returned **20 256 channels** not in either
+channel file, and every one of them sat in `raw_responses` unread until
+2026-09-13, when the reading machine from Seam 2 was pointed at them: ids out
+of the saved bodies (ranked by how many courses returned each, then by hits),
+`_vet.ts` at ~2.2 units a channel, `_adopt.ts export` refusing exam markers
+and one-course shelves mechanically, a reader per 48. Measured over the first
+4 000 of the ranking:
+
+| slice | vetted | refused mechanically | read | accepted | accepted per 100 vetted |
+|---|---|---|---|---|---|
+| ranks 1–400 (returned for 2–98 courses) | 400 | 195 | 205 | 37 | 9.3 |
+| 401–1600 | 1200 | 706 | 494 | 126 | 10.5 |
+| 1601–4000 | 2400 | 1490 | 910 | 173 | 7.2 |
+
+Against the holes seam the same day (3 839 vetted → 821 accepted, 21 per 100),
+a search-bought channel is worth a third to a half as much per unit of
+vetting — which is still about 25 units of vetting per accepted channel, and
+the channels it does accept are the ones the revealed-preference list can
+never propose (Hajimiri, Wassgren, UNSW, Diestel, Chasnov, Raj Jain: none
+of them had a bound playlist in the cache). The top of the ranking is *not*
+the best of it: a channel returned for twenty courses is TED, Veritasium or
+Jordan Peterson, and the 2-course tier reads cleaner than the 5+ tier. Past
+rank 4 000 the list is single hits and a title is the only prior left; the
+6 000 vetted on 2026-09-13 for the next day were cut by title (university /
+professor / subject words up, exam and entertainment words down).
+
 ### A playlist is not a course because it is called one
 
 «Linguistics», 50 videos, by a channel called *A random human*. The title names
