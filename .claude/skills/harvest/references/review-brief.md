@@ -79,9 +79,10 @@ course here. NPTEL/IIT course codes and Russian «Лекции по курсу �
 - Judge on the title, the video count and the channel. `unsure` is the honest
   answer when they say too little — do not go and look anything up.
 - About a quarter of every previous round has been refused, and the rate tracks
-  the seam: a university faculty channel comes back near 15%, a wide search or a
-  mined day at 30–46%. **A batch that comes back 100% `ok` is a reason to
-  re-read it, not a good day.**
+  the seam: a university faculty channel comes back near 15%, a channel a
+  reader accepted on its titles at 12–21% (nine rounds over 2026-09-12/13,
+  16% overall), a wide search or a mined day at 30–46%. **A batch that comes
+  back 100% `ok` is a reason to re-read it, not a good day.**
 - A wrong binding sits in the catalogue and misleads a reader; a refusal costs
   one person one minute. Refuse when torn.
 

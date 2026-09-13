@@ -1862,3 +1862,32 @@ the sieve, not the confirmation. And the wording lesson, for the next
 candidate: a qualifier that names a *kind* of recording (`lectures`,
 `semester`, `principles`) buys semesters; one that names only the medium
 buys the bin.
+
+## The publish died on a full disk, and the disk was full of the release itself
+
+`pnpm cache:publish` ended `database or disk is full` on 2026-09-13 with 611 MB
+free on a 460 GB volume. Nothing in the tree had grown: `data/cache.db` is
+10 GB and had been 10 GB all week. What had grown was `/private/tmp` — three
+earlier harvest sessions had each run phase 0 of the skill, downloaded the
+release to their scratchpad to merge it, and left the 1.4–1.6 GB `cache.db`
+there. Three days, 4.6 GB, all of it a copy of a file that also exists on
+GitHub.
+
+**Assumed:** a scratchpad is small, and whatever a session leaves there is
+cheap. **It was:** the merge's input is the largest single file the day
+touches, and the scratchpad is session-keyed, so nobody's cleanup ever sees
+another session's copy.
+
+The skill now deletes the download as soon as `_merge.ts --apply` has read it,
+which is the only moment it is needed. And a publish that fails this way is
+diagnosed by size, not by lineage: `du -sh
+/private/tmp/claude-501/-Users-fiobond-Documents-Projects-lectorea/*/scratchpad`
+names the culprit in one line, and the files can be deleted without a
+thought — they are the release, and the release is still on GitHub.
+
+The wider fact stands afterwards: the volume is at 99% with 7 GB free, and
+`data/cache.db` holds 8 GB of pages `cache:prune` freed and nothing has
+reused. `pnpm cache:prune --compact` would return them and needs about the
+file's size in temporary space to do it, which the disk does not have. That
+is a person's decision — what else to move off the volume — and it is in the
+day's report rather than in a tool.

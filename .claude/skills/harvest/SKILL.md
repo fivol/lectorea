@@ -89,9 +89,14 @@ S=<scratch dir>
 gh release download data-cache --repo fivol/lectorea --pattern cache.db.gz -D "$S" --clobber && gunzip -f "$S/cache.db.gz"
 pnpm tsx scripts/_merge.ts "$S/cache.db"           # the table of what each side holds alone
 pnpm tsx scripts/_merge.ts "$S/cache.db" --apply   # ~3 min, and it stamps the generation
+rm -f "$S/cache.db"                                # 1.6 GB a day, and three days of it killed a publish
 ```
 
-The merge is a writer. Finish it before anything else starts.
+The merge is a writer. Finish it before anything else starts. **And delete
+the download once it is merged** — the scratchpad is session-keyed, so a copy
+left behind is invisible to every later session, and on 2026-09-13 three of
+them had filled the volume to 611 MB free before `cache:publish` found out
+([pitfalls.md](../../../docs/agents/pitfalls.md#the-publish-died-on-a-full-disk-and-the-disk-was-full-of-the-release-itself)).
 
 ## 1 · Spend — `make pipeline`, in the background
 
