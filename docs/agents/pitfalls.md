@@ -1933,3 +1933,35 @@ titles** until the catalogue grows.
 found this" has to be as blind as search is — to hyphens, to `&`/and, to
 case — and the way to find the next blindness is the one that found this: read
 the top of the list against the alias file before believing a single number.
+
+## The video queue was ordered, not bounded, and the back of the queue was most of the crawl
+
+**Assumed:** ranking the refused and the huge playlists *last* was enough — the
+day would run out before the crawl reached them, so ordering alone protected
+the quota (the comment on `HUGE_PLAYLIST` said exactly that: "ordering alone
+is enough, so the cap is generous").
+
+**It was:** the crawl walks until the queue or the quota drains, and it reached
+them every day. On the morning of 2026-09-15 the queue was the 780 rows left
+from the day before — its tail, the unmatched end — and the first 599 walks
+spent 7165 units on 475 tier-4 playlists holding 200 143 videos («New
+Emergency Awesome Videos», «Newest Videos | WorldstarHipHop», «Mashup
+Performances — Indian Idol», 4400–4900 videos apiece) for **two** bindings.
+Counted back over `jobs` with the same rule: 09-14 walked 12 777 playlists of
+which **8595 were tier 4, 965 434 of the day's 1 062 563 videos** (91%);
+09-13 walked 20 630, 13 395 tier 4, 69% of the videos. A third of the crawl
+spend of a 95 000-unit day was going to material the build never shows, and
+the shape is structural: the day's discovery of a freshly adopted channel
+queues its whole shelf — «Popular videos», «Live streams», the topic bins
+beside the courses — and mining queues whatever a description links to.
+
+**The fix:** `refresh` parks tier 4 instead of ranking it (`parkVideoJobs`,
+status `parked`); `enqueue` never revives it, `reviveParkedJobs` re-pends a
+parked playlist the moment a course claims it. A huge playlist a course claims
+is still walked, last ([pipeline.md](../pipeline.md)).
+
+**How not to repeat it:** when a rule says "these are never shown", the
+question is not where they sit in the queue but why they are in it. And read
+the crawl's cost per binding, not per playlist: today's 599 walks looked like
+a normal 12 units a playlist until the join to `matches` said two of them had
+a course.

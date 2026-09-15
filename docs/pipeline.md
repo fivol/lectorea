@@ -124,6 +124,21 @@ Tiers 1–3 the queue reads off the `matches` table. Tiers 0 and 4 it cannot see
 by itself — hand decisions are a file in git and the support-material rule lives
 in `lib/rules.ts` — so `03-videos.ts` works them out and hands them over.
 
+**Since 2026-09-15 tier 4 is parked, not walked last.** Ordering was the whole
+answer while the queue outran the day; it stopped being one the morning the
+queue was the tail of the day before — the first 599 walks were 475 bins,
+200 143 videos of «WorldstarHipHop» and «Indian Idol» for two bindings. Counted
+back over the two days before, that tier was 8595 of the 12 777 playlists
+walked on 09-14 and 13 395 of 20 630 on 09-13: **91% and 69% of the videos
+fetched, none of them ever shown.** So `refresh` now moves a refused playlist,
+or a huge one (over 500 videos) that no course claims, to `status = 'parked'`
+before ranking. A parked job is never claimed and never re-pended by `enqueue`
+(a bin mined out of a description again tomorrow stays parked); the way back
+is a claim — a rule change or a hand decision that binds the playlist re-pends
+it at the start of the next `refresh`, because a claimed playlist is one the
+catalogue owes a walk to. A huge playlist a course *does* claim is still walked,
+last.
+
 `lib/youtube.ts` counts spent units in the `quota(date, key, spent)` table and
 stops each key at 9500, leaving a margin. The date key follows Pacific midnight,
 which is when the real quota resets.

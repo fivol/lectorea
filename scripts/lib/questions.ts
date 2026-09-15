@@ -236,6 +236,15 @@ export const QUALIFIERS: Record<string, string[]> = {
     // already bought. A novel-title count cannot see that two phrasings are
     // one query to YouTube — an inflection of a phrasing already asked is a
     // re-ask, whatever the titles say. Check the stem before the count.
+    // Rehearsed 2026-09-15: `tutorial`. On 25 954 confirmed titles it scored
+    // 47 novel — the only untried word in the band between `lecture videos`'
+    // refused 15 and `advanced`'s bought 69, with no stem collision (the
+    // tool flags `tutorials` as its plural, so one question buys both). The
+    // sample is the how-to genre («DBMS Tutorial for Beginners», «Digital
+    // Signal Processing Tutorial»), 13 of the 47 in `mobile-development`,
+    // which is the shape `videos` was refused for; hence a rehearsal read
+    // through to verdicts, not a purchase. The result is in the day's report.
+    'tutorial',
   ],
 };
 

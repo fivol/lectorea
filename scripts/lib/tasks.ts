@@ -559,11 +559,17 @@ export async function fetchPlaylistVideos(
 export function videoQueueTiers(
   db: Db,
   overrides: Record<string, string | string[] | null>
-): { first: string[]; last: string[] } {
+): { first: string[]; last: string[]; park: string[] } {
   const first: string[] = [];
   const last: string[] = [];
+  const park: string[] = [];
+  const bound = new Set<string>();
   for (const [playlistId, courseId] of Object.entries(overrides)) {
-    (courseId === null ? last : first).push(playlistId);
+    if (courseId === null) park.push(playlistId);
+    else {
+      first.push(playlistId);
+      bound.add(playlistId);
+    }
   }
 
   const queued = db
@@ -573,7 +579,9 @@ export function videoQueueTiers(
       // and five lecture names. Reading it here is what makes a refusal defend
       // the quota as well as the review queue: the bins are the long playlists,
       // and «Stanford Seminars» is 1150 videos for something never shown.
-      `SELECT p.id, p.title, p.video_count, COALESCE(m.refused, 0) AS refused FROM playlists p
+      `SELECT p.id, p.title, p.video_count, COALESCE(m.refused, 0) AS refused,
+              (m.course_id IS NOT NULL) AS claimed
+       FROM playlists p
        JOIN jobs j ON j.type = 'videos' AND j.target = p.id AND j.status = 'pending'
        LEFT JOIN matches m ON m.playlist_id = p.id
        WHERE p.alive = 1`
@@ -583,6 +591,7 @@ export function videoQueueTiers(
     title: string;
     video_count: number | null;
     refused: number;
+    claimed: number;
   }>;
   for (const row of queued) {
     // A playlist queued by a seam has no title until the metadata pass reaches
@@ -590,10 +599,65 @@ export function videoQueueTiers(
     // It stays in the middle of the queue, which is where an unknown belongs.
     const refused =
       row.refused === 1 || (row.title !== null && cleanSegments(row.title).some(isNotACourse));
-    if (refused || (row.video_count ?? 0) > HUGE_PLAYLIST) last.push(row.id);
+    const huge = (row.video_count ?? 0) > HUGE_PLAYLIST;
+    // Ordering last was the whole answer while the queue outran the day. It
+    // stopped being one when the queue was the tail of yesterday's: on
+    // 2026-09-15 the first 599 walks of the day were 475 of this tier —
+    // 200 143 videos of «WorldstarHipHop» and «Indian Idol» for two bindings
+    // — and over 09-13/14 this tier was 8595 of 12 777 and 13 395 of 20 630
+    // playlists walked, 91% and 69% of the videos, all of it never shown.
+    // So a refused playlist, or a huge one nothing claims, is parked rather
+    // than queued last; a huge one a course claims is still walked, last.
+    if (refused && !bound.has(row.id)) park.push(row.id);
+    else if (huge && !row.claimed && !bound.has(row.id)) park.push(row.id);
+    else if (huge) last.push(row.id);
   }
 
-  return { first, last };
+  return { first, last, park };
+}
+
+/**
+ * Take the playlists nothing will ever show out of the video queue.
+ *
+ * `parked` is a status the worker never claims and `enqueue` never revives
+ * (its conflict clause re-pends only `done`), so a bin mined out of a
+ * description again tomorrow stays parked. The way back is `reviveParkedJobs`
+ * below: a rule change or a hand decision that claims the playlist re-pends it,
+ * because a claimed playlist is one the catalogue owes a walk to.
+ */
+export function parkVideoJobs(db: Db, targets: Iterable<string>): number {
+  const stamp = db.prepare(
+    `UPDATE jobs SET status = 'parked', last_error = 'parked: refused, or over ${HUGE_PLAYLIST} videos and unclaimed', updated_at = ?
+     WHERE type = 'videos' AND status = 'pending' AND target = ?`
+  );
+  let parked = 0;
+  db.transaction(() => {
+    for (const target of targets) parked += stamp.run(nowIso(), target).changes;
+  })();
+  return parked;
+}
+
+/** The mirror of `parkVideoJobs`: a parked playlist a course now claims goes back in the queue. */
+export function reviveParkedJobs(
+  db: Db,
+  overrides: Record<string, string | string[] | null>
+): number {
+  const revived = db
+    .prepare(
+      `UPDATE jobs SET status = 'pending', updated_at = ?
+       WHERE type = 'videos' AND status = 'parked'
+         AND target IN (SELECT playlist_id FROM matches WHERE course_id IS NOT NULL AND COALESCE(refused, 0) = 0)`
+    )
+    .run(nowIso()).changes;
+  const byHand = db.prepare(
+    `UPDATE jobs SET status = 'pending', updated_at = ? WHERE type = 'videos' AND status = 'parked' AND target = ?`
+  );
+  let hand = 0;
+  db.transaction(() => {
+    for (const [playlistId, courseId] of Object.entries(overrides))
+      if (courseId !== null) hand += byHand.run(nowIso(), playlistId).changes;
+  })();
+  return revived + hand;
 }
 
 /**

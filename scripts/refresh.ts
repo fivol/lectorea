@@ -7,7 +7,9 @@ import { pendingCount, rankTargets, runWorker } from './lib/queue.js';
 import {
   checkLiveness,
   fetchPlaylistVideos,
+  parkVideoJobs,
   refreshPlaylistMetadata,
+  reviveParkedJobs,
   seedManualMatches,
   videoQueueTiers,
 } from './lib/tasks.js';
@@ -47,8 +49,17 @@ async function main(): Promise<void> {
   let exhausted = metadata.quotaExhausted;
 
   if (!exhausted && !metadataOnly) {
+    // A parked playlist a course has since claimed is owed its walk again.
+    const revived = reviveParkedJobs(db, sources.overrides.matches);
+    if (revived) console.log(`· ${revived} parked playlists a course now claims, back in the queue`);
+    const tiers = videoQueueTiers(db, sources.overrides.matches);
+    // And the ones nothing will ever show leave the queue instead of ending it:
+    // walked last, they were still walked, and on a day whose queue was the tail
+    // of yesterday's they were 79% of the walks and 95% of the videos.
+    const parked = parkVideoJobs(db, tiers.park);
+    if (parked) console.log(`· ${parked} playlists parked — refused, or huge and unclaimed; never shown, so never walked`);
     console.log(`· videos: ${pendingCount(db, ['videos'])} queued`);
-    rankTargets(db, videoQueueTiers(db, sources.overrides.matches));
+    rankTargets(db, tiers);
     const videos = await runWorker(
       db,
       ['videos'],

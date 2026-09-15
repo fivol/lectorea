@@ -39,8 +39,13 @@
  * questions run out. `--repeat` asks anyway, for the rare case where the answer
  * itself is expected to have moved.
  *
- * Nothing is written without `--apply`, and even then it writes only into the
- * crawl queue: channels are printed as candidates for `data/channels.yaml`,
+ * Nothing is *queued* without `--apply`, and even then it writes only into the
+ * crawl queue — but the questions are asked either way, at 100 units each, and
+ * written to `searches` either way, so a look-first run is not free: it buys
+ * the answers, and the report at `out` is the only place they land. A run on a
+ * path that already holds a report carries its candidates forward (see
+ * `carryForward`) rather than writing over them. Channels are printed as
+ * candidates for `data/channels.yaml`,
  * because adding one is a judgement about a whole channel and the bar is in
  * docs/harvest.md. The playlists it queues are ordinary tier-3 material — the
  * five tiers in lib/queue.ts are what stop a wide harvest from eating the next
@@ -365,6 +370,34 @@ async function vet(
  * candidates the search already paid for. Ownership is left alone: it is a fact
  * about who uploaded the videos and no rule changes it.
  */
+/**
+ * The candidates an earlier report at the same path bought, re-judged and put
+ * behind this run's own; a candidate this run found again is taken from this
+ * run, whose ownership answer is the fresher. Nothing is carried when the file
+ * is absent, unreadable, or not a hunt report.
+ */
+function carryForward(
+  path: string,
+  fresh: Candidate[],
+  sources: Sources
+): { candidates: Candidate[]; count: number } | undefined {
+  if (!fs.existsSync(path)) return undefined;
+  let earlier: { candidates?: unknown };
+  try {
+    earlier = JSON.parse(fs.readFileSync(path, 'utf8')) as { candidates?: unknown };
+  } catch {
+    return undefined;
+  }
+  if (!Array.isArray(earlier.candidates) || !earlier.candidates.length) return undefined;
+  const seen = new Set(fresh.map((candidate) => candidate.id));
+  const kept = (earlier.candidates as Candidate[]).filter(
+    (candidate) => typeof candidate.id === 'string' && !seen.has(candidate.id)
+  );
+  if (!kept.length) return undefined;
+  rejudge(kept, sources);
+  return { candidates: [...fresh, ...kept], count: kept.length };
+}
+
 function rejudge(candidates: Candidate[], sources: Sources): number {
   const index = buildKeywordIndex(sources);
   let changed = 0;
@@ -704,6 +737,23 @@ async function main(): Promise<void> {
     known = vetted.known;
     short = vetted.short;
     refused = vetted.refused;
+
+    // A report already at `out` is the only copy of the answers its questions
+    // bought: the `searches` table records the question, never the answer, so
+    // this run skips those questions and would otherwise write an empty report
+    // over the one that holds them. On 2026-09-15 a look-first run asked 17
+    // questions, and the `--apply` that followed on the same path skipped all
+    // 17 and overwrote their candidates with none. So the earlier report is
+    // carried forward, re-judged, and this run's fresh answers stack on top —
+    // which also makes a run that died mid-hunt resumable by re-running it.
+    const carried = carryForward(args.out, candidates, sources);
+    if (carried) {
+      candidates = carried.candidates;
+      console.log(
+        `· ${carried.count} candidates carried forward from ${args.out} — its questions ` +
+          `are in the searches table and its answers only there`
+      );
+    }
   }
 
   // Only the ones `--apply` would otherwise queue: a unit apiece is worth
