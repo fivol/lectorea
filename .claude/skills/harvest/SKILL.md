@@ -82,7 +82,20 @@ once `pnpm typecheck` passes.
 **If the release has moved, settle that before spending a unit.** `pull`
 deletes the playlists a search bought here; `publish` deletes the videos the
 nights walked; both do it silently. When both sides hold rows the other lacks
-the answer is the union, which deletes nothing:
+the answer is the union, which deletes nothing.
+
+**Unless the release is this cache's own generation, re-stamped.** The nightly
+restores whatever was published, crawls it and publishes the result under a
+new `published_at` — and on a laptop day its one key shares a project with
+one of the laptop's, so it crawls nothing and the release is the morning's
+publish with a new stamp on it. Since 2026-09-14 the stamp carries `parent`
+(the generation the publisher restored) and `spent` (what its own keys bought
+on top), and `_day.ts --release` reads both: *"this cache's own generation
+re-published by the nightly, which spent 0 units on it — nothing to merge"*
+is the whole answer, and the 1.6 GB download below is not worth the disk it
+takes. A stamp older than that has no lineage; then the nightly's run log
+says the same thing — `gh run view <id> --log | grep потрачено` — and
+`потрачено 0` means the union would insert nothing. Otherwise:
 
 ```bash
 S=<scratch dir>

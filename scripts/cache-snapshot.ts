@@ -5,10 +5,13 @@ import zlib from 'node:zlib';
 import { pipeline } from 'node:stream/promises';
 import { execFileSync } from 'node:child_process';
 import Database from 'better-sqlite3';
-import { nowIso, paths } from './lib/config.js';
+import { env, nowIso, paths } from './lib/config.js';
 import {
   dbExists,
   dbHasMaterial,
+  keyId,
+  openDb,
+  quotaDateKey,
   snapshotStamp,
   workSince,
   writeSnapshotStamp,
@@ -67,7 +70,25 @@ const ASSET = 'cache.db.gz';
  */
 const STAMP_ASSET = 'cache.db.stamp';
 
-type Stamp = { published_at: string; playlists: number; videos: number };
+/**
+ * `parent` and `spent` are the lineage. The nightly restores a generation,
+ * crawls it and publishes the result under a fresh `published_at`, so on a
+ * laptop day — when the runner's key shares a project with one of the laptop's
+ * and buys nothing — the release is the laptop's own generation re-stamped.
+ * Without the lineage that reads as a foreign generation, and the answer to a
+ * foreign generation is a 1.6 GB download and a union merge that, on
+ * 2026-09-14, would have inserted nothing. `parent` says which generation the
+ * publisher descended from; `spent` is what the publisher's own keys had spent
+ * on its Pacific day, which for the nightly is the night's whole purchase.
+ * Both are optional for a stamp written before they existed.
+ */
+type Stamp = {
+  published_at: string;
+  playlists: number;
+  videos: number;
+  parent?: string | null;
+  spent?: number;
+};
 
 /**
  * `raw_responses` is almost the whole of the cache and none of the value.
@@ -147,6 +168,8 @@ async function publish(): Promise<void> {
       published_at: nowIso(),
       playlists: rows.get('playlists') ?? 0,
       videos: rows.get('videos') ?? 0,
+      parent: snapshotStamp(),
+      spent: spentByThisMachine(),
     };
     writeSnapshotStamp(snapshot, stamp.published_at);
     fs.writeFileSync(stampFile, `${JSON.stringify(stamp, null, 2)}\n`, 'utf8');
@@ -185,6 +208,30 @@ async function publish(): Promise<void> {
     console.log(`✓ published as ${stamp.published_at} — pnpm cache:restore takes it from here`);
   } finally {
     if (!dryRun) fs.rmSync(workDir, { recursive: true, force: true });
+  }
+}
+
+/**
+ * What this machine's own keys spent on its Pacific day, out of the ledger. The
+ * ledger holds every key that ever wrote to this copy — a restored snapshot
+ * carries the laptop's ten rows onto the runner — so the sum is taken over the
+ * keys in *this* environment only, which is what makes it the publisher's own
+ * purchase rather than the lineage's.
+ */
+function spentByThisMachine(): number {
+  if (env.youtubeKeys.length === 0) return 0;
+  const db = openDb({ readonly: true });
+  try {
+    const ids = env.youtubeKeys.map(keyId);
+    const row = db
+      .prepare(
+        `SELECT COALESCE(sum(spent), 0) AS spent FROM quota
+         WHERE date = ? AND key IN (${ids.map(() => '?').join(',')})`
+      )
+      .get(quotaDateKey(), ...ids) as { spent: number };
+    return row.spent;
+  } finally {
+    db.close();
   }
 }
 

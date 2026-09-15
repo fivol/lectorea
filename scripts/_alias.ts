@@ -66,9 +66,24 @@ function bounded(phrase: string): RegExp {
  * So both sides of the reach test are flattened before they are compared —
  * which is also what turns "Analytic Geometry" vs "Analytical Geometry" into the
  * genuine difference it is, since that one survives the flattening.
+ *
+ * The conjunction is the same trap one step on. Flattening turns «Anatomy &
+ * Physiology» into "anatomy physiology", and the alias «Anatomy and
+ * Physiology» — already asked — into "anatomy and physiology", so the two no
+ * longer match and on 2026-09-14 the tool's top three candidates (46, 33 and
+ * 23 novel titles) were «anatomy physiology», «probability statistics» and
+ * «signals systems»: three aliases the hunt already owns, spelled with an
+ * ampersand. Search does not tell `&` from "and" any more than it tells a
+ * hyphen from a space, so the conjunction is dropped on both sides too — the
+ * mirror of what `buildKeywordIndex` does for the rule pass.
  */
 function flatten(text: string): string {
-  return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .replace(/(^|\s)(and|и)(?=\s|$)/gu, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**
@@ -88,12 +103,19 @@ const STOP = new Set([
 /** Roman numerals, bare numbers, and the ordinal debris of a numbered upload. */
 const NUMERIC = /^(?:\d+|[ivxlcdm]+|\d+(?:st|nd|rd|th))$/i;
 
+/**
+ * `+`, `#` and `-` survive because they are letters of a name («C++», «C#»,
+ * «Human-computer»); a token that is *only* punctuation is the separator a
+ * title was written with («Student lectures - Calculus») and reads as a word
+ * in every n-gram it borders — on 2026-09-14 «statistics -», «- calculus» and
+ * «machine learning -» were three of the tool's top ten.
+ */
 function tokens(title: string): string[] {
   return title
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s+#-]/gu, ' ')
     .split(/\s+/)
-    .filter(Boolean);
+    .filter((t) => /[\p{L}\p{N}]/u.test(t));
 }
 
 function main(): void {

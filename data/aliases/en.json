@@ -18,7 +18,7 @@
   "course.field-archaeology": ["Archaeological Field Methods", "Excavation Methods", "Archaeological Fieldwork", "?Archaeological Excavation"],
 
   "course.art-history-intro": ["History of Art", "Art History Survey"],
-  "course.ancient-art": ["Classical Art and Archaeology"],
+  "course.ancient-art": ["Classical Art and Archaeology", "?Ancient Art"],
   "course.renaissance-art": ["Italian Renaissance Art", "Art of the Renaissance"],
   "course.modern-art": ["Modern Art", "Art Since 1900"],
 
@@ -64,7 +64,7 @@
   "course.computational-linguistics-intro": ["Computational Linguistics", "Language Technology"],
   "course.corpus-linguistics": ["Corpus Methods", "Text Corpora"],
 
-  "course.programming-intro": ["Introduction to Computer Science", "CS1", "?C++ Programming", "?C# Programming", "?R Programming"],
+  "course.programming-intro": ["Introduction to Computer Science", "CS1", "?C++ Programming", "?C# Programming", "?R Programming", "?Intro to Programming"],
   "course.functional-programming": ["Programming in Haskell", "Functional Programming Principles"],
   "course.software-engineering": ["Software Design", "Software Construction"],
   "course.computer-architecture": ["Computer Organization", "Computer Systems"],
@@ -109,7 +109,7 @@
   "course.transport-phenomena": ["Momentum, Heat and Mass Transfer"],
   "course.robotics": ["Introduction to Robotics", "Mechatronics"],
   "course.ocean-engineering": ["Naval Architecture", "Marine Engineering"],
-  "course.electrical-circuits": ["Circuit Theory", "Circuits and Electronics", "Electrical Circuits"],
+  "course.electrical-circuits": ["Circuit Theory", "Circuits and Electronics", "Electrical Circuits", "?Circuit Analysis"],
   "course.analog-electronics": ["Electronics", "Analog Circuit Design", "Electronic Circuits", "?Electronic Circuit Design"],
   "course.metrology": ["Metrology", "Engineering Metrology", "?Metrology and Instrumentation"],
 
@@ -171,7 +171,7 @@
   "course.human-resource-management": ["HR Management", "People Management"],
   "course.operations-management": ["Operations Research in Management", "Production Management"],
 
-  "course.school-algebra": ["High School Mathematics", "Algebra and Precalculus", "?College Algebra", "?Intermediate Algebra"],
+  "course.school-algebra": ["High School Mathematics", "Algebra and Precalculus", "?College Algebra", "?Intermediate Algebra", "?Elementary Algebra"],
   "course.calculus-1": ["Single Variable Calculus", "Calculus I"],
   "course.calculus-2": ["Calculus II", "Sequences and Series"],
   "course.calculus-3": ["Multivariable Calculus", "Calculus III", "Vector Calculus"],
@@ -203,7 +203,7 @@
   "course.music-history": ["History of Western Music", "Music Appreciation", "Music History"],
   "course.ethnomusicology": ["World Music", "Folk Music Studies", "?Music of the World"],
 
-  "course.philosophy-intro": ["Philosophy 101", "Foundations of Philosophy"],
+  "course.philosophy-intro": ["Philosophy 101", "Foundations of Philosophy", "?Intro to Philosophy"],
   "course.ancient-philosophy": ["Greek Philosophy", "History of Ancient Philosophy"],
   "course.ethics": ["Moral Philosophy", "Ethics and Aesthetics"],
   "course.epistemology": ["Theory of Knowledge", "Knowledge and Reality"],

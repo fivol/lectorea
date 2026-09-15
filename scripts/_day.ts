@@ -164,7 +164,17 @@ function english(): { playlists: number; total: number; empty: string[]; thin: s
  * network, so it stays behind a flag: a wake-up that only wants to know whether
  * anything is still running should not wait on GitHub.
  */
-function release(): { published_at: string; playlists: number; videos: number } | null {
+type Stamp = {
+  published_at: string;
+  playlists: number;
+  videos: number;
+  /** The generation the publisher descended from — absent on stamps older than 2026-09-14. */
+  parent?: string | null;
+  /** What the publisher's own keys spent on its Pacific day. */
+  spent?: number;
+};
+
+function release(): Stamp | null {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lectorea-stamp-'));
   try {
     execFileSync(
@@ -195,15 +205,30 @@ function moves(
   // Order matters and is the order of the runbook: a restore or a union goes
   // before anything is spent, because both of them replace rows.
   if (ahead && ahead.published_at !== local.descends) {
-    const bigger = ahead.playlists > local.playlists;
-    list.push(
-      `the release is a generation this cache does not descend from ` +
-        `(${ahead.published_at}, ${ahead.playlists} playlists against ${local.playlists} here) — ` +
-        (bigger
-          ? '`make pull` if nothing was crawled here since'
-          : 'both sides hold rows the other lacks') +
-        '; `pnpm tsx scripts/_merge.ts <snapshot.db>` prints which, and deletes nothing'
-    );
+    if (ahead.parent && ahead.parent === local.descends) {
+      // The nightly restored this cache's generation and re-published it. What
+      // the union could bring back is what the runner bought on top, and the
+      // stamp says how much that was: at 0 the runner's key was already spent
+      // (it shares a project with one of the laptop's), and the merge would
+      // insert nothing but a stamp — 1.6 GB and three minutes for a no-op.
+      list.push(
+        `the release (${ahead.published_at}) is this cache's own generation re-published ` +
+          `by the nightly, which spent ${ahead.spent ?? '?'} units on it — ` +
+          (ahead.spent === 0
+            ? 'nothing to merge; publish over it when the day ends'
+            : '`pnpm tsx scripts/_merge.ts <snapshot.db>` to take what the night walked')
+      );
+    } else {
+      const bigger = ahead.playlists > local.playlists;
+      list.push(
+        `the release is a generation this cache does not descend from ` +
+          `(${ahead.published_at}, ${ahead.playlists} playlists against ${local.playlists} here) — ` +
+          (bigger
+            ? '`make pull` if nothing was crawled here since'
+            : 'both sides hold rows the other lacks') +
+          '; `pnpm tsx scripts/_merge.ts <snapshot.db>` prints which, and deletes nothing'
+      );
+    }
   }
 
   if (held.queued > 0) {
@@ -307,7 +332,11 @@ function main(): void {
     console.log(
       ahead
         ? `  release ${ahead.published_at} · ${ahead.playlists} playlists · ${ahead.videos} videos` +
-            `${descends === ahead.published_at ? ' — this cache descends from it' : ''}`
+            (descends === ahead.published_at
+              ? ' — this cache descends from it'
+              : ahead.parent && ahead.parent === descends
+                ? ` — it descends from this cache's generation (${ahead.spent ?? '?'} units spent on top)`
+                : '')
         : '  release: could not be read (gh, or no data-cache release)'
     );
   }

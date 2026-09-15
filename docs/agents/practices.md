@@ -2156,3 +2156,37 @@ Three minutes a run over 169 000 rows, no unit spent, no writer opened. The
 — and it has to be `FORCE=1`, because a refusal is a recorded decision and the
 plain pass never revisits one
 ([matching.md](../scripts/matching.md#a-refusal-is-an-answer-and-is-written-down)).
+
+## A release stamp carries its lineage, so a re-stamp is told from a foreign generation without the download
+
+`_day.ts --release` compares the release's `published_at` to the generation
+this cache descends from, and when they differ the runbook's answer is a
+1.6 GB download and a three-minute union merge. On the morning of 2026-09-14
+they differed — `2026-09-13T13:25:04Z` against a local `10:25:52Z` — and the
+merge would have inserted **nothing**: the nightly had restored the morning's
+publish, spent 0 units (its key shares a project with one of the laptop's,
+which was already at its ceiling), and published the same 239 579 playlists
+and 6 686 947 videos under a fresh stamp. The only thing that told the two
+apart was the run log — `gh run view <id> --log | grep потрачено` — and the
+disk had 8.8 GB free.
+
+The stamp now says so itself. `cache:publish` writes two more fields beside
+the counts:
+
+- `parent` — the `snapshot_published_at` this copy held before the publish,
+  i.e. the generation the publisher restored or last merged;
+- `spent` — what the publisher's **own** keys had spent on its Pacific day,
+  summed over the `keyId`s in its environment and not over the whole ledger,
+  because a restored snapshot carries the laptop's ten rows onto the runner.
+
+`_day.ts` then has three answers instead of two: *descends from it* (nothing
+to do), *the release descends from this cache's generation and its publisher
+spent N on top* (N = 0 → publish over it when the day ends; N > 0 → the merge
+is worth what the night walked), and the old *foreign generation* only when
+neither holds. A stamp written before 2026-09-14 has no `parent` and falls
+through to the old message; the run log is the fallback for those.
+
+The transferable shape: **when a check compares two identities, and the
+cheap way to tell "different" from "descended" is to download the whole
+thing, put the lineage in the identity.** A few dozen bytes beside the 617 MB
+asset are what make "not the same stamp" answerable without fetching it.

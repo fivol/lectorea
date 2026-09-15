@@ -505,6 +505,19 @@ word-bounded, counted only over the titles the course's existing names cannot
 reach, and never believed without reading the sample. 47 names on 2026-09-09
 reopened **535 English questions** from a pool that was at zero.
 
+**And that axis is now spent too, at four novel titles.** On 2026-09-14, with
+the reach test made blind to `&`/and and to a title's separator dash
+([pitfalls.md](agents/pitfalls.md#the-alias-reach-test-flattened-the-hyphen-and-not-the-conjunction-and-its-top-three-candidates-were-names-already-asked)),
+`_alias.ts --lang=en --min=4` listed 63 candidates and five of them were names
+of their subject — «Intro to Philosophy» 10, «Elementary Algebra» 6, «Intro to
+Programming» 5, «Ancient Art» 5, «Circuit Analysis» 4. Taken as search-only
+aliases they reopened 61 questions, which bought 117 playlists, 44 bindings and
+**32 confirmed — 245 units a confirmed binding**, against the 29 the seam
+measured when the pool was full. The rest of the list is neighbours («Remote
+Sensing» under geodesy, «Brand Management» under marketing, «Supervised
+Learning» under ML) and course codes. The next name comes from the catalogue
+growing, not from re-reading the list.
+
 A name that would be a good question and a bad label is written with a leading
 `?` — asked by the hunt, never shown on a card, never bound by the rule pass —
 which is what makes «Group Theory» and «Statistical Rethinking» usable at all.

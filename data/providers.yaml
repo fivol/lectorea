@@ -11854,3 +11854,3016 @@
 - id: hatemhassan
   title: "Hatem Hassan"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-14 — one provider each, the file's convention.
+- id: yonseihcilabyhl
+  title: "Yonsei HCI Lab (YHL)"
+  type: individual
+- id: suaybsarslan
+  title: "Suayb S. Arslan"
+  type: individual
+- id: computersciencelectures
+  title: "Computer Science Lectures"
+  type: individual
+- id: lawrencepaulson
+  title: "Lawrence Paulson"
+  type: individual
+- id: thenextsteppedagogytnsp
+  title: "The Next Step Pedagogy (TNSP)"
+  type: individual
+- id: realpolitikpedagogicaldi
+  title: "Realpolitik Pedagogical Discussion (RPD)"
+  type: individual
+- id: ttcjodhpur
+  title: "TTC Jodhpur"
+  type: individual
+- id: professorkirsch
+  title: "Professor Kirsch"
+  type: individual
+- id: programminginpython
+  title: "Programming in Python"
+  type: individual
+- id: kathleenadams
+  title: "Kathleen Adams"
+  type: individual
+- id: sarvodayaandbritelawcoll
+  title: "Sarvodaya And Brite Law College"
+  type: individual
+- id: ivanscriptures
+  title: "Ivan Scriptures"
+  type: individual
+- id: wirtschaftstheoriemakro
+  title: "Wirtschaftstheorie Makro"
+  type: individual
+- id: zahidqamarmaterialsscien
+  title: "Zahid Qamar Materials Science"
+  type: individual
+- id: mshaat
+  title: "M Shaat"
+  type: individual
+- id: relecture
+  title: "RE-Lecture"
+  type: individual
+- id: electronicinstrumentatio
+  title: "Electronic Instrumentation Engineering lectures"
+  type: individual
+- id: jarvis
+  title: "JARVIS"
+  type: individual
+- id: thekovacsfiles
+  title: "The Kovacs Files"
+  type: individual
+- id: drzachariahrenfro
+  title: "Dr. Zachariah Renfro"
+  type: individual
+- id: learnonline
+  title: "Learn Online"
+  type: individual
+- id: chandramouleeswaransanka
+  title: "Chandramouleeswaran Sankaran"
+  type: individual
+- id: thedata
+  title: "The Data"
+  type: individual
+- id: larryrolen
+  title: "Larry Rolen"
+  type: individual
+- id: oceanengineering
+  title: "Ocean Engineering"
+  type: individual
+- id: joefitzgeraldphysics
+  title: "JoeFitzgeraldPhysics"
+  type: individual
+- id: utoperatingsystems
+  title: "UT Operating Systems"
+  type: individual
+- id: seyedmajidzahedi
+  title: "Seyed Majid Zahedi"
+  type: individual
+- id: optimizationnation
+  title: "Optimization Nation"
+  type: individual
+- id: andreadelprete
+  title: "Andrea Del Prete"
+  type: individual
+- id: ganeshapandian
+  title: "Ganesha Pandian"
+  type: individual
+- id: spencerivyteachesphiloso
+  title: "Spencer Ivy Teaches Philosophy"
+  type: individual
+- id: georgereismanscapitalism
+  title: "George Reisman's Capitalism Program"
+  type: individual
+- id: tblocksfu
+  title: "TBlockSFU"
+  type: individual
+- id: theoreticalhighenergyphy
+  title: "Theoretical High Energy Physics, Huzhou University"
+  type: individual
+- id: barriorqi
+  title: "Barrio RQI"
+  type: individual
+- id: elenalrubinova
+  title: "Elena L. Rubinova"
+  type: individual
+- id: roboticsvideos
+  title: "Robotics Videos"
+  type: individual
+- id: courseonbiomedicalsignal
+  title: "Course on Biomedical Signal Processing"
+  type: individual
+- id: jameshopgoodteaching
+  title: "James Hopgood (Teaching)"
+  type: individual
+- id: leizhang
+  title: "Lei Zhang"
+  type: individual
+- id: theslowprofessor
+  title: "The Slow Professor"
+  type: individual
+- id: hassanelnabih
+  title: "Hassan El-Nabih"
+  type: individual
+- id: jennifercalverley
+  title: "Jennifer Calverley"
+  type: individual
+- id: drsahamedhosseini
+  title: "Dr S A Hamed Hosseini"
+  type: individual
+- id: ferofx
+  title: "ferofx"
+  type: individual
+- id: mohammedelmusrati
+  title: "Mohammed Elmusrati"
+  type: individual
+- id: syntaxsavvy
+  title: "Syntax Savvy"
+  type: individual
+- id: ayedalqahtani
+  title: "Ayed Alqahtani"
+  type: individual
+- id: liyaqatnazir
+  title: "Liyaqat Nazir"
+  type: individual
+- id: lizh
+  title: "Liz H"
+  type: individual
+- id: professormacauley
+  title: "Professor Macauley"
+  type: individual
+- id: a4accounting
+  title: "a4accounting"
+  type: individual
+- id: accountingbytes
+  title: "AccountingBytes"
+  type: individual
+- id: advocatebaqarsubhan
+  title: "Advocate Baqar Subhan"
+  type: individual
+- id: ayudinga
+  title: "Ayudinga!"
+  type: individual
+- id: algorithmsandai
+  title: "Algorithms and AI"
+  type: individual
+- id: drnijwmwary
+  title: "Dr. Nijwm Wary"
+  type: individual
+- id: boinapallivenkanna
+  title: "Boinapalli Venkanna"
+  type: individual
+- id: lecturesinmeasurementtec
+  title: "Lectures in Measurement Technology"
+  type: individual
+- id: dradrianheathcote
+  title: "Dr Adrian Heathcote"
+  type: individual
+- id: yogeshwadadekar
+  title: "Yogesh Wadadekar"
+  type: individual
+- id: prateeksharma
+  title: "Prateek Sharma"
+  type: individual
+- id: toushifalam
+  title: "TOUSHIF ALAM"
+  type: individual
+- id: neilwalton
+  title: "Neil Walton"
+  type: individual
+- id: muhammadzafariqbal
+  title: "Muhammad Zafar Iqbal"
+  type: individual
+- id: curtismiller
+  title: "Curtis Miller"
+  type: individual
+- id: drezzatef
+  title: "Dr. Ezz Atef"
+  type: individual
+- id: abcofbiologylectures
+  title: "ABC of Biology lectures"
+  type: individual
+- id: sashatownsend2
+  title: "Sasha Townsend 2"
+  type: individual
+- id: arthurparzygnat
+  title: "Arthur Parzygnat"
+  type: individual
+- id: zhecheng
+  title: "Zhe Cheng (成哲)"
+  type: individual
+- id: mrbohnenscienceengineeri
+  title: "Mr Bohnen Science & Engineering"
+  type: individual
+- id: chemicalengineeringbydeb
+  title: "Chemical Engineering By Debasish Sarkar"
+  type: individual
+- id: chemistrylecture
+  title: "Chemistry Lecture"
+  type: individual
+- id: smartlawlectures
+  title: "Smart Law Lectures."
+  type: individual
+- id: melissakorycinski
+  title: "Melissa Korycinski"
+  type: individual
+- id: sirishalectures
+  title: "Sirisha Lectures"
+  type: individual
+- id: subrahmanyakn
+  title: "Subrahmanya K N"
+  type: individual
+- id: joeypaquet
+  title: "Joey Paquet"
+  type: individual
+- id: unswcomp1511
+  title: "UNSW COMP1511"
+  type: individual
+- id: krerkpiromsopa
+  title: "Krerk Piromsopa"
+  type: individual
+- id: cce2025mu
+  title: "CCE 2025 - MU"
+  type: individual
+- id: vijeetmeshram
+  title: "Vijeet Meshram"
+  type: individual
+- id: profrajeshtiwari
+  title: "Prof . Rajesh Tiwari"
+  type: individual
+- id: computernetworkslums
+  title: "Computer Networks @ LUMS"
+  type: individual
+- id: uc6ej3drod1zrfpk5mxykriw
+  title: "Computer Vision"
+  type: individual
+- id: nptelnoc22cs89computervi
+  title: "NPTEL NOC22-CS89 Computer Vision"
+  type: individual
+- id: algoomega
+  title: "AlgoOmega"
+  type: individual
+- id: cbcslteaching
+  title: "CBCSL teaching"
+  type: individual
+- id: lizhaoping
+  title: "Li Zhaoping"
+  type: individual
+- id: drmitchellsphysicschanne
+  title: "Dr Mitchell's physics channel"
+  type: individual
+- id: controlsystemsengineerin
+  title: "Control Systems Engineering with Techibro"
+  type: individual
+- id: controlsystems
+  title: "Control Systems"
+  type: individual
+- id: lekshmirajd
+  title: "Lekshmiraj D"
+  type: individual
+- id: jasondbakos
+  title: "Jason D. Bakos"
+  type: individual
+- id: realcontrolengineering
+  title: "Real Control Engineering"
+  type: individual
+- id: raduionescu
+  title: "Radu Ionescu"
+  type: individual
+- id: nthucosmology
+  title: "NTHU Cosmology"
+  type: individual
+- id: cyrillgossi
+  title: "Cyrill Gössi"
+  type: individual
+- id: nicodottling
+  title: "Nico Döttling"
+  type: individual
+- id: datascienceforall
+  title: "Data Science for All"
+  type: individual
+- id: fabianneumann
+  title: "Fabian Neumann"
+  type: individual
+- id: datastructuresalgorithms
+  title: "Data Structures & Algorithms by Girish Rao Salanke"
+  type: individual
+- id: drloke
+  title: "Dr. Loke"
+  type: individual
+- id: farhanchsdatabaselecture
+  title: "Farhan ch's Database lectures"
+  type: individual
+- id: jeffsreadingsremoteclass
+  title: "Jeffsreadings - Remote Classroom"
+  type: individual
+- id: msriversclassvideos
+  title: "Ms. Rivers' Class Videos"
+  type: individual
+- id: advbhuvaneshprabhukhanol
+  title: "Adv. Bhuvanesh Prabhukhanolkar"
+  type: individual
+- id: camlabethzurich
+  title: "CAMLab, ETH Zürich"
+  type: individual
+- id: erikbekkers
+  title: "Erik Bekkers"
+  type: individual
+- id: engineeringlibrary
+  title: "Engineering library"
+  type: individual
+- id: qaisarlatif
+  title: "Qaisar Latif"
+  type: individual
+- id: whybmaths
+  title: "WHYB maths"
+  type: individual
+- id: lovemath
+  title: "Love Math"
+  type: individual
+- id: drmahmoudabujalambo
+  title: "Dr. Mahmoud Abujalambo"
+  type: individual
+- id: uiulectures
+  title: "UIU LECTURES"
+  type: individual
+- id: hiranaqvi
+  title: "Hira Naqvi"
+  type: individual
+- id: engrsherazalikhanmechatr
+  title: "Engr.Sheraz Ali Khan Mechatronics"
+  type: individual
+- id: fsgeek
+  title: "fsgeek"
+  type: individual
+- id: professorbarth
+  title: "Professor Barth"
+  type: individual
+- id: medicinemeaning
+  title: "Medicine & Meaning"
+  type: individual
+- id: thomachankt
+  title: "Thomachan K T"
+  type: individual
+- id: syedalerazashah
+  title: "Syed Ale Raza Shah"
+  type: individual
+- id: niranselectricallectures
+  title: "Niran's Electrical Lectures"
+  type: individual
+- id: abdulaziz
+  title: "Abdulaziz"
+  type: individual
+- id: mlnsai
+  title: "Mln Sai"
+  type: individual
+- id: engrmuhammadowais
+  title: "Engr. Muhammad Owais"
+  type: individual
+- id: nwucsr
+  title: "NWU CSR"
+  type: individual
+- id: sitisscientia
+  title: "Sitis Scientia"
+  type: individual
+- id: linli
+  title: "Lin Li"
+  type: individual
+- id: kindasortaasmrphysics
+  title: "Kinda Sorta ASMR Physics"
+  type: individual
+- id: cristiansantacruz
+  title: "Cristian Santacruz"
+  type: individual
+- id: chanonphysics
+  title: "chanon physics"
+  type: individual
+- id: lecturesbymushrifaazhark
+  title: "Lecture's by Mushrifa Azhar KMU"
+  type: individual
+- id: nathanielboggs
+  title: "Nathaniel Boggs"
+  type: individual
+- id: clariconcepts
+  title: "CLARI CONCEPTS"
+  type: individual
+- id: zaidhasany
+  title: "Zaid Hasany"
+  type: individual
+- id: fluidmechanicsupb
+  title: "Fluid Mechanics UPB"
+  type: individual
+- id: minhbinhtranmathcourses
+  title: "Minh-Binh Tran Math Courses"
+  type: individual
+- id: letsdomathematics
+  title: "Let's do Mathematics"
+  type: individual
+- id: drericchouatlewisunivers
+  title: "Dr. Eric Chou at Lewis University"
+  type: individual
+- id: hsegamedesign
+  title: "HSE Game Design"
+  type: individual
+- id: davidkargerslectures
+  title: "David Karger's Lectures"
+  type: individual
+- id: profalmukahhalunlv
+  title: "Prof. Almukahhal UNLV"
+  type: individual
+- id: christinestevenson
+  title: "Christine Stevenson"
+  type: individual
+- id: kennethwatanabe
+  title: "Kenneth Watanabe"
+  type: individual
+- id: mrmcginnesschemistryvide
+  title: "Mr. McGinness' Chemistry Videos"
+  type: individual
+- id: chrisbahn
+  title: "Chris Bahn"
+  type: individual
+- id: chuckwight
+  title: "Chuck Wight"
+  type: individual
+- id: samgralla
+  title: "Sam Gralla"
+  type: individual
+- id: etienneparizot
+  title: "Etienne Parizot"
+  type: individual
+- id: animalgeneticsbydrgupta
+  title: "Animal Genetics by Dr. Gupta"
+  type: individual
+- id: hardtrockgeology
+  title: "Hardt Rock Geology"
+  type: individual
+- id: nishadkothariiitmadras
+  title: "Nishad-Kothari-IIT-Madras"
+  type: individual
+- id: jaehoonkim
+  title: "Jaehoon Kim"
+  type: individual
+- id: amitgupta
+  title: "Amit Gupta"
+  type: individual
+- id: johnnuszkowski
+  title: "John Nuszkowski"
+  type: individual
+- id: heattransfercl204
+  title: "Heat Transfer CL204"
+  type: individual
+- id: satyaseetharaman
+  title: "Satya Seetharaman"
+  type: individual
+- id: firescienceheattransferw
+  title: "Fire Science & Heat Transfer with Dr. E"
+  type: individual
+- id: mrreateacheshighschoolma
+  title: "Mr. Rea Teaches High School Math"
+  type: individual
+- id: mathexpertssirfameyeprof
+  title: "MathExperts ( Sir Fameye_ Prof Leo )"
+  type: individual
+- id: briandorangiffin
+  title: "Brian Doran Giffin"
+  type: individual
+- id: jamesmunroe
+  title: "James Munroe"
+  type: individual
+- id: dradelbondokanatomychann
+  title: "Dr Adel Bondok Anatomy Channel"
+  type: individual
+- id: drashraframzylecturesofa
+  title: "Dr. Ashraf Ramzy Lectures of Anatomy"
+  type: individual
+- id: abdelrahmankassem
+  title: "Abdelrahman Kassem"
+  type: individual
+- id: drabidnadeem
+  title: "Dr. Abid Nadeem"
+  type: individual
+- id: immunologyinsightsbasics
+  title: "Immunology Insights: Basics & Beyond"
+  type: individual
+- id: columbiacollegeprofessor
+  title: "Columbia College Professor Naegle"
+  type: individual
+- id: aseelrezeq
+  title: "Aseel Rezeq"
+  type: individual
+- id: mingyueji
+  title: "Mingyue Ji"
+  type: individual
+- id: giudittaperversi
+  title: "Giuditta Perversi"
+  type: individual
+- id: drjoshgellers
+  title: "Dr. Josh Gellers"
+  type: individual
+- id: computerlegacy
+  title: "Computer Legacy"
+  type: individual
+- id: shawnnewmanadjunctprofes
+  title: "Shawn Newman, Adjunct Professor & Attorney at Law"
+  type: individual
+- id: lawlecturebytarunasharma
+  title: "Law lecture by Taruna Sharma"
+  type: individual
+- id: logicfirsttamil
+  title: "Logic First Tamil"
+  type: individual
+- id: thelogicallearning
+  title: "The Logical Learning"
+  type: individual
+- id: janmendling
+  title: "Jan Mendling"
+  type: individual
+- id: adamcrawley
+  title: "Adam Crawley"
+  type: individual
+- id: christianstudiesprogram
+  title: "Christian Studies Program"
+  type: individual
+- id: mathiaswarnes
+  title: "Mathias Warnes"
+  type: individual
+- id: professorsociology
+  title: "Professor Sociology"
+  type: individual
+- id: sociologicallensdrdilsor
+  title: "SOCIOLOGICAL LENS || DR. DILSORA FOZILOVA"
+  type: individual
+- id: lecturesandlearningchann
+  title: "Lectures and Learning Channel"
+  type: individual
+- id: mmhammad
+  title: "M. M. Hammad"
+  type: individual
+- id: senglecturetm
+  title: "©SengLecture™"
+  type: individual
+- id: kvshajesh
+  title: "K. V. Shajesh"
+  type: individual
+- id: russmccullough
+  title: "Russ McCullough"
+  type: individual
+- id: ianjohnson
+  title: "Ian Johnson"
+  type: individual
+- id: thomcochell
+  title: "Thom Cochell"
+  type: individual
+- id: ranjivaidyanathan
+  title: "Ranji Vaidyanathan"
+  type: individual
+- id: ptukchannelofstatistics
+  title: "PTUK _ Channel of Statistics"
+  type: individual
+- id: drmoradahmad
+  title: "Dr-Morad Ahmad"
+  type: individual
+- id: engineeringnotes
+  title: "Engineering Notes"
+  type: individual
+- id: e4electrical
+  title: "e4electrical"
+  type: individual
+- id: basicelectricalengineeri
+  title: "Basic Electrical Engineering"
+  type: individual
+- id: enme351
+  title: "ENME351"
+  type: individual
+- id: thefactsofmechanicaldesi
+  title: "The FACTs of Mechanical Design"
+  type: individual
+- id: djordjeromanic
+  title: "Djordje Romanic"
+  type: individual
+- id: goniterdunia
+  title: "Goniter DUnia"
+  type: individual
+- id: crystalclearelectronics
+  title: "Crystal Clear Electronics"
+  type: individual
+- id: shubhamverma
+  title: "Shubham Verma"
+  type: individual
+- id: andre
+  title: "Andre"
+  type: individual
+- id: dynamicfieldtheory
+  title: "Dynamic field theory"
+  type: individual
+- id: drmuhammadzamanashraf
+  title: "Dr. Muhammad Zaman Ashraf"
+  type: individual
+- id: shannonroberts
+  title: "Shannon Roberts"
+  type: individual
+- id: stefanlessmann
+  title: "Stefan Lessmann"
+  type: individual
+- id: bradcole
+  title: "Brad Cole"
+  type: individual
+- id: andrewainsworth
+  title: "Andrew Ainsworth"
+  type: individual
+- id: tobydriscoll
+  title: "Toby Driscoll"
+  type: individual
+- id: numericalmethodscomputin
+  title: "Numerical Methods & Computing"
+  type: individual
+- id: mathcityorg
+  title: "MathCity.org"
+  type: individual
+- id: finmath
+  title: "finmath"
+  type: individual
+- id: shahidnihal
+  title: "Shahid Nihal"
+  type: individual
+- id: jyotiprakashmishracs
+  title: "Jyotiprakash Mishra CS"
+  type: individual
+- id: jyothimandala
+  title: "Jyothi Mandala"
+  type: individual
+- id: helenxulectures
+  title: "Helen Xu Lectures"
+  type: individual
+- id: ketanrajawat
+  title: "Ketan Rajawat"
+  type: individual
+- id: suchinarunsawatwong
+  title: "Suchin Arunsawatwong"
+  type: individual
+- id: defencedegreecollegeforw
+  title: "Defence Degree College for Women"
+  type: individual
+- id: nickhall
+  title: "Nick Hall"
+  type: individual
+- id: allentsaothestemcoach
+  title: "Allen Tsao The STEM Coach"
+  type: individual
+- id: universityphysicslecture
+  title: "University Physics Lecture"
+  type: individual
+- id: phynglish
+  title: "PhyNglish"
+  type: individual
+- id: physicsjustaledealat
+  title: "Physics_ JUST_ Aledealat"
+  type: individual
+- id: drsaeedullahjan
+  title: "Dr. Saeed Ullah Jan"
+  type: individual
+- id: engineeringmathematics
+  title: "Engineering Mathematics"
+  type: individual
+- id: simplepharmacylecturebyz
+  title: "simple pharmacy lecture by zobaria"
+  type: individual
+- id: anantspharmacology
+  title: "Anant`s Pharmacology"
+  type: individual
+- id: drneetisingh
+  title: "Dr. Neeti Singh"
+  type: individual
+- id: escolahfct
+  title: "Escola HFC&T"
+  type: individual
+- id: instphil
+  title: "InstPhil"
+  type: individual
+- id: thomashoffmann
+  title: "Thomas Hoffmann"
+  type: individual
+- id: glennlo
+  title: "Glenn Lo"
+  type: individual
+- id: caplansphysiology
+  title: "Caplan's Physiology"
+  type: individual
+- id: freeonlinecoursesonelece
+  title: "Free Online Courses on Elec.Engg. by Bhuvaneswari"
+  type: individual
+- id: powersystempro
+  title: "power system pro"
+  type: individual
+- id: drteenageorge
+  title: "Dr. TEENA GEORGE"
+  type: individual
+- id: omrankouba
+  title: "Omran Kouba"
+  type: individual
+- id: projectmanagementfordeve
+  title: "Project Management For Development (PM4DEV)"
+  type: individual
+- id: andrewmckinley
+  title: "Andrew McKinley"
+  type: individual
+- id: thomasklose
+  title: "Thomas Klose"
+  type: individual
+- id: nickheumannuniversity
+  title: "Nick Heumann University"
+  type: individual
+- id: danielcarson
+  title: "Daniel Carson"
+  type: individual
+- id: sushantrautphysicslectur
+  title: "Sushant Raut Physics Lectures"
+  type: individual
+- id: windylab
+  title: "WINDY Lab"
+  type: individual
+- id: ucytm5fceu-dyaktkr9keqxw
+  title: "Neil Rhodes"
+  type: individual
+- id: profalexbronstein
+  title: "Prof. Alex Bronstein"
+  type: individual
+- id: adamaustin
+  title: "Adam Austin"
+  type: individual
+- id: umrobotics
+  title: "umrobotics"
+  type: individual
+- id: ucdg1dmybptgedt4rgytqmqg
+  title: "Ali Raza"
+  type: individual
+- id: mitroboticexplorationlab
+  title: "MIT Robotic Exploration Lab"
+  type: individual
+- id: drelshenawylectures
+  title: "Dr. ElShenawy Lectures"
+  type: individual
+- id: abrahamsampsons
+  title: "Abraham Sampson S"
+  type: individual
+- id: epflipese
+  title: "EPFL IPESE"
+  type: individual
+- id: drsalmanmukhtarramaymath
+  title: "Dr. Salman Mukhtar Ramay Mathematical Society"
+  type: individual
+- id: mahrufmahdi
+  title: "Mahruf Mahdi"
+  type: individual
+- id: sigprocessing
+  title: "SigProcessing"
+  type: individual
+- id: gabrielthomas
+  title: "Gabriel Thomas"
+  type: individual
+- id: dralihassan
+  title: "Dr ALI Hassan"
+  type: individual
+- id: learnandgrow
+  title: "Learn and Grow"
+  type: individual
+- id: profkatherinemorales
+  title: "Prof. Katherine Morales"
+  type: individual
+- id: sanatanidiscourse
+  title: "Sanatani Discourse"
+  type: individual
+- id: seversity
+  title: "SEversity"
+  type: individual
+- id: nigelgoldenfeld
+  title: "Nigel Goldenfeld"
+  type: individual
+- id: erichgustphysicslectures
+  title: "Erich Gust Physics Lectures"
+  type: individual
+- id: yildirayozan
+  title: "Yildiray Ozan"
+  type: individual
+- id: pietrofaccioli
+  title: "Pietro Faccioli"
+  type: individual
+- id: cserbal
+  title: "cserbal"
+  type: individual
+- id: mechedesigncourse
+  title: "MechE Design Course"
+  type: individual
+- id: duetlecture
+  title: "DUET LECTURE"
+  type: individual
+- id: gregskippyclarke
+  title: "Greg “Skippy” Clarke"
+  type: individual
+- id: drimrankhan
+  title: "Dr. Imran Khan"
+  type: individual
+- id: professorgarvey
+  title: "Professor Garvey"
+  type: individual
+- id: aisyntax
+  title: "Ai Syntax"
+  type: individual
+- id: kjdrake
+  title: "KJ Drake"
+  type: individual
+- id: uced3yv3dpss4s0cfrmwcpnw
+  title: "카이로스신학교"
+  type: individual
+- id: engineeringdeciphered
+  title: "Engineering Deciphered"
+  type: individual
+- id: safstimeseries
+  title: "SAFS Time Series"
+  type: individual
+- id: purduetopologyseminar
+  title: "Purdue Topology Seminar"
+  type: individual
+- id: drmanishjain
+  title: "Dr. Manish Jain"
+  type: individual
+- id: stephenwiggins
+  title: "Stephen Wiggins"
+  type: individual
+- id: vlsisilicon
+  title: "VLSI Silicon"
+  type: individual
+- id: sscdiitkanpur
+  title: "SSCD IIT Kanpur"
+  type: individual
+- id: bretbenesh
+  title: "Bret Benesh"
+  type: individual
+- id: mathsbychanchalmam
+  title: "Maths by Chanchal Mam"
+  type: individual
+- id: mathaspirantsmsu
+  title: "Math Aspirants_MSU"
+  type: individual
+- id: ucsiaccountinglecturerec
+  title: "UCSI Accounting Lecture Recorded Video"
+  type: individual
+- id: deancjformaranaccounting
+  title: "Dean CJ Formaran Accounting Lectures"
+  type: individual
+- id: accountinglecturesbymays
+  title: "Accounting Lectures by Mayshan"
+  type: individual
+- id: accountingspoonfeedinggl
+  title: "Accounting Spoon Feeding! (Gletzmar B. Igcasama)"
+  type: individual
+- id: lawwithjay
+  title: "Law With Jay"
+  type: individual
+- id: vidhidarshanlaw
+  title: "VIdhi Darshan Law"
+  type: individual
+- id: mrsmullinsmathwithmrsmul
+  title: "Mrs. Mullins (Math with Mrs. Mullins)"
+  type: individual
+- id: unleashededucation
+  title: "Unleashed Education"
+  type: individual
+- id: kingofmath
+  title: "King of Math"
+  type: individual
+- id: zvirosen
+  title: "Zvi Rosen"
+  type: individual
+- id: shaanancohney
+  title: "Shaanan Cohney"
+  type: individual
+- id: eestream
+  title: "EEStream"
+  type: individual
+- id: microelectronics
+  title: "Microelectronics"
+  type: individual
+- id: electronicsshikshalaya
+  title: "Electronics Shikshalaya"
+  type: individual
+- id: uninerd
+  title: "UniNerd"
+  type: individual
+- id: zetasmathematicsclass
+  title: "Zeta's Mathematics Class"
+  type: individual
+- id: mathematicsexplained
+  title: "Mathematics Explained"
+  type: individual
+- id: srmathematics
+  title: "SR Mathematics"
+  type: individual
+- id: mathshub
+  title: "Mathshub"
+  type: individual
+- id: melissagarrett
+  title: "Melissa Garrett"
+  type: individual
+- id: bschemistryuoe
+  title: "BS Chemistry - UOE"
+  type: individual
+- id: engineeringanalysis
+  title: "Engineering Analysis"
+  type: individual
+- id: dsgphysics
+  title: "DSG Physics"
+  type: individual
+- id: govindkrishnaswami
+  title: "Govind Krishnaswami"
+  type: individual
+- id: madnankhalil
+  title: "M Adnan Khalil"
+  type: individual
+- id: tongslecture
+  title: "Tong's Lecture"
+  type: individual
+- id: nabeellattoofi
+  title: "Nabeel Lattoofi"
+  type: individual
+- id: victorbarrerafigueroa
+  title: "Víctor Barrera Figueroa"
+  type: individual
+- id: structuralmechanics
+  title: "Structural Mechanics"
+  type: individual
+- id: greeceandrome
+  title: "Greece and Rome"
+  type: individual
+- id: jasonbowers
+  title: "Jason Bowers"
+  type: individual
+- id: martinahesser
+  title: "Martina Hesser"
+  type: individual
+- id: arthistoryminidocs
+  title: "Art History Mini Docs"
+  type: individual
+- id: fullstackagenticai
+  title: "Full Stack Agentic AI"
+  type: individual
+- id: drgudipatisrinivasarao
+  title: "Dr.GUDIPATI SRINIVASA RAO"
+  type: individual
+- id: thilostadelmanntalkslect
+  title: "Thilo Stadelmann: Talks & lectures on AI"
+  type: individual
+- id: artificialintelligencesy
+  title: "Artificial Intelligence Systems EE3622"
+  type: individual
+- id: smithonomy
+  title: "Smithonomy"
+  type: individual
+- id: ascphysicsandastronomy
+  title: "ASCPhysicsAndAstronomy"
+  type: individual
+- id: shristiastronomypriyanaj
+  title: "Shristi Astronomy (Priya & Najam Hasan)"
+  type: individual
+- id: astroprofschannel
+  title: "AstroProf's Channel"
+  type: individual
+- id: janboone
+  title: "Jan Boone"
+  type: individual
+- id: benjamingoodrich
+  title: "Benjamin Goodrich"
+  type: individual
+- id: chelseapelleriti
+  title: "Chelsea Pelleriti"
+  type: individual
+- id: chrismack
+  title: "Chris Mack"
+  type: individual
+- id: sachaepskamp
+  title: "Sacha Epskamp"
+  type: individual
+- id: pebllessons
+  title: "PEBL Lessons"
+  type: individual
+- id: andreawalters
+  title: "Andrea Walters"
+  type: individual
+- id: craigkeener
+  title: "Craig Keener"
+  type: individual
+- id: dreliahefner
+  title: "Dr. Elia Hefner"
+  type: individual
+- id: stanfordbioe131bioethics
+  title: "Stanford BioE 131: Bioethics Everywhere"
+  type: individual
+- id: crashcourseenespanol
+  title: "Crash Course en Español"
+  type: individual
+- id: biorulesvideolessons
+  title: "BioRules Videolessons"
+  type: individual
+- id: cssimplified
+  title: "CS Simplified"
+  type: individual
+- id: cscourseslectures
+  title: "CS Courses Lectures"
+  type: individual
+- id: drmohammedelsaid
+  title: "Dr. Mohammed El-Said"
+  type: individual
+- id: misterminich
+  title: "misterminich"
+  type: individual
+- id: marklewis
+  title: "Mark Lewis"
+  type: individual
+- id: xomath
+  title: "XO Math"
+  type: individual
+- id: profghristmath
+  title: "Prof Ghrist Math"
+  type: individual
+- id: stemteacherph
+  title: "STEM Teacher PH"
+  type: individual
+- id: professorelviszap
+  title: "Professor Elvis Zap"
+  type: individual
+- id: rssmith
+  title: "RS Smith"
+  type: individual
+- id: elizabethwilson
+  title: "Elizabeth Wilson"
+  type: individual
+- id: kamelfleifel
+  title: "Kamel Fleifel"
+  type: individual
+- id: kellysmalenberger
+  title: "Kelly Smalenberger"
+  type: individual
+- id: mathwidget
+  title: "Math Widget"
+  type: individual
+- id: samhambletonmathematics
+  title: "Sam Hambleton Mathematics"
+  type: individual
+- id: sergeiwinitzki
+  title: "Sergei Winitzki"
+  type: individual
+- id: grothendieckschoolofthou
+  title: "Grothendieck School of Thoughts"
+  type: individual
+- id: growwithbiologybydrarpit
+  title: "Grow With Biology By Dr. Arpita"
+  type: individual
+- id: teachingchemicalengineer
+  title: "Teaching Chemical Engineering Courses"
+  type: individual
+- id: youngtechnologist
+  title: "Young Technologist"
+  type: individual
+- id: michaelhoepfner
+  title: "Michael Hoepfner"
+  type: individual
+- id: chemengiqa
+  title: "ChemEng IQA"
+  type: individual
+- id: profawp
+  title: "PROF. AWP"
+  type: individual
+- id: baranlab
+  title: "Baran Lab"
+  type: individual
+- id: missnataliechemistry
+  title: "Miss Natalie Chemistry"
+  type: individual
+- id: deanzanocivilengineering
+  title: "DeanZano Civil Engineering Lectures"
+  type: individual
+- id: aanandthelawconcpets
+  title: "Aanand The Law Concpets"
+  type: individual
+- id: theoryoflaw
+  title: "Theory Of Law"
+  type: individual
+- id: thomasevans
+  title: "Thomas Evans"
+  type: individual
+- id: raghadamr
+  title: "Raghad Amr"
+  type: individual
+- id: computerscience
+  title: "Computer Science"
+  type: individual
+- id: drinsaafjsalih
+  title: "Dr. Insaaf J. Salih"
+  type: individual
+- id: juliankeil
+  title: "Julian Keil"
+  type: individual
+- id: tanzeelakhanam
+  title: "Tanzeela Khanam"
+  type: individual
+- id: timothygowers
+  title: "Timothy Gowers"
+  type: individual
+- id: erezsheiner
+  title: "Erez Sheiner"
+  type: individual
+- id: henkwymeersch
+  title: "Henk Wymeersch"
+  type: individual
+- id: asuece2024
+  title: "ASU ECE | 2024"
+  type: individual
+- id: witsconnect
+  title: "WITS CONNECT"
+  type: individual
+- id: muhammadimranaslam
+  title: "Muhammad Imran Aslam"
+  type: individual
+- id: communicationsengineerin
+  title: "Communications Engineering"
+  type: individual
+- id: baselearnings
+  title: "Base Learnings"
+  type: individual
+- id: politicalscienceatamtexa
+  title: "Political Science at A&M-Texarkana"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-14 — one provider each, the file's convention.
+- id: thinkcodedrsagarg
+  title: "ThinkCode - Dr Sagar G"
+  type: individual
+- id: easymathematics
+  title: "Easy Mathematics"
+  type: individual
+- id: techcourse
+  title: "TECH COURSE"
+  type: individual
+- id: profusagi
+  title: "Prof. Usagi"
+  type: individual
+- id: easyengineeringbynehasye
+  title: "Easy Engineering By Neha Syed"
+  type: individual
+- id: drashwanikumardwivedi
+  title: "DR. ASHWANI KUMAR DWIVEDI"
+  type: individual
+- id: drarunupadhyaya
+  title: "Dr. Arun Upadhyaya"
+  type: individual
+- id: sebastianwildlectures
+  title: "Sebastian Wild (Lectures)"
+  type: individual
+- id: madarlectures
+  title: "Madar Lectures"
+  type: individual
+- id: jitenderkumarchhabraprof
+  title: "Jitender Kumar Chhabra, Prof CSE, NIT Kurukshetra"
+  type: individual
+- id: usmanslectures
+  title: "Usman's lectures"
+  type: individual
+- id: profalghoul
+  title: "Prof Alghoul"
+  type: individual
+- id: adlectures
+  title: "AD Lectures"
+  type: individual
+- id: mathswithhanif
+  title: "Maths With Hanif"
+  type: individual
+- id: mrsleachsmathclass
+  title: "Mrs. Leach's Math Class"
+  type: individual
+- id: drkhaledmostafaelsayed
+  title: "Dr. Khaled Mostafa Elsayed"
+  type: individual
+- id: profsushmarvisputelectur
+  title: "Prof. Sushma R. Vispute ( Lecture Series)"
+  type: individual
+- id: everybodylovesmathwithra
+  title: "Everybody loves Math with Raymond"
+  type: individual
+- id: bsitlectures
+  title: "BS IT Lectures"
+  type: individual
+- id: mathematicsissimple
+  title: "Mathematics is simple"
+  type: individual
+- id: mathwithshathaalghueiri
+  title: "Math With Shatha Alghueiri"
+  type: individual
+- id: mathalldaywithdrgeorgesw
+  title: "Math All Day with Dr. George Sweeney"
+  type: individual
+- id: mathematicsbyvijendrasir
+  title: "Mathematics by Vijendra Sir"
+  type: individual
+- id: professorpatrickpirilla
+  title: "Professor Patrick Pirilla"
+  type: individual
+- id: econometricscausalityand
+  title: "Econometrics, Causality, and Coding with Dr. HK"
+  type: individual
+- id: profericcrouse
+  title: "Prof. Eric Crouse"
+  type: individual
+- id: kkconceptsofelectricalen
+  title: "KK CONCEPTS OF ELECTRICAL ENGINEERING"
+  type: individual
+- id: prasunduttaassoproffdept
+  title: "Prasun Dutta, Asso. Proff, Dept. of Phy, IIT BHU"
+  type: individual
+- id: mpgphysics
+  title: "mpg physics"
+  type: individual
+- id: engineeringdrawing
+  title: "Engineering drawing"
+  type: individual
+- id: engineeringgraphicsusing
+  title: "ENGINEERING GRAPHICS using AutoCAD"
+  type: individual
+- id: engineeringvirtualclassr
+  title: "Engineering Virtual Class Room"
+  type: individual
+- id: itiengineeringdrawing
+  title: "ITI ENGINEERING DRAWING"
+  type: individual
+- id: businesslecturessairatar
+  title: "Business lectures Saira tariq"
+  type: individual
+- id: drredaelenany
+  title: "Dr. Reda El-Enany"
+  type: individual
+- id: ethicslectures
+  title: "Ethics Lectures"
+  type: individual
+- id: thomasschultesphilosophy
+  title: "Thomas Schulte's Philosophy Lectures"
+  type: individual
+- id: drkraigshattuck
+  title: "Dr. Kraig Shattuck"
+  type: individual
+- id: fluidmechanics
+  title: "Fluid Mechanics"
+  type: individual
+- id: iubmathcenter
+  title: "IUB MATH CENTER"
+  type: individual
+- id: demiandmellolectures
+  title: "Demian DMello - Lectures"
+  type: individual
+- id: openchemistryonline
+  title: "Open Chemistry Online"
+  type: individual
+- id: allinwithdrbetts
+  title: "All In with Dr Betts"
+  type: individual
+- id: theoreticalphysicsdavood
+  title: "THEORETICAL PHYSICS. DAVOOD MOMENI"
+  type: individual
+- id: drespositosciencediva
+  title: "Dr Esposito Science Diva"
+  type: individual
+- id: drharelthomaspetrology
+  title: "Dr. Harel Thomas Petrology"
+  type: individual
+- id: elmwoodmath
+  title: "Elmwood Math"
+  type: individual
+- id: yateskhsmath
+  title: "Yates KHS Math"
+  type: individual
+- id: mrsleeshighschoolmath
+  title: "Mrs. Lee’s High School Math"
+  type: individual
+- id: lazymathematicsteacher
+  title: "Lazy Mathematics Teacher"
+  type: individual
+- id: estabrooksmath
+  title: "Estabrooks Math"
+  type: individual
+- id: historyedupoint
+  title: "History Edupoint"
+  type: individual
+- id: smithshistorylists
+  title: "Smith's History Lists"
+  type: individual
+- id: 40history
+  title: "4.0 History"
+  type: individual
+- id: myanatomyclasswithdrsean
+  title: "My Anatomy Class with Dr. Sean"
+  type: individual
+- id: professorkleinscollegehu
+  title: "Professor Klein’s College Human Anatomy&Physiology"
+  type: individual
+- id: inorganictutorsinstitute
+  title: "INORGANIC TUTOR’S INSTITUTE"
+  type: individual
+- id: schooloflegalstudiescmru
+  title: "School of Legal Studies CMR University"
+  type: individual
+- id: internationalrelationsco
+  title: "International Relations Course Universidad EAFIT"
+  type: individual
+- id: universityofmoratuwabito
+  title: "University of Moratuwa – BIT Online"
+  type: individual
+- id: headstarteconomics
+  title: "Head Start Economics"
+  type: individual
+- id: ljschooloflaw
+  title: "L J School of Law"
+  type: individual
+- id: viascienceengineering
+  title: "ViaScience Engineering"
+  type: individual
+- id: ictfotcmblectures
+  title: "ICT-FOT-CMB Lectures"
+  type: individual
+- id: drpadminispanneerselvam
+  title: "Dr Padmini S Panneer Selvam"
+  type: individual
+- id: deptofpoliticalscience
+  title: "Dept. of Political Science"
+  type: individual
+- id: professorgentry
+  title: "Professor Gentry"
+  type: individual
+- id: introductiontocprogrammi
+  title: "Introduction to C Programming CS"
+  type: individual
+- id: melissasutherlandprofess
+  title: "Melissa Sutherland , Professor"
+  type: individual
+- id: psychologylectures
+  title: "Psychology Lectures"
+  type: individual
+- id: cloudtheologicalinstitut
+  title: "Cloud Theological Institute"
+  type: individual
+- id: anotherhistorygeekschann
+  title: "Another History Geek's Channel"
+  type: individual
+- id: profanuragpurwar
+  title: "Prof. Anurag Purwar"
+  type: individual
+- id: mathswithvaneeza
+  title: "Maths with Vaneeza"
+  type: individual
+- id: derricksmithlaneymathlec
+  title: "Derrick Smith Laney Math Lectures"
+  type: individual
+- id: linearalgebra
+  title: "Linear Algebra"
+  type: individual
+- id: professorbassell
+  title: "Professor Bassell"
+  type: individual
+- id: profdrmarcoliveropresnik
+  title: "Prof. Dr. Marc Oliver Opresnik"
+  type: individual
+- id: cmegmemsiitbombay
+  title: "CMEG MEMS IIT Bombay"
+  type: individual
+- id: econtentengineeringtechn
+  title: "e-content:Engineering & Technology"
+  type: individual
+- id: departmentoftheoreticalp
+  title: "Department of Theoretical Physics, TIFR"
+  type: individual
+- id: uc6_mwmtio8kh_rn5oyqz9ya
+  title: "د جمال الكحلوت Statistics and Mathematics Lectures"
+  type: individual
+- id: drvpiramananthammathemat
+  title: "Dr. V. Piramanantham Mathematics"
+  type: individual
+- id: admissiongurujiprofsunil
+  title: "Admission Guruji - Prof. Sunil Nagare"
+  type: individual
+- id: singletlectures
+  title: "Single T Lectures"
+  type: individual
+- id: appdeveloperinstitute
+  title: "App Developer Institute"
+  type: individual
+- id: bialeckibiology
+  title: "Bialecki Biology"
+  type: individual
+- id: r86chemistry
+  title: "R86 Chemistry"
+  type: individual
+- id: drkimiaghalkhani
+  title: "Dr.Kimia.Ghalkhani"
+  type: individual
+- id: drnatashasharma
+  title: "Dr Natasha Sharma"
+  type: individual
+- id: drashokgmechsolution
+  title: "Dr. Ashok G Mech solution"
+  type: individual
+- id: professorholden
+  title: "Professor Holden"
+  type: individual
+- id: pallavidessailectures
+  title: "Pallavi Dessai lectures"
+  type: individual
+- id: drmusabadil
+  title: "Dr. Musab Adil"
+  type: individual
+- id: areshslectures
+  title: "Aresh's Lectures"
+  type: individual
+- id: aarpharmacylectures
+  title: "AAR Pharmacy Lectures"
+  type: individual
+- id: departmentofphilosophydh
+  title: "Department of Philosophy,Dhaka College"
+  type: individual
+- id: drmarcchampagnephilosoph
+  title: "Dr. Marc Champagne, philosopher"
+  type: individual
+- id: iuphilosophy
+  title: "IU Philosophy"
+  type: individual
+- id: communityofphysics
+  title: "Community of Physics"
+  type: individual
+- id: drilyasinvisibleuniversi
+  title: "Dr. Ilya's Invisible University Inverted Classroom"
+  type: individual
+- id: suttonphilosophy
+  title: "Sutton Philosophy"
+  type: individual
+- id: electricalelectronicseng
+  title: "Electrical & Electronics Engineering"
+  type: individual
+- id: sparkofelectricalandelec
+  title: "Spark of Electrical and Electronics Engineering"
+  type: individual
+- id: profmousamarzbandpowersy
+  title: "Prof. Mousa Marzband- Power Systems, Energy"
+  type: individual
+- id: jonathankeislerphd
+  title: "Jonathan Keisler, PhD"
+  type: individual
+- id: ucquantummechanics
+  title: "UC Quantum Mechanics"
+  type: individual
+- id: realphysics
+  title: "Real Physics"
+  type: individual
+- id: deeprlcourse
+  title: "Deep RL Course"
+  type: individual
+- id: apnamathswalathakursir
+  title: "APNA MATHS WALA-THAKUR SIR"
+  type: individual
+- id: hamiltonmath
+  title: "Hamilton Math"
+  type: individual
+- id: aspiremath
+  title: "Aspire Math"
+  type: individual
+- id: gofigureschoolofmathemat
+  title: "Go Figure! School of Mathematics"
+  type: individual
+- id: mrwaheedmamdouhprivatema
+  title: "Mr.Waheed Mamdouh - Private Math Lessons"
+  type: individual
+- id: maxmurpheyscourses
+  title: "Max Murphey's Courses"
+  type: individual
+- id: cooksmathclass
+  title: "Cook's Math Class"
+  type: individual
+- id: mathematicswithmrhoyos
+  title: "Mathematics with Mr. Hoyos"
+  type: individual
+- id: drpravindrakumarsignalpr
+  title: "Dr. Pravindra Kumar- Signal Processing"
+  type: individual
+- id: softwareengineeringresea
+  title: "Software Engineering Research Group Kassel"
+  type: individual
+- id: drnaveedulhaq
+  title: "Dr. Naveed Ul-Haq"
+  type: individual
+- id: rrischoolonstatisticalph
+  title: "RRI school on Statistical Physics"
+  type: individual
+- id: mathyourwayupdrroderickm
+  title: "Math your way up - Dr. Roderick Misa (Rod Misa)"
+  type: individual
+- id: natedengineering
+  title: "Nated Engineering"
+  type: individual
+- id: jaythreeengineering
+  title: "JayThree Engineering"
+  type: individual
+- id: ksmanningphd
+  title: "K. S. Manning, PhD"
+  type: individual
+- id: engineeringdynamicsstren
+  title: "Engineering Dynamics, Strength and Thermofluids"
+  type: individual
+- id: bahgalabiitdelhi
+  title: "Bahga Lab IIT Delhi"
+  type: individual
+- id: helloworldinstitute
+  title: "Hello World Institute"
+  type: individual
+- id: drnawazalisclassroom
+  title: "Dr. Nawaz Ali's classroom"
+  type: individual
+- id: drfatimamedicallectures
+  title: "Dr. Fatima Medical Lectures"
+  type: individual
+- id: jagadeeshphysicstutorial
+  title: "JAGADEESH PHYSICS TUTORIALS"
+  type: individual
+- id: biblecollegeofeastafrica
+  title: "Bible College of East Africa Tanzania"
+  type: individual
+- id: drkhanmathacademy
+  title: "Dr Khan Math Academy"
+  type: individual
+- id: cscodingclasses
+  title: "CS Coding Classes"
+  type: individual
+- id: vishwakarmaengineeringdr
+  title: "VISHWAKARMA ENGINEERING DRAWING CLASSES"
+  type: individual
+- id: octahedronchemistryclass
+  title: "Octahedron Chemistry Classes"
+  type: individual
+- id: anatomyclassesbydrsushan
+  title: "Anatomy Classes by Dr. Sushant"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-14 — one provider each, the file's convention.
+- id: ritikastutorialsforcsit
+  title: "Ritika's Tutorials for CS & IT"
+  type: individual
+- id: economicsonlineclasses
+  title: "Economics Online Classes"
+  type: individual
+- id: thechemistryacademy
+  title: "The Chemistry Academy"
+  type: individual
+- id: bodhgamya
+  title: "Bodh gamya"
+  type: individual
+- id: sunildhimal
+  title: "Sunil Dhimal"
+  type: individual
+- id: sibegeekschannel
+  title: "SibeGeeks Channel"
+  type: individual
+- id: samuelblack
+  title: "Samuel Black"
+  type: individual
+- id: varpi
+  title: "VarPi"
+  type: individual
+- id: thecseschool
+  title: "The CSE School"
+  type: individual
+- id: flyhigh
+  title: "Fly high"
+  type: individual
+- id: iucomarch
+  title: "IUComArch"
+  type: individual
+- id: charlesfox
+  title: "Charles Fox"
+  type: individual
+- id: shovonmandalnubtk
+  title: "Shovon Mandal_NUBTK"
+  type: individual
+- id: pooyanjamshidi
+  title: "Pooyan Jamshidi"
+  type: individual
+- id: kittipongchinsook
+  title: "kittipong chinsook"
+  type: individual
+- id: namitharamachandran
+  title: "Namitha Ramachandran"
+  type: individual
+- id: hishamgamilanwar
+  title: "Hisham Gamil Anwar"
+  type: individual
+- id: geniusclassroomwithgayat
+  title: "Genius classroom With Gayatry"
+  type: individual
+- id: jinshajayaraj
+  title: "Jinsha Jayaraj"
+  type: individual
+- id: cisconetworklearning
+  title: "Cisco Network Learning"
+  type: individual
+- id: sheshchauhanittrainer
+  title: "Shesh Chauhan IT Trainer"
+  type: individual
+- id: faizaakram
+  title: "Faiza Akram"
+  type: individual
+- id: kifayatullah
+  title: "Kifayat Ullah"
+  type: individual
+- id: engnetworks
+  title: "Eng Networks"
+  type: individual
+- id: kaseynguyen
+  title: "Kasey Nguyen"
+  type: individual
+- id: falcons
+  title: "Falcons"
+  type: individual
+- id: engmohamedaltantawyyehya
+  title: "Eng / Mohamed Al-Tantawy Yehya | The Net Knight"
+  type: individual
+- id: asucse
+  title: "ASU CSE"
+  type: individual
+- id: fatimamabuhjeela
+  title: "Fatima M.AbuHjeela"
+  type: individual
+- id: pcwlectures
+  title: "PCWLectures"
+  type: individual
+- id: joonseoklee
+  title: "Joonseok Lee"
+  type: individual
+- id: lookwei
+  title: "Look Wei"
+  type: individual
+- id: lawgicalone
+  title: "LawgicalOne"
+  type: individual
+- id: jacobdeem
+  title: "Jacob Deem"
+  type: individual
+- id: studylawwithapeksha
+  title: "Study Law with Apeksha"
+  type: individual
+- id: ucv4ktkai0msegf-cnjwx06q
+  title: "Control Systems"
+  type: individual
+- id: tegoehtjahjowidodo
+  title: "Tegoeh Tjahjowidodo"
+  type: individual
+- id: junaidfarooq
+  title: "Junaid Farooq"
+  type: individual
+- id: harpreetsinghkahlon
+  title: "Harpreet Singh Kahlon"
+  type: individual
+- id: brainmedia
+  title: "Brain-Media"
+  type: individual
+- id: uca-ejlhopdtrkswvauoobbg
+  title: "Data Science"
+  type: individual
+- id: samlau
+  title: "Sam Lau"
+  type: individual
+- id: cppsdatastructuresdaabyr
+  title: "C PPS Data Structures DAA - by Ranjith Teaching"
+  type: individual
+- id: patrickglauner
+  title: "Patrick Glauner"
+  type: individual
+- id: muhammadsayeedghani
+  title: "Muhammad Sayeed Ghani"
+  type: individual
+- id: ramzisaifan
+  title: "Ramzi Saifan"
+  type: individual
+- id: waqasali
+  title: "Waqas Ali"
+  type: individual
+- id: cse373videos
+  title: "CSE 373 Videos"
+  type: individual
+- id: nitishkumar
+  title: "Nitish Kumar"
+  type: individual
+- id: dataz
+  title: "DataZ"
+  type: individual
+- id: msdatapulse
+  title: "MSDataPulse"
+  type: individual
+- id: madiharehman
+  title: "Madiha Rehman"
+  type: individual
+- id: johnpoilek
+  title: "John Poilek"
+  type: individual
+- id: philosophicalthings
+  title: "Philosophical Things"
+  type: individual
+- id: historiesinthemaking
+  title: "Histories in the Making"
+  type: individual
+- id: mrmorningslessons
+  title: "Mr. Morning's Lessons"
+  type: individual
+- id: deeplearningtech
+  title: "Deep Learning Tech"
+  type: individual
+- id: mssubjects
+  title: "MS Subjects"
+  type: individual
+- id: statisticallyspeaking
+  title: "Statistically speaking"
+  type: individual
+- id: ericcytrynbaum
+  title: "Eric Cytrynbaum"
+  type: individual
+- id: scottannin
+  title: "Scott Annin"
+  type: individual
+- id: baradhwajcoleppa
+  title: "Baradhwaj Coleppa"
+  type: individual
+- id: mohsinraza
+  title: "mohsin Raza"
+  type: individual
+- id: syedalizamin
+  title: "Syed Ali Zamin"
+  type: individual
+- id: etution
+  title: "e Tution"
+  type: individual
+- id: quadratic
+  title: "Quadratic"
+  type: individual
+- id: mitchdavis
+  title: "Mitch Davis"
+  type: individual
+- id: conceptcodingbyshrayansh
+  title: "Concept && Coding - by Shrayansh"
+  type: individual
+- id: walterdoddsfreshwatereco
+  title: "Walter Dodds Freshwater Ecology"
+  type: individual
+- id: perrywilliamsquantitativ
+  title: "Perry Williams Quantitative Ecology Lab"
+  type: individual
+- id: eeb321communityecologyat
+  title: "EEB 321: Community Ecology at Princeton"
+  type: individual
+- id: teslaics
+  title: "TESLAICS"
+  type: individual
+- id: sciencebeyondtheboundari
+  title: "Science Beyond the Boundaries"
+  type: individual
+- id: electroveda
+  title: "electroveda"
+  type: individual
+- id: technicaldrawing
+  title: "Technical Drawing"
+  type: individual
+- id: denisnash
+  title: "Denis Nash"
+  type: individual
+- id: ontonomy
+  title: "Ontonomy"
+  type: individual
+- id: torihaas
+  title: "Tori Haas"
+  type: individual
+- id: learnfinancewithsuman
+  title: "Learn Finance with Suman"
+  type: individual
+- id: luisseco
+  title: "Luis Seco"
+  type: individual
+- id: ermielearning
+  title: "Ermi E-learning"
+  type: individual
+- id: simmysigma
+  title: "Simmy Sigma"
+  type: individual
+- id: computationalfluiddynami
+  title: "Computational Fluid Dynamics"
+  type: individual
+- id: yanaabk
+  title: "YanaABK"
+  type: individual
+- id: drsanjeevdrshradha
+  title: "DrSanjeev,DrShradha"
+  type: individual
+- id: javabrains
+  title: "Java Brains"
+  type: individual
+- id: arvindkharwal
+  title: "Arvind Kharwal"
+  type: individual
+- id: ucnepipo9qqihhwwzdegqgjw
+  title: "محمد حنفي"
+  type: individual
+- id: lilianblot
+  title: "Lilian Blot"
+  type: individual
+- id: programming
+  title: "programming"
+  type: individual
+- id: sunnygamedev
+  title: "Sunny Gamedev"
+  type: individual
+- id: brawldev
+  title: "BrawlDev"
+  type: individual
+- id: johngolben
+  title: "John Golben"
+  type: individual
+- id: saschamckeon
+  title: "Sascha McKeon"
+  type: individual
+- id: profmayrsc
+  title: "ProfMayRSC"
+  type: individual
+- id: abigailgiordano
+  title: "Abigail Giordano"
+  type: individual
+- id: briananderson
+  title: "Brian Anderson"
+  type: individual
+- id: caseyandrews
+  title: "Casey Andrews"
+  type: individual
+- id: munrotutoring
+  title: "Munro Tutoring"
+  type: individual
+- id: doctorphys
+  title: "DoctorPhys"
+  type: individual
+- id: geneticsclass
+  title: "Genetics Class"
+  type: individual
+- id: medicalgenetics
+  title: "Medical Genetics"
+  type: individual
+- id: principlesoffmri
+  title: "Principles of fMRI"
+  type: individual
+- id: kasunliyanage
+  title: "Kasun Liyanage"
+  type: individual
+- id: coscience
+  title: "CoScience"
+  type: individual
+- id: ihabhalsurakji
+  title: "Ihab H. Alsurakji"
+  type: individual
+- id: normanlove
+  title: "Norman Love"
+  type: individual
+- id: juniatachristianhighscho
+  title: "Juniata Christian High School"
+  type: individual
+- id: aleemath
+  title: "aleemath"
+  type: individual
+- id: sethmccall
+  title: "Seth McCall"
+  type: individual
+- id: mrmathblog
+  title: "Mrmathblog"
+  type: individual
+- id: stuartbrown
+  title: "Stuart Brown"
+  type: individual
+- id: lscad
+  title: "LSCAD"
+  type: individual
+- id: studybuddy
+  title: "Study Buddy"
+  type: individual
+- id: mathematicalaiformolecul
+  title: "Mathematical AI for Molecular Sciences"
+  type: individual
+- id: mandiparker
+  title: "Mandi Parker"
+  type: individual
+- id: humananatomyandphysiolog
+  title: "Human Anatomy and Physiology"
+  type: individual
+- id: acostasanatomy
+  title: "Acosta’s Anatomy"
+  type: individual
+- id: humananatomybio120
+  title: "Human Anatomy - Bio 120"
+  type: individual
+- id: nbinsights
+  title: "NB Insights"
+  type: individual
+- id: academic
+  title: "Academic"
+  type: individual
+- id: aymanezzat
+  title: "Ayman Ezzat"
+  type: individual
+- id: profkipp
+  title: "profkipp"
+  type: individual
+- id: debdeepjena
+  title: "Debdeep Jena"
+  type: individual
+- id: muhammedosama
+  title: "Muhammed Osama"
+  type: individual
+- id: dhannojpariyarr
+  title: "Dhannoj Pariyarr"
+  type: individual
+- id: uniidea
+  title: "Uni Idea"
+  type: individual
+- id: internationalrelationsum
+  title: "International Relations UMM"
+  type: individual
+- id: ehistory
+  title: "eHistory"
+  type: individual
+- id: joeendres
+  title: "Joe Endres"
+  type: individual
+- id: vibtechnologytraining
+  title: "VIB Technology Training"
+  type: individual
+- id: mindandmetal
+  title: "Mind and Metal"
+  type: individual
+- id: alexmandersonphd
+  title: "Alex M. Anderson, PhD"
+  type: individual
+- id: legalservices
+  title: "Legal Services"
+  type: individual
+- id: attyjjlawmadeeasy
+  title: "Atty. J&J : Law Made Easy"
+  type: individual
+- id: technanimals
+  title: "Technanimals"
+  type: individual
+- id: netninja
+  title: "Net Ninja"
+  type: individual
+- id: thelogicofrisk
+  title: "The Logic of Risk"
+  type: individual
+- id: logicflow
+  title: "Logic Flow"
+  type: individual
+- id: studywithabhijit
+  title: "Study with Abhijit"
+  type: individual
+- id: pedagogyplus
+  title: "Pedagogy Plus"
+  type: individual
+- id: grandtalks
+  title: "GRAND TALKS"
+  type: individual
+- id: stctuts
+  title: "STC Tuts"
+  type: individual
+- id: raymondschenk
+  title: "Raymond Schenk"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-14 — one provider each, the file's convention.
+- id: school4uprogrammingschoo
+  title: "School4U | Programming School"
+  type: individual
+- id: futureprogramming
+  title: "Future Programming"
+  type: individual
+- id: emanelnaji
+  title: "Eman El-Naji إيمان الناجي"
+  type: individual
+- id: brijeshkumar
+  title: "Brijesh Kumar"
+  type: individual
+- id: programmingbasics
+  title: "Programming Basics"
+  type: individual
+- id: ucpy7c8vjlounyugv2yglptw
+  title: "P B"
+  type: individual
+- id: nicholasoulton
+  title: "Nicholas Oulton"
+  type: individual
+- id: carlorolle
+  title: "Carlo Rolle"
+  type: individual
+- id: charlesripley
+  title: "Charles Ripley"
+  type: individual
+- id: elucyda
+  title: "Elucyda"
+  type: individual
+- id: statedge
+  title: "StatEdge"
+  type: individual
+- id: tibraali
+  title: "Tibra Ali"
+  type: individual
+- id: manuelkauers
+  title: "Manuel Kauers"
+  type: individual
+- id: shawnparvini
+  title: "Shawn Parvini"
+  type: individual
+- id: muhibullah
+  title: "Muhib Ullah"
+  type: individual
+- id: joshuahill
+  title: "Joshua Hill"
+  type: individual
+- id: taylorsparks
+  title: "Taylor Sparks"
+  type: individual
+- id: junhelian
+  title: "Junhe Lian"
+  type: individual
+- id: ahmedsadoon
+  title: "Ahmed Sadoon"
+  type: individual
+- id: bhadeshia123
+  title: "bhadeshia123"
+  type: individual
+- id: asiplab
+  title: "ASIP-Lab"
+  type: individual
+- id: proven
+  title: "Proven"
+  type: individual
+- id: bashaermumtaz
+  title: "Bashaer mumtaz"
+  type: individual
+- id: instrumenttech
+  title: "Instrument Tech"
+  type: individual
+- id: engrsmart
+  title: "engrSMART"
+  type: individual
+- id: joulestech
+  title: "JOULES TECH"
+  type: individual
+- id: themechanicalengineer
+  title: "The Mechanical Engineer"
+  type: individual
+- id: viewdmechanical
+  title: "Viewd Mechanical"
+  type: individual
+- id: brettolmsted
+  title: "Brett Olmsted"
+  type: individual
+- id: mattboulter
+  title: "Matt Boulter"
+  type: individual
+- id: truecolours
+  title: "TrueColours"
+  type: individual
+- id: philipplackner
+  title: "Philipp Lackner"
+  type: individual
+- id: hamromaster
+  title: "Hamromaster"
+  type: individual
+- id: microbiologyigcas
+  title: "MICROBIOLOGY - IGCAS"
+  type: individual
+- id: codingambitions
+  title: "Coding Ambitions"
+  type: individual
+- id: himdevedevelopment
+  title: "Himdeve development"
+  type: individual
+- id: resocoder
+  title: "Reso Coder"
+  type: individual
+- id: techiloft
+  title: "Techi Loft"
+  type: individual
+- id: codewithgulshid
+  title: "Code with Gulshid"
+  type: individual
+- id: wowlearns
+  title: "Wow Learns"
+  type: individual
+- id: dancojocar
+  title: "Dan Cojocar"
+  type: individual
+- id: codingseekho
+  title: "CoDing SeeKho"
+  type: individual
+- id: mediacomputinggroup
+  title: "Media Computing Group"
+  type: individual
+- id: readingmarxscapitalwithd
+  title: "Reading Marx's Capital with David Harvey"
+  type: individual
+- id: mohamedsaadhbiochemclini
+  title: "Mohamed Saadh: BioChem , Clinical BioChem, BioTech"
+  type: individual
+- id: kenstedman
+  title: "Ken Stedman"
+  type: individual
+- id: jefforvis
+  title: "Jeff Orvis"
+  type: individual
+- id: allbotany
+  title: "ALLBOTANY"
+  type: individual
+- id: theoryjunkie
+  title: "Theory Junkie"
+  type: individual
+- id: jennysoh
+  title: "Jenny Soh"
+  type: individual
+- id: codewithbharat
+  title: "code_with_bharat"
+  type: individual
+- id: thomasfield
+  title: "Thomas Field"
+  type: individual
+- id: markocallaghan
+  title: "Mark O'Callaghan"
+  type: individual
+- id: theoryofabrogation
+  title: "Theory of Abrogation"
+  type: individual
+- id: patrossi
+  title: "Pat Rossi"
+  type: individual
+- id: numaricalbygmaric
+  title: "nuMARICal by: G Maric"
+  type: individual
+- id: engineersmindset
+  title: "Engineers Mindset"
+  type: individual
+- id: pavelutk
+  title: "pavelutk"
+  type: individual
+- id: attiqiqbal
+  title: "ATTIQ IQBAL"
+  type: individual
+- id: andrewduggleby
+  title: "Andrew Duggleby"
+  type: individual
+- id: sarakamel
+  title: "Sara Kamel"
+  type: individual
+- id: atulagarwal
+  title: "Atul Agarwal"
+  type: individual
+- id: arienakhmani
+  title: "Arie Nakhmani"
+  type: individual
+- id: mechmarineengineering
+  title: "MechMarine_Engineering"
+  type: individual
+- id: erolsahin
+  title: "Erol Sahin"
+  type: individual
+- id: ecce354operatingsystems
+  title: "ECCE 354 Operating Systems"
+  type: individual
+- id: uroojainuddin
+  title: "Urooj Ainuddin"
+  type: individual
+- id: antonburtsev
+  title: "Anton Burtsev"
+  type: individual
+- id: missingsemester
+  title: "Missing Semester"
+  type: individual
+- id: ashutoshrai
+  title: "Ashutosh Rai"
+  type: individual
+- id: engrsherrylmaevquianzonp
+  title: "Engr. Sherryl Mae V. Quianzon, PIE, REB,MBA,CLSSYB"
+  type: individual
+- id: allanwesley
+  title: "Allan Wesley"
+  type: individual
+- id: aloksingh
+  title: "Alok Singh"
+  type: individual
+- id: andrewmacrae
+  title: "Andrew MacRae"
+  type: individual
+- id: empossible
+  title: "EMPossible"
+  type: individual
+- id: rishabh
+  title: "Rishabh"
+  type: individual
+- id: sergiybutenko
+  title: "Sergiy Butenko"
+  type: individual
+- id: arminehayrapetyan
+  title: "Armine Hayrapetyan"
+  type: individual
+- id: ahmadbazzi
+  title: "Ahmad Bazzi"
+  type: individual
+- id: morrisdidia
+  title: "Morris Didia"
+  type: individual
+- id: chrisbruce
+  title: "Chris Bruce"
+  type: individual
+- id: myschool
+  title: "mySchool"
+  type: individual
+- id: ucois7towzgc9kcv6ltdnihq
+  title: "المعدلات التفاضلية المرحلة الثانية"
+  type: individual
+- id: carnegiemelloncomputatio
+  title: "Carnegie Mellon Computational Imaging"
+  type: individual
+- id: piinthesky
+  title: "Pi in the Sky"
+  type: individual
+- id: partialeducation
+  title: "Partial Education"
+  type: individual
+- id: michaelberhow
+  title: "Michael Berhow"
+  type: individual
+- id: johannesjaeger
+  title: "Johannes Jaeger"
+  type: individual
+- id: ngitkmec4
+  title: "ngitkmec4"
+  type: individual
+- id: andrewhay
+  title: "Andrew Hay"
+  type: individual
+- id: asifqureshi
+  title: "Asif Qureshi"
+  type: individual
+- id: bradsanatomyandphysiolog
+  title: "Brad's Anatomy and Physiology Recordings"
+  type: individual
+- id: politicalhighway
+  title: "Political highway"
+  type: individual
+- id: avishekmunsi
+  title: "Avishek Munsi"
+  type: individual
+- id: himanshujoshi
+  title: "Himanshu Joshi"
+  type: individual
+- id: arunl
+  title: "Arun L"
+  type: individual
+- id: baronpeters
+  title: "Baron Peters"
+  type: individual
+- id: akankshakashikar
+  title: "Akanksha Kashikar"
+  type: individual
+- id: ruaaanooz
+  title: "RUAA ANOOZ"
+  type: individual
+- id: davideproment
+  title: "Davide Proment"
+  type: individual
+- id: mohamedosami
+  title: "Mohamed Osami"
+  type: individual
+- id: chriscramer
+  title: "Chris Cramer"
+  type: individual
+- id: jamesfreericks
+  title: "James Freericks"
+  type: individual
+- id: johnross
+  title: "John Ross"
+  type: individual
+- id: mathlabpsc
+  title: "MathLab PSC"
+  type: individual
+- id: alexkontorovich
+  title: "Alex Kontorovich"
+  type: individual
+- id: rafiqueahemad
+  title: "Rafique Ahemad"
+  type: individual
+- id: jaikrishnanjanardhanan
+  title: "Jaikrishnan Janardhanan"
+  type: individual
+- id: joongheonkim
+  title: "Joongheon Kim"
+  type: individual
+- id: sabdas
+  title: "SABDAS"
+  type: individual
+- id: datalearnm
+  title: "DataLearnm"
+  type: individual
+- id: rltheory
+  title: "RL Theory"
+  type: individual
+- id: tomasknapen
+  title: "Tomas Knapen"
+  type: individual
+- id: michaelhanson
+  title: "Michael Hanson"
+  type: individual
+- id: apeurobitbybitwithpaulsa
+  title: "AP Euro Bit by Bit with Paul Sargent"
+  type: individual
+- id: knowhowinrobotics
+  title: "Knowhow in Robotics"
+  type: individual
+- id: umichcurly
+  title: "UMich-CURLY"
+  type: individual
+- id: arundayaludai
+  title: "Arun Dayal Udai"
+  type: individual
+- id: underactuated
+  title: "underactuated"
+  type: individual
+- id: christianhubicki
+  title: "Christian Hubicki"
+  type: individual
+- id: roboticscontrolandmachin
+  title: "Robotics, Control and Machine Learning"
+  type: individual
+- id: shwetajindal
+  title: "Shweta Jindal"
+  type: individual
+- id: shrikanthshirakol
+  title: "Shrikanth Shirakol"
+  type: individual
+- id: heneenmuhammadk
+  title: "HeneenMuhammadK"
+  type: individual
+- id: nicolasbourbaki
+  title: "Nicolas Bourbaki"
+  type: individual
+- id: digitalsignalprocessinga
+  title: "Digital Signal Processing and System Theory"
+  type: individual
+- id: haidershahadi
+  title: "Haider Shahadi"
+  type: individual
+- id: nanduvs
+  title: "Nandu V S"
+  type: individual
+- id: icohen555
+  title: "icohen555"
+  type: individual
+- id: laseguepsychology
+  title: "Lasegue Psychology"
+  type: individual
+- id: marydzindolet
+  title: "Mary Dzindolet"
+  type: individual
+- id: johnscarbrough
+  title: "John Scarbrough"
+  type: individual
+- id: codewithnakovsoftuniglob
+  title: "Code with Nakov | SoftUni Global"
+  type: individual
+- id: ulhaskumargokhale
+  title: "Ulhaskumar Gokhale"
+  type: individual
+- id: bernard
+  title: "Bernard"
+  type: individual
+- id: drjkasurinen
+  title: "DrJKasurinen"
+  type: individual
+- id: khaleelmershad
+  title: "khaleel mershad"
+  type: individual
+- id: wouterdeconinck
+  title: "Wouter Deconinck"
+  type: individual
+- id: molypath
+  title: "molypath"
+  type: individual
+- id: physicsoflifelmu
+  title: "PhysicsOfLifeLMU"
+  type: individual
+- id: tchotibut
+  title: "T Chotibut"
+  type: individual
+- id: ahmedfelnokrashy
+  title: "Ahmed F. Elnokrashy"
+  type: individual
+- id: softwaregirl
+  title: "Software Girl"
+  type: individual
+- id: strategicmanagement
+  title: "Strategic Management"
+  type: individual
+- id: alfaa1
+  title: "alfaa1"
+  type: individual
+- id: markmattson
+  title: "Mark Mattson"
+  type: individual
+- id: tiemleongyoon
+  title: "Tiem Leong Yoon"
+  type: individual
+- id: adamli
+  title: "Adam Li"
+  type: individual
+- id: johnwu
+  title: "John Wu"
+  type: individual
+- id: scadsdatasciencechannel
+  title: "SCADS Data Science Channel"
+  type: individual
+- id: mattyedlin
+  title: "Matt Yedlin"
+  type: individual
+- id: abdishakurmohamedhussein
+  title: "Abdishakur Mohamed Hussein"
+  type: individual
+- id: devsinha
+  title: "Dev Sinha"
+  type: individual
+- id: davidlee
+  title: "David Lee"
+  type: individual
+- id: krishnaswamynandakumar
+  title: "Krishnaswamy Nandakumar"
+  type: individual
+- id: chipdesignwithrashid
+  title: "Chip Design with Rashid"
+  type: individual
+- id: siliconthink
+  title: "SiliconThink"
+  type: individual
+- id: davegray
+  title: "Dave Gray"
+  type: individual
+- id: wbwebdevelopmentsolution
+  title: "WB Web Development Solutions"
+  type: individual
+- id: elzerowebschool
+  title: "Elzero Web School"
+  type: individual
+- id: huxnwebdev
+  title: "HuXn WebDev"
+  type: individual
+- id: tutorjoesstanley
+  title: "Tutor Joe's Stanley"
+  type: individual
+- id: nasrullahmansur
+  title: "Nasrullah Mansur"
+  type: individual
+- id: practicalwebdev
+  title: "Practical Web Dev"
+  type: individual
+- id: explorewithdelowar
+  title: "Explore With Delowar"
+  type: individual
+- id: yoobaba
+  title: "YOOBABA"
+  type: individual
+- id: webground
+  title: "Web Ground"
+  type: individual
+- id: telusko
+  title: "Telusko"
+  type: individual
+- id: chaiaurcode
+  title: "Chai aur Code"
+  type: individual
+- id: solutionsinnov8
+  title: "Solutions Innov8"
+  type: individual
+- id: wolfganghochleitner
+  title: "Wolfgang Hochleitner"
+  type: individual
+- id: webdevatberkeley
+  title: "Web Dev at Berkeley"
+  type: individual
+- id: irfan
+  title: "Irfan"
+  type: individual
+- id: masterliterature
+  title: "Master Literature"
+  type: individual
+- id: jennaessenburg
+  title: "Jenna Essenburg"
+  type: individual
+- id: legalprofessionalacademy
+  title: "Legal Professional Academy"
+  type: individual
+- id: legalhub
+  title: "Legal Hub"
+  type: individual
+- id: yalebiblestudy
+  title: "Yale Bible Study"
+  type: individual
+- id: badesirofficial
+  title: "Bade Sir official"
+  type: individual
+- id: lighttotheworldchurch
+  title: "Light To The World Church"
+  type: individual
+- id: filipinoaccountingtutori
+  title: "Filipino Accounting Tutorial"
+  type: individual
+- id: moetutoringacademy
+  title: "Moe Tutoring Academy"
+  type: individual
+- id: vidhijudicialacademy
+  title: "Vidhi Judicial Academy"
+  type: individual
+- id: polityacademy
+  title: "Polity Academy"
+  type: individual
+- id: datascienceacademy
+  title: "Data Science Academy"
+  type: individual
+- id: tanubaclasses
+  title: "Tanu BA Classes"
+  type: individual
+- id: chishtiacademy
+  title: "Chishti Academy"
+  type: individual
+- id: senanacademy
+  title: "Senan Academy"
+  type: individual
+- id: sunniwitmerworldmusic
+  title: "Sunni Witmer World Music"
+  type: individual
+- id: sambhavtechnicalclasses
+  title: "Sambhav technical classes"
+  type: individual
+- id: techmateacademyformechan
+  title: "TechMate Academy for Mechanical Engg."
+  type: individual
+- id: kolkatascienceacademy
+  title: "Kolkata Science Academy"
+  type: individual
+- id: ontariotechgamedevelopme
+  title: "Ontario Tech Game Development Tutorials"
+  type: individual
+- id: bharattechnicalclasses
+  title: "Bharat Technical classes"
+  type: individual
+- id: freshmindsacademy
+  title: "FreshMinds Academy"
+  type: individual
+- id: tutorialswithike
+  title: "Tutorials With Ike"
+  type: individual
+- id: quentinwatttutorials
+  title: "Quentin Watt Tutorials"
+  type: individual
+- id: mrhollawayscodeandtechtu
+  title: "mr hollaway's code and tech tutorials"
+  type: individual
+- id: subhashprogrammingclasse
+  title: "Subhash Programming Classes"
+  type: individual
+- id: programmingtutorials
+  title: "Programming Tutorials"
+  type: individual
+- id: carmeciacademy
+  title: "Carmeci Academy"
+  type: individual
+- id: gatecurator
+  title: "GATE CURATOR"
+  type: individual
+- id: altacademy
+  title: "Alt Academy"
+  type: individual
+- id: electrotechhub
+  title: "ElectroTech Hub"
+  type: individual
+- id: learnacademy
+  title: "Learn Academy"
+  type: individual
+- id: pythontutorialsfordigita
+  title: "Python Tutorials for Digital Humanities"
+  type: individual
+- id: ecovisionacademy
+  title: "ECOVISION ACADEMY"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-14 — one provider each, the file's convention.
+- id: ushendrasengineeringtuto
+  title: "ushendra's engineering tutorials"
+  type: individual
+- id: justinharmon
+  title: "Justin Harmon"
+  type: individual
+- id: hartzmath
+  title: "Hartz Math"
+  type: individual
+- id: professorclarknmjc
+  title: "Professor Clark NMJC"
+  type: individual
+- id: queenscollegemathdepartm
+  title: "Queens College Math Department"
+  type: individual
+- id: bobbyaugustjr
+  title: "Bobby August Jr."
+  type: individual
+- id: georgemanacheril
+  title: "George Manacheril"
+  type: individual
+- id: mollymartianmarsrover
+  title: "molly martian (MARS ROVER)"
+  type: individual
+- id: professormonte
+  title: "Professor Monte"
+  type: individual
+- id: ucw3rat5slao6vserdfvr3ya
+  title: "Возрождение Критицизма"
+  type: individual
+- id: online
+  title: "Кафедра математики. On-line"
+  type: individual
+- id: ucwzmooy2mkw-s6zm8iw3pyw
+  title: "Математика от Баканчиковой"
+  type: individual
+- id: alexandrosin
+  title: "Alexandr Osin"
+  type: individual
+- id: ucsg2uobn5gir6kurjlstgqa
+  title: "КубГТУ Прикладная информатика 2020"
+  type: individual
+- id: sergeysimonov
+  title: "Sergey Simonov"
+  type: individual
+- id: itpublic503
+  title: "IT Public 503"
+  type: individual
+- id: ucjkjtvyyw-va7isseh3njhw
+  title: "Дубоссарский индустриальный техникум"
+  type: individual
+- id: konstantinvladimirov
+  title: "Konstantin Vladimirov"
+  type: individual
+- id: ucjsuiphx3vsso8anzwsowxw
+  title: "Матфак 25-29"
+  type: individual
+- id: ucx2ghtj9uwshjpaxvkclh2q
+  title: "Зома Алтыбаев"
+  type: individual
+- id: dlcshse
+  title: "DL CSHSE"
+  type: individual
+- id: uclsepceg1d3qlu3tn3mbybg
+  title: "Никита Михайлович Заиграев"
+  type: individual
+- id: sposob1994
+  title: "sposob1994"
+  type: individual
+- id: ucinzdkthqtcvpv3ze8boxtg
+  title: "Лекции ПМИ"
+  type: individual
+- id: ucxuim0u2-gmdycmqdlslfma
+  title: "Фундаментальные основы информатики и не только"
+  type: individual
+- id: acmmiet
+  title: "ACM MIET"
+  type: individual
+- id: mathnetru
+  title: "Math-Net.Ru"
+  type: individual
+- id: ucqnbj4wlkgollzq9rxiq2pw
+  title: "МОАИС 2025 | Записи лекций"
+  type: individual
+- id: mikhailtropin
+  title: "Mikhail Tropin"
+  type: individual
+- id: dmitryshtukenberg
+  title: "Dmitry Shtukenberg"
+  type: individual
+- id: hortulus
+  title: "Hortulus"
+  type: individual
+- id: mmcssfedu
+  title: "MMCS SFedU"
+  type: individual
+- id: msuai
+  title: "MSU_AI"
+  type: individual
+- id: uc_fo_kcwr7pqf8octo7jsaw
+  title: "Богословские курсы"
+  type: individual
+- id: ucp61b6wgqmvpnmlabafnemw
+  title: "ОНЛАЙН ШКОЛА Александра Сорока"
+  type: individual
+- id: uc7gg9frtssppdc6g1wkdkhw
+  title: "Дискретная математика. БИ, ВШЭ"
+  type: individual
+- id: uczudpd1ydkbylrk---s-kra
+  title: "ВИДЕОКУРСЫ ЛЕКЦИЙ ПРОФЕССОРА В.А.КОРОЛЁВА"
+  type: individual
+- id: uct-c72vor5co81erh-flsuw
+  title: "Илья Глухов"
+  type: individual
+- id: uc0jj3yfepq8ddqez1expgww
+  title: "Вероятности СУ"
+  type: individual
+- id: yaishenka
+  title: "yaishenka"
+  type: individual
+- id: mikhailkurnosov
+  title: "Mikhail Kurnosov"
+  type: individual
+- id: artemkorzhimanov
+  title: "Artem Korzhimanov"
+  type: individual
+- id: ucgzq1ljrsw2vfnkgzfs2fpg
+  title: "Сергей Семендяев"
+  type: individual
+- id: olegmolchanov
+  title: "Oleg Molchanov"
+  type: individual
+- id: ucefs2lfyowbgvhkurkadngw
+  title: "Галина"
+  type: individual
+- id: uc83vob64kw-9rdiltccxczq
+  title: "АлгебраМГУ"
+  type: individual
+- id: ucmoh2srvv_rllc7kuieeamg
+  title: "Видеолекции Александра Рубцова"
+  type: individual
+- id: ucnjcldpa8bpm8ie_rqenica
+  title: "Физический Факультет БГУ"
+  type: individual
+- id: ucpbyo1dbxh2qrp13spbej5q
+  title: "Институт геологии и нефтегазовых технологий КФУ"
+  type: individual
+- id: stepankuznetsov
+  title: "Stepan Kuznetsov"
+  type: individual
+- id: ucknm0x3iodbcqh4gx6ayfdg
+  title: "Ок, Учебник"
+  type: individual
+- id: ucgmtzgayixrmytgjqozpvya
+  title: "Алексей Мосин"
+  type: individual
+- id: uctfzzx8jrwm1ln7xj3vv4ba
+  title: "Алексей Медведев"
+  type: individual
+- id: starkitrobots
+  title: "Starkit Robots"
+  type: individual
+- id: sergeyzapryagaev
+  title: "Sergey Zapryagaev"
+  type: individual
+- id: clinicalphysiologyprofma
+  title: "Clinical Physiology (Патфиз) Prof. Maksimovich N."
+  type: individual
+- id: ucycuz5pl14iji5axmwoh_ew
+  title: "Русский язык и литература"
+  type: individual
+- id: ucwpoalywqdizboorwlt9vyg
+  title: "Просто Про Код"
+  type: individual
+- id: chemicreality
+  title: "CHEMIC REALITY"
+  type: individual
+- id: pavelmavrin
+  title: "Pavel Mavrin"
+  type: individual
+- id: uc59vk83bksxecfrxb1nkv1q
+  title: "Антон Лебедев - Химия и не только"
+  type: individual
+- id: ucwpqjlfr3otfuhclgzhk2rw
+  title: "Видеоблог Аристова Евгения"
+  type: individual
+- id: uc_rabuj_7t6vlprdew8pbvq
+  title: "Мозг ведёт"
+  type: individual
+- id: ucwhzoippbl8y1dcec1ewc4w
+  title: "Дима Волков"
+  type: individual
+- id: uci1c9ludeqjiwkcz7vp032q
+  title: "Николай Николаев"
+  type: individual
+- id: uctmwqb262lc3rjjjmfyjhog
+  title: "Математика в ЛЭТИ"
+  type: individual
+- id: uc5p3pvkg53ga9towndegfxa
+  title: "Контур Студент"
+  type: individual
+- id: viktorstavnyuk
+  title: "Viktor Stavnyuk"
+  type: individual
+- id: uckd_da9zzakpjjpyfy20nda
+  title: "История религий. Антонина Антропова"
+  type: individual
+- id: uc5cjbcqbjhl13r-nof7oyya
+  title: "Авторський курс СТРАТЕГІЧНИЙ МАРКЕТИНГ"
+  type: individual
+- id: 33xxx
+  title: "ИКТ К33xxx"
+  type: individual
+- id: uczcxtnmkl0lqm7u6utcghmg
+  title: "Кафедра Матфизики"
+  type: individual
+- id: evgenylinsky
+  title: "Evgeny Linsky"
+  type: individual
+- id: oleksandrtsymbaliuk
+  title: "Oleksandr Tsymbaliuk"
+  type: individual
+- id: tutorzeeshanonline
+  title: "Tutor Zeeshan Online"
+  type: individual
+- id: ucghkwujynf0ygufrd1jaika
+  title: "ИУ5"
+  type: individual
+- id: slechtvalk
+  title: "Slechtvalk_"
+  type: individual
+- id: ucpiv_tyup3en06rdp7ivvka
+  title: "Евгений Пальчевский"
+  type: individual
+- id: uclq7pkyrbtioefjl1jrswvw
+  title: "Сергей Соломин"
+  type: individual
+- id: ucqdmnd8poscgabbwnbsyy1g
+  title: "Школа синтеза цифровых схем"
+  type: individual
+- id: psylabonline
+  title: "Psy-lab.online"
+  type: individual
+- id: uctdomueij5c30zvsg6jhpjq
+  title: "Фёдор Гиренок"
+  type: individual
+- id: uco_raffequihefwxlal8t8a
+  title: "Андрей Ворчик"
+  type: individual
+- id: alexanderdyakonov
+  title: "Alexander D'yakonov"
+  type: individual
+- id: uc0-tirtj3z9xx7rzykv1g4q
+  title: "Светлана Токарчук"
+  type: individual
+- id: theorphyspsu
+  title: "TheorPhys Psu"
+  type: individual
+- id: nikolayarkashov
+  title: "Nikolay Arkashov"
+  type: individual
+- id: aiknowledgeclub
+  title: "AI Knowledge Club"
+  type: individual
+- id: uconsrngimxzpe25dfpzzwpq
+  title: "МФК по Data Science"
+  type: individual
+- id: ucyeeo6n-2flzalzotgur4sq
+  title: "Лекции Горбатого И.Н"
+  type: individual
+- id: ucgvrxqvbxyjndv29mbt7ruw
+  title: "КарТУ_кафедра ИПМ"
+  type: individual
+- id: mariiamoskalenko
+  title: "Mariia Moskalenko"
+  type: individual
+- id: igormikhailov
+  title: "Igor Mikhailov"
+  type: individual
+- id: ucnrg-jvub8rzvqcgryiwj5w
+  title: "Педагог.ру"
+  type: individual
+- id: uchl875cffwinkktw9ij87tq
+  title: "Мир Библии"
+  type: individual
+- id: ucrsuq8h32rcutwszw1vhx7g
+  title: "Александр Плахотный"
+  type: individual
+- id: uctnw-1vsd3if5kcwc8nekbw
+  title: "Архитектуры процессорных систем"
+  type: individual
+- id: kiteschool
+  title: "Kite School"
+  type: individual
+- id: artsofteeducation
+  title: "Artsofte Education"
+  type: individual
+- id: uc8jrthuscmltfwsw2ii6clg
+  title: "Обучение. Просто о сложном"
+  type: individual
+- id: itlearn
+  title: "Архипов Николай - программирование itlearn"
+  type: individual
+- id: denisl
+  title: "Denis L"
+  type: individual
+- id: alexeigloukhov
+  title: "Alexei Gloukhov"
+  type: individual
+- id: topchiydevfrontend
+  title: "Topchiy Dev | Frontend с нуля"
+  type: individual
+- id: ucbkvlov7qze_zkx8dmkvcxw
+  title: "Василий Муравьев"
+  type: individual
+- id: uccm4slis3lki4jwshceo4va
+  title: "Маломерная топология"
+  type: individual
+- id: dmitryketov
+  title: "Dmitry Ketov"
+  type: individual
+- id: ucdseyiq87rp5zcpeahhcehg
+  title: "Братство им.Св.Апостола Андрея Первозванного"
+  type: individual
+- id: ucnd7sdz2h54ogbxd6y0alga
+  title: "Юрий Иванович Семенов - курс лекций 20-22 гг"
+  type: individual
+- id: uc3dfij1nd7rrappjumxseuw
+  title: "Сергей Дубинин"
+  type: individual
+- id: dmitriyeliseev
+  title: "Dmitriy Eliseev"
+  type: individual
+- id: uc4tl4nje2kiz4tliokpg-oa
+  title: "Сильный математик🦾🧠"
+  type: individual
+- id: onlineeducation
+  title: "Online Education"
+  type: individual
+- id: uc7_pvgudhlbe6z28dfs7xpq
+  title: "Методы Математической Физики ФФ НГУ Немыкин А.В."
+  type: individual
+- id: skillobitarea
+  title: "Skillobit Area"
+  type: individual
+- id: robotoborpro
+  title: "ROBOTOBOR.PRO ✌ Доступное Программирование"
+  type: individual
+- id: polyelectric
+  title: "Poly Electric 💡"
+  type: individual
+- id: michaelmedvedev
+  title: "Michael Medvedev"
+  type: individual
+- id: uca8f33e8ujc9kekibbiwfwa
+  title: "Кафедра патологічної фізіології ЗДМФУ"
+  type: individual
+- id: philipptagirov
+  title: "Philipp Tagirov"
+  type: individual
+- id: ucz4jnzl0zhtwizs3m-dcclq
+  title: "УГНТУ IT-институт лекции."
+  type: individual
+- id: ucfgbibfptctdoqdea5tqjcq
+  title: "Психотерапия и привязанность"
+  type: individual
+- id: uchgfhm9zumbm6koa9dkr4yw
+  title: "Михаил Герцев"
+  type: individual
+- id: ucyrdy9gbhmesga-7uum5nna
+  title: "Т.А. Кокодей"
+  type: individual
+- id: jinropeneducation
+  title: "JINR Open Education"
+  type: individual
+- id: valerykiselev
+  title: "Valery Kiselev"
+  type: individual
+- id: ucm_56ux4lyyl6z-iuzga-wg
+  title: "Дмитрий Столец"
+  type: individual

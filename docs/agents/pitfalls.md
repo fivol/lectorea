@@ -1891,3 +1891,45 @@ reused. `pnpm cache:prune --compact` would return them and needs about the
 file's size in temporary space to do it, which the disk does not have. That
 is a person's decision — what else to move off the volume — and it is in the
 day's report rather than in a tool.
+
+## The alias reach test flattened the hyphen and not the conjunction, and its top three candidates were names already asked
+
+`_alias.ts` counts, per course, the 2- and 3-grams of its confirmed titles
+that none of its existing search names can reach — and on 2026-09-14 the
+three largest were «anatomy physiology» (46 novel titles), «probability
+statistics» (33) and «signals systems» (23), with «measurement
+instrumentation» and «phonetics phonology» close behind. Every one of them was
+already an alias — «Anatomy and Physiology», «Probability and Statistics»,
+«Signals and Systems» — and every one of those questions had been bought.
+
+**Assumed:** flattening punctuation on both sides of the reach test
+([practices.md](practices.md#and-when-that-pool-empties-the-aliases-are-written-rather-than-found))
+made the test blind to spelling.
+**It was:** `flatten` turned the ampersand into a space and left the word
+"and" standing, so «Anatomy & Physiology» became `anatomy physiology` and the
+alias became `anatomy and physiology`, and the bounded regex for the second
+does not match the first. The same character that had hidden 255 bindings
+from the rule pass the day before
+([data-traps.md](data-traps.md#an-ampersand-is-a-conjunction-and-the-fix-is-a-second-phrase-not-a-shorter-one))
+was hiding a class of false candidates from the alias tool, in the opposite
+direction. Beside it, a second artefact: the tokenizer kept `-` for
+«Human-computer» and so a title's separator dash («Student lectures -
+Calculus») became a word, and «statistics -», «- calculus», «machine
+learning -» sat in the top ten.
+
+**The fix:** `flatten` now drops a standalone `and`/`и` as well (the mirror
+of what `buildKeywordIndex` does for matching), and a token with no letter or
+digit in it is not a token. The list went from 110 candidates over four novel
+titles to **63**, and of those the names of a subject were five: «Intro to
+Philosophy» 10, «Elementary Algebra» 6, «Intro to Programming» 5, «Ancient
+Art» 5 of that course's 8 English titles, «Circuit Analysis» 4 — all taken as
+search-only (`?`) aliases, 61 English questions reopened. The rest are
+neighbours («Remote Sensing» under geodesy, «Brand Management» under
+marketing, «Cold War» under contemporary history, «Supervised Learning» under
+ML) or course codes, and **the English name axis is spent at four novel
+titles** until the catalogue grows.
+
+**How not to repeat it:** a reach test that says "search would already have
+found this" has to be as blind as search is — to hyphens, to `&`/and, to
+case — and the way to find the next blindness is the one that found this: read
+the top of the list against the alias file before believing a single number.
