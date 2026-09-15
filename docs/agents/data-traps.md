@@ -1086,3 +1086,51 @@ The general lesson is the cheap one: **count the marker across the bucket before
 writing the pattern that strips it.** Both hypotheses here were plausible from
 four titles and dead by the fifth thousand, and both cost a two-minute query to
 kill instead of a probe, a match --force and a review round to undo.
+
+### But it *is* a keyword-length problem, and clustered by (segment, guess) it names the keyword
+
+The refusal above stands — stripping degree furniture buys forty titles — and
+2026-09-15 found the reading that does pay, on the same bucket. Cluster
+`below-threshold` by the pair **(longest cleaned segment, guessed course)**
+instead of by segment alone, and the top of the list is not furniture at all:
+
+| cluster | guessed | score | what it is |
+|---|---|---|---|
+| `financial management` 75 | `management-intro` | 0.68 | a corporate-finance course, scored by the word «management» |
+| `engineering mechanics` 60 | `mechanics` | 0.60 | the engineering half of the same subject |
+| `python programming` 55 · `java programming` 47 | `programming-intro` | 0.68 | CS1, scored by «python» alone |
+| `business statistics` 51 | `statistics` | 0.68 | statistics for commerce students |
+| `differential calculus` 36 · `integral calculus` 30 | `calculus-1` | 0.60 | the Indian split of Calc I/II |
+| `computer organization and architecture` 31 | `computer-architecture` | 0.72 | the course's full name |
+| `electronic devices and circuits` 22 | `electrical-circuits` | 0.60 | analog electronics, and the guess is *wrong* |
+| `structural analysis` 22 · `network analysis` 16 | `real-analysis` | 0.60 | not maths at all — the guess is a homonym |
+
+The score is low for one reason in every row: the shelf names the course with a
+**two- or three-word phrase, and the keyword file holds one word of it** (or a
+different two words). Coverage then reads the rest of the phrase as noise, and
+the guess is whichever course owns the one word — right for «python», wrong for
+«management» and «analysis». That is neither a cleaning problem nor a coverage
+one: **the fix is the whole phrase as a keyword of the right course**, and it is
+free.
+
+Sixty English phrases over three probes, read against `gained` and `lost`
+each time: **+425 / −3, +2212 / −30, +180 / −3** — the losses all bins and units
+that had held a single wrong binding («Accounting — Hon's 2nd Year | Macro
+Economics» was bound to `accounting`). The three readings that came back,
+2328 rows in 18 batches: 15.8%, 15.5% and 11% refused — the band of a
+vetted-channel seam, because the phrases are course names and the channels
+had already been read; what was refused was the usual per-unit shelf («Unit
+01», «Module 2», a chapter behind a pipe) and exam coaching.
+The same morning's `no-phrase` pass (eight phrases, +425) came from the same
+list read the other way: «web technology», «network theory», «control
+engineering», «ring theory», «law of torts» are *names* the file lacked, not
+words it had in the wrong length.
+
+**How to read the bucket, then:** the segment alone says what the shelf calls
+the subject; the guess beside it says which one word the rules saw. When the
+pair is (a course's real name, its neighbour) the keyword is the segment
+itself; when the guess is a homonym (`real-analysis` for «structural
+analysis») the segment is a course the catalogue lacks and the pair is a
+`_gaps.ts` question. Either way the pair is read in a minute and the probe
+settles it — which is the check the 09-10 measurement above skipped by
+counting furniture instead.

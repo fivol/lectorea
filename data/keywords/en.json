@@ -186,6 +186,7 @@
     "medical ethics"
   ],
   "course.school-algebra": [
+    "pre calculus",
     "school mathematics",
     "high school math",
     "pre algebra",
@@ -201,6 +202,8 @@
     "college algebra"
   ],
   "course.calculus-1": [
+    "differential calculus",
+    "business calculus",
     "calculus",
     "calculus 1",
     "calculus i",
@@ -210,6 +213,7 @@
     "integrals"
   ],
   "course.calculus-2": [
+    "integral calculus",
     "calculus 2",
     "calculus ii",
     "calc 2",
@@ -217,6 +221,7 @@
     "sequences and series"
   ],
   "course.calculus-3": [
+    "multivariate calculus",
     "calculus 3",
     "calculus iii",
     "calc 3",
@@ -243,6 +248,7 @@
     "modular arithmetic"
   ],
   "course.abstract-algebra": [
+    "ring theory",
     "abstract algebra",
     "modern algebra",
     "group theory",
@@ -302,6 +308,7 @@
     "matchings"
   ],
   "course.optimization": [
+    "optimization techniques",
     "optimization",
     "optimisation",
     "convex optimization",
@@ -357,6 +364,8 @@
     "random variables"
   ],
   "course.statistics": [
+    "business statistics",
+    "elementary statistics",
     "statistics",
     "stats",
     "mathematical statistics",
@@ -386,12 +395,23 @@
     "forecasting"
   ],
   "course.information-theory": [
+    "error correcting codes",
+    "information theory and coding",
     "information theory",
     "entropy",
     "shannon",
     "coding theory"
   ],
   "course.programming-intro": [
+    "python programming",
+    "java programming",
+    "programming in c",
+    "c programming",
+    "c programming language",
+    "computer programming",
+    "programming fundamentals",
+    "programming for problem solving",
+    "structured programming",
     "programming",
     "intro to programming",
     "coding",
@@ -407,6 +427,10 @@
     "data structure"
   ],
   "course.algorithms": [
+    "analysis and design of algorithms",
+    "advanced algorithms",
+    "analysis of algorithms",
+    "design and analysis of algorithms",
     "algorithms",
     "algo",
     "complexity",
@@ -415,6 +439,8 @@
     "algorithms and data structures"
   ],
   "course.computer-architecture": [
+    "computer organization and architecture",
+    "computer organisation",
     "computer architecture",
     "computer organization",
     "cpu"
@@ -444,6 +470,8 @@
     "relational"
   ],
   "course.theory-of-computation": [
+    "theory of automata",
+    "automata theory",
     "theory of computation",
     "automata",
     "formal languages",
@@ -463,6 +491,7 @@
     "replication"
   ],
   "course.cryptography": [
+    "cryptology",
     "cryptography",
     "crypto",
     "encryption",
@@ -492,6 +521,8 @@
     "security"
   ],
   "course.mechanics": [
+    "statics",
+    "engineering mechanics",
     "mechanics",
     "classical mechanics",
     "newtonian mechanics",
@@ -513,6 +544,9 @@
     "harmonic oscillator"
   ],
   "course.electrodynamics": [
+    "electromagnetics",
+    "electromagnetic fields",
+    "electromagnetic field theory",
     "electrodynamics",
     "electromagnetism",
     "electricity and magnetism",
@@ -520,6 +554,8 @@
     "electromagnetic theory"
   ],
   "course.thermodynamics": [
+    "engineering thermodynamics",
+    "applied thermodynamics",
     "thermodynamics",
     "thermo",
     "?heat",
@@ -533,6 +569,7 @@
     "diffraction"
   ],
   "course.special-relativity": [
+    "special theory of relativity",
     "special relativity",
     "lorentz",
     "einstein"
@@ -604,6 +641,7 @@
     "cmb"
   ],
   "course.general-chemistry": [
+    "engineering chemistry",
     "general chemistry",
     "gen chem",
     "chem 101",
@@ -698,6 +736,8 @@
     "phylogenetics"
   ],
   "course.ecology": [
+    "environmental science",
+    "environmental studies",
     "ecology",
     "ecosystems",
     "biodiversity"
@@ -779,12 +819,18 @@
     "outbreaks"
   ],
   "course.strength-of-materials": [
+    "mechanics of solids",
+    "solid mechanics",
     "strength of materials",
     "mechanics of materials",
     "solid mechanics",
     "stress and strain"
   ],
   "course.electrical-circuits": [
+    "basic electrical engineering",
+    "circuit analysis",
+    "linear circuit analysis",
+    "network theory",
     "circuits",
     "circuit theory",
     "electrical circuits",
@@ -792,6 +838,7 @@
     "electrical circuit"
   ],
   "course.control-theory": [
+    "control engineering",
     "control theory",
     "control systems",
     "feedback",
@@ -839,6 +886,8 @@
     "language model"
   ],
   "course.computer-vision": [
+    "digital image processing",
+    "image processing",
     "computer vision",
     "image recognition",
     "object detection",
@@ -851,18 +900,25 @@
     "markov decision process"
   ],
   "course.econ-intro": [
+    "managerial economics",
+    "business economics",
     "economics",
     "intro to economics",
     "econ 101",
     "supply and demand"
   ],
   "course.microeconomics": [
+    "micro economics",
+    "principles of microeconomics",
     "microeconomics",
     "?micro",
     "consumer theory",
     "market failure"
   ],
   "course.macroeconomics": [
+    "money and banking",
+    "macro economics",
+    "principles of macroeconomics",
     "macroeconomics",
     "?macro",
     "gdp",
@@ -876,6 +932,10 @@
     "mechanism design"
   ],
   "course.finance": [
+    "investment analysis",
+    "portfolio management",
+    "financial management",
+    "business finance",
     "finance",
     "investing",
     "corporate finance",
@@ -915,6 +975,7 @@
     "marx"
   ],
   "course.social-research-methods": [
+    "research methodology",
     "social research methods",
     "surveys",
     "qualitative methods"
@@ -1005,12 +1066,15 @@
     "fieldwork"
   ],
   "course.law-intro": [
+    "business law",
     "law",
     "intro to law",
     "legal systems",
     "jurisprudence"
   ],
   "course.constitutional-law": [
+    "indian constitution",
+    "constitution of india",
     "constitutional law",
     "constitution",
     "judicial review",
@@ -1083,6 +1147,7 @@
     "hume"
   ],
   "course.ethics": [
+    "business ethics",
     "ethics",
     "moral philosophy",
     "morality",
@@ -1243,6 +1308,11 @@
     "chekhov"
   ],
   "course.world-literature": [
+    "american literature",
+    "english literature",
+    "british literature",
+    "history of english literature",
+    "william shakespeare",
     "world literature",
     "western canon",
     "comparative literature",
@@ -1361,6 +1431,9 @@
     "end of life"
   ],
   "course.civil-law": [
+    "tort law",
+    "law of torts",
+    "torts",
     "civil law",
     "contract law",
     "law of obligations"
@@ -1389,6 +1462,8 @@
     "inventory"
   ],
   "course.human-resource-management": [
+    "human resources management",
+    "human resources",
     "human resource management",
     "hrm",
     "recruitment"
@@ -1399,11 +1474,13 @@
     "competitive advantage"
   ],
   "course.project-management": [
+    "software project management",
     "project management",
     "project planning",
     "critical path"
   ],
   "course.marketing": [
+    "international marketing",
     "marketing",
     "brand management",
     "consumer behaviour"
@@ -1415,6 +1492,10 @@
     "digital system design"
   ],
   "course.analog-electronics": [
+    "electronics devices and circuits",
+    "basic electronics",
+    "electronic devices and circuits",
+    "electronic devices",
     "analog electronics",
     "transistors",
     "operational amplifier",
@@ -1422,6 +1503,8 @@
     "electronic circuit"
   ],
   "course.metrology": [
+    "measurements and instrumentation",
+    "measurement and instrumentation",
     "metrology",
     "measurement",
     "?instrumentation",
@@ -1490,7 +1573,7 @@
 
   "course.power-systems": ["power system","power engineering","power plant engineering"],
 
-  "course.communication-systems": ["communication system","digital communication","communication engineering"],
+  "course.communication-systems": ["wireless communication","wireless communications","communication system","digital communication","communication engineering"],
 
   "course.microprocessors": ["microprocessor","microcontroller","embedded system"],
 
@@ -1500,11 +1583,11 @@
 
   "course.high-performance-computing": ["high performance computing","parallel programming","parallel computing"],
 
-  "course.accounting": ["accounting","financial accounting","management accounting","cost accounting"],
+  "course.accounting": ["corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting"],
 
   "course.entrepreneurship": ["entrepreneurship","startup","new venture"],
 
-  "course.business-communication": ["business communication","business writing","professional communication"],
+  "course.business-communication": ["communication skills","business communication","business writing","professional communication"],
 
   "course.power-electronics": ["power electronics","power converter","pulse width modulation"],
 
@@ -1518,6 +1601,8 @@
   ],
 
   "course.web-development": [
+    "web technology",
+    "web technologies",
     "web development",
     "web programming",
     "full stack development",

@@ -74,7 +74,18 @@ ls /private/tmp/claude-501/-Users-fiobond-Documents-Projects-lectorea/<uuid>/scr
 ```
 
 `_review.ts import <dir>` and `_adopt.ts export <vetted.json> <dir>` read
-them as they are; both validate against the batch files beside them. Also
+them as they are; both validate against the batch files beside them.
+
+**A session the user stopped is the same case, and it is not a sibling.** On
+2026-09-14 the day session was interrupted one command short of the close
+(`make mine → make data → _day.ts --release` refused at 14:25 MSK); it
+reported its state, said «жду указаний», and its `claude` process was still
+alive seventeen hours later with a dead `until … make pipeline` waiter under
+it. Every cheap signal read as "somebody is here". The transcript tail is the
+tie-breaker: a session that has been waiting on the user for hours owns
+nothing, and the next wake closes its day — walks the tail, commits its
+tree, publishes, writes its report — exactly as it would for a killed one.
+Do not message it; a message wakes it, and then there are two. Also
 check `git status --short` for the edits it never committed — they are the
 harvest's own, documented in `docs/agents/`, and belong in the day's commit
 once `pnpm typecheck` passes.

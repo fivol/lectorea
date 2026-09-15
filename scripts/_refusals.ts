@@ -57,6 +57,19 @@ const rows = db
   .all(MIN_VIDEOS, MATCH_THRESHOLD) as Row[];
 
 /**
+ * A hand decision in `overrides.yaml` outranks every pass and is never
+ * revisited, so the `matches` row under it stays whatever the pass wrote the
+ * day the decision was made — a 0.6 from August for «Математический анализ»
+ * that a person bound to `calculus-1` the same week. On 2026-09-15 1277 of
+ * the 20 767 vetted `below-threshold` rows were such decisions, and they sat
+ * at the very top of the Russian clusters (85 «алгоритмы и структуры данных»,
+ * 49 «математический анализ») because the hand review had been done on
+ * exactly those shelves. A decided row is not a refusal to work.
+ */
+const overridden = new Set(Object.keys(sources.overrides.matches));
+const refusals = rows.filter((row) => !overridden.has(row.id));
+
+/**
  * A channel already in `channels.yaml` was judged to teach courses, so its
  * refusals are the ones worth a person's time — a refusal on a channel nobody
  * vetted is usually the rules working.
@@ -90,7 +103,7 @@ const buckets = new Map<Reason, Row[]>();
 const push = (reason: Reason, row: Row) =>
   buckets.set(reason, [...(buckets.get(reason) ?? []), row]);
 
-for (const row of rows) {
+for (const row of refusals) {
   const playlist = { title: row.title } as PlaylistRow;
   if (matchByRules(playlist, index)) {
     push('below-threshold', row);
@@ -116,7 +129,7 @@ for (const row of rows) {
   push(covers && courses.size > 1 ? 'ambiguous' : covers ? 'not-a-course' : 'weak-coverage', row);
 }
 
-console.log(`${rows.length} refused playlists with ${MIN_VIDEOS}+ videos\n`);
+console.log(`${refusals.length} refused playlists with ${MIN_VIDEOS}+ videos\n`);
 for (const [reason, list] of [...buckets].sort((a, b) => b[1].length - a[1].length))
   console.log(
     `${String(list.length).padStart(6)}  ${reason.padEnd(16)} ` +

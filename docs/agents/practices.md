@@ -2190,3 +2190,42 @@ The transferable shape: **when a check compares two identities, and the
 cheap way to tell "different" from "descended" is to download the whole
 thing, put the lineage in the identity.** A few dozen bytes beside the 617 MB
 asset are what make "not the same stamp" answerable without fetching it.
+
+## The refusal buckets are clustered by the pair (segment, guess), and the pair names the fix
+
+`_refusals.ts` writes every refused row with its `segments` and, for
+`below-threshold`, the course the rules guessed and the score they gave it.
+Clustering by the longest segment alone — the runbook's advice — sorts the
+`no-phrase` bucket into the courses the catalogue lacks, which is a coverage
+list ([data-traps.md](data-traps.md#the-big-refusal-buckets-are-mostly-a-coverage-answer-wearing-a-matching-costume)).
+Clustering by the **pair** sorts the other bucket into keywords: the segment
+is what the shelf calls the course, and the guess says which word of it the
+rules could see. On 2026-09-15 that read 60 English phrases off the top of
+the list in twenty minutes, and three probes bound **+2817** playlists on
+vetted channels for **−36**, at no units — the largest free morning on
+record, against a runbook line that had measured the bucket at forty titles
+and refused to touch it.
+
+The loop, in the order that keeps it safe:
+
+1. `_refusals.ts below-threshold out.json`, then the pair count over Latin
+   segments — a ten-line script, and the top forty pairs are the whole answer.
+2. Read each pair against `data/courses`: a course's real name under a
+   neighbour's guess is a keyword; a homonym guess («structural analysis» →
+   `real-analysis`) is a missing course and goes to `_gaps.ts`; a word that
+   names a unit («laplace transform», «fourier series») is left alone whatever
+   its count, because the reader will refuse it.
+3. Baseline probe on the clean tree, edit, probe — and read `lost` first: every
+   row it names should be a bin that held one wrong binding.
+4. `make match FORCE=1`, `_review.ts export`, one reader per batch, `import`.
+   The readings come back in the vetted-channel band (12–21%), not the search
+   band, because the channels were read before the phrases were.
+
+Two rules the morning also fixed. **A one-word keyword that is a subject word
+is a homonym waiting to happen** — «analysis» owns «structural analysis» and
+«network analysis» for `real-analysis`, «management» owns «financial
+management» for `management-intro` — and the probe's `changed` column is
+where it shows. And **the guess is not the binding**: a 0.68 for a wrong
+course publishes nothing, so a wrong guess costs nothing until the day the
+one-word keyword is strengthened; the pair count is how to see the homonym
+before that day.
