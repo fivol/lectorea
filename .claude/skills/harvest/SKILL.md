@@ -38,8 +38,13 @@ to stop.
    rule pass it replays writes its verdicts.
 2. **The day is the Pacific one.** `quotaDateKey()`, never `date()`, never the
    local date.
-3. **Nothing is written without `--apply`.** `_hunt`, `_probe`, `_merge`,
-   `_vet`, `_refusals` look by default.
+3. **Nothing is written without `--apply`.** `_probe`, `_merge`, `_vet`,
+   `_refusals` look by default. **`_hunt` is the exception:** it *asks* its
+   questions with or without the flag — 100 units each, written to `searches`
+   either way — and `--apply` gates only the queueing. So there is no free
+   dry run of a hunt; run it with `--apply` on the path you mean to keep, and
+   a second run on the same path carries the first one's candidates forward
+   ([pitfalls.md](../../../docs/agents/pitfalls.md#_huntts-without---apply-is-not-a-look--it-buys-the-answers-and-the-report-was-their-only-copy)).
 4. **Never commit** `data/cache.db`, `.env`, `public/data/`. Commit an explicit
    list of files — the working tree is shared with other sessions.
 5. **A keyword change is a guess about 100 000 titles.** Baseline → edit →
@@ -58,6 +63,19 @@ hours left on it, what is queued and what that would cost, how many search
 questions are still unasked, how many bindings wait on a reader, whether the
 release is a generation this cache does not descend from — and then names the
 next move for each.
+
+Since 2026-09-15 it also prints **what the units bought**, off the data rather
+than off the logs: yesterday's and today's spend by endpoint (the report's
+«where it went» row — copy it, never assemble it by hand; the hand version had
+`_vet.ts` at one unit a channel for three weeks while the bodies said two), the
+walk split by tier — how much of what was walked is on a playlist a course
+claims, and how much on the refused bins that are never shown — the pending
+queue by the same tiers, the size of the 0.72 pen, and how far `main` is ahead
+of `origin/main`. **The tier line is the one to read before spending a unit:**
+on 09-13 and 09-14 the crawl walked 59 000 units a day of which 89% of the
+videos were refused-tier, and the reports priced it «12 units a playlist»,
+which looked ordinary
+([pitfalls.md](../../../docs/agents/pitfalls.md#the-video-queue-was-ordered-not-bounded-and-the-back-of-the-queue-was-most-of-the-crawl)).
 
 **If yesterday has no report, yesterday's session died — read its scratchpad
 before spending.** The scheduled session is killed without warning (exit 137
@@ -145,6 +163,15 @@ the end and the exit code carries it.
 what the wait is for; its writing half — `_probe`, `make match FORCE=1` — waits
 for the pipeline to end.
 
+**Price the walk per binding, not per playlist.** Tier 4 — refused, or huge and
+unclaimed — is parked since 09-15 and no longer walked, but the reading stays
+mandatory: if `_day.ts` says less than a third of the queued units sit on
+playlists a course claims, the crawl is a *mining* crawl — it buys
+descriptions for `make mine`, not bindings — and it takes the day's surplus
+after the seams that bind, not the first 50 000 units. A day's crawl is judged
+by the bindings it published, and a crawl that published few is the reason to
+read the tier line, not a normal day.
+
 ## 2 · While it spends — bind what is already on disk (free)
 
 The cheapest phase and the one most often skipped. A course is thin either
@@ -200,8 +227,10 @@ during.
 
 The one seam that has beaten search per published binding (48 units against
 the late English qualifiers' 62–94 on 2026-09-10) and the one that punishes a
-skipped step hardest. `_vet.ts` costs a unit a channel and prints the twelve
-largest playlists; **the decision is made on those titles, never on
+skipped step hardest. `_vet.ts` costs a unit a channel — a page of its
+playlists, which names its owner; until 09-15 it paid a second unit for a
+`channels.list` it read only the title from, 12 377 of them on 09-14, and the
+ledger called it one — and prints the twelve largest playlists; **the decision is made on those titles, never on
 `courseLike`** — a *unit* of a course («WKB Approximation ( Quantum
 Mechanics )») clears every number and is what a reader then refuses at 54%.
 So the vet output is read before a unit of crawl is spent on it:
@@ -232,7 +261,8 @@ about 20 units a published binding. Three things keep it that cheap: a
 reader-refused binding no longer counts as a hole, a channel with one
 course-like playlist at most is refused before a reader sees it, and the
 verdict files are validated back through YAML before anything trusts them.
-The loop is `_holes.ts 1 --lang=en --candidates=1200 → _vet.ts (≈2500 units)
+The loop is `_holes.ts 1 --lang=en --candidates=1200 → _vet.ts (≈1300 units
+since 09-15; 2500 before it)
 → _adopt.ts export → readers → import --apply → make pipeline`, about ninety
 minutes a round, and a round vetted on the day's last units is tomorrow's
 first discovery.
@@ -477,8 +507,14 @@ pnpm tsx scripts/_day.ts --release      # "this cache descends from it" or it do
 ```
 
 Then report: units spent of the budget, playlists and videos before/after,
-bindings added and confirmed, refusal rate, what the rules learned, and what is
-left for tomorrow.
+bindings added and confirmed, refusal rate, what the rules learned, what is
+left for tomorrow — and **what waits on the user, priced**: the commits
+`origin/main` lacks and the providers the site therefore files under
+`unknown`, the rows in the 0.72 pen, the courses `_gaps.ts` names with the
+playlists waiting for each. A day's summary that ends «waiting on the user»
+without the cost of the wait is how 38 commits and 4 500 providers sat
+unpushed for eighteen days while the nightly rebuilt the site from a
+309-provider file.
 
 ## The stop condition
 
@@ -486,6 +522,26 @@ The day is done when **either** the ledger is empty **or** all three of these
 hold: the video queue is empty, `make mine` returns little, and the question
 pool is empty with no phrasing worth its 47 200 units. Anything else is quota
 left to expire.
+
+**But a unit is not a unit, and the order of spending is the whole game.**
+Units expire, so spending them all is right; spending the *first* 50 000 on
+the seam that pays least is not, because the scarce things are now the
+session's hours and the readers, not the ledger — the English seams have been
+at or near their floor since 09-14. So, every day, in this order:
+
+1. the free seams first — the review round, the refusal buckets, and the 0.72
+   pen once it has the user's yes (it is sized by `_day.ts`; it costs no unit
+   and is worth more bindings than a day of crawl);
+2. then the seam with the lowest *measured* units per confirmed binding —
+   the channel tiers at 17–48, English search on a fresh phrasing at ~29 —
+   in the foreground;
+3. a seam measured above ~100 units a confirmed binding (the spent alias
+   axis at 245, `videos` at ~400, the Russian pool at 175 a *queued*
+   playlist) takes the surplus, in the background, and never the session's
+   attention; it is not rehearsed further while a cheaper seam is unread.
+
+The measurement is in the report's ledger rows and in `_yield.ts`, and a seam
+without one is measured on its first 5 000 units before it is handed a day.
 
 ## Running under a loop
 

@@ -2229,3 +2229,37 @@ where it shows. And **the guess is not the binding**: a 0.68 for a wrong
 course publishes nothing, so a wrong guess costs nothing until the day the
 one-word keyword is strengthened; the pair count is how to see the homonym
 before that day.
+
+## The day's ledger is read from the saved bodies, the walk is priced by tier, and the wait is priced too
+
+Three readings `_day.ts` prints since 2026-09-15, each the mechanical form
+of a lesson the reports had been re-learning by hand:
+
+- **Where the units went, by endpoint.** Every API call is one row in
+  `raw_responses` with its endpoint, and `search` is the only one over a unit,
+  so yesterday's and today's spend fall out of a group-by (found by bisecting
+  the primary key, since `fetched_at` has no index and the table is a million
+  bodies). The report copies the line. The hand-assembled version had
+  `_vet.ts` at half its price for three weeks
+  ([pitfalls.md](pitfalls.md#the-vet-paid-two-units-a-channel-for-three-weeks-and-the-ledger-said-one--because-the-ledger-was-assembled-from-logs)).
+- **The walk, by tier.** Walked and queued playlists split into *bound*
+  (≥0.75, the only tier the build shows), the *0.72 pen*, *refused* and
+  *unmatched*, with videos and units per tier. The share of a day's walk on
+  bound playlists is the crawl's yield, and 4% (09-14) is what a day of
+  walking bins looks like — the number that would have caught
+  [the queue that was ordered, not bounded](pitfalls.md#the-video-queue-was-ordered-not-bounded-and-the-back-of-the-queue-was-most-of-the-crawl)
+  on its first morning instead of its fifth.
+- **The pen and the push.** The 0.72 pen (alive, titled, 8+ videos, bound at
+  0.70–0.75, never read) was 610 rows when it was sized on 09-03 and 8449 on
+  09-15, 90% Latin-script: the channels adopted in between filled it, and it
+  is a reader's seam at 0 units that only the user can open (the export and
+  the build do not take the rung). And `main` ahead of `origin/main` is
+  printed with what it costs — the nightly builds the site from there, so
+  4 875 providers here against 309 there is 4 500 channels' recordings filed
+  under `unknown` on the live site. «Waiting on the user» is written with a
+  price, because the unpriced form sat in eight reports and moved nothing.
+
+The rule under all three: **a number the day's decision turns on is printed
+by the tool that opens the day, off the data, not carried in a report's
+prose.** The report's job is to copy it and say what was done about it.
+

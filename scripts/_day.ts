@@ -159,6 +159,194 @@ function english(): { playlists: number; total: number; empty: string[]; thin: s
   return { playlists, total, empty, thin };
 }
 
+/* ─────────────────────────  What the units bought  ──────────────────────── */
+
+/** Pacific day keys for yesterday and today, oldest first. */
+function lastTwoDays(now = new Date()): string[] {
+  return [quotaDateKey(new Date(now.getTime() - 24 * 3_600_000)), quotaDateKey(now)];
+}
+
+/**
+ * The first `raw_responses` id fetched at or after `cutoff`, by bisection on
+ * the primary key. `fetched_at` has no index and the table is a million rows
+ * of API bodies, so a `WHERE fetched_at >= ?` is a scan of the whole thing;
+ * ids grow with time and pruning removes from the low end, so twenty point
+ * lookups find the edge instead.
+ */
+function sinceId(db: Db, cutoff: string): number | null {
+  const edge = one<{ lo: number | null; hi: number | null }>(
+    db,
+    `SELECT min(id) lo, max(id) hi FROM raw_responses`
+  );
+  if (edge.lo === null || edge.hi === null) return null;
+  const at = (id: number): string | null =>
+    one<{ fetched_at: string } | undefined>(
+      db,
+      `SELECT fetched_at FROM raw_responses WHERE id >= ? ORDER BY id LIMIT 1`,
+      id
+    )?.fetched_at ?? null;
+  let lo = edge.lo;
+  let hi = edge.hi + 1;
+  while (lo < hi) {
+    const mid = Math.floor((lo + hi) / 2);
+    const when = at(mid);
+    if (when !== null && when < cutoff) lo = mid + 1;
+    else hi = mid;
+  }
+  return lo;
+}
+
+/**
+ * Where the units went, by endpoint and Pacific day, off the saved bodies —
+ * every call is one row there, and `search` is the only one that costs more
+ * than a unit. This is the "where it went" row of the day's report, read from
+ * data instead of assembled from logs by hand: on 2026-09-14 the hand version
+ * had `_vet.ts` at "12 377 (one unit each)" and "discovery ≈ 14 000 (by
+ * difference)", and the bodies said the vet had paid twice, once for a
+ * `channels.list` it read nothing from.
+ */
+function unitsByEndpoint(db: Db): Map<string, Map<string, number>> {
+  const days = lastTwoDays();
+  const cutoff = new Date(Date.now() - 50 * 3_600_000).toISOString();
+  const from = sinceId(db, cutoff);
+  const byDay = new Map<string, Map<string, number>>(days.map((d) => [d, new Map()]));
+  if (from === null) return byDay;
+  const rows = db
+    .prepare(`SELECT endpoint, fetched_at FROM raw_responses WHERE id >= ?`)
+    .all(from) as Array<{ endpoint: string; fetched_at: string }>;
+  for (const row of rows) {
+    const day = byDay.get(quotaDateKey(new Date(row.fetched_at)));
+    if (!day) continue;
+    const cost = row.endpoint === 'search' ? SEARCH_COST : 1;
+    day.set(row.endpoint, (day.get(row.endpoint) ?? 0) + cost);
+  }
+  return byDay;
+}
+
+/**
+ * The four tiers a walked or queued playlist can be in, and what each one is
+ * worth to the site. Only the first is ever shown; the pen is shown once a
+ * reader says so; the other two buy descriptions for `make mine` and nothing
+ * else. The crawl of 09-13 and 09-14 was 69% and 91% refused-tier videos and
+ * the reports priced it per playlist, where it looked ordinary — this is the
+ * reading that would have said so on the first morning.
+ */
+type Tier = 'bound' | 'pen' | 'refused' | 'unmatched';
+const TIERS: Tier[] = ['bound', 'pen', 'refused', 'unmatched'];
+// `refused` is every recorded refusal, `unclaimed` (no course named) included —
+// that is how `data:match` writes them; `unmatched` has no row at all, which is
+// a playlist the rule pass has not seen yet.
+const TIER_SQL = `CASE
+  WHEN m.course_id IS NOT NULL AND COALESCE(m.refused, 0) = 0 AND m.confidence >= 0.75 THEN 'bound'
+  WHEN m.course_id IS NOT NULL AND COALESCE(m.refused, 0) = 0 THEN 'pen'
+  WHEN m.playlist_id IS NULL THEN 'unmatched'
+  ELSE 'refused' END`;
+
+type TierCount = { playlists: number; videos: number; units: number };
+const emptyTiers = (): Record<Tier, TierCount> =>
+  Object.fromEntries(TIERS.map((t) => [t, { playlists: 0, videos: 0, units: 0 }])) as Record<
+    Tier,
+    TierCount
+  >;
+/** A walk is a page of `playlistItems` and a page of `videos` per fifty, one page at least. */
+const walkUnits = (videos: number): number => Math.max(1, Math.ceil(videos / 50)) + Math.ceil(videos / 50);
+
+/** What the crawl walked, by Pacific day and tier. */
+function walked(db: Db): Map<string, Record<Tier, TierCount>> {
+  const days = lastTwoDays();
+  const cutoff = new Date(Date.now() - 50 * 3_600_000).toISOString();
+  const byDay = new Map(days.map((d) => [d, emptyTiers()]));
+  const rows = db
+    .prepare(
+      `SELECT p.videos_fetched_at AS at, COALESCE(p.video_count, 0) AS videos, ${TIER_SQL} AS tier
+         FROM playlists p LEFT JOIN matches m ON m.playlist_id = p.id
+        WHERE p.videos_fetched_at >= ?`
+    )
+    .all(cutoff) as Array<{ at: string; videos: number; tier: Tier }>;
+  for (const row of rows) {
+    const day = byDay.get(quotaDateKey(new Date(row.at)));
+    if (!day) continue;
+    const t = day[row.tier];
+    t.playlists += 1;
+    t.videos += row.videos;
+    t.units += walkUnits(row.videos);
+  }
+  return byDay;
+}
+
+/** What the pending video queue would buy, by tier — and how many are parked. */
+function queued(db: Db): { tiers: Record<Tier, TierCount>; parked: number } {
+  const tiers = emptyTiers();
+  const rows = db
+    .prepare(
+      `SELECT COALESCE(p.video_count, 0) AS videos, ${TIER_SQL} AS tier
+         FROM jobs j JOIN playlists p ON p.id = j.target
+         LEFT JOIN matches m ON m.playlist_id = p.id
+        WHERE j.type = 'videos' AND j.status = 'pending'`
+    )
+    .all() as Array<{ videos: number; tier: Tier }>;
+  for (const row of rows) {
+    const t = tiers[row.tier];
+    t.playlists += 1;
+    t.videos += row.videos;
+    t.units += walkUnits(row.videos);
+  }
+  const parked = one<{ c: number }>(
+    db,
+    `SELECT count(*) c FROM jobs WHERE type = 'videos' AND status = 'parked'`
+  ).c;
+  return { tiers, parked };
+}
+
+/**
+ * The 0.72 holding pen: alive, titled, eight videos or more, bound by the
+ * rules at 0.70–0.75 and never put to a reader. The rung is deliberate
+ * (data-traps.md, "The 0.72 tier is a holding pen") and was 610 rows when it
+ * was sized on 2026-09-03; the channels adopted since have filled it. Nothing
+ * here costs a unit — it is a reader's seam, and the crawl has already paid
+ * for the videos.
+ */
+function pen(db: Db): { rows: number; latin: number } {
+  const rows = db
+    .prepare(
+      `SELECT p.title FROM playlists p
+         JOIN matches m ON m.playlist_id = p.id
+         LEFT JOIN verdicts v ON v.playlist_id = p.id
+        WHERE p.alive = 1 AND p.title IS NOT NULL AND p.video_count >= 8
+          AND m.course_id IS NOT NULL AND COALESCE(m.refused, 0) = 0
+          AND m.confidence >= 0.70 AND m.confidence < 0.75 AND v.playlist_id IS NULL`
+    )
+    .all() as Array<{ title: string }>;
+  return { rows: rows.length, latin: rows.filter((r) => !/[Ѐ-ӿ]/.test(r.title)).length };
+}
+
+/**
+ * What `main` holds that `origin/main` does not. The nightly builds the site
+ * from `origin/main`, so every channel, provider and keyword committed here and
+ * not pushed is a day's work the site cannot see — and a provider it lacks
+ * files that channel's recordings under `unknown`. Local knowledge only: no
+ * fetch, so the count is a floor.
+ */
+function unpushed(): { commits: number; since: string; providers: { there: number; here: number } } | null {
+  const git = (...args: string[]): string =>
+    execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  try {
+    const commits = Number(git('rev-list', '--count', 'origin/main..main'));
+    const since = git('log', '-1', '--format=%ad', '--date=short', 'origin/main');
+    const count = (text: string): number => (text.match(/^- id:/gm) ?? []).length;
+    return {
+      commits,
+      since,
+      providers: {
+        there: count(git('show', 'origin/main:data/providers.yaml')),
+        here: count(fs.readFileSync(path.join(paths.data, 'providers.yaml'), 'utf8')),
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
 /**
  * What the release holds, if asked for. One `gh` call and no quota — but it is
  * network, so it stays behind a flag: a wake-up that only wants to know whether
@@ -198,7 +386,12 @@ function moves(
   questions: ReturnType<typeof pool>,
   ahead: ReturnType<typeof release>,
   local: { playlists: number; descends: string | null },
-  englishHoles: string[]
+  englishHoles: string[],
+  bought: {
+    queue: ReturnType<typeof queued>;
+    pen: ReturnType<typeof pen>;
+    behind: ReturnType<typeof unpushed>;
+  }
 ): string[] {
   const list: string[] = [];
 
@@ -232,9 +425,19 @@ function moves(
   }
 
   if (held.queued > 0) {
+    const t = bought.queue.tiers;
+    const units = TIERS.reduce((sum, tier) => sum + t[tier].units, 0);
+    const shown = t.bound.units + t.pen.units;
     list.push(
-      `${held.queued} playlists queued ≈ ${Math.round(held.queued * VIDEO_WALK)} units — ` +
-        '`make pipeline` (and it refills for free: `make mine && make match`)'
+      `${held.queued} playlists queued ≈ ${units} units, ${Math.round((shown / Math.max(1, units)) * 100)}% ` +
+        'of it on playlists a course claims — `make pipeline` (and it refills for free: ' +
+        '`make mine && make match`)' +
+        // Below a third the queue is a mining queue: it buys descriptions, not
+        // bindings, and its units come after every seam that binds.
+        (shown / Math.max(1, units) < 1 / 3
+          ? '; mostly unclaimed — it buys descriptions for `make mine`, not bindings, so ' +
+            'the seams that bind go first and this takes the surplus'
+          : '')
     );
   } else {
     list.push('the video queue is empty — `make mine && make match` before anything is bought');
@@ -276,6 +479,22 @@ function moves(
       `${held.unconfirmed} bindings wait on a reader ≈ ${Math.ceil(held.unconfirmed / 150)} ` +
         'batches — `pnpm tsx scripts/_review.ts export <dir> --size=150`, and nothing publishes ' +
         'until they come back'
+    );
+  }
+
+  if (bought.pen.rows >= 200) {
+    list.push(
+      `the 0.72 pen holds ${bought.pen.rows} rows (${bought.pen.latin} Latin-script) the crawl has ` +
+        'already paid for — a reader could settle them for 0 units, but the export and the ' +
+        'build do not take the rung yet: a decision for the user, sized here so it is asked'
+    );
+  }
+
+  if (bought.behind && bought.behind.commits > 0) {
+    list.push(
+      `${bought.behind.commits} commits unpushed since ${bought.behind.since} — the nightly builds ` +
+        `the site from origin/main, which knows ${bought.behind.providers.there} providers of the ` +
+        `${bought.behind.providers.here} here; the rest file under \`unknown\` there. Waits on the user`
     );
   }
 
@@ -328,6 +547,45 @@ function main(): void {
         `${en.empty.length} courses with none, ${en.thin.length} with fewer than four`
     );
   }
+
+  // What the units bought — yesterday and today, off the data. The day's
+  // report copies these two lines; they are not assembled from logs.
+  const spent = unitsByEndpoint(db);
+  const walk = walked(db);
+  for (const day of lastTwoDays()) {
+    const by = spent.get(day) ?? new Map<string, number>();
+    const total = [...by.values()].reduce((a, b) => a + b, 0);
+    if (total === 0) continue;
+    const parts = [...by.entries()].sort((a, b) => b[1] - a[1]).map(([e, u]) => `${e} ${u}`);
+    console.log(`  ${day === ledger.day ? 'today' : day}: ${total} units — ${parts.join(' · ')}`);
+    const tiers = walk.get(day);
+    if (!tiers) continue;
+    const videos = TIERS.reduce((sum, t) => sum + tiers[t].videos, 0);
+    if (videos === 0) continue;
+    const share = (t: Tier): string => `${Math.round((tiers[t].videos / videos) * 100)}%`;
+    console.log(
+      `    the walk: ${TIERS.reduce((sum, t) => sum + tiers[t].playlists, 0)} playlists, ` +
+        `${videos} videos ≈ ${TIERS.reduce((sum, t) => sum + tiers[t].units, 0)} units — ` +
+        `bound ${share('bound')} (${tiers.bound.playlists} playlists) · pen ${share('pen')} · ` +
+        `refused ${share('refused')} · unmatched ${share('unmatched')} of the videos`
+    );
+  }
+  const queue = queued(db);
+  const pending = TIERS.reduce((sum, t) => sum + queue.tiers[t].playlists, 0);
+  if (pending > 0 || queue.parked > 0) {
+    console.log(
+      `  queued: ${TIERS.map((t) => `${t} ${queue.tiers[t].playlists} (≈${queue.tiers[t].units})`).join(' · ')}` +
+        ` · parked ${queue.parked}`
+    );
+  }
+  const held72 = pen(db);
+  const behind = unpushed();
+  console.log(
+    `  the 0.72 pen: ${held72.rows} rows, ${held72.latin} Latin-script — a reader's seam, 0 units` +
+      (behind
+        ? ` · unpushed: ${behind.commits} commits since ${behind.since} (providers ${behind.providers.there} there / ${behind.providers.here} here)`
+        : '')
+  );
   if (wantsRelease) {
     console.log(
       ahead
@@ -348,7 +606,8 @@ function main(): void {
     questions,
     ahead,
     { playlists: held.playlists, descends },
-    en ? [...en.empty, ...en.thin] : []
+    en ? [...en.empty, ...en.thin] : [],
+    { queue, pen: held72, behind }
   )) {
     console.log(`· ${move}`);
   }

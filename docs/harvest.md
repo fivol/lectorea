@@ -552,7 +552,7 @@ asked between 08-21 and 09-02 had returned **20 256 channels** not in either
 channel file, and every one of them sat in `raw_responses` unread until
 2026-09-13, when the reading machine from Seam 2 was pointed at them: ids out
 of the saved bodies (ranked by how many courses returned each, then by hits),
-`_vet.ts` at ~2.2 units a channel, `_adopt.ts export` refusing exam markers
+`_vet.ts` at ~2.2 units a channel (1.2 since 09-15 — the extra unit was a `channels.list` it read only the title from), `_adopt.ts export` refusing exam markers
 and one-course shelves mechanically, a reader per 48. Measured over the first
 4 000 of the ranking:
 

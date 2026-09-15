@@ -452,7 +452,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 
 | Command | Cost | What it answers |
 |---|---|---|
-| `_day.ts [--release]` | free | what is left of the day, and what to spend it on — quota, queue, unasked questions, review debt, and whether the release has moved |
+| `_day.ts [--release]` | free | what is left of the day, and what to spend it on — quota, queue, unasked questions, review debt, whether the release has moved; and since 09-15 what yesterday's units bought (spend by endpoint off `raw_responses`, the walk and the queue by tier), the 0.72 pen, and how far `main` is ahead of `origin/main` |
 | `_refusals.ts [bucket] [out.json]` | free | why were these playlists refused |
 | `_gaps.ts [course-id]` | free | is a course worth adding — what waits for it, and what it would take from its neighbours |
 | `_noisy.ts [min]` | free | which keywords claim and never win |

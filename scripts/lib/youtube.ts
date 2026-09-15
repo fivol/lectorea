@@ -205,6 +205,29 @@ export function createClient(db: Db, { allowSearch = false } = {}) {
       return collected;
     },
 
+    /**
+     * Titles for up to 50 channels per unit — the batched half of `channel()`.
+     *
+     * `_vet.ts` used to resolve every candidate through `channel()` first, one
+     * unit each, and read nothing from the answer but the title: on 2026-09-14
+     * that was 12 377 units, as much again as the playlist pages that were the
+     * whole point. A playlist page already names its owner, so this is only
+     * for the ids that own no playlist at all. Missing ids are simply absent
+     * from the answer, which is how a deleted channel is told from an empty one.
+     */
+    async channelTitles(ids: string[]): Promise<Array<{ id: string; title: string }>> {
+      const collected: Array<{ id: string; title: string }> = [];
+      for (const chunk of chunked(ids, 50)) {
+        const body = await call<ChannelSnippetResponse>('channels', {
+          part: 'snippet',
+          id: chunk.join(','),
+          maxResults: '50',
+        });
+        for (const item of body.items ?? []) collected.push({ id: item.id, title: item.snippet.title });
+      }
+      return collected;
+    },
+
     /** All playlists owned by a channel, paging 50 at a time. */
     async channelPlaylists(channelId: string): Promise<PlaylistItem[]> {
       const collected: PlaylistItem[] = [];
@@ -462,6 +485,10 @@ type ChannelListResponse = {
     snippet: { title: string };
     contentDetails: { relatedPlaylists: { uploads: string } };
   }>;
+};
+
+type ChannelSnippetResponse = {
+  items?: Array<{ id: string; snippet: { title: string } }>;
 };
 
 type ChannelStatsResponse = {

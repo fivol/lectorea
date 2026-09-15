@@ -17,7 +17,9 @@ like". A number that is a guess goes in the last section, labelled as one.
 | | |
 |---|---|
 | spent / budget | 90 431 of 95 000 |
-| where it went | crawl 2 562 · search 79 800 · ownership 8 069 |
+| where it went | playlistItems 30 513 · videos 30 101 · playlists 14 576 · channels 13 441 · search 6 100 — the `_day.ts` line, copied |
+| the walk | 12 682 playlists, 1 062 563 videos ≈ 59 454 units — bound 4% · pen 7% · refused 89% of the videos |
+| per confirmed binding | crawl ≈ N · channel seam ≈ N · search ≈ N — units of the row above over the bindings a reader confirmed from that seam today |
 | left to expire | 4 569 — and why: <reason, or "nothing left to buy"> |
 
 ## What moved
@@ -44,9 +46,24 @@ is what stops tomorrow re-deriving it.
 - unasked questions: N playlist, N channel
 - unconfirmed bindings: N
 - the thing this day ran out of time for, named exactly enough to start from
+
+## Waiting on the user — priced
+- N commits unpushed since <date>: the nightly builds the site from `origin/main`, which knows N providers of the N here
+- the 0.72 pen: N rows (N Latin-script) a reader could settle for 0 units
+- courses `_gaps.ts` names, each with the playlists waiting for it
+- anything else only a person can do (a key for the runner, a taxonomy call)
 ```
 
-Two rules about the last section, both learned the expensive way:
+Two rules about the ledger, learned on 2026-09-15 by reading the saved bodies:
+the «where it went» and «the walk» rows are **copied from `_day.ts`**, never
+assembled from logs — the hand-assembled version had `_vet.ts` at one unit a
+channel for three weeks when it paid two, and «discovery ≈ 14 000 (by
+difference)» was where the other half hid. And the crawl is priced **per
+confirmed binding**, not per playlist: at 12 units a playlist the walk of
+09-14 looked ordinary, and 89% of its videos were refused-tier bins that are
+never shown.
+
+Two rules about the last sections, both learned the expensive way:
 
 - **Name where you looked, not what you concluded.** "No Western field-school
   channel publishes a method course" is a finding; "field archaeology does not
@@ -54,3 +71,7 @@ Two rules about the last section, both learned the expensive way:
 - **Write the refusals down.** A candidate channel, phrasing or course that was
   considered and rejected is worth more than one accepted: it is the only thing
   that stops the next day spending itself on the same question.
+- **Price the wait.** «Waiting on the user: git push» was written on eight of
+  twelve reports and nothing moved; «38 commits, and the site is built from a
+  309-provider file against 4 875 here» is the same fact with its cost on it,
+  and a cost is what gets a decision.

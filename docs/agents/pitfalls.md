@@ -1965,3 +1965,63 @@ question is not where they sit in the queue but why they are in it. And read
 the crawl's cost per binding, not per playlist: today's 599 walks looked like
 a normal 12 units a playlist until the join to `matches` said two of them had
 a course.
+
+## `_hunt.ts` without `--apply` is not a look — it buys the answers, and the report was their only copy
+
+**Assumed:** the harvest skill's ground rule — "nothing is written without
+`--apply`; `_hunt`, `_probe`, `_merge`, `_vet`, `_refusals` look by default" —
+meant a dry run of `_hunt.ts` was free, so the natural sequence was a dry run
+to read the brief, then the same command with `--apply` on the same path.
+
+**It was:** `--apply` gates only the queueing. The questions are asked either
+way, at 100 units each, and each is written to the `searches` table either
+way — that table is what makes a question "asked once, ever". The candidates
+those questions returned live in exactly one place: the report at `out`. So
+on 2026-09-15 the dry run asked 17 `tutorial` questions about the four
+English-thin courses (1843 units with the ownership probes), and the `--apply`
+run that followed on the same path skipped all 17 as already bought, found 0
+candidates, and wrote a report of 0 candidates over the one that held them.
+Re-asking cost the same 1843 again (`--variant=11 --repeat`, the one flag
+combination that re-asks only that phrasing).
+
+**The fix:** `_hunt.ts` now carries forward the candidates of a report already
+at its output path (`carryForward`), re-judged, behind the run's own; and its
+docstring no longer says "nothing is written". The skill's ground rule 3 names
+`_hunt` as the exception.
+
+**How not to repeat it:** a tool that talks to a paid API is read for *what it
+spends*, not for what it writes — the two are different columns. And a
+resumable run is resumable only if its state has two copies or the tool
+refuses to write the second one over the first; check which before a second
+run on the same path.
+
+## The vet paid two units a channel for three weeks, and the ledger said one — because the ledger was assembled from logs
+
+**Assumed:** `_vet.ts` costs "a unit a channel" (its docstring, the skill,
+the tool table, every report since 09-10), and the day's «where it went» row
+could be assembled from the tools' own log lines plus a «by difference»
+remainder.
+
+**It was:** the tool resolved every candidate through `channels.list` first —
+one unit — and read nothing from the answer but the title, then paid the
+playlist page that was the whole point. `raw_responses` for 2026-09-14 held
+**13 383 single-id `channels` calls** beside 14 379 `playlists` pages: the
+12 377 channels vetted that day cost 24 700 units, not 12 377, and the
+report's «discovery ≈ 14 000 (by difference)» was where the other half hid.
+`harvest.md` had even measured «~2.2 units a channel» on 09-13 and nothing
+downstream read it. Over 09-12/13/14 (≈45 000 channels vetted) that is
+≈45 000 units — half a day — for titles the playlist page already carried.
+
+**The fix:** an id goes straight to its playlist page and takes the owner's
+title from it; only a `@handle` is resolved first, and the ids that own no
+playlist at all are named afterwards fifty to the unit
+(`api.channelTitles`). And `_day.ts` now prints the spend **by endpoint, off
+`raw_responses`**, for yesterday and today — the report copies that line and
+assembles nothing.
+
+**How not to repeat it:** a tool that talks to the API is priced by counting
+its calls in the saved bodies, once, and the price is written next to the
+call it makes. A ledger row with «by difference» in it is a row nobody
+measured, and a docstring's price is a claim about the code on the day the
+docstring was written.
+
