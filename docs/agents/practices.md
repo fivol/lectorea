@@ -2186,6 +2186,23 @@ is worth what the night walked), and the old *foreign generation* only when
 neither holds. A stamp written before 2026-09-14 has no `parent` and falls
 through to the old message; the run log is the fallback for those.
 
+**And the fallback is read by the tool since 2026-09-16, because "before
+2026-09-14" turned out to mean "every nightly until `main` is pushed".** The
+runner publishes with origin/main's code, which is 39 commits behind and
+writes the old stamp, so each night's re-stamp of the laptop's own generation
+comes back as *a generation this cache does not descend from* — and on 09-16
+that read cost a 2.2 GB download and a four-minute union to learn the night
+had bought **294 videos** onto a queue the laptop had walked itself. The two
+facts the lineage would have carried were in the run log all along
+(`restored 7146.1 MB: 252345 playlists`, `потрачено 9505 units`), so
+`_day.ts` now finds the run whose span holds the publish moment, reads
+those two lines off `gh run view --log`, and says: *no lineage; the run
+restored N playlists and spent M units — at 0 nothing to merge, at N equal to
+the release's count it walked videos onto what it restored and added no
+playlist*. The download is still the answer when M > 0 and the videos
+matter; the point is that the tool says how much is at stake before it is
+paid for. The lineage stamp itself arrives on the runner with the push.
+
 The transferable shape: **when a check compares two identities, and the
 cheap way to tell "different" from "descended" is to download the whole
 thing, put the lineage in the identity.** A few dozen bytes beside the 617 MB
@@ -2229,6 +2246,47 @@ where it shows. And **the guess is not the binding**: a 0.68 for a wrong
 course publishes nothing, so a wrong guess costs nothing until the day the
 one-word keyword is strengthened; the pair count is how to see the homonym
 before that day.
+
+**The second pass, 2026-09-16, measured what a repeat of the loop is worth.**
+The same pair count the next morning, over 18 746 vetted below-threshold rows,
+had its top pair at 59 («object oriented programming») where the first pass
+had started at 75, and the first forty pairs split three ways: **44 phrases**
+that were a course's name under a neighbour's guess (36 English, 8 Russian —
+«mathematical analysis», «microprocessor and microcontroller», «control
+system engineering», «literary criticism», «cyber security», «old testament
+survey», «семинары по математическому анализу», «алгебраическая топология»);
+about as many that were **courses the catalogue lacks**, which is a `_gaps.ts`
+list and not a keyword («object oriented programming» 59+7+4 in two
+languages, «internet of things» 27, «international economics» 22,
+«structural analysis» 22, «гармонический анализ» 24 + «fourier analysis» 8,
+«management information systems» 24, «quantum computing» 15); and a few
+**units** left alone («probability distributions», «general pharmacology»,
+«linear programming problem»). One probe: **+961 / −36 / ~7**, the losses
+IB-Business-Management topic playlists, «Reinforcement Learning | Applied
+Deep Learning» and other units that had held one binding each, plus three
+correct ones lost to ambiguity («Vector analysis || Mathematical physics»
+now splits between `calculus-3` and `mathematical-physics`). Readers
+confirmed **744 of 909 (18.2% refused)** — the vetted-channel band again.
+
+So the second pass is worth a third of the first and reads in the same
+twenty minutes, and the top of the list after it is mostly gaps: the loop
+has a floor, and the floor is a list of courses for the user. Two homonyms
+the probe's `gained` caught before a reader had to: «Network Analysis: PERT
+and CPM» (operations research, bound by the circuits keyword — «pert and
+cpm» and its orderings went to `project-management`, and the bare «pert»
+did not, because with the three-letter tolerance it binds «Perth»), and
+«RGPV Data Structure for CSE, Cyber Security, IT, AIML» — a title that lists
+*departments*, where the department name is a whole segment at coverage 1.0
+and beats the course name at 0.5
+([data-traps.md](data-traps.md#a-title-that-lists-departments-binds-to-the-department)).
+
+**A refused phrasing keeps its row.** `tutorial`, rehearsed on 09-15 (63
+questions), read 2.7 bound per 100 units and 28 published — 0.44 a question
+against `principles`' 1.85 — and was shelved; the 628 questions it left
+unasked were the whole of the English playlist pool `_day.ts` had been
+advertising. Refused phrasings now live in `SHELVED_QUALIFIERS`
+(`lib/questions.ts`): `questionsFor` never reads it, `_yield.ts` attributes
+by it, so «(other)» no longer swallows the measurement that refused a word.
 
 ## The day's ledger is read from the saved bodies, the walk is priced by tier, and the wait is priced too
 

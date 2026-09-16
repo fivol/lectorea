@@ -1134,3 +1134,21 @@ analysis») the segment is a course the catalogue lacks and the pair is a
 `_gaps.ts` question. Either way the pair is read in a minute and the probe
 settles it — which is the check the 09-10 measurement above skipped by
 counting furniture instead.
+
+## A title that lists departments binds to the department
+
+«RGPV Data Structure for CSE, Cyber Security, IT, AIML, DS & AIDS — B.Tech 3rd
+Sem» is a data-structures course. The rules bound it to `computer-security`
+(2026-09-16, the morning «cyber security» became a keyword), and the reason
+is the segment logic working as designed: the title splits on commas, «Cyber
+Security» is a segment covered 1.0 by a keyword, and «Data Structure for CSE»
+is a segment covered 0.5 by another — full coverage wins. Indian
+university-stream titles do this routinely: the *branches* a course is taught
+to are listed after it, and every branch name (CSE, IT, Cyber Security,
+AIML, Data Science, ECE, EEE) is also a course name here. It affects a
+handful of titles per keyword round and a reader refuses each as
+`wrong-course`, so it has not been worth a rule; but when a keyword that is
+also a department name is added («cyber security», «data science»,
+«artificial intelligence»), read the probe's `gained` for a comma-list before
+a reader has to.
+

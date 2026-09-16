@@ -360,7 +360,59 @@ type Stamp = {
   parent?: string | null;
   /** What the publisher's own keys spent on its Pacific day. */
   spent?: number;
+  /**
+   * What the nightly's own log says, read only when the stamp carries no
+   * lineage. The runner publishes with origin/main's code, and until main is
+   * pushed that code writes the old stamp — so every nightly re-stamp of this
+   * cache's generation reads as "a generation this cache does not descend from",
+   * and on 2026-09-16 that cost a 2.2 GB download to learn the night had bought
+   * 294 videos. The run log had said `потрачено 9505` all along.
+   */
+  night?: { run: number; restored: number | null; spent: number | null } | null;
 };
+
+/**
+ * The nightly run that published a stamp, and what its log says it restored and
+ * spent. Found by the clock: the publish moment falls inside the run's span.
+ */
+function nightLog(publishedAt: string): Stamp['night'] {
+  try {
+    const runs = JSON.parse(
+      execFileSync(
+        'gh',
+        [
+          'run',
+          'list',
+          '--workflow=refresh.yml',
+          '--limit',
+          '6',
+          '--json',
+          'databaseId,createdAt,updatedAt',
+        ],
+        { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
+      )
+    ) as Array<{ databaseId: number; createdAt: string; updatedAt: string }>;
+    const at = Date.parse(publishedAt);
+    const run = runs.find(
+      (r) => Date.parse(r.createdAt) <= at && at <= Date.parse(r.updatedAt) + 5 * 60_000
+    );
+    if (!run) return null;
+    const log = execFileSync('gh', ['run', 'view', String(run.databaseId), '--log'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 256 * 1024 * 1024,
+    });
+    const restored = /restored [\d.]+ MB: (\d+) playlists/.exec(log);
+    const spent = /потрачено (\d+) units/.exec(log);
+    return {
+      run: run.databaseId,
+      restored: restored ? Number(restored[1]) : null,
+      spent: spent ? Number(spent[1]) : null,
+    };
+  } catch {
+    return null;
+  }
+}
 
 function release(): Stamp | null {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lectorea-stamp-'));
@@ -370,7 +422,9 @@ function release(): Stamp | null {
       ['release', 'download', 'data-cache', '--pattern', 'cache.db.stamp', '-D', dir, '--clobber'],
       { stdio: 'ignore' }
     );
-    return JSON.parse(fs.readFileSync(path.join(dir, 'cache.db.stamp'), 'utf8'));
+    const stamp = JSON.parse(fs.readFileSync(path.join(dir, 'cache.db.stamp'), 'utf8')) as Stamp;
+    if (stamp.parent === undefined) stamp.night = nightLog(stamp.published_at);
+    return stamp;
   } catch {
     return null;
   } finally {
@@ -410,6 +464,22 @@ function moves(
           (ahead.spent === 0
             ? 'nothing to merge; publish over it when the day ends'
             : '`pnpm tsx scripts/_merge.ts <snapshot.db>` to take what the night walked')
+      );
+    } else if (ahead.night) {
+      // No lineage on the stamp — origin/main's publisher — but the run log
+      // says what the night restored and spent, which is the same two facts.
+      const { restored, spent } = ahead.night;
+      list.push(
+        `the release (${ahead.published_at}) carries no lineage — the runner publishes with ` +
+          `origin/main's code until main is pushed — but its run log says it restored ` +
+          `${restored ?? '?'} playlists and spent ${spent ?? '?'} units: ` +
+          (spent === 0
+            ? 'a re-stamp of what it restored, nothing to merge; publish over it when the day ends'
+            : restored !== null && restored === ahead.playlists
+              ? 'it walked videos onto the generation it restored and added no playlist — ' +
+                '`pnpm tsx scripts/_merge.ts <snapshot.db>` says how many, and a day that ' +
+                'walked the same queue here already holds most of them (294 of 9505 units on 09-16)'
+              : '`pnpm tsx scripts/_merge.ts <snapshot.db>` prints what each side holds alone, and deletes nothing')
       );
     } else {
       const bigger = ahead.playlists > local.playlists;
@@ -594,7 +664,10 @@ function main(): void {
               ? ' — this cache descends from it'
               : ahead.parent && ahead.parent === descends
                 ? ` — it descends from this cache's generation (${ahead.spent ?? '?'} units spent on top)`
-                : '')
+                : ahead.night
+                  ? ` — no lineage on the stamp; run ${ahead.night.run} restored ` +
+                    `${ahead.night.restored ?? '?'} playlists and spent ${ahead.night.spent ?? '?'} units`
+                  : '')
         : '  release: could not be read (gh, or no data-cache release)'
     );
   }

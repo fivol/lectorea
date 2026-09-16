@@ -22,13 +22,15 @@
  */
 import Database from 'better-sqlite3';
 import { paths } from './lib/config.js';
-import { QUALIFIERS, SCHOOL_QUALIFIERS } from './lib/questions.js';
+import { QUALIFIERS, SCHOOL_QUALIFIERS, SHELVED_QUALIFIERS } from './lib/questions.js';
 
 type Body = { items?: Array<{ id?: { playlistId?: string; channelId?: string } }> };
 
+// The shelved phrasings are attributed too: a refused word keeps its own row,
+// so the table can still say what refusing it was measured against.
 const ORDER: Record<string, string[]> = {
-  ru: [...SCHOOL_QUALIFIERS.ru, ...QUALIFIERS.ru],
-  en: [...SCHOOL_QUALIFIERS.en, ...QUALIFIERS.en],
+  ru: [...SCHOOL_QUALIFIERS.ru, ...QUALIFIERS.ru, ...SHELVED_QUALIFIERS.ru],
+  en: [...SCHOOL_QUALIFIERS.en, ...QUALIFIERS.en, ...SHELVED_QUALIFIERS.en],
 };
 
 function phrasingOf(q: string, lang: string): string {
@@ -84,12 +86,18 @@ function main(): void {
   // walk is in the order the phrasings are defined, which is the order the hunt
   // asks them in, so "marginal" means the same thing here as it does there.
   const seenPerCourse = new Map<string, Set<string>>();
+  // A body is NULL when a `--repeat` re-asked the question (saveRaw retires the
+  // predecessor's body and keeps its ledger row) or when prune emptied it. The
+  // ledger row still counts as a question paid for, but it has no ids to read,
+  // so it is counted here and skipped below — `JSON.parse(null)` is `null`, not
+  // an exception, and `.items` on it took the whole table down on 2026-09-16.
   const rows = db
     .prepare(
       `SELECT request_key, body, fetched_at FROM raw_responses
        WHERE endpoint = 'search' ORDER BY fetched_at`
     )
-    .all() as Array<{ request_key: string; body: string; fetched_at: string }>;
+    .all() as Array<{ request_key: string; body: string | null; fetched_at: string }>;
+  let retired = 0;
 
   type Cell = {
     queries: number;
@@ -130,13 +138,17 @@ function main(): void {
       published: 0,
     };
 
-    let body: Body;
+    if (row.body === null) {
+      retired += 1;
+      continue;
+    }
+    let body: Body | null;
     try {
-      body = JSON.parse(row.body) as Body;
+      body = JSON.parse(row.body) as Body | null;
     } catch {
       continue;
     }
-    const ids = (body.items ?? [])
+    const ids = (body?.items ?? [])
       .map((item) => (kind === 'channel' ? item.id?.channelId : item.id?.playlistId))
       .filter((id): id is string => Boolean(id));
 
@@ -187,6 +199,12 @@ function main(): void {
       `${totals.bound} bindings · ${totals.published} of them published`
   );
   if (missed.length) console.log(`· ${missed.length} bodies whose question is not in searches`);
+  if (retired) {
+    console.log(
+      `· ${retired} ledger rows with no body (re-asked with --repeat, or pruned) — ` +
+        `${retired * 100} units paid, not counted above`
+    );
+  }
   db.close();
 }
 

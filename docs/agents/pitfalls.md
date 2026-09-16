@@ -2025,3 +2025,60 @@ call it makes. A ledger row with «by difference» in it is a row nobody
 measured, and a docstring's price is a claim about the code on the day the
 docstring was written.
 
+## `_yield.ts` died on a body a `--repeat` had retired, because `JSON.parse(null)` is not an error
+
+**Assumed:** every `raw_responses` row for `endpoint = 'search'` carries a
+body, and the `try { JSON.parse } catch { continue }` around it covers
+whatever does not parse.
+
+**It was:** `saveRaw` retires a re-asked request's previous body to `NULL`
+and keeps the row (so the ledger still counts the units), and the 17
+questions `_hunt.ts --repeat` re-asked on 2026-09-15 left 17 such rows.
+`JSON.parse(null)` returns `null` without throwing — `String(null)` is the
+literal `null` — so the guard passed and `.items` on it took the whole table
+down the next morning, the first time the yield was needed to refuse a
+phrasing. `prune` empties bodies the same way, so the row would have
+appeared on its own within three days of any search body ageing out.
+
+**The fix:** a `NULL` body is counted (`N ledger rows with no body — N×100
+units paid, not counted above`) and skipped; the parse result is typed
+nullable.
+
+**How not to repeat it:** `JSON.parse` of a nullable column is not guarded
+by `try/catch`; test the column for `NULL` first. And a tool that reads
+`raw_responses` reads the docblock on `readRaw` — *null is an ordinary
+answer* — before it assumes a body.
+
+## An `until pgrep` waiter matched its own command line, and four of them kept each other alive
+
+**Assumed:** `until ! pgrep -f "scripts/_hunt.ts" >/dev/null; do sleep 15; done`
+waits for the hunt and returns when it exits — the pattern names the tool, so
+it matches the tool.
+
+**It was:** `pgrep -f` matches the *whole* command line of every process, and
+the waiting shell's own command line contains the pattern. One waiter gets
+away with it (pgrep skips itself), but the runbook's long steps outlive the
+600 s tool timeout, so each wait was moved to the background and the next
+poll started another — and from then on every waiter saw the *others* and
+none of them ever returned. On 2026-09-16 four accumulated: the hunt had
+printed `✓ 452 playlists queued · quota spent today: 76177` and exited, and
+the session still read `RUNNING` for twenty minutes. `ps -o command` on the
+"hunt" pids showed four `/bin/zsh -c … until ! pgrep …` lines. The cost was
+only the wait, but the same mistake in the other direction is the expensive
+one: a stale waiter is a process that *looks* like a writer to the next
+session's `pgrep -fl "tsx scripts/"` ground check, which is the check that
+decides whether a day may start.
+
+**The fix:** wait on the real thing, not on a name a shell can also carry —
+`ps -o command` on the matched pids before believing them, or watch the
+tool's own output (`✓ … queued`, the ledger row) which is what the runbook
+says for a crawl anyway. And never start a second waiter for the same
+process: check interim output instead.
+
+**How not to repeat it:** `pgrep -f <pattern>` run from a shell whose
+command line contains `<pattern>` is a self-portrait. Either narrow the
+pattern to something only the target has (the interpreter plus the script,
+`node .*_hunt`), or confirm with `ps -o pid,command` before concluding
+anything from a match — including the ground-rule check that nothing of a
+previous run survives.
+

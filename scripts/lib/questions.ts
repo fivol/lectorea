@@ -236,16 +236,35 @@ export const QUALIFIERS: Record<string, string[]> = {
     // already bought. A novel-title count cannot see that two phrasings are
     // one query to YouTube — an inflection of a phrasing already asked is a
     // re-ask, whatever the titles say. Check the stem before the count.
-    // Rehearsed 2026-09-15: `tutorial`. On 25 954 confirmed titles it scored
-    // 47 novel — the only untried word in the band between `lecture videos`'
-    // refused 15 and `advanced`'s bought 69, with no stem collision (the
-    // tool flags `tutorials` as its plural, so one question buys both). The
-    // sample is the how-to genre («DBMS Tutorial for Beginners», «Digital
-    // Signal Processing Tutorial»), 13 of the 47 in `mobile-development`,
-    // which is the shape `videos` was refused for; hence a rehearsal read
-    // through to verdicts, not a purchase. The result is in the day's report.
-    'tutorial',
+    // Refused 2026-09-16: `tutorial`. Rehearsed 2026-09-15 on 63 questions —
+    // 17 about the four English-thin courses, 46 about the courses whose
+    // confirmed titles carried the word (`mobile-development`,
+    // `programming-intro`, `databases`, `mechanics`…) — because on 25 954
+    // confirmed titles it scored 47 novel, the only untried word between
+    // `lecture videos`' refused 15 and `advanced`'s bought 69, with no stem
+    // collision. Read the next morning off `_yield.ts`: **170 bound, 28
+    // published, 2.7 bound per 100 units and 0.44 published a question** —
+    // against `principles`' 1.85 published a question and `advanced`'s 1.2,
+    // the lowest of any English phrasing ever bought; ≈225 units a published
+    // binding against the channel seam's 20–48. The sample said why before
+    // the units did: «tutorial» is the how-to genre, and the how-to genre
+    // returns single-framework screencast bins («Kivy Tutorial», «City Guide
+    // App»), not semesters. The 628 questions it left unasked are shelved
+    // with it; `_day.ts` no longer counts them.
   ],
+};
+
+/**
+ * Phrasings asked and then refused on their rehearsal. Not a question source —
+ * `questionsFor` never reads this — but `_yield.ts` attributes their saved
+ * bodies by it, so a refused phrasing keeps its own row in the yield table
+ * instead of dissolving into «(other)», and the next comparison can still be
+ * made against the measurement that refused it. Longest first is not needed
+ * here; the reader sorts.
+ */
+export const SHELVED_QUALIFIERS: Record<string, string[]> = {
+  ru: [],
+  en: ['lecture videos', 'lecture', 'videos', 'tutorial'],
 };
 
 /**

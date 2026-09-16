@@ -549,10 +549,19 @@ The skill is idempotent by design; a wake-up decides between three states.
 
 1. **Something of mine is still running** — a crawl, a hunt, an import:
    ```bash
-   pgrep -fl "tsx scripts/|data:refresh|make pipeline" | grep -v pgrep
+   ps -eo pid,command | grep -E "tsx scripts/|make pipeline" | grep -v grep | grep -v "zsh -c"
    ```
    If anything answers, **do nothing at all**: a second writer kills the first.
    Report progress and go back to sleep.
+
+   `pgrep -f` alone is not enough here and has answered wrongly in both
+   directions: it matches the whole command line, so a *waiting shell* whose
+   own arguments carry the pattern counts as a hit — four `until ! pgrep -f
+   "scripts/_hunt.ts"` waiters kept each other alive for twenty minutes on
+   2026-09-16 after the hunt had exited
+   ([pitfalls.md](../../../docs/agents/pitfalls.md#an-until-pgrep-waiter-matched-its-own-command-line-and-four-of-them-kept-each-other-alive)).
+   Read `command`, not just the pid, before believing a match — and never
+   start a second waiter on the same process; check its output instead.
 2. **The Pacific day has not changed and today's report exists**
    (`.stats/harvest/<pacific-day>.md`) and the ledger is near empty — no-op.
 3. **The Pacific day has turned, or units remain** — run from phase 0.

@@ -210,7 +210,8 @@
     "calc 1",
     "single variable calculus",
     "derivatives",
-    "integrals"
+    "integrals",
+    "basic calculus"
   ],
   "course.calculus-2": [
     "integral calculus",
@@ -227,15 +228,17 @@
     "calc 3",
     "multivariable calculus",
     "multivariable",
-    "vector calculus"
+    "vector calculus",
+    "vector analysis"
   ],
-  "course.linear-algebra": ["linear algebra","linalg","matrices","vectors","eigenvalues"],
+  "course.linear-algebra": ["linear algebra","linalg","matrices","vectors","eigenvalues","advanced linear algebra"],
   "course.discrete-math": [
     "discrete math",
     "discrete mathematics",
     "discrete structures",
     "discrete analysis",
-    "discrete mathematic"
+    "discrete mathematic",
+    "discrete mathematical structures"
   ],
   "course.combinatorics": [
     "combinatorics",
@@ -260,7 +263,9 @@
   "course.real-analysis": [
     "real analysis",
     "advanced calculus",
-    "analysis"
+    "analysis",
+    "mathematical analysis",
+    "basic mathematical analysis"
   ],
   "course.complex-analysis": [
     "complex analysis",
@@ -330,7 +335,9 @@
     "logic",
     "intro to logic",
     "informal logic",
-    "critical thinking"
+    "critical thinking",
+    "symbolic logic",
+    "logic and critical thinking"
   ],
   "course.mathematical-logic": [
     "mathematical logic",
@@ -361,7 +368,8 @@
     "probability",
     "probability theory",
     "probability models",
-    "random variables"
+    "random variables",
+    "probability and queueing theory"
   ],
   "course.statistics": [
     "business statistics",
@@ -372,7 +380,8 @@
     "statistical methods",
     "hypothesis testing",
     "inferential statistics",
-    "descriptive statistics"
+    "descriptive statistics",
+    "basic statistics"
   ],
   "course.random-processes": [
     "stochastic processes",
@@ -445,7 +454,8 @@
     "computer organisation",
     "computer architecture",
     "computer organization",
-    "cpu"
+    "cpu",
+    "high performance computer architecture"
   ],
   "course.operating-systems": [
     "operating systems",
@@ -463,13 +473,17 @@
     "internet",
     "data communications",
     "computer network",
-    "data communication"
+    "data communication",
+    "data communication and networking"
   ],
   "course.databases": [
     "databases",
     "sql",
     "dbms",
-    "relational"
+    "relational",
+    "advanced database systems",
+    "database systems",
+    "database management systems"
   ],
   "course.theory-of-computation": [
     "theory of automata",
@@ -520,7 +534,8 @@
     "computer security",
     "cybersecurity",
     "infosec",
-    "security"
+    "security",
+    "cyber security"
   ],
   "course.mechanics": [
     "statics",
@@ -529,7 +544,10 @@
     "classical mechanics",
     "newtonian mechanics",
     "kinematics",
-    "dynamics"
+    "dynamics",
+    "engineering dynamics",
+    "engineering statics",
+    "applied mechanics"
   ],
   "course.analytical-mechanics": [
     "analytical mechanics",
@@ -553,7 +571,8 @@
     "electromagnetism",
     "electricity and magnetism",
     "maxwell",
-    "electromagnetic theory"
+    "electromagnetic theory",
+    "electromagnetic waves and transmission lines"
   ],
   "course.thermodynamics": [
     "engineering thermodynamics",
@@ -588,7 +607,8 @@
     "schrodinger",
     "schrödinger",
     "quantum theory",
-    "quantum physics"
+    "quantum physics",
+    "advanced quantum mechanics"
   ],
   "course.statistical-physics": [
     "statistical physics",
@@ -748,7 +768,9 @@
     "physiology",
     "organ systems",
     "homeostasis",
-    "human and animal physiology"
+    "human and animal physiology",
+    "animal physiology",
+    "advanced physiology"
   ],
   "course.microbiology": [
     "microbiology",
@@ -826,7 +848,8 @@
     "strength of materials",
     "mechanics of materials",
     "solid mechanics",
-    "stress and strain"
+    "stress and strain",
+    "structural mechanics"
   ],
   "course.electrical-circuits": [
     "basic electrical engineering",
@@ -837,7 +860,10 @@
     "circuit theory",
     "electrical circuits",
     "?electronics",
-    "electrical circuit"
+    "electrical circuit",
+    "electrical network analysis",
+    "network analysis",
+    "electrical circuit analysis"
   ],
   "course.control-theory": [
     "control engineering",
@@ -845,7 +871,8 @@
     "control systems",
     "feedback",
     "pid",
-    "control system"
+    "control system",
+    "control system engineering"
   ],
   "course.signal-processing": [
     "signal processing",
@@ -859,7 +886,8 @@
     "robots",
     "motion planning",
     "slam",
-    "robot operating system"
+    "robot operating system",
+    "underactuated robotics"
   ],
   "course.ml-intro": [
     "machine learning",
@@ -867,7 +895,8 @@
     "statistical machine learning",
     "supervised learning",
     "?regression",
-    "data mining"
+    "data mining",
+    "applied machine learning"
   ],
   "course.deep-learning": [
     "deep learning",
@@ -875,7 +904,8 @@
     "transformers",
     "backpropagation",
     "neural network",
-    "11785"
+    "11785",
+    "applied deep learning"
   ],
   "course.nlp": [
     "nlp",
@@ -893,7 +923,8 @@
     "computer vision",
     "image recognition",
     "object detection",
-    "segmentation"
+    "segmentation",
+    "advanced computer vision"
   ],
   "course.reinforcement-learning": [
     "reinforcement learning",
@@ -992,7 +1023,8 @@
     "political science",
     "poli sci",
     "intro to politics",
-    "government"
+    "government",
+    "american government"
   ],
   "course.comparative-politics": [
     "comparative politics",
@@ -1090,7 +1122,10 @@
   "course.management-intro": [
     "management",
     "intro to management",
-    "business administration"
+    "business administration",
+    "business management",
+    "business organisation and management",
+    "business organization and management"
   ],
   "course.organizational-behavior": [
     "organizational behaviour",
@@ -1126,7 +1161,8 @@
   "course.philosophy-intro": [
     "philosophy",
     "intro to philosophy",
-    "phil 101"
+    "phil 101",
+    "history of philosophy"
   ],
   "course.ancient-philosophy": [
     "ancient philosophy",
@@ -1283,7 +1319,8 @@
     "literary theory",
     "criticism",
     "narratology",
-    "?genre"
+    "?genre",
+    "literary criticism"
   ],
   "course.poetics": [
     "poetics",
@@ -1376,7 +1413,9 @@
     "bible",
     "old testament",
     "new testament",
-    "exegesis"
+    "exegesis",
+    "old testament survey",
+    "new testament survey"
   ],
   "course.history-of-religions": [
     "history of religions",
@@ -1461,7 +1500,9 @@
   ],
   "course.operations-management": [
     "operations management",
-    "inventory"
+    "inventory",
+    "production and operations management",
+    "operation management"
   ],
   "course.human-resource-management": [
     "human resources management",
@@ -1479,7 +1520,10 @@
     "software project management",
     "project management",
     "project planning",
-    "critical path"
+    "critical path",
+    "pert and cpm",
+    "pert cpm","cpm and pert","cpm pert",
+    "critical path method"
   ],
   "course.marketing": [
     "international marketing",
@@ -1491,7 +1535,8 @@
     "digital logic",
     "logic design",
     "boolean algebra",
-    "digital system design"
+    "digital system design",
+    "digital circuits"
   ],
   "course.analog-electronics": [
     "electronics devices and circuits",
@@ -1502,7 +1547,9 @@
     "transistors",
     "operational amplifier",
     "analog electronic",
-    "electronic circuit"
+    "electronic circuit",
+    "analog circuits",
+    "linear integrated circuits"
   ],
   "course.metrology": [
     "measurements and instrumentation",
@@ -1521,7 +1568,8 @@
   "course.molecular-spectroscopy": [
     "molecular spectroscopy",
     "nmr",
-    "spectroscopy"
+    "spectroscopy",
+    "atomic and molecular spectroscopy"
   ],
   "course.geodesy": [
     "geodesy",
@@ -1577,17 +1625,17 @@
 
   "course.communication-systems": ["wireless communication","wireless communications","communication system","digital communication","communication engineering"],
 
-  "course.microprocessors": ["microprocessor","microcontroller","embedded system"],
+  "course.microprocessors": ["microprocessor","microcontroller","embedded system","microprocessor and microcontroller","microprocessors and microcontrollers","microprocessor and interfacing"],
 
   "course.engineering-drawing": ["engineering drawing","engineering graphics","technical drawing"],
 
-  "course.data-science": ["data science","data analysis","data analytics"],
+  "course.data-science": ["data science","data analysis","data analytics","r for data science"],
 
   "course.high-performance-computing": ["high performance computing","parallel programming","parallel computing"],
 
-  "course.accounting": ["corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting"],
+  "course.accounting": ["corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting","accounting for managers"],
 
-  "course.entrepreneurship": ["entrepreneurship","startup","new venture"],
+  "course.entrepreneurship": ["entrepreneurship","startup","new venture","entrepreneurship development","innovation and entrepreneurship"],
 
   "course.business-communication": ["communication skills","business communication","business writing","professional communication"],
 
