@@ -15787,3 +15787,629 @@
 - id: ucgqkg55_8sghk2avjy1f5ia
   title: "Николай Полярный"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-16 — one provider each, the file's convention.
+- id: abdallahalfaham
+  title: "Abdallah Alfaham • عبد الله الفحام"
+  type: individual
+- id: mechanicsktu
+  title: "Mechanics KTU"
+  type: individual
+- id: uce2d6c2ncva_jhgzgtdyfrg
+  title: "Сергей Ефимов"
+  type: individual
+- id: twentiethcenturymailoldm
+  title: "TwentiethCenturyMail Oldman"
+  type: individual
+- id: lecturesonsoftwaredevelo
+  title: "Lectures on Software Development"
+  type: individual
+- id: vladlentimorin
+  title: "Vladlen Timorin"
+  type: individual
+- id: mikhailglazov
+  title: "Mikhail Glazov"
+  type: individual
+- id: polevoid
+  title: "Дмитрий Полевой (PolevoiD)"
+  type: individual
+- id: eerieirearchive
+  title: "eerie ire archive"
+  type: individual
+- id: ucya2ybvmp7hofi4abctnicq
+  title: "Математика - царица всех наук"
+  type: individual
+- id: uctt_jebpize7hanucllpaya
+  title: "Лекции КН"
+  type: individual
+- id: ucqkrncdewtqw6cvujqtgahg
+  title: "Квантовая информатика в КФУ"
+  type: individual
+- id: vladimirbillig
+  title: "Vladimir Billig"
+  type: individual
+- id: ucfw1yyy5xxhfxon7rfca6mq
+  title: "Андрей Суховицкий"
+  type: individual
+- id: ucc58dc4oth4dqxw4axguiwq
+  title: "Решайся!"
+  type: individual
+- id: worladge
+  title: "Worladge"
+  type: individual
+- id: ucy7nmy8eqk3qj17fb6qberq
+  title: "Илья Сергеевич"
+  type: individual
+- id: ucswvftii8x-lceulcqgko5q
+  title: "柴胡猫"
+  type: individual
+- id: ucrlf7ve4bbqhah8lmnjevgq
+  title: "Пётр Шишлаков"
+  type: individual
+- id: natabocharow
+  title: "nata bocharow"
+  type: individual
+- id: ucd3njckin5euowuthizjuaq
+  title: "Лекции КБ"
+  type: individual
+- id: ucafhym47tnc-4bbbildr2nq
+  title: "КарТУ_Профессиональное образование и педагогика"
+  type: individual
+- id: unx
+  title: "UNИX"
+  type: individual
+- id: ilyasha
+  title: "ILYASHA"
+  type: individual
+- id: madinamussakhanova
+  title: "Madina Mussakhanova_Открытый онлайн-курс"
+  type: individual
+- id: uciy7gjmawn3f8zmle5zvhha
+  title: "Диана Гаспарян"
+  type: individual
+- id: ucls-hk1krpze1pnfu6v68aw
+  title: "Универ Универыч"
+  type: individual
+- id: drfedorov
+  title: "Dr. Fedorov"
+  type: individual
+- id: mukievmukhammad
+  title: "Mukiev Mukhammad"
+  type: individual
+- id: ucerm5ad6shh7r7vmk6oydqw
+  title: "Mechanics KTU"
+  type: individual
+- id: uce2d6c2ncva_jhgzgtdyfrg
+  title: "Сергей Ефимов"
+  type: individual
+- id: uc_fgnoaknl37mop9hm8sivw
+  title: "TwentiethCenturyMail Oldman"
+  type: individual
+- id: ucrn12vxsuj2pbpe4rncrpmw
+  title: "Lectures on Software Development"
+  type: individual
+- id: uce2keia_tss37vfpzj54dhg
+  title: "Vladlen Timorin"
+  type: individual
+- id: ucpnh9-zb50u_zneyno9w6gg
+  title: "Mikhail Glazov"
+  type: individual
+- id: uchnx3pi3bthlnge294f7yda
+  title: "Дмитрий Полевой (PolevoiD)"
+  type: individual
+- id: aidac
+  title: "AIDAC"
+  type: individual
+- id: paulliang
+  title: "Paul Liang"
+  type: individual
+- id: matematiksu
+  title: "История и математика | Matematik_su"
+  type: individual
+- id: uc-pbubb6bzszjj_px6uq4ra
+  title: "МОЗГИ НА ВЫРОСТ"
+  type: individual
+- id: ucleaz_ujhsndatwzljgnzeq
+  title: "Александр Мягдеев"
+  type: individual
+- id: ucrvaewhzovv-a8pbxzwbobq
+  title: "Богослужебный устав и Ветхий Завет. Лекции."
+  type: individual
+- id: thequantumworld
+  title: "The Quantum World"
+  type: individual
+- id: mauritshaverkort
+  title: "Maurits Haverkort"
+  type: individual
+- id: mrclon
+  title: "MrClon"
+  type: individual
+- id: ahmedaliabdelalim
+  title: "Ahmed Ali Abdelalim"
+  type: individual
+- id: uc6vwuts6re5ti7ggve0sszq
+  title: "Александр Евгеньевич Казанцев"
+  type: individual
+- id: stanislavmikhalkovich
+  title: "Stanislav Mikhalkovich"
+  type: individual
+- id: amrmnagy
+  title: "Amr M. Nagy"
+  type: individual
+- id: mindstacker
+  title: "mindstacker"
+  type: individual
+- id: jams
+  title: "JAMS"
+  type: individual
+- id: in5minutes
+  title: "in5minutes"
+  type: individual
+- id: uctdzotzdfqhb64abu_wzb_g
+  title: "R K"
+  type: individual
+- id: ucpohlsi4fdklax_stnqdrgq
+  title: "Young&&Yandex: бэкенд-разработка"
+  type: individual
+- id: ahmedhefny
+  title: "Ahmed Hefny - امن المعلومات والسايبر بالعربي"
+  type: individual
+- id: ucbs6bq5_ckcjunr8icucsza
+  title: "Ринат Минязев"
+  type: individual
+- id: yaroslavrushechnicov
+  title: "Yaroslav Rushechnicov"
+  type: individual
+- id: stefanvalentin
+  title: "Stefan Valentin"
+  type: individual
+- id: hopenetworking
+  title: "Hope Networking"
+  type: individual
+- id: jurauniversitatleipzigle
+  title: "Jura Universität Leipzig – Lehrstuhl Gersdorf"
+  type: individual
+- id: noboruyanase
+  title: "Noboru YANASE"
+  type: individual
+- id: cmp0xff
+  title: "王一帆（cmp0xff）"
+  type: individual
+- id: hadisoleimany
+  title: "Hadi Soleimany"
+  type: individual
+- id: salvelatina
+  title: "Salve, Latina!"
+  type: individual
+- id: algebralinealuniversidad
+  title: "Álgebra Lineal Universidad Nacional de Colombia, sede Medellín"
+  type: individual
+- id: aiplusno1
+  title: "AIPLUS - Образовательный центр №1"
+  type: individual
+- id: uczynjqdebqmppk2dr8absnq
+  title: "Петр Панов"
+  type: individual
+- id: fcnmespol
+  title: "FCNM ESPOL"
+  type: individual
+- id: ucjqruopysex2zlbhi3gejpq
+  title: "Онлайн-математика Д.В."
+  type: individual
+- id: giangle
+  title: "Giang Le"
+  type: individual
+- id: uc-tfueyl37buglhcmbmv-kw
+  title: "ММ"
+  type: individual
+- id: vitaliyhtml
+  title: "Vitaliy html"
+  type: individual
+- id: gammaopt
+  title: "Gamma-Opt"
+  type: individual
+- id: nicolassau
+  title: "Nicolas Sau"
+  type: individual
+- id: manukm
+  title: "Manu K M"
+  type: individual
+- id: yourecotutor
+  title: "Your ECO Tutor"
+  type: individual
+- id: philippjonas
+  title: "Philipp Jonas"
+  type: individual
+- id: yourtutorpolina
+  title: "Your tutor Polina"
+  type: individual
+- id: uc-355ntvrmsydpi8hporura
+  title: "Young&&Yandex: мобильная разработка"
+  type: individual
+- id: decodingbio
+  title: "Decoding Bio"
+  type: individual
+- id: ucoqt0b-aid6baetkl0cgzaa
+  title: "Олександр Бабич"
+  type: individual
+- id: 0it
+  title: "Дюжев Алексей. с 0 в IT."
+  type: individual
+- id: bobaknazer
+  title: "Bobak Nazer"
+  type: individual
+- id: carlosfernandezgranda
+  title: "Carlos Fernandez-Granda"
+  type: individual
+- id: saminaref
+  title: "Samin Aref"
+  type: individual
+- id: raulolveraicmfcqujed
+  title: "Raúl Olvera ICM-FCQ-UJED"
+  type: individual
+- id: ucmazahospcqsnu8bsx__rhq
+  title: "하석운"
+  type: individual
+- id: bacademics
+  title: "B ACADEMICS"
+  type: individual
+- id: hidaytnusratzada
+  title: "Hidayət Nusratzada"
+  type: individual
+- id: yuksekmatematik
+  title: "YüksekMatematik"
+  type: individual
+- id: danielvanzella
+  title: "Daniel Vanzella"
+  type: individual
+- id: wissamhelal
+  title: "Wissam Helal"
+  type: individual
+- id: naturenscience
+  title: "NATUREnSCIENCE"
+  type: individual
+- id: uc1_cjf2xy0yxr-sb8g0xwua
+  title: "Никита Иванков"
+  type: individual
+- id: ucn_04qdeel1yxdbwsespdpg
+  title: "Илья Шейнман"
+  type: individual
+- id: duttlab
+  title: "DuttLab"
+  type: individual
+- id: ekaterinacampbelldesertk
+  title: "Ekaterina Campbell (DesertKatya)"
+  type: individual
+- id: profer
+  title: "ProFer"
+  type: individual
+- id: ucyvmom77huuq3gw0hq5phhw
+  title: "Светлана Епанчинцева"
+  type: individual
+- id: progconstruction
+  title: "Prog Construction"
+  type: individual
+- id: ucek38diu9cia8tbp8m4kpug
+  title: "Просто Училка"
+  type: individual
+- id: ucn0kjybayheflxczlcwgnea
+  title: "Записи лекций для педиатрят"
+  type: individual
+- id: ucheelucazpyafrucycp4k3q
+  title: "Видеолекции по экономике и менеджменту"
+  type: individual
+- id: uclj3idfypnhk81b1f6zwvbq
+  title: "уроки фронтенда"
+  type: individual
+- id: ucajq33kn4vbnyatsvz5awta
+  title: "Алексей Радзишевский ИТ-образование"
+  type: individual
+- id: mastersofcode
+  title: "Masters of Code"
+  type: individual
+- id: ucsrh2j9yqgt_engahwmfifa
+  title: "Сайтостроение"
+  type: individual
+- id: worldofit
+  title: "World of IT | Михаил Хрусталев"
+  type: individual
+- id: muhammadasif
+  title: "Muhammad Asif"
+  type: individual
+- id: sdlcpro
+  title: "SDLC PRO"
+  type: individual
+- id: asifshahzad
+  title: "Asif Shahzad"
+  type: individual
+- id: codestack
+  title: "Code Stack"
+  type: individual
+- id: usmanakram
+  title: "Usman Akram"
+  type: individual
+- id: mohammadmasoodsirmasood
+  title: "Mohammad Masood (sirmasood)"
+  type: individual
+- id: devionityukraine
+  title: "Devionity Ukraine"
+  type: individual
+- id: programmingeducation
+  title: "Programming Education"
+  type: individual
+- id: knowledgediscoverywithkd
+  title: "Knowledge Discovery with KD"
+  type: individual
+- id: samanmalmufti
+  title: "Saman M. Almufti"
+  type: individual
+- id: ucvb7ji9z8b7iocutzkhowka
+  title: "Евгений Сварецкий"
+  type: individual
+- id: uwedstem
+  title: "UWED STEM"
+  type: individual
+- id: alessandrodeluca
+  title: "Alessandro De Luca"
+  type: individual
+- id: robotikarobcvutfel
+  title: "Robotika ROB, CVUT FEL"
+  type: individual
+- id: uciy7gjmawn3f8zmle5zvhha
+  title: "Диана Гаспарян"
+  type: individual
+- id: toshkentfarmatsevtikains
+  title: "Toshkent Farmatsevtika Instituti"
+  type: individual
+- id: ucja1fojxzt6chu_eqjec3fq
+  title: "Ю.В. Орлов Математика в институте"
+  type: individual
+- id: uc2o5roqmwaquk3m1pppvifw
+  title: "근광현"
+  type: individual
+- id: ucbbfftdspufcfcsxziebebw
+  title: "КарТУ имени Абылкаса Сагинова кафедра РТТ"
+  type: individual
+- id: inlab
+  title: "In Lab"
+  type: individual
+- id: ucp4ipqawwguj1ysbcmogbvg
+  title: "Cопромат в МГСУ с Константином Александровичем"
+  type: individual
+- id: concretepath
+  title: "concrete path"
+  type: individual
+- id: magorzatameissner
+  title: "Małgorzata Meissner"
+  type: individual
+- id: usaginome
+  title: "usaginome"
+  type: individual
+- id: licpsicologiasocialcunid
+  title: "Lic. Psicología Social C. Unidad Virtual UAIS"
+  type: individual
+- id: namupower
+  title: "namupower"
+  type: individual
+- id: kuliahmanajemen
+  title: "Kuliah Manajemen"
+  type: individual
+- id: doworkthatmatters
+  title: "Do work that matters"
+  type: individual
+- id: mohitsirkiclass
+  title: "Mohit Sir Ki Class"
+  type: individual
+- id: knowledgenest
+  title: "Knowledge Nest"
+  type: individual
+- id: mohammadamohammadalzubai
+  title: "Mohammad A. Mohammad Alzubaidi"
+  type: individual
+- id: ruslansharipov
+  title: "Ruslan Sharipov"
+  type: individual
+- id: agrade
+  title: "A Grade"
+  type: individual
+- id: ucqakvwzoymdt8lrq7nc1cnq
+  title: "Философ Андрей Макаров"
+  type: individual
+- id: ucsm0v2dr0edttidd6tf5eda
+  title: "Хьюстон у нас проблемы !"
+  type: individual
+- id: ucx2drqhww6cj_gjuswbrpqw
+  title: "Семинары Теория вероятности БПМИ-196"
+  type: individual
+- id: ucbnzt5iqrwwsulh2tdzj0tq
+  title: "杨宁学堂"
+  type: individual
+- id: vivictorov
+  title: "vivictorov"
+  type: individual
+- id: algabr
+  title: "AL GABR"
+  type: individual
+- id: ucwohl36p5t2pkpyzm02dwrg
+  title: "Кафедра менеджмента и маркетинга РХТУ"
+  type: individual
+- id: predragpejovic
+  title: "Predrag Pejovic"
+  type: individual
+- id: mgsudisk
+  title: "mgsu disk (МГСУ ДИСК)"
+  type: individual
+- id: andreikhrennikov
+  title: "Andrei Khrennikov"
+  type: individual
+- id: evolutionkagoshimauniv
+  title: "Evolution-KagoshimaUniv"
+  type: individual
+- id: pyratapch
+  title: "PYRATAPCH"
+  type: individual
+- id: ucyaptucgwvmq92xlliekqxg
+  title: "Вурдихан Вурдиханов"
+  type: individual
+- id: ucsmwzhthzepw3ocj9bv-lxw
+  title: "НГУ | Кафедра физики неравновесных процессов"
+  type: individual
+- id: mikeschertzer
+  title: "Mike Schertzer"
+  type: individual
+- id: girishb
+  title: "Girish B"
+  type: individual
+- id: mohamedragab
+  title: "Mohamed Ragab"
+  type: individual
+- id: madispace
+  title: "MadiSpace"
+  type: individual
+- id: antonayzenberg
+  title: "Anton Ayzenberg"
+  type: individual
+- id: uc9xwwde7rs-pccgpgm86pwg
+  title: "Кафедра кримінального права НЮУ"
+  type: individual
+- id: adnanalalaq
+  title: "Adnan alalaq"
+  type: individual
+- id: ucya4qhxnhffuvusqntjqbqq
+  title: "أ.د عبدالتواب معوض الشوربجي"
+  type: individual
+- id: ucxcaemhsh4ntdn_x6wah-rw
+  title: "Александр Байков"
+  type: individual
+- id: ucm9enftqo0capdg2bvqfhaa
+  title: "Дмитрий Лосев"
+  type: individual
+- id: hossamalqaissi
+  title: "Hossam Alqaissi"
+  type: individual
+- id: uc7jgkaqfp-qvarc80mhkrog
+  title: "حبة فارما"
+  type: individual
+- id: conceptopharma
+  title: "Conceptopharma"
+  type: individual
+- id: fundamentalpharmacy
+  title: "Fundamental Pharmacy"
+  type: individual
+- id: ucnheblmi8k3pu-nkty-r1xq
+  title: "Нормальная физиология СТГМУ"
+  type: individual
+- id: abdullaaltayyar
+  title: "Abdulla Altayyar"
+  type: individual
+- id: ucjnngztyitsx5b1mpk7nr-a
+  title: "Фізіологія та патофізіологія тварин"
+  type: individual
+- id: dontcrylaowai
+  title: "Don't Cry Laowai"
+  type: individual
+- id: cowoguru
+  title: "cowo guru - середовище мислення та дії"
+  type: individual
+- id: fraglydev
+  title: "FraglyDev"
+  type: individual
+- id: konstantinkokorin
+  title: "Konstantin Kokorin"
+  type: individual
+- id: frontend
+  title: "Какие-то уроки [Frontend]"
+  type: individual
+- id: ucwygsbnckqhe3vipwg2b-zq
+  title: "Профессор код"
+  type: individual
+- id: webfrontend
+  title: "Александр Молодов | Web Frontend"
+  type: individual
+- id: yogingangsoft
+  title: "yogingang soft"
+  type: individual
+- id: ffpihaskell
+  title: "FFPiHaskell"
+  type: individual
+- id: km0xrecords
+  title: "KM-0X Records"
+  type: individual
+- id: mathclassroom
+  title: "Mathclassroom"
+  type: individual
+- id: uce1yhhh123jcsyzfjfl6oqa
+  title: "Жумабек Омаров"
+  type: individual
+- id: shyamverma
+  title: "Shyam Verma"
+  type: individual
+- id: ucya2ybvmp7hofi4abctnicq
+  title: "Математика - царица всех наук"
+  type: individual
+- id: ivandavydkin
+  title: "Ivan Davydkin"
+  type: individual
+- id: mrmathlover
+  title: "Mr. MATHLOVER"
+  type: individual
+- id: graduationguru
+  title: "Graduation Guru"
+  type: individual
+- id: uc4guxxqaagxzcjudlrvmymg
+  title: "Ваша Светлость"
+  type: individual
+- id: uc9mjw8zwy7gcrrlbgd796jw
+  title: "Кафедра медицинской физики и цифровой медицины"
+  type: individual
+- id: ucknw0gmgkftpdg7mzpfs0jg
+  title: "테크노백쌤수학"
+  type: individual
+- id: kei
+  title: "繋-Kei-"
+  type: individual
+- id: ucucol_q8cq9m9bvigwdtqxa
+  title: "Математика - это просто"
+  type: individual
+- id: ucv54xp3fujmyiezs1xfpvfq
+  title: "кафедра эпидемиологии БГМУ"
+  type: individual
+- id: uc2aal3r4ut0mdvseahof9dg
+  title: "Популярный психоанализ"
+  type: individual
+- id: ucybpfiluxz9s5p52yfakmpa
+  title: "Учебный канал Туребаева Б.З."
+  type: individual
+- id: tech
+  title: "КвантTech"
+  type: individual
+- id: webnautsacademyit
+  title: "Webnauts Academy — IT-курсы"
+  type: individual
+- id: mahmoudelzoghbisnetworkh
+  title: "MahmoudElzoghbi's Network Hub (ME'sNetHub)"
+  type: individual
+- id: databasetutorials
+  title: "Database Tutorials"
+  type: individual
+- id: tahiraiftikhartutorial
+  title: "Tahira Iftikhar Tutorial"
+  type: individual
+- id: blackletteracademy
+  title: "Black Letter Academy"
+  type: individual
+- id: mahajanthebestprogrammin
+  title: "Mahajan - The Best Programming Tutorials"
+  type: individual
+- id: unitedacademyofcommerce
+  title: "United Academy of Commerce"
+  type: individual
+- id: mexmatclasses
+  title: "mexmat classes"
+  type: individual
+- id: ucnk5ye1i0pimxzf4vldmy3a
+  title: "이갑수 TV"
+  type: individual
+- id: uckw9d4q8qldeiu6yvsxg3_a
+  title: "화학TV"
+  type: individual
