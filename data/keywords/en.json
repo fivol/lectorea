@@ -291,6 +291,7 @@
     "operator theory"
   ],
   "course.differential-equations": [
+    "elementary differential equations",
     "differential equations",
     "ode",
     "odes",
@@ -436,6 +437,7 @@
     "data structure"
   ],
   "course.algorithms": [
+    "randomized algorithms",
     "data structures and algorithms",
     "data structure and algorithms",
     "analysis and design of algorithms",
@@ -450,6 +452,8 @@
     "algorithms and data structures"
   ],
   "course.computer-architecture": [
+    "computer organisation and architecture",
+    "computer organization and design",
     "computer organization and architecture",
     "computer organisation",
     "computer architecture",
@@ -486,6 +490,8 @@
     "database management systems"
   ],
   "course.theory-of-computation": [
+    "formal languages and automata theory",
+    "formal languages and automata",
     "theory of automata",
     "automata theory",
     "theory of computation",
@@ -538,6 +544,7 @@
     "cyber security"
   ],
   "course.mechanics": [
+    "general physics 1",
     "statics",
     "engineering mechanics",
     "mechanics",
@@ -564,6 +571,7 @@
     "harmonic oscillator"
   ],
   "course.electrodynamics": [
+    "classical electrodynamics",
     "electromagnetics",
     "electromagnetic fields",
     "electromagnetic field theory",
@@ -617,6 +625,7 @@
     "ensembles"
   ],
   "course.condensed-matter": [
+    "condensed matter theory",
     "condensed matter",
     "solid state physics",
     "solid state",
@@ -866,6 +875,9 @@
     "electrical circuit analysis"
   ],
   "course.control-theory": [
+    "advanced control theory",
+    "linear control system",
+    "linear control systems",
     "control engineering",
     "control theory",
     "control systems",
@@ -959,12 +971,16 @@
     "monetary policy"
   ],
   "course.game-theory": [
+    "algorithmic game theory",
     "game theory",
     "nash equilibrium",
     "nash",
     "mechanism design"
   ],
   "course.finance": [
+    "principles of finance",
+    "investment management",
+    "investment analysis and portfolio management",
     "investment analysis",
     "portfolio management",
     "financial management",
@@ -1165,6 +1181,7 @@
     "history of philosophy"
   ],
   "course.ancient-philosophy": [
+    "ancient greek philosophy",
     "ancient philosophy",
     "greek philosophy",
     "plato",
@@ -1311,7 +1328,7 @@
   ],
   "course.corpus-linguistics": [
     "corpus linguistics",
-    "corpora",
+    "?corpora",
     "concordance",
     "collocations"
   ],
@@ -1621,19 +1638,19 @@
 
   "course.electrical-machines": ["electrical machine","electric machine","electrical drive","energy conversion"],
 
-  "course.power-systems": ["power system","power engineering","power plant engineering"],
+  "course.power-systems": ["power system protection","power system","power engineering","power plant engineering"],
 
   "course.communication-systems": ["wireless communication","wireless communications","communication system","digital communication","communication engineering"],
 
   "course.microprocessors": ["microprocessor","microcontroller","embedded system","microprocessor and microcontroller","microprocessors and microcontrollers","microprocessor and interfacing"],
 
-  "course.engineering-drawing": ["engineering drawing","engineering graphics","technical drawing"],
+  "course.engineering-drawing": ["engineering graphics and design","engineering drawing","engineering graphics","technical drawing"],
 
   "course.data-science": ["data science","data analysis","data analytics","r for data science"],
 
   "course.high-performance-computing": ["high performance computing","parallel programming","parallel computing"],
 
-  "course.accounting": ["corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting","accounting for managers"],
+  "course.accounting": ["fundamentals of accounting","advanced accounting","corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting","accounting for managers"],
 
   "course.entrepreneurship": ["entrepreneurship","startup","new venture","entrepreneurship development","innovation and entrepreneurship"],
 

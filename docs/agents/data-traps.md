@@ -1152,3 +1152,25 @@ also a department name is added («cyber security», «data science»,
 «artificial intelligence»), read the probe's `gained` for a comma-list before
 a reader has to.
 
+
+## A roman numeral is an ending the tolerance accepts
+
+`findPhrase` lets a keyword grow up to three letters to its right, so that
+«derivative» reaches «derivatives» and «алгебра» reaches «алгебраи…». A
+roman numeral is letters: «general physics i» reaches «general physics ii»
+and «general physics iii», at coverage 0.94, and files the second and
+third semesters under the first. Measured 2026-09-17: the keyword bound
+19 playlists of which 6 were «General Physics II».
+
+Two things keep the existing numbered keywords honest, and neither is a
+rule: `calculus-1`'s «calculus i» is outranked by `calculus-2`'s «calculus
+ii», because the index is sorted longest-first and the longer phrase takes
+the segment — so a numbered keyword is safe **only while every sibling
+number has its own course and its own longer keyword.** Where the sibling
+is a gap the catalogue refused (`general-physics-2`, 163 playlists
+waiting), the roman form cannot be written at all. Write the digit («general
+physics 1»): a digit after the phrase is "never an ending" in `findPhrase`,
+so «general physics 12» is not a match and «general physics 2» is a
+different token. The roman-numbered titles are lost to the keyword — «General
+Physics I - PHYS 101» stays below threshold — and that is the cheaper side
+of the trade.

@@ -2288,6 +2288,85 @@ advertising. Refused phrasings now live in `SHELVED_QUALIFIERS`
 (`lib/questions.ts`): `questionsFor` never reads it, `_yield.ts` attributes
 by it, so «(other)» no longer swallows the measurement that refused a word.
 
+**The third pass, 2026-09-17, found the floor.** The same count the next
+morning had its top pair at 63 (still «object oriented programming», still a
+gap) and the first ninety Latin pairs split the same three ways, only with
+the proportions moved: **14 English phrases** that were a course's own name
+under a neighbour's guess («condensed matter theory», «advanced control
+theory», «linear control system(s)», «randomized algorithms», «algorithmic
+game theory», «ancient greek philosophy», «computer organisation and
+architecture», «computer organization and design», «principles of finance»,
+«investment management», «investment analysis and portfolio management»,
+«power system protection», «elementary differential equations», «formal
+languages and automata (theory)», «fundamentals of accounting», «advanced
+accounting», «classical electrodynamics», «engineering graphics and
+design»), **12 Russian ones** off the Cyrillic tail of the same list — the
+dative the tolerance cannot reach («по функциональному анализу»), «мат
+анализ» with the space, «линал и ангем», «геометрия и линейная алгебра»,
+«комбинаторные алгоритмы», «динамическое программирование» (was guessed as
+`programming-intro`), «физическая механика», «строительная механика» →
+`strength-of-materials`, «священное писание ветхого/нового завета»,
+«лазерная спектроскопия», «технологии машинного обучения»,
+«математические основы квантовой механики», «архитектура эвм и язык
+ассемблера», «алгоритмы и алгоритмические языки» → `programming-intro` —
+and the rest gaps and units. One probe: **+316 / −6**, the losses two
+«Corporate A/c» playlists the «corpora» keyword had bound to
+`corpus-linguistics` (the three-letter tolerance reaches «corporate»; it is
+`?corpora` now) and two accounting-department finance courses that became
+ambiguous. Readers on the round: 23.8% refused, but that round also carried
+the NOISE change below, whose rows are the mined band.
+
+So the pair count is a three-morning seam: 75 → 59 → 63 at the top, +2817
+→ +961 → +316 at the probe, and what is left at the top is the `_gaps.ts`
+list the reports already carry. It refills only when new channels bring
+new titles; run it again after a channel round, not after a night.
+
+## A format or level word in a title is noise, and the same word in a search is a bin
+
+`NOISE` in `lib/rules.ts` strips `full`, `course`, `introduction`, `videos`,
+`playlist` from a title before coverage is measured, and until 2026-09-17
+it did not strip `complete`, `crash`, `beginner`, `beginners` or `for
+beginners`. Counted over the 18 692 below-threshold rows on vetted channels,
+«complete» sat in **400** refused segments and «beginner(s)» in **169** —
+«Operating System Complete Course», «Python for Beginners», «Real Analysis
+complete course», «Complete Course of Econometrics» — every one of them the
+subject's own name plus a word that says nothing about which subject, refused
+because the word was a third of the clause. Added to `NOISE` beside `full`:
+**+517 / −9** on top of the morning's keywords, the losses «Complete Software
+Engineering | Computer Science» (was `programming-intro`, wrong) and a few
+GO-Classes discrete-math drills. Readers took the round at **23.8%
+refused** — the mined band's lower edge, and what it was made of says why:
+the same «for beginners» that unlocks «Haskell for Beginners» unlocks the
+GATE/UPSC one-shots and the «Zero to Hero» bootcamps, and the reader is the
+only thing that tells them apart. Budget the reading, not the keyword.
+
+**`tutorial` / `tutorials` were measured on the same probe and refused.** They
+sit in 398 refused segments — more than «beginners» — and stripping them
+bound **+413 / −8** more: «Python Tutorials», «Docker Tutorial Videos», «Lua
+Programming Tutorials», «Dictionaries And Sets | Python Tutorials»,
+«Machine Learning Tutorial». That is the shape that refused the `tutorial`
+*phrasing* two days earlier (28 published of 170 bound, 16% survival): the
+how-to genre files by framework and by chapter, and a title that says
+«tutorial» is the search engine's topic bin arriving from the other
+direction. At 16% survival 413 rows are ~65 confirmed for three readers'
+time, and the precedent — a word the search measurement refused should not
+be waved through by the title measurement — decided it. The rule that
+falls out: **a word goes into `NOISE` when it names a format or a level
+(`full`, `complete`, `crash`, `beginners`, `intro`) and stays out when it
+names a genre (`tutorial`, `talks`, `podcast`)** — a format word is dropped
+from a subject's name, a genre word is the reason the playlist is not one.
+
+**And a roman numeral is three letters the tolerance can grow into.** The
+same morning's «general physics i» → `mechanics` bound «General Physics
+II» at 0.94 — `findPhrase` lets a phrase pick up three letters to its right,
+and `i` is one of them. «calculus i» survives only because `calculus-2`
+owns the longer «calculus ii» and the index is longest-first; a course with
+no numbered sibling has no such guard (`general-physics-2` is a refused
+gap). The keyword kept the digit form only («general physics 1» — a digit
+after the phrase is never an ending), and lost the roman-numbered titles
+rather than take the wrong semester. Same trap as «pert» → «Perth», in
+numerals ([data-traps.md](data-traps.md#a-roman-numeral-is-an-ending-the-tolerance-accepts)).
+
 ## The day's ledger is read from the saved bodies, the walk is priced by tier, and the wait is priced too
 
 Three readings `_day.ts` prints since 2026-09-15, each the mechanical form
@@ -2321,3 +2400,60 @@ The rule under all three: **a number the day's decision turns on is printed
 by the tool that opens the day, off the data, not carried in a report's
 prose.** The report's job is to copy it and say what was done about it.
 
+
+## A channel question is priced through its vet and its reader, and at that price it is the surplus seam
+
+`--kind=channel` questions were carried in every report as «worth nothing per
+binding — every phrasing ever asked bought zero», and `_day.ts` said to spend
+on them last. Both were true of the *answer*: a channel search returns ids and
+titles, nothing the rule pass can bind. Neither was true of the *seam* once
+`_searched.ts`, `_vet.ts` and `_adopt.ts` existed, and 2026-09-17 measured
+it end to end, in three chunks, on the round the first 770 channel questions
+had never asked — the aliases under `lectures`, then `full course`:
+
+| chunk | questions | new channels (`_searched --lang=en`) | vetted | read | accepted | bound → confirmed | units | per confirmed |
+|---|---|---|---|---|---|---|---|---|
+| rehearsal, thinnest 50 | 50 | 1 149 (23 a question) | 1 258 | 344 (8 batches) | 41 (3.6 / 100 vetted) | 80 → 62 | ≈6 560 | **≈106** |
+| chunk 2, `lectures` aliases | 300 | 7 068 | 7 674 | 2 058 (43) | 366 (5.2) | 535 → 511 | ≈41 600 | **≈81** |
+| chunk 3, rest + `full course` | 300 | 6 838 | 7 791 | 2 247 (47) | 315 (4.6) | 557 → 513 | ≈41 400 | **≈81** |
+
+650 questions, 15 055 channels vetted, 4 649 read by 98 readers, **722
+channels adopted** (`channels.yaml` 5 325 → 6 047), **1 086 bindings a
+reader confirmed the same day** at ≈83 units each — and the readers refused
+the channels' bindings at 7.7% and 10.2%, the faculty band, because the
+channels had been read before their playlists were. Three things the
+numbers say:
+
+- **The rehearsal under-reads the seam by a quarter.** The brief is
+  thinnest-first, so 50 questions go to `classical-philology`,
+  `field-archaeology`, `model-theory`, `poetics` — and those channels were
+  museum archives, dig-society channels and podcasts. The same phrasing on
+  the catalogue's middle read 24% accepted per batch against the
+  rehearsal's 12%. Read a channel rehearsal against its slice, as the
+  playlist rehearsals already are.
+- **The readers are the bottleneck, not the units.** A chunk of 300
+  questions is ~7 000 channels to vet (an hour of `_vet.ts`) and ~45
+  batches to read; the units are gone in two minutes. Ten readers at a time
+  beside no crawl took ~4 minutes a batch; the day's 98 batches were about
+  four hours of reader time for 722 channels. Budget the day by batches.
+- **What the mechanical filter and the readers refuse is the same list
+  every batch:** exam coaching (UPSC/NEET/JEE/GATE/CA and their per-chapter
+  «Class 11/12» channels), institutional event and seminar archives, podcast
+  and «Talks» bins, per-unit filers, and off-catalogue hobbies the alias
+  words drag in («Latin» → travel and dance, «logic» → logistics). Every
+  eighth line is a single lecturer's whole-semester channel, and that is the
+  yield.
+
+So the seam sits at ≈80–106 units a confirmed binding — above the channel
+tiers (17–48) and the fresh English phrasing (~29), below the Russian
+tail's 484 and the aliases' 245 — and `_day.ts` now prints it that way. The
+pool after the day: 8 384 channel questions unasked, the next rounds being
+`full course` on the remaining aliases and `lecture series`; expect the
+acceptance to fall with the phrasing as it did for playlists, and rehearse
+each new phrasing on 50 mid-catalogue questions before buying 300.
+
+**Rejected on the same day:** vetting only the top of `_searched.ts`'s
+ranking. The ranking's head is the multi-course hits (TED, Rick Steves,
+Mindvalley Talks) and the acceptance on the long tail of single hits was
+no lower than at rank 1 000 — the title heuristic below the course count
+is what orders it, and it is weak. Vet the whole answer or none of it.

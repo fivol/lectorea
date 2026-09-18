@@ -234,6 +234,15 @@ const NOISE: RegExp[] = [
   // Structural words every syllabus uses and no subject is told apart by.
   /(?<![\p{L}\p{N}])(?:introduction|introductory|intro|введение|вводный|вводная)(?![\p{L}\p{N}])/gu,
   /(?<![\p{L}\p{N}])(?:the|a|an|to|of|course|student|full|length|videos|playlist)(?![\p{L}\p{N}])/gu,
+  // The format and level words a title adds to a subject name without naming
+  // anything but the subject. Measured 2026-09-17 over the below-threshold
+  // rows on vetted channels: «complete» sat in 400 refused segments and
+  // «beginner(s)» / «for beginners» in 169, and neither says which course a
+  // playlist is — «Operating System Complete Course» and «Python for
+  // Beginners» are the operating-systems and programming-intro shelves, refused
+  // only because the qualifier was a third of the clause. «full» and «intro»
+  // above are the same words, and this line is their siblings.
+  /(?<![\p{L}\p{N}])(?:complete|crash|beginner|beginners|for beginners)(?![\p{L}\p{N}])/gu,
 ];
 
 /**

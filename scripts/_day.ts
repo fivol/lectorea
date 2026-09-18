@@ -536,10 +536,19 @@ function moves(
       );
     }
     if (questions.channel > 0) {
+      // A channel answer binds nothing by itself — every `--kind=channel`
+      // phrasing bought zero on its own — but read through `_searched.ts`,
+      // `_vet.ts` and a channel reader it is the seam that refills the
+      // channel tiers: measured 2026-09-17 on the `lectures` alias questions,
+      // ≈23 new channels a question, 3.6 accepted per 100 vetted, and about
+      // 106 units a confirmed binding on the thinnest courses. Above the
+      // ~100 line, so it takes the surplus after the free seams — not last.
       list.push(
-        `${questions.channel} channel questions unasked — worth nothing per binding ` +
-          '(every phrasing ever asked bought zero) and one unit a line to vet afterwards; ' +
-          'spend on it last'
+        `${questions.channel} channel questions unasked ≈ ${questions.channel * SEARCH_COST} ` +
+          'units — binds nothing by itself; `_hunt.ts --kind=channel --lang=en --min=999 ' +
+          '--variant=all --budget=<chunk> --apply`, then `_searched.ts --lang=en` → `_vet.ts` ' +
+          '(≈23 channels a question, a unit each) → `_adopt.ts export` → readers; ≈106 units a ' +
+          'confirmed binding on 09-17, the surplus seam once the free ones are read'
       );
     }
   }

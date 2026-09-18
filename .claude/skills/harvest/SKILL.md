@@ -293,10 +293,19 @@ pnpm tsx scripts/_hunt.ts "$S/hunt.json" --kind=playlist --min=999 --variant=all
   `--budget ≈ left − 6500`. The 65 questions that costs are what keeps the
   90 units the review round needs
   ([pitfalls.md](../../../docs/agents/pitfalls.md#_hunt---budget-bounds-the-questions-not-the-run-and-the-metadata-pass-is-what-gets-squeezed-out)).
-- **`--kind=playlist` only.** Every `--kind=channel` phrasing ever asked has
-  bought **zero** bindings — it answers with ids that then cost a unit each to
-  vet. Spend on it only when the playlist pool is empty *and* there is time to
-  run `_vet.ts` over the answer.
+- **`--kind=playlist` first.** Every `--kind=channel` phrasing ever asked has
+  bought **zero** bindings *on its own* — it answers with ids, not playlists.
+  Read through the channel seam it is a different thing: `_searched.ts
+  --lang=en` lists what the answers hold in neither channel file, `_vet.ts`
+  prices them at a unit each, `_adopt.ts export` cuts them for readers.
+  Measured 2026-09-17 on the `lectures` alias questions (the round the
+  first 770 channel questions never asked): ≈23 new channels a question,
+  3.6 accepted per 100 vetted, **≈106 units a confirmed binding** on the
+  thinnest courses, and about a reader-batch of 48 channels for every 9
+  bindings. So it is the surplus seam once the English playlist pool is
+  spent — above the ~100 line, below the Russian tail's 484 — and it wants
+  the readers more than the units: 300 questions is 7 000 channels to vet
+  and ~45 batches to read.
 - A question is asked once, ever. `N questions skipped — already bought` is the
   `searches` table doing its job, not a bug.
 - Run it **alone**: it writes to `cache.db` on every call.
@@ -534,7 +543,9 @@ at or near their floor since 09-14. So, every day, in this order:
    and is worth more bindings than a day of crawl);
 2. then the seam with the lowest *measured* units per confirmed binding —
    the channel tiers at 17–48, English search on a fresh phrasing at ~29 —
-   in the foreground;
+   in the foreground; the English *channel* questions read through
+   `_searched.ts` → `_vet.ts` → readers sit at ≈106 (09-17) and are the
+   first surplus seam when the tiers and the phrasings are spent;
 3. a seam measured above ~100 units a confirmed binding (the spent alias
    axis at 245, `videos` at ~400, the Russian pool at 175 a *queued*
    playlist) takes the surplus, in the background, and never the session's
