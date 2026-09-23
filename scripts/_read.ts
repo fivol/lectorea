@@ -31,6 +31,14 @@
  * `TOKEN_BUDGET − CLOSE_RESERVE`, and `--budget` caps this invocation on top.
  * Outside a Claude Code session there is no transcript to read, and `--budget`
  * is the only cap — default 300 K.
+ *
+ * `--model` is left to the session's default on purpose. A lighter model was
+ * measured on 2026-09-23 against the same batches and refused: Sonnet spent
+ * *more* tokens (86 K against 49 K on 150 bindings, 64 K against 24 K on 48
+ * channels — three times the output), passed the shapes the brief exists to
+ * catch (lectures tagged `#gateexam`, Beethoven performances as music history,
+ * a linked-list unit as data structures) and refused channels both earlier
+ * readers had accepted (docs/agents/practices.md, «A lighter reader model»).
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';

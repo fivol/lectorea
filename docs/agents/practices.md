@@ -2523,3 +2523,25 @@ than `lecture series` on the playlist kind, so each is expected above ≈120
 a binding on the channel kind. The seam is now the surplus one in fact as
 well as in name; the readers (71 batches, about three hours at sixteen at
 a time) are still the day's constraint before the units are.
+
+## A lighter reader model was measured and refused: it costs more tokens and catches less
+
+Tried 2026-09-23 on identical input: 150 bindings with six lecture titles each
+and 48 channels that the subagent readers had already judged.
+
+| | Opus 5.5 (default) | Sonnet 5 |
+|---|---|---|
+| tokens, 150 bindings | 49 K (out 8 K) | 86 K (out 24 K) |
+| tokens, 48 channels | 24 K | 64 K (out 24 K) |
+| bindings published | 114 | 122 |
+| channels agreeing with the earlier readers | 44 of 47 | 41 of 47 |
+
+Sonnet published 13 bindings Opus refused. Most were the audit's own shapes:
+lectures tagged `#gateexam #csirnet`, Beethoven performances filed as music
+history, a linked-list unit filed as data structures, textbook exercise
+walkthroughs. It also refused three channels both Opus and the earlier readers
+accepted, one of them as «off-catalogue» management. The budget is counted in
+tokens, and Sonnet spent more of them, so it saved nothing and read worse.
+`_read.ts` keeps the session's default model. Cutting the lectures from eight
+titles of 90 characters to six of 70 barely changed Opus: it made the same
+publish decision on 140 of 150 rows.
