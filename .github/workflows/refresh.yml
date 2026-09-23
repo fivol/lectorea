@@ -133,6 +133,15 @@ jobs:
         if: '!cancelled()'
         run: pnpm data:embeds
 
+      # Free and local. A playlist refused for good — by a reader, by hand or
+      # by the rules — keeps its row and eight sample titles and loses its video
+      # rows, and its walk is parked so the next night does not buy them back.
+      # Here as well as in `make pipeline` so the snapshot both machines share
+      # stays the size the laptop's is (scripts/cache-dispose.ts).
+      - name: Drop the videos of what is refused for good
+        if: '!cancelled()'
+        run: pnpm cache:dispose --apply
+
       # An interrupted crawl is still worth keeping — the queue lives in the
       # database and the next run resumes from it. A run that never got as far
       # as a playlist is not: `openDb` writes the whole schema before the first

@@ -2564,3 +2564,16 @@ row there, not a condition in four scripts.
 **And what is refused is kept small, not deleted.** `cache:dispose` keeps the
 playlist row and eight sample titles and drops the video rows — the analysis a
 refusal might need later reads the sample, and the space (5.5 M rows) goes.
+
+## A reader's rules have a version, and old verdicts are re-read by the budget, not by hand
+
+**The case:** the lectures and the kind made 41 000 title-only verdicts out of
+date on 2026-09-23. Re-reading them at once is ~10 M tokens; the harvest has
+~450 K a day for reading.
+
+**The practice:** `READER_VERSION` (lib/review.ts) is stamped on each verdict;
+`reviewQueue` returns `fresh` (never judged, or the binding moved) and `stale`
+(an older version, still in force), and the export cuts batches in that
+order. `_read.ts` stops at the budget, the importer stamps what it read, the
+next day starts after it. A brief change that alters what a verdict means is
+a bump — nothing else.

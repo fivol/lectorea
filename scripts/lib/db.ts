@@ -247,6 +247,7 @@ const ADDED_COLUMNS: Array<{ table: string; column: string; type: string }> = [
   { table: 'matches', column: 'refused', type: 'INTEGER DEFAULT 0' },
   { table: 'verdicts', column: 'course_id', type: 'TEXT' },
   { table: 'verdicts', column: 'kind', type: 'TEXT' },
+  { table: 'verdicts', column: 'version', type: 'INTEGER' },
   { table: 'playlists', column: 'disposition', type: 'TEXT' },
   { table: 'playlists', column: 'disposition_reason', type: 'TEXT' },
   { table: 'playlists', column: 'sample_titles', type: 'TEXT' },
@@ -259,6 +260,12 @@ function addColumns(db: Db): void {
     if (!columns.length || columns.some((existing) => existing.name === column)) continue;
     db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${type}`);
     if (table === 'verdicts' && column === 'course_id') backfillVerdictCourses(db);
+    // The verdicts that already carry a kind were read with the lectures in
+    // front of the reader (the 2026-09-23 audit): that is reader 2. The rest
+    // stay null, which reads as 1 — a title, a count and a channel.
+    if (table === 'verdicts' && column === 'version') {
+      db.exec(`UPDATE verdicts SET version = 2 WHERE kind IS NOT NULL`);
+    }
   }
 }
 
@@ -717,6 +724,8 @@ export type VerdictRow = {
   verdict: 'ok' | 'wrong-course' | 'not-a-course' | 'unsure';
   /** What the lectures showed — see `ReaderKind` in lib/disposition.ts. Null before 2026-09-23. */
   kind: string | null;
+  /** `READER_VERSION` the verdict was given under; null is 1. See lib/review.ts. */
+  version?: number | null;
   /** The binding that was judged. Null on rows written before the column. */
   course_id: string | null;
   suggested_course: string | null;

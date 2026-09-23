@@ -56,11 +56,31 @@ export type ReviewRow = {
  */
 export const MIN_VIDEOS = 8;
 
-export function reviewableRows(
-  db: Db,
-  sources: Sources,
-  options: { reread?: boolean } = {}
-): ReviewRow[] {
+/**
+ * Which reading of the brief a verdict was given under. **Bump it when a change
+ * to `.claude/skills/harvest/references/review-brief.md` changes what a verdict
+ * means** — not for a reworded sentence, for a new question or a new answer.
+ *
+ * Every verdict below it stays in force (the catalogue does not go dark while
+ * it is re-read) and is asked again *after* the new bindings of the day, inside
+ * the same token budget: `reviewQueue` puts it in `stale`, the export cuts it
+ * into the batches after `fresh`, and `_read.ts` stops where the day's budget
+ * does. So a bump is paid for over days of ordinary harvests, never in one.
+ *
+ *   1 — title, count and channel (null in the column: before versions existed)
+ *   2 — plus the median and the first lecture titles, and a `kind` per row
+ *       (2026-09-23: compilations and exam drill hidden, not refused)
+ */
+export const READER_VERSION = 2;
+
+type Candidate = ReviewRow & { views: number };
+
+/**
+ * Everything a reader should see, in two parts: `fresh` — bindings nobody has
+ * judged, or whose course moved since — and `stale` — current verdicts given
+ * under an older `READER_VERSION`. The export reads them in that order.
+ */
+export function reviewQueue(db: Db, sources: Sources): { fresh: ReviewRow[]; stale: ReviewRow[] } {
   // A hand decision already outranks every pass, so it needs no reader; and a
   // row already judged is not asked twice — unless the binding has moved under
   // it, because the answer was about the pairing. `course_id` is null on the
@@ -68,11 +88,11 @@ export function reviewableRows(
   const settled = new Set(Object.keys(sources.overrides.matches));
   const judged = new Map(
     (
-      db.prepare(`SELECT playlist_id, course_id, verdict, kind FROM verdicts`).all() as Array<{
+      db.prepare(`SELECT playlist_id, course_id, verdict, version FROM verdicts`).all() as Array<{
         playlist_id: string;
         course_id: string | null;
         verdict: string;
-        kind: string | null;
+        version: number | null;
       }>
     ).map((r) => [r.playlist_id, r])
   );
@@ -88,43 +108,47 @@ export function reviewableRows(
           WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
             AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count >= ?`
       )
-      .all(MIN_VIDEOS) as Array<ReviewRow & { views: number }>
+      .all(MIN_VIDEOS) as Candidate[]
   ).filter((r) => !settled.has(r.id));
 
-  if (!options.reread) {
-    return rows
-      .filter((r) => {
-        const verdict = judged.get(r.id);
-        if (!verdict) return true;
-        return verdict.course_id != null && verdict.course_id !== r.course;
-      })
-      .map(({ views: _views, ...row }) => row);
+  const fresh: Candidate[] = [];
+  const stale: Candidate[] = [];
+  for (const r of rows) {
+    const verdict = judged.get(r.id);
+    if (!verdict || (verdict.course_id != null && verdict.course_id !== r.course)) fresh.push(r);
+    else if ((verdict.version ?? 1) < READER_VERSION) stale.push(r);
   }
 
   /*
-   * The second reading: a current verdict given from a title alone. Published
-   * ones first (the catalogue is wrong where it shows something), and inside
-   * that the top of every course before the tail of any — a course's two
-   * most-watched rows were refused twice as often as its middle, and they are
-   * what a visitor opens first. `unsure` is left alone: it publishes nothing.
+   * The stale part in the order it is worth re-reading: what the site shows
+   * first (a wrong `ok` is the one a visitor meets), then refusals (a
+   * compilation or an exam drill a title-only reader threw away), then
+   * `unsure`. Inside each, the top of every course before the tail of any — a
+   * course's two most-watched rows were refused twice as often as its middle,
+   * and they are what a visitor opens first.
    */
   const rank = new Map<string, number>();
-  const byCourse = new Map<string, Array<ReviewRow & { views: number }>>();
-  for (const r of rows) byCourse.set(r.course, [...(byCourse.get(r.course) ?? []), r]);
+  const byCourse = new Map<string, Candidate[]>();
+  for (const r of stale) {
+    const list = byCourse.get(r.course);
+    if (list) list.push(r);
+    else byCourse.set(r.course, [r]);
+  }
   for (const list of byCourse.values()) {
     list.sort((a, b) => b.views - a.views).forEach((r, i) => rank.set(r.id, i));
   }
-  const tier = (verdict: string) => (verdict === 'not-a-course' ? 1 : 0);
-  return rows
-    .filter((r) => {
-      const verdict = judged.get(r.id);
-      if (!verdict || verdict.kind || verdict.verdict === 'unsure') return false;
-      return verdict.course_id == null || verdict.course_id === r.course;
-    })
-    .sort(
-      (a, b) =>
-        tier(judged.get(a.id)!.verdict) - tier(judged.get(b.id)!.verdict) ||
-        rank.get(a.id)! - rank.get(b.id)!
-    )
-    .map(({ views: _views, ...row }) => row);
+  const tier = (verdict: string) => (verdict === 'not-a-course' ? 1 : verdict === 'unsure' ? 2 : 0);
+  stale.sort(
+    (a, b) =>
+      tier(judged.get(a.id)!.verdict) - tier(judged.get(b.id)!.verdict) || rank.get(a.id)! - rank.get(b.id)!
+  );
+
+  const strip = ({ views: _views, ...row }: Candidate): ReviewRow => row;
+  return { fresh: fresh.map(strip), stale: stale.map(strip) };
+}
+
+/** The whole queue in the order the export cuts batches from: fresh, then stale. */
+export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
+  const { fresh, stale } = reviewQueue(db, sources);
+  return [...fresh, ...stale];
 }

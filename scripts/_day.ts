@@ -28,7 +28,7 @@ import { dailyQuota, env, paths } from './lib/config.js';
 import { openDb, quotaDateKey, type Db } from './lib/db.js';
 import { reportRunError } from './lib/exit.js';
 import { questionBrief, questionsFor, unaskedQuestions } from './lib/questions.js';
-import { reviewableRows } from './lib/review.js';
+import { READER_VERSION, reviewQueue } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
 import { CLOSE_RESERVE, TOKEN_BUDGET, kTokens, runUsage, type RunUsage } from './lib/tokens.js';
 
@@ -105,7 +105,10 @@ function stock(db: Db): Record<string, number> {
     // Counted with the selector the export actually cuts batches from, never a
     // second query of its own: the two drifted once and the ledger promised a
     // review round that did not exist. See lib/review.ts.
-    unconfirmed: reviewableRows(db, loadSources()).length,
+    ...(() => {
+      const queue = reviewQueue(db, loadSources());
+      return { unconfirmed: queue.fresh.length, stale: queue.stale.length };
+    })(),
   };
 }
 
@@ -580,6 +583,14 @@ function moves(
       `${held.unconfirmed} bindings wait on a reader ≈ ${Math.ceil(held.unconfirmed / 150)} ` +
         'batches — `_review.ts export <dir> --size=150`, then `_read.ts <dir>` (≈37 K tokens a ' +
         'batch) and `_review.ts import <dir>`; nothing publishes until they come back'
+    );
+  }
+  if (held.stale > 0) {
+    list.push(
+      `${held.stale} verdicts were given under a reader older than v${READER_VERSION} ≈ ` +
+        `${Math.ceil(held.stale / 150)} batches — the same export carries them after the new ` +
+        'bindings, so whatever reading budget the day has left goes to them; they stay in force ' +
+        'until re-read'
     );
   }
 

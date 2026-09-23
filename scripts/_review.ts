@@ -9,13 +9,13 @@
  * publish, so the catalogue goes quiet rather than wrong. Two modes:
  *
  *   pnpm tsx scripts/_review.ts export <dir> [--size=150]   # batches + the course list
- *   pnpm tsx scripts/_review.ts export <dir> --reread       # verdicts given without a kind, again
  *   pnpm tsx scripts/_review.ts import <dir>                # verdict files → cache.db
  *
- * `--reread` is the catalogue's second reading: every verdict given from a
- * title alone (no `kind`, so before 2026-09-23), published ones first and the
- * top of every course before its tail. See lib/disposition.ts for what a kind
- * decides.
+ * The export is the whole queue, new bindings first and then every verdict
+ * given under an older `READER_VERSION` (lib/review.ts) — so a harvest that
+ * reads until its budget runs out settles today's crawl before it spends a
+ * token re-reading the past. Every verdict written is stamped with the current
+ * version.
  *
  * A batch is deliberately small enough to read whole: the failure mode this
  * catches is a title that names one course and teaches another, which is only
@@ -26,7 +26,7 @@ import path from 'node:path';
 import { openDb } from './lib/db.js';
 import { kindFits } from './lib/disposition.js';
 import { reportRunError } from './lib/exit.js';
-import { reviewableRows, type ReviewRow } from './lib/review.js';
+import { READER_VERSION, reviewQueue, type ReviewRow } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
 
 type Row = ReviewRow;
@@ -34,13 +34,14 @@ type Row = ReviewRow;
 /** A row as a reader gets it: the binding, and what it actually holds. */
 type ExportRow = Row & { median: number | null; lectures: string[] };
 
-function exportBatches(dir: string, size: number, reread: boolean): void {
+function exportBatches(dir: string, size: number): void {
   // Writable on purpose: a readonly open skips the schema pass, so the verdicts
   // table would not exist yet on the first run — see the note in lib/db.ts.
   const db = openDb();
   const sources = loadSources();
 
-  const rows = reviewableRows(db, sources, { reread });
+  const { fresh, stale } = reviewQueue(db, sources);
+  const rows = [...fresh, ...stale];
 
   fs.mkdirSync(dir, { recursive: true });
 
@@ -88,7 +89,10 @@ function exportBatches(dir: string, size: number, reread: boolean): void {
     const file = path.join(dir, `batch-${String(++n).padStart(3, '0')}.json`);
     fs.writeFileSync(file, JSON.stringify(batch, null, 1));
   }
-  console.log(`· ${rows.length} bindings to review → ${n} batches of ${size} in ${dir}`);
+  console.log(
+    `· ${rows.length} bindings to review → ${n} batches of ${size} in ${dir} — ` +
+      `${fresh.length} new, then ${stale.length} judged under a reader older than v${READER_VERSION}`
+  );
   console.log(`· the course list every verdict is judged against: ${dir}/courses.txt`);
   db.close();
 }
@@ -99,10 +103,11 @@ function importVerdicts(dir: string): void {
   const courseIds = new Set(sources.courses.map((c) => c.id));
 
   const write = db.prepare(
-    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at, kind)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at, kind, version)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ${READER_VERSION})
      ON CONFLICT(playlist_id) DO UPDATE SET
        verdict = excluded.verdict, course_id = excluded.course_id, kind = excluded.kind,
+       version = excluded.version,
        suggested_course = excluded.suggested_course,
        note = excluded.note, model = excluded.model, checked_at = excluded.checked_at`
   );
@@ -145,7 +150,8 @@ function importVerdicts(dir: string): void {
       const suggested = row.course && courseIds.has(row.course) ? row.course : null;
       const judged = asked.get(row.id) ?? null;
       // A kind that does not fit the verdict is stored as none — the row then
-      // reads like a title-only verdict and a later `--reread` asks again.
+      // reads like a title-only verdict. It is still stamped current: the reader
+      // did answer this version, and asking again would pay for the same answer.
       const kind = kindFits(row.verdict, row.kind) ? (row.kind ?? null) : null;
       if (row.verdict === 'wrong-course' && !suggested) {
         // Real material, but under a subject this catalogue does not have.
@@ -172,9 +178,9 @@ function importVerdicts(dir: string): void {
 function main(): void {
   const [mode, dir, ...rest] = process.argv.slice(2);
   const size = Number(rest.find((a) => a.startsWith('--size='))?.slice(7) ?? 150) || 150;
-  if (mode === 'export' && dir) return exportBatches(dir, size, rest.includes('--reread'));
+  if (mode === 'export' && dir) return exportBatches(dir, size);
   if (mode === 'import' && dir) return importVerdicts(dir);
-  console.log('usage: _review.ts export <dir> [--size=150] [--reread] | import <dir>');
+  console.log('usage: _review.ts export <dir> [--size=150] | import <dir>');
   process.exitCode = 1;
 }
 

@@ -461,6 +461,16 @@ playlists it was mostly real courses — «Operating System L1…L114», IIT
 Kharagpur's cryptography — and once a reader who saw the lectures has said
 `course`, the badge goes.
 
+**A verdict carries the reader version it was given under.**
+`READER_VERSION` in [lib/review.ts](../scripts/lib/review.ts) — 1 for a
+title-only reader, 2 since the lectures and the kind — is stamped on every
+verdict the importer writes. A lower version stays in force, and the review
+export carries it *after* the day's new bindings, published ones and the top
+of each course first. So a change to the brief is a bump of one constant, and
+the catalogue is re-read by ordinary harvests inside their token budget — on
+2026-09-23 that was ~41 000 v1 verdicts, about three weeks of reading — never
+in one pass by hand.
+
 **What a refusal leaves behind.** `pnpm cache:dispose` (a pipeline step,
 before `build`) marks every playlist that is out for good —
 `playlists.disposition` is `irrelevant` or `removed`, with the reason

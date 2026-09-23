@@ -484,8 +484,21 @@ time, inside the budget:
 
 ```bash
 pnpm tsx scripts/_read.ts "$S/review" 2>&1 | tail -n 5     # ≈37 K tokens a batch
-pnpm tsx scripts/_review.ts import "$S/review" && make data
+pnpm tsx scripts/_review.ts import "$S/review" && make dispose data
 ```
+
+**The export is the whole queue, and the old verdicts ride at its end.** New
+bindings come first; after them every verdict given under a reader older than
+`READER_VERSION` ([lib/review.ts](../../../scripts/lib/review.ts)) — published
+ones first, the top of each course before its tail. Those stay in force until
+re-read, so there is nothing to finish: `_read.ts` reads until the budget
+stops it, `import` stamps what it read with the current version, and tomorrow's
+export starts after it. On 2026-09-23 that tail was ~40 000 rows (v1, title
+only), about three weeks of the reading budget. **When a change to the brief
+changes what a verdict means, bump `READER_VERSION`** — never re-read by hand,
+and never past the budget. `make dispose` after the import is what turns a
+fresh `not-a-course` into a purged row and an `ok` + `exam`/`collection` into a
+hidden type ([lib/disposition.ts](../../../scripts/lib/disposition.ts)).
 
 The export carries each playlist's median lecture length and first six lecture
 titles, and the reader judges on those before the title: a title is what the
