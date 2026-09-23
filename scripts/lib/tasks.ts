@@ -594,7 +594,7 @@ export function videoQueueTiers(
       // the quota as well as the review queue: the bins are the long playlists,
       // and «Stanford Seminars» is 1150 videos for something never shown.
       `SELECT p.id, p.title, p.video_count, COALESCE(m.refused, 0) AS refused,
-              (m.course_id IS NOT NULL) AS claimed
+              (m.course_id IS NOT NULL) AS claimed, p.disposition
        FROM playlists p
        JOIN jobs j ON j.type = 'videos' AND j.target = p.id AND j.status = 'pending'
        LEFT JOIN matches m ON m.playlist_id = p.id
@@ -606,8 +606,15 @@ export function videoQueueTiers(
     video_count: number | null;
     refused: number;
     claimed: number;
+    disposition: string | null;
   }>;
   for (const row of queued) {
+    // Out of the catalogue for good (lib/disposition.ts): its video rows were
+    // dropped on purpose, and walking it again would buy them straight back.
+    if (row.disposition && !bound.has(row.id)) {
+      park.push(row.id);
+      continue;
+    }
     // A playlist queued by a seam has no title until the metadata pass reaches
     // it, and nothing can be judged about it yet — neither refused nor promoted.
     // It stays in the middle of the queue, which is where an unknown belongs.

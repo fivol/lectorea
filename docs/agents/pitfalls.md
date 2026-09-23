@@ -2178,3 +2178,38 @@ random slice. The reader's rows should carry video titles and the median
 `lectures` to every row, `_read.ts` prints them under the title, and the brief
 judges on them first. Re-read on 150 bindings title-only readers had passed,
 it refused 20 of the 132 they had published — 15%, in the audit's band.
+
+## The «Подборка» badge looked like the place for compilations, and it was mostly courses
+
+**Assumed:** the catalogue already had a type for compilations — `collection`,
+the structural test in `lib/score.ts` — so hiding compilations by default meant
+hiding that type.
+
+**It was:** of 3376 published playlists carrying it, a sample of 25 was mostly
+real courses: «Operating System L1…L114», IIT Kharagpur's cryptography,
+CENG331. The test reads *how* a playlist was assembled (unordered titles, years
+of uploads, uneven lengths) and a long course recorded over two years looks
+exactly like that. Hiding the type would have hidden a tenth of the catalogue,
+the good part included.
+
+**The fix:** hiding is `curation`, which only a reader who saw the lectures (or
+the ownership probe's bag verdict) can set. The structural flag stays a badge,
+and a reader's `course` removes even that.
+
+**How not to repeat it:** before giving an existing flag a new consequence,
+sample what it currently flags. A heuristic that was harmless as a label is
+not harmless as a filter.
+
+## `_read.ts` refuses to read once the session has worked for a while
+
+**Assumed:** a pilot of two batches could run at the end of a long session.
+
+**It was:** the reader's budget counts the *whole session's* tokens against
+`HARVEST_TOKEN_BUDGET` (1 M by default) — this session stood at 952 K after the
+audit and the code, so it read nothing. The guard is right for a harvest run;
+for a clean-up that is the session's main job it means the reading happens in
+a fresh session, or after the user raises the budget for it.
+
+**How not to repeat it:** read first, build after — or start the reading in a
+session that has done nothing else. `_read.ts` prints «run so far» on its first
+line; look at it before planning a pass.

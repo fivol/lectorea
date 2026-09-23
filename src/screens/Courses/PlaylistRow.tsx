@@ -341,7 +341,8 @@ export function FilterName({
  * warning colour because it is the one that changes what you would do with the
  * thing — a shelf is entered anywhere, a course is started at the top.
  */
-const TYPE_TONE: Record<'collection' | 'seminars' | 'course' | 'uneven', string> = {
+const TYPE_TONE: Record<'exam' | 'collection' | 'seminars' | 'course' | 'uneven', string> = {
+  exam: 'border-warning text-warning',
   collection: 'border-warning text-warning',
   seminars: 'border-line-strong text-ink-dim',
   course: 'border-line-strong text-ink-dim',

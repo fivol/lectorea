@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { BuiltPlaylist, LectureLength, PlaylistType, ProviderType } from '@shared/schema';
+import type { BuiltPlaylist, LectureLength, ProviderType } from '@shared/schema';
 import { normalize } from '@shared/search';
 import { useT } from '@/i18n';
 import { useCatalog } from '@/lib/catalog';
@@ -10,6 +10,7 @@ import {
   activeFilterCount,
   facetsOf,
   LANG_LABELS,
+  PLAYLIST_TYPES,
   SORT_KEYS,
   type PlaylistFilterState,
   type SortKey,
@@ -28,12 +29,7 @@ type Props = {
 };
 
 const LECTURE_LENGTHS: LectureLength[] = ['short', 'lesson', 'pair', 'double', 'long'];
-/**
- * All four, «Лекции» included — the row does not print it because it describes
- * two thirds of the catalogue, but «show me the courses and not the shelves» is
- * exactly what somebody would come to this dropdown to ask.
- */
-const TYPES: PlaylistType[] = ['lectures', 'course', 'seminars', 'uneven', 'collection'];
+const TYPES = PLAYLIST_TYPES;
 const PROVIDER_TYPES: ProviderType[] = ['university', 'platform', 'individual'];
 
 export default function PlaylistFilters({
@@ -205,7 +201,7 @@ export default function PlaylistFilters({
             </Dropdown>
           ) : null}
 
-          <Dropdown label={t('ui.filters.kind')} active={state.types.length > 0}>
+          <Dropdown label={t('ui.filters.kind')} active={state.types.length > 0 || state.showCurated}>
             {TYPES.map((type) => (
               <CheckRow
                 key={type}
@@ -215,6 +211,12 @@ export default function PlaylistFilters({
                 {t(`ui.playlist.type.${type}`)}
               </CheckRow>
             ))}
+            <CheckRow
+              checked={state.showCurated}
+              onChange={(next) => onChange({ ...state, showCurated: next })}
+            >
+              {t('ui.filters.showCurated')}
+            </CheckRow>
           </Dropdown>
 
           <Dropdown label={t('ui.filters.lectureLength')} active={state.lectureLengths.length > 0}>
@@ -481,6 +483,13 @@ function ActiveChips({
       key: 'years',
       label: `${state.years[0]}–${state.years[1]}`,
       clear: () => onChange({ ...state, years: null }),
+    });
+  }
+  if (state.showCurated) {
+    chips.push({
+      key: 'curated',
+      label: t('ui.filters.showCurated'),
+      clear: () => onChange({ ...state, showCurated: false }),
     });
   }
   if (state.fullOnly) {

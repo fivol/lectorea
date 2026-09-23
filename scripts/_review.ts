@@ -9,7 +9,13 @@
  * publish, so the catalogue goes quiet rather than wrong. Two modes:
  *
  *   pnpm tsx scripts/_review.ts export <dir> [--size=150]   # batches + the course list
+ *   pnpm tsx scripts/_review.ts export <dir> --reread       # verdicts given without a kind, again
  *   pnpm tsx scripts/_review.ts import <dir>                # verdict files → cache.db
+ *
+ * `--reread` is the catalogue's second reading: every verdict given from a
+ * title alone (no `kind`, so before 2026-09-23), published ones first and the
+ * top of every course before its tail. See lib/disposition.ts for what a kind
+ * decides.
  *
  * A batch is deliberately small enough to read whole: the failure mode this
  * catches is a title that names one course and teaches another, which is only
@@ -18,6 +24,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { openDb } from './lib/db.js';
+import { kindFits } from './lib/disposition.js';
 import { reportRunError } from './lib/exit.js';
 import { reviewableRows, type ReviewRow } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
@@ -27,13 +34,13 @@ type Row = ReviewRow;
 /** A row as a reader gets it: the binding, and what it actually holds. */
 type ExportRow = Row & { median: number | null; lectures: string[] };
 
-function exportBatches(dir: string, size: number): void {
+function exportBatches(dir: string, size: number, reread: boolean): void {
   // Writable on purpose: a readonly open skips the schema pass, so the verdicts
   // table would not exist yet on the first run — see the note in lib/db.ts.
   const db = openDb();
   const sources = loadSources();
 
-  const rows = reviewableRows(db, sources);
+  const rows = reviewableRows(db, sources, { reread });
 
   fs.mkdirSync(dir, { recursive: true });
 
@@ -58,14 +65,22 @@ function exportBatches(dir: string, size: number): void {
   // videos have not been walked yet goes out without them, and the brief says
   // how to judge it then.
   const lectures = db.prepare(`SELECT title FROM videos WHERE playlist_id = ? ORDER BY position LIMIT 6`);
-  const median = db.prepare(`SELECT median_seconds FROM playlists WHERE id = ?`);
-  const enriched: ExportRow[] = rows.map((row) => ({
-    ...row,
-    median: (median.get(row.id) as { median_seconds: number | null } | undefined)?.median_seconds ?? null,
-    lectures: (lectures.all(row.id) as Array<{ title: string | null }>)
-      .map((v) => (v.title ?? '').replace(/\s+/g, ' ').trim().slice(0, 70))
-      .filter(Boolean),
-  }));
+  // A playlist `cache:dispose` has purged keeps its first eight titles in
+  // `sample_titles`, and a second reading of it reads those instead.
+  const own = db.prepare(`SELECT median_seconds, sample_titles FROM playlists WHERE id = ?`);
+  const enriched: ExportRow[] = rows.map((row) => {
+    const kept = own.get(row.id) as { median_seconds: number | null; sample_titles: string | null } | undefined;
+    const walked = (lectures.all(row.id) as Array<{ title: string | null }>).map((v) => v.title ?? '');
+    const titles = walked.length ? walked : kept?.sample_titles ? (JSON.parse(kept.sample_titles) as string[]) : [];
+    return {
+      ...row,
+      median: kept?.median_seconds ?? null,
+      lectures: titles
+        .slice(0, 6)
+        .map((title) => title.replace(/\s+/g, ' ').trim().slice(0, 70))
+        .filter(Boolean),
+    };
+  });
 
   let n = 0;
   for (let at = 0; at < enriched.length; at += size) {
@@ -84,10 +99,10 @@ function importVerdicts(dir: string): void {
   const courseIds = new Set(sources.courses.map((c) => c.id));
 
   const write = db.prepare(
-    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)
+    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at, kind)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(playlist_id) DO UPDATE SET
-       verdict = excluded.verdict, course_id = excluded.course_id,
+       verdict = excluded.verdict, course_id = excluded.course_id, kind = excluded.kind,
        suggested_course = excluded.suggested_course,
        note = excluded.note, model = excluded.model, checked_at = excluded.checked_at`
   );
@@ -115,6 +130,7 @@ function importVerdicts(dir: string): void {
     const rows = JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Array<{
       id: string;
       verdict: string;
+      kind?: string | null;
       course?: string | null;
       note?: string | null;
     }>;
@@ -128,14 +144,19 @@ function importVerdicts(dir: string): void {
       // binding to nothing.
       const suggested = row.course && courseIds.has(row.course) ? row.course : null;
       const judged = asked.get(row.id) ?? null;
+      // A kind that does not fit the verdict is stored as none — the row then
+      // reads like a title-only verdict and a later `--reread` asks again.
+      const kind = kindFits(row.verdict, row.kind) ? (row.kind ?? null) : null;
       if (row.verdict === 'wrong-course' && !suggested) {
-        write.run(row.id, 'not-a-course', judged, null, row.note ?? null, 'agent', now);
+        // Real material, but under a subject this catalogue does not have.
+        write.run(row.id, 'not-a-course', judged, null, row.note ?? null, 'agent', now, 'offtopic');
         counts['not-a-course'] = (counts['not-a-course'] ?? 0) + 1;
         written += 1;
         continue;
       }
-      write.run(row.id, row.verdict, judged, suggested, row.note ?? null, 'agent', now);
-      counts[row.verdict] = (counts[row.verdict] ?? 0) + 1;
+      write.run(row.id, row.verdict, judged, suggested, row.note ?? null, 'agent', now, kind);
+      const key = kind ? `${row.verdict} · ${kind}` : row.verdict;
+      counts[key] = (counts[key] ?? 0) + 1;
       written += 1;
     }
   }
@@ -151,9 +172,9 @@ function importVerdicts(dir: string): void {
 function main(): void {
   const [mode, dir, ...rest] = process.argv.slice(2);
   const size = Number(rest.find((a) => a.startsWith('--size='))?.slice(7) ?? 150) || 150;
-  if (mode === 'export' && dir) return exportBatches(dir, size);
+  if (mode === 'export' && dir) return exportBatches(dir, size, rest.includes('--reread'));
   if (mode === 'import' && dir) return importVerdicts(dir);
-  console.log('usage: _review.ts export <dir> [--size=150] | import <dir>');
+  console.log('usage: _review.ts export <dir> [--size=150] [--reread] | import <dir>');
   process.exitCode = 1;
 }
 

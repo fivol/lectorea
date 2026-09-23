@@ -56,7 +56,11 @@ export type ReviewRow = {
  */
 export const MIN_VIDEOS = 8;
 
-export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
+export function reviewableRows(
+  db: Db,
+  sources: Sources,
+  options: { reread?: boolean } = {}
+): ReviewRow[] {
   // A hand decision already outranks every pass, so it needs no reader; and a
   // row already judged is not asked twice — unless the binding has moved under
   // it, because the answer was about the pairing. `course_id` is null on the
@@ -64,29 +68,63 @@ export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
   const settled = new Set(Object.keys(sources.overrides.matches));
   const judged = new Map(
     (
-      db.prepare(`SELECT playlist_id, course_id FROM verdicts`).all() as Array<{
+      db.prepare(`SELECT playlist_id, course_id, verdict, kind FROM verdicts`).all() as Array<{
         playlist_id: string;
         course_id: string | null;
+        verdict: string;
+        kind: string | null;
       }>
-    ).map((r) => [r.playlist_id, r.course_id])
+    ).map((r) => [r.playlist_id, r])
   );
 
-  return (
+  const rows = (
     db
       .prepare(
         `SELECT p.id, p.title, p.video_count AS videos, m.course_id AS course,
-                COALESCE(c.title, p.channel_id) AS channel
+                COALESCE(c.title, p.channel_id) AS channel, COALESCE(p.views, 0) AS views
            FROM playlists p
            JOIN matches m ON m.playlist_id = p.id
            LEFT JOIN channels c ON c.id = p.channel_id
           WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
             AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count >= ?`
       )
-      .all(MIN_VIDEOS) as ReviewRow[]
-  ).filter((r) => {
-    if (settled.has(r.id)) return false;
-    if (!judged.has(r.id)) return true;
-    const judgedAs = judged.get(r.id);
-    return judgedAs != null && judgedAs !== r.course;
-  });
+      .all(MIN_VIDEOS) as Array<ReviewRow & { views: number }>
+  ).filter((r) => !settled.has(r.id));
+
+  if (!options.reread) {
+    return rows
+      .filter((r) => {
+        const verdict = judged.get(r.id);
+        if (!verdict) return true;
+        return verdict.course_id != null && verdict.course_id !== r.course;
+      })
+      .map(({ views: _views, ...row }) => row);
+  }
+
+  /*
+   * The second reading: a current verdict given from a title alone. Published
+   * ones first (the catalogue is wrong where it shows something), and inside
+   * that the top of every course before the tail of any — a course's two
+   * most-watched rows were refused twice as often as its middle, and they are
+   * what a visitor opens first. `unsure` is left alone: it publishes nothing.
+   */
+  const rank = new Map<string, number>();
+  const byCourse = new Map<string, Array<ReviewRow & { views: number }>>();
+  for (const r of rows) byCourse.set(r.course, [...(byCourse.get(r.course) ?? []), r]);
+  for (const list of byCourse.values()) {
+    list.sort((a, b) => b.views - a.views).forEach((r, i) => rank.set(r.id, i));
+  }
+  const tier = (verdict: string) => (verdict === 'not-a-course' ? 1 : 0);
+  return rows
+    .filter((r) => {
+      const verdict = judged.get(r.id);
+      if (!verdict || verdict.kind || verdict.verdict === 'unsure') return false;
+      return verdict.course_id == null || verdict.course_id === r.course;
+    })
+    .sort(
+      (a, b) =>
+        tier(judged.get(a.id)!.verdict) - tier(judged.get(b.id)!.verdict) ||
+        rank.get(a.id)! - rank.get(b.id)!
+    )
+    .map(({ views: _views, ...row }) => row);
 }

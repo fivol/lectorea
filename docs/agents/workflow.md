@@ -168,7 +168,7 @@ can simply be read when what is being checked is a number rather than a colour.
 
 ## The order that must not be rearranged
 
-`import → discover → mine → match → refresh → subscribers → match → authors → embeds → build → prune`.
+`import → discover → mine → match → refresh → subscribers → match → authors → embeds → dispose → build → prune`.
 The reasons are in [scripts/README.md](../scripts/README.md#make-pipeline); three
 of them matter to an agent:
 

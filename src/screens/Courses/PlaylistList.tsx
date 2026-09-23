@@ -12,7 +12,7 @@ import PlaylistRow from './PlaylistRow';
 import PlaylistModal from './PlaylistModal';
 import { playlistHeadings } from './playlist-label';
 import { groupRuns, runSeconds, type ListItem } from './series';
-import { ButtonLink } from '@/components/ui';
+import { Button, ButtonLink } from '@/components/ui';
 import {
   applyFilters,
   defaultFilters,
@@ -176,6 +176,27 @@ export default function PlaylistList({ course }: Props) {
     [items]
   );
 
+  /**
+   * Compilations and exam drill are in the shard but not in the list until a
+   * type is chosen — counted here so the list can say what it is not showing.
+   * Counted under the other filters, because the line is a promise about what
+   * «Показать» will add: 28 hidden in every language is 3 in Russian.
+   */
+  const curated = useMemo(() => {
+    if (!playlists || filters.showCurated) return { collection: 0, exam: 0 };
+    const global = { providers: params.providers, lecturers: params.lecturers };
+    const shownNow = new Set(applyFilters(playlists, filters, profile, global, catalog.providers));
+    const revealed = applyFilters(playlists, { ...filters, showCurated: true }, profile, global, catalog.providers).filter(
+      (p) => !shownNow.has(p)
+    );
+    return {
+      collection: revealed.filter((p) => p.curation === 'collection').length,
+      exam: revealed.filter((p) => p.curation === 'exam').length,
+    };
+  }, [playlists, filters, profile, params.providers, params.lecturers, catalog.providers]);
+  const listTotal =
+    (playlists?.length ?? 0) - (filters.showCurated ? 0 : (playlists ?? []).filter((p) => p.curation).length);
+
   const open = playlists?.find((playlist) => playlist.id === params.playlistId) ?? null;
   /**
    * The rest of the open recording's run, in order — what the player's «next
@@ -231,7 +252,7 @@ export default function PlaylistList({ course }: Props) {
     );
   };
 
-  if (!course.playlistCount) {
+  if (!course.playlistCount && !course.curatedCount) {
     return (
       <section className="border-t border-line px-4 py-4">
         <h3 className="text-sm font-medium">{t('ui.playlists.title')}</h3>
@@ -248,9 +269,9 @@ export default function PlaylistList({ course }: Props) {
       <h3 className="mb-2 flex items-baseline gap-2 text-sm font-medium">
         {t('ui.playlists.title')}
         <span className="num text-xs text-ink-faint">
-          {shown === (playlists?.length ?? 0)
-            ? count(course.playlistCount, 'playlist')
-            : `${shown} / ${playlists?.length ?? 0}`}
+          {shown === listTotal
+            ? count(listTotal || course.playlistCount, 'playlist')
+            : `${shown} / ${listTotal}`}
         </span>
       </h3>
 
@@ -341,6 +362,21 @@ export default function PlaylistList({ course }: Props) {
             {t('ui.playlists.emptyFiltered')}
           </p>
         )}
+        {curated.collection || curated.exam ? (
+          <p className="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs text-ink-faint">
+            {t('ui.playlists.hiddenByDefault', {
+              what: [
+                curated.collection ? t('ui.playlists.hiddenCollections', { n: curated.collection }) : '',
+                curated.exam ? t('ui.playlists.hiddenExam', { n: curated.exam }) : '',
+              ]
+                .filter(Boolean)
+                .join(', '),
+            })}
+            <Button small onClick={() => setFilters((state) => ({ ...state, showCurated: true }))}>
+              {t('ui.playlists.showHidden')}
+            </Button>
+          </p>
+        ) : null}
       </div>
 
       {open ? (

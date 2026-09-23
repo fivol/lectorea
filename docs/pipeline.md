@@ -433,6 +433,48 @@ export learnt it, or a list that shrank after a reader said yes, still
 published. That was 563 playlists on 2026-09-23. A hand decision still
 outranks it.
 
+**A reader says what a playlist *is*, not only whether it fits.** The audit's
+refusals were not one thing, and treating them alike either fills the
+catalogue with junk or throws away what a student before an exam came for. So
+every verdict since 2026-09-23 carries a `kind`
+([lib/disposition.ts](../scripts/lib/disposition.ts) is the one table of what
+each one does):
+
+| kind | fate |
+|---|---|
+| `course` | published |
+| `collection` — the right subject, but other people's videos, talks, pop science | published, hidden until a visitor asks |
+| `exam` — PYQ, MCQ, past papers, exam coaching on the subject | published, hidden until a visitor asks |
+| `chapter`, `fragment`, `offtopic` | `irrelevant` |
+| `junk` — music, promos, shorts, games, sermons, machine-made filler | `removed` |
+
+«Hidden until asked» is `BuiltPlaylist.curation`: the list shows courses, says
+under them how many compilations and exam playlists it is not showing, and
+one press (or the «Подборки и к экзамену» switch in the type filter) brings
+them in. A course's `playlistCount` and hours count only what is shown by
+default. The ownership probe's bags — videos from forty channels — used to be
+dropped at the build; they are compilations, and now publish the same way.
+
+The older, structural «Подборка» badge (unordered, filmed across years,
+uneven lengths) stays a badge and never hides anything: on 3376 flagged
+playlists it was mostly real courses — «Operating System L1…L114», IIT
+Kharagpur's cryptography — and once a reader who saw the lectures has said
+`course`, the badge goes.
+
+**What a refusal leaves behind.** `pnpm cache:dispose` (a pipeline step,
+before `build`) marks every playlist that is out for good —
+`playlists.disposition` is `irrelevant` or `removed`, with the reason
+(`reader:<kind>`, `rules`, `hand`) — and deletes its `videos` rows, parking the
+walk so the crawl does not buy them back. What stays is the row: the link,
+title, channel, counts, median, and `sample_titles`, the first eight lecture
+titles, which is what a second reading or a keyword study needs; the export
+and the model pass read it when the rows are gone. The first run purged 5.5 M
+of 7.8 M video rows from 155 885 playlists, and the build went from six
+minutes to two. It is reversible by the same command: a playlist that stops
+being disposed — a course now claims it, a reader changes their mind — loses
+the mark and has its walk re-queued. The disk comes back with
+`make prune COMPACT=1`.
+
 **Every language at once, and why that is not obvious.** `loadSources(lang)`
 picks the language a build renders in, and for the rule pass that question has
 no answer: it reads titles written by whoever uploaded the playlist. Reading one

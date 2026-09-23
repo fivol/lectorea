@@ -44,6 +44,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { paths } from './lib/config.js';
+import { kindFits, PUBLISHED_KINDS, REFUSED_KINDS } from './lib/disposition.js';
 import { reportRunError } from './lib/exit.js';
 import {
   CLOSE_RESERVE,
@@ -75,7 +76,15 @@ type ChannelRow = {
   top: string[];
 };
 
-type Answer = { n: number; v: string; course?: string; note?: string; lang?: string; reason?: string };
+type Answer = {
+  n: number;
+  v: string;
+  kind?: string;
+  course?: string;
+  note?: string;
+  lang?: string;
+  reason?: string;
+};
 
 const argv = process.argv.slice(2);
 const flag = (name: string): string | undefined =>
@@ -93,7 +102,7 @@ const REFERENCES = path.join(paths.root, '.claude', 'skills', 'harvest', 'refere
 const estimate = (text: string): number => Math.ceil(text.length / 3);
 
 /** What one answered row costs in output, generously: the JSON, a reason, a little thought. */
-const OUT_PER_ROW: Record<Kind, number> = { review: 50, channel: 70 };
+const OUT_PER_ROW: Record<Kind, number> = { review: 58, channel: 70 };
 
 function kindOf(rows: unknown[]): Kind {
   const first = rows[0] as Record<string, unknown> | undefined;
@@ -138,6 +147,7 @@ function schema(kind: Kind): string {
           properties: {
             n: { type: 'integer' },
             v: { type: 'string', enum: ['ok', 'wrong-course', 'not-a-course', 'unsure'] },
+            kind: { type: 'string', enum: [...PUBLISHED_KINDS, ...REFUSED_KINDS] },
             course: { type: 'string' },
             note: { type: 'string' },
           },
@@ -223,11 +233,22 @@ function check(kind: Kind, answers: Answer[], size: number, courses: Set<string>
     if (!Number.isInteger(a.n) || a.n < 1 || a.n > size) return `row ${a.n} is not in the batch`;
     if (seen.has(a.n)) return `row ${a.n} answered twice`;
     seen.add(a.n);
+    // The kind decides where the row goes — shown, hidden behind its type, or
+    // dropped — so a verdict without a fitting one is not an answer. The
+    // second time it is `unsure`: refuse when torn, never publish on a guess.
+    if (kind === 'review' && !kindFits(a.v, a.kind)) {
+      if (!lenient) return `row ${a.n}: ${a.v} with kind «${a.kind ?? ''}»`;
+      a.note = `${a.v} with kind «${a.kind ?? ''}»`;
+      a.v = 'unsure';
+      delete a.kind;
+      delete a.course;
+    }
     if (kind === 'review' && a.v === 'wrong-course' && !courses.has(a.course ?? '')) {
       if (!lenient) return `row ${a.n}: wrong-course names «${a.course}», which is not a course`;
       a.note = `named «${a.course}», not a course of the list`;
       a.v = 'unsure';
       delete a.course;
+      delete a.kind;
     }
   }
   if (seen.size !== size) return `${size - seen.size} of ${size} rows unanswered`;
@@ -242,6 +263,7 @@ function toVerdicts(kind: Kind, rows: Array<ReviewRow | ChannelRow>, answers: An
       ? {
           id: row.id,
           verdict: a.v,
+          ...(a.kind ? { kind: a.kind } : {}),
           ...(a.v === 'wrong-course' ? { course: a.course } : {}),
           ...(a.note ? { note: a.note } : {}),
         }

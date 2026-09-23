@@ -287,7 +287,12 @@ async function classifyBatch(
       playlist.channel_id,
     videos: playlist.video_count,
     description: (playlist.description ?? '').slice(0, 400),
-    lectures: (lectures.all(playlist.id) as Array<{ title: string }>).map((row) => row.title),
+    // A purged playlist (`cache:dispose`) keeps its first titles in `sample_titles`.
+    lectures: (() => {
+      const walked = (lectures.all(playlist.id) as Array<{ title: string }>).map((row) => row.title);
+      if (walked.length || !playlist.sample_titles) return walked;
+      return (JSON.parse(playlist.sample_titles) as string[]).slice(0, 5);
+    })(),
     // What the rules made of it, when they made anything. Below the threshold
     // it is a hint rather than an answer — but it is what a reviewer would be
     // shown first, and the model has to beat it to replace it.

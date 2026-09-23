@@ -628,8 +628,11 @@ inside it; here the shard is in hand, so the offer is the lecture itself.
   replaced a word for the average lecture («пара», «урок»), which named a number
   the reader could already divide out and answered the question nobody asks
   first. Opening that line is the **type** — «Подборка», «Семинары», «Полный
-  курс», «Разная длина» — which says what the thing is and never how good it
-  is. On the right is the **status**, which says only how the
+  курс», «Разная длина», «К экзамену» — which says what the thing is and
+  never how good it is. Compilations and exam drill a reader filed as such are
+  in the shard but not in the list: a line under it says how many are hidden,
+  and «Показать» (or the switch at the bottom of the type filter) brings them
+  in as one chip. On the right is the **status**, which says only how the
   numbers came out, and nothing about what the thing is. A finished playlist
   wears a «Просмотрен» plate, the same one a finished course wears.
 

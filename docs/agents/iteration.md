@@ -36,7 +36,7 @@ published a generation this cache does not descend from.
 make pipeline
 ```
 
-`import → discover → mine → match → refresh → subscribers → match → authors → embeds → build`,
+`import → discover → mine → match → refresh → subscribers → match → authors → embeds → dispose → build`,
 in that order for the reasons in
 [scripts/README.md](../scripts/README.md#make-pipeline). It takes hours and spends
 quota; start it early and do phase 2 while it runs. It outlives the 600-second

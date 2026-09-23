@@ -37,7 +37,7 @@ the same `pnpm` script CI runs. What it adds is the ordering and the guards.
 Everything the crawl does, in the order that buys the most for the day's quota:
 
 ```
-import → discover → mine → match → refresh → subscribers → match → authors → embeds → build → prune
+import → discover → mine → match → refresh → subscribers → match → authors → embeds → dispose → build → prune
 ```
 
 Three things about that order are worth stating, because they are the reason the
@@ -83,6 +83,12 @@ crawl, `import` re-reads the published curricula in `data/sources.yaml`. `import
 is the one step allowed to fail without stopping the run — it is the only one
 that needs the open web, and a `raw.githubusercontent.com` that is having a bad
 morning is not a reason to leave the quota unspent.
+
+`dispose` runs just before it: every playlist refused for good — by a reader,
+by hand or by the rules — is marked `irrelevant` or `removed` and loses its
+video rows, keeping its link and eight sample titles
+([pipeline.md](../pipeline.md#matching)). Free, reversible, and the reason the
+build reads a quarter of the rows it used to.
 
 `data:build` is the last step that produces anything, so what the day bought is
 visible in `pnpm dev` and validated before anybody thinks about publishing it.
@@ -249,6 +255,7 @@ already work one item at a time by hand.
 | [`pnpm data:import`](crawl.md#pnpm-dataimport) | `09-import.ts` | network | `data/proposed-courses.yaml` |
 | [`pnpm data:mine`](crawl.md#pnpm-datamine) | `11-mine.ts` | — | `cache.db` |
 | [`pnpm cache:prune`](../pipeline.md#the-raw-archive-is-bounded) | `cache-prune.ts` | `cache.db` | `cache.db` |
+| [`pnpm cache:dispose`](../pipeline.md#matching) | `cache-dispose.ts` | `cache.db`, `overrides.yaml` | `cache.db` — marks refused playlists, drops their video rows |
 | [`pnpm data:match`](matching.md#pnpm-datamatch) | `05-match.ts` | `cache.db` | `cache.db` |
 | [`pnpm data:review`](matching.md#pnpm-datareview) | `06-review.ts` | `cache.db` | `data/overrides.yaml` |
 
@@ -274,7 +281,7 @@ make pipeline
 ```
 
 Which is `import → discover → mine → match → refresh → subscribers → match →
-authors → embeds → build → prune`, in that order for the reasons
+authors → embeds → dispose → build → prune`, in that order for the reasons
 [above](#the-three-sequences-with-a-shorter-name). Spelled out, a day of it is:
 
 ```bash

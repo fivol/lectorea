@@ -145,6 +145,14 @@ CREATE TABLE IF NOT EXISTS ownership (
 -- verdict is one of ok / wrong-course / not-a-course / unsure. Only ok
 -- publishes; wrong-course carries the course it should have been.
 --
+-- kind is what the reader saw in the lectures, and is null on verdicts given
+-- from a title alone (before 2026-09-23). With ok or wrong-course it is
+-- course, collection (on-topic, but other people's videos, talks, pop science)
+-- or exam (drill for an exam); the last two publish as types a visitor has to
+-- ask for. With not-a-course it is chapter, fragment or offtopic (teaching,
+-- but not for this catalogue) or junk (not teaching at all). See
+-- lib/disposition.ts for what each one does to the playlist.
+--
 -- course_id is what the reader was answering *about*, and it is the difference
 -- between a verdict and a permanent pass. A reader asked whether «Fluid
 -- Mechanics» belongs under transport phenomena; when a keyword change later
@@ -238,6 +246,11 @@ const ADDED_COLUMNS: Array<{ table: string; column: string; type: string }> = [
   { table: 'videos', column: 'found_at', type: 'TEXT' },
   { table: 'matches', column: 'refused', type: 'INTEGER DEFAULT 0' },
   { table: 'verdicts', column: 'course_id', type: 'TEXT' },
+  { table: 'verdicts', column: 'kind', type: 'TEXT' },
+  { table: 'playlists', column: 'disposition', type: 'TEXT' },
+  { table: 'playlists', column: 'disposition_reason', type: 'TEXT' },
+  { table: 'playlists', column: 'sample_titles', type: 'TEXT' },
+  { table: 'playlists', column: 'videos_purged_at', type: 'TEXT' },
 ];
 
 function addColumns(db: Db): void {
@@ -654,6 +667,12 @@ export type PlaylistRow = {
    */
   list_playable: number | null;
   list_checked_at: string | null;
+  /** `irrelevant` or `removed` once it is out of the catalogue for good — see lib/disposition.ts. */
+  disposition?: string | null;
+  disposition_reason?: string | null;
+  /** JSON array of the first lecture titles, kept when the video rows are purged. */
+  sample_titles?: string | null;
+  videos_purged_at?: string | null;
 };
 
 export type VideoRow = {
@@ -696,6 +715,8 @@ export const MATCH_THRESHOLD = 0.75;
 export type VerdictRow = {
   playlist_id: string;
   verdict: 'ok' | 'wrong-course' | 'not-a-course' | 'unsure';
+  /** What the lectures showed — see `ReaderKind` in lib/disposition.ts. Null before 2026-09-23. */
+  kind: string | null;
   /** The binding that was judged. Null on rows written before the column. */
   course_id: string | null;
   suggested_course: string | null;

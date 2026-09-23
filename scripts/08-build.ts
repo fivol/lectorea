@@ -54,6 +54,7 @@ import {
   type Sources,
 } from './lib/sources.js';
 import { reportRunError } from './lib/exit.js';
+import { curationOf } from './lib/disposition.js';
 import { MIN_VIDEOS } from './lib/review.js';
 import { detectSeries } from './lib/series.js';
 import {
@@ -149,7 +150,11 @@ async function main(): Promise<void> {
   const byId = new Map(sources.courses.map((course) => [course.id, course]));
   const courses: BuiltCourse[] = order.map((id) => {
     const course = byId.get(id)!;
-    const playlists = assembled.playlistsByCourse.get(id) ?? [];
+    // Counted over what a visitor sees by default: a compilation or an exam
+    // drill is there for whoever asks, but it is not what «42 recordings» on a
+    // card promises.
+    const all = assembled.playlistsByCourse.get(id) ?? [];
+    const playlists = all.filter((p) => !p.curation);
     return BuiltCourseSchema.parse({
       ...course,
       // Sideways links to a hidden course would render as a name that leads
@@ -167,6 +172,7 @@ async function main(): Promise<void> {
       hours: playlists.length
         ? Math.round((median(playlists.map((p) => p.totalSeconds)) / 3600) * 10) / 10
         : 0,
+      ...(all.length > playlists.length ? { curatedCount: all.length - playlists.length } : {}),
       ...(hidden.has(id) ? { hidden: true } : {}),
     });
   });
@@ -427,11 +433,13 @@ function assemblePlaylists(sources: Sources): Assembled {
       // One recording, possibly several courses: «Алгоритмы и структуры
       // данных» is one semester teaching two of ours, and it belongs in both
       // shards rather than in whichever we picked.
-      const bound = resolveCourses(row, matches, sources, verdicts, collections).filter((id) =>
+      const bound = resolveCourses(row, matches, sources, verdicts).filter((id) =>
         courseIds.has(id)
       );
       if (!bound.length) continue;
       const courseId = bound[0];
+      const curation = curationFor(row.id, matches, sources, verdicts, collections);
+      const readerKind = currentKind(row.id, matches, verdicts);
 
       const channel = channels.get(row.channel_id);
       const providerId = resolveProvider(
@@ -474,7 +482,12 @@ function assemblePlaylists(sources: Sources): Assembled {
         oddLengths: oddLengthShare(videoRowsHere.map((v) => v.duration_seconds)),
         videoCount: row.video_count ?? videoRowsHere.length,
       };
-      const collection = isCollection(curve, structure);
+      // The structural test flags a real course often enough — «Operating
+      // System L1…L114», a faculty's CENG331 — that it may only label, never
+      // hide. Once a reader who saw the lectures has said what the playlist
+      // is, that answer replaces it.
+      const collection =
+        curation === 'collection' || (readerKind == null && isCollection(curve, structure));
       const fullCourse = isFullCourse(structure);
 
       const durations = videos.map((v) => v.seconds).filter((s) => s > 0);
@@ -549,6 +562,7 @@ function assemblePlaylists(sources: Sources): Assembled {
             curve
           ),
           collection,
+          ...(curation ? { curation } : {}),
           fullCourse,
           oddLengths: structure.oddLengths ?? undefined,
           lastVideoAt,
@@ -608,8 +622,7 @@ function resolveCourses(
   row: Pick<PlaylistRow, 'id' | 'video_count'>,
   matches: Map<string, MatchRow>,
   sources: Sources,
-  verdicts: Map<string, VerdictRow>,
-  collections: Set<string>
+  verdicts: Map<string, VerdictRow>
 ): string[] {
   const playlistId = row.id;
   if (playlistId in sources.overrides.matches) {
@@ -624,9 +637,9 @@ function resolveCourses(
   // verdict can predate it and a list can shrink after it. A person still
   // outranks it — `overrides.yaml` returned above, `reviewed = 1` here.
   if ((row.video_count ?? 0) < MIN_VIDEOS && match.reviewed !== 1) return [];
-  // A bag of other people's videos, however well its title names a course.
-  // A person outranks the probe, as they outrank every pass here.
-  if (collections.has(playlistId) && match.reviewed !== 1) return [];
+  // A bag of other people's videos is no longer dropped here: it is a
+  // compilation, and compilations publish hidden behind their type (see
+  // `curationFor`). It still has to clear a reader like everything else.
 
   /*
    * The rules are the sieve; a reader is the confirmation.
@@ -661,6 +674,39 @@ function resolveCourses(
     return [verdict.suggested_course];
   }
   return [];
+}
+
+/** The reader's `kind` while the verdict still answers the current binding. */
+function currentKind(
+  playlistId: string,
+  matches: Map<string, MatchRow>,
+  verdicts: Map<string, VerdictRow>
+): string | null {
+  const verdict = verdicts.get(playlistId);
+  const match = matches.get(playlistId);
+  if (!verdict?.kind) return null;
+  if (verdict.course_id != null && match?.course_id != null && verdict.course_id !== match.course_id) return null;
+  return verdict.kind;
+}
+
+/**
+ * The type a published playlist is hidden behind — a reader's `collection` or
+ * `exam`, or a bag the ownership probe found (videos from many channels). A
+ * hand binding is never hidden: a person chose to show it.
+ */
+function curationFor(
+  playlistId: string,
+  matches: Map<string, MatchRow>,
+  sources: Sources,
+  verdicts: Map<string, VerdictRow>,
+  collections: Set<string>
+): 'collection' | 'exam' | undefined {
+  if (playlistId in sources.overrides.matches || matches.get(playlistId)?.reviewed === 1) return undefined;
+  const kind = currentKind(playlistId, matches, verdicts);
+  const fromReader = curationOf(kind);
+  if (fromReader) return fromReader;
+  if (kind === 'course') return undefined;
+  return collections.has(playlistId) ? 'collection' : undefined;
 }
 
 /**

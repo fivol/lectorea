@@ -23,6 +23,8 @@ export type PlaylistFilterState = {
   captions: 'any' | 'ru' | null;
   /** What the playlist is — «Подборка», «Семинары», «Полный курс», «Лекции». */
   types: PlaylistType[];
+  /** Compilations and exam drill in the list too — they are hidden until asked for. */
+  showCurated: boolean;
   fullOnly: boolean;
   years: [number, number] | null;
   hideWatched: boolean;
@@ -38,11 +40,19 @@ export const EMPTY_FILTERS: PlaylistFilterState = {
   lectureLengths: [],
   captions: null,
   types: [],
+  showCurated: false,
   fullOnly: false,
   years: null,
   hideWatched: false,
   onlyFavorite: false,
 };
+
+/**
+ * Every type, in the order the dropdown lists them. «Лекции» is included — the
+ * row does not print it, but «the courses and not the shelves» is exactly what
+ * somebody comes to this filter to ask.
+ */
+export const PLAYLIST_TYPES: PlaylistType[] = ['lectures', 'course', 'seminars', 'uneven', 'collection', 'exam'];
 
 /** A language names itself: the chip says «Русский» whichever language the interface is in. */
 export const LANG_LABELS: Record<string, string> = { ru: 'Русский', en: 'English' };
@@ -140,6 +150,7 @@ export function activeFilterCount(state: PlaylistFilterState): number {
   if (state.captions) n += 1;
   if (state.types.length) n += 1;
   if (state.fullOnly) n += 1;
+  if (state.showCurated) n += 1;
   if (state.years) n += 1;
   if (state.hideWatched) n += 1;
   if (state.onlyFavorite) n += 1;
@@ -189,6 +200,11 @@ export function applyFilters(
     if (state.captions === 'any' && !playlist.captions.length) return false;
     if (state.captions === 'ru' && !playlist.captions.includes('ru')) return false;
     if (state.types.length && !state.types.includes(playlistTypeOf(playlist))) return false;
+    // Compilations and exam drill publish, but only for whoever asks: the
+    // switch, or picking a type by name.
+    if (playlist.curation && !state.showCurated && !state.types.includes(playlistTypeOf(playlist))) {
+      return false;
+    }
     // `completeness` used to answer this, and it answered it for 77% of the
     // catalogue: a regex over the title plus «twelve videos or more». The
     // structural test is the honest one — see `isFullCourse`.

@@ -138,6 +138,12 @@ export const BuiltCourseSchema = CourseSchema.extend({
   playlistsByLang: z.record(z.string(), z.number()),
   hours: z.number(), // median totalSeconds of the course playlists, in hours
   /**
+   * Playlists published but hidden until asked for — compilations and exam
+   * drill (`BuiltPlaylist.curation`). Not in `playlistCount`, which is what a
+   * visitor sees by default.
+   */
+  curatedCount: z.number().optional(),
+  /**
    * A course with nothing to watch and nothing standing on it: it stays in the
    * file so the coverage report keeps seeing the hole, and the client drops it
    * before anything is drawn. Never set on a course some visible course needs —
@@ -330,7 +336,7 @@ export type PlaylistStatus = z.infer<typeof PlaylistStatus>;
  * `lectures` is what is left over — two thirds of a lecture catalogue — and is
  * never shown, because a badge everyone wears separates nobody.
  */
-export const PlaylistType = z.enum(['collection', 'seminars', 'course', 'uneven', 'lectures']);
+export const PlaylistType = z.enum(['exam', 'collection', 'seminars', 'course', 'uneven', 'lectures']);
 export type PlaylistType = z.infer<typeof PlaylistType>;
 
 /** The three normalised signals behind the rating, for the tooltip. */
@@ -379,6 +385,14 @@ export const BuiltPlaylistSchema = PlaylistSchema.extend({
    * not a shelf.
    */
   collection: z.boolean().default(false),
+  /**
+   * What a reader who saw the lectures filed this under when it is not a course
+   * proper: `collection` — the right subject, but other people's videos, talks
+   * or pop science; `exam` — drill for an exam. Both publish and both are hidden
+   * until a visitor asks for that type, so nothing is lost and nothing crowds
+   * the courses. Absent on everything else. See scripts/lib/disposition.ts.
+   */
+  curation: z.enum(['collection', 'exam']).optional(),
   /**
    * A whole term of ordered lectures in equal slots — the counterpart of
    * `collection`, and the `course` type. Also structural, also silent about
@@ -989,11 +1003,13 @@ export function lectureLengthOf(medianSeconds: number): LectureLength {
  */
 export function playlistTypeOf(playlist: {
   collection?: boolean;
+  curation?: 'collection' | 'exam';
   fullCourse?: boolean;
   oddLengths?: number;
   kind: PlaylistKind;
 }): PlaylistType {
-  if (playlist.collection) return 'collection';
+  if (playlist.curation === 'exam') return 'exam';
+  if (playlist.collection || playlist.curation === 'collection') return 'collection';
   if (playlist.kind === 'seminars') return 'seminars';
   if (playlist.fullCourse) return 'course';
   if ((playlist.oddLengths ?? 0) >= UNEVEN_SHARE) return 'uneven';

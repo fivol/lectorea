@@ -2545,3 +2545,22 @@ tokens, and Sonnet spent more of them, so it saved nothing and read worse.
 `_read.ts` keeps the session's default model. Cutting the lectures from eight
 titles of 90 characters to six of 70 barely changed Opus: it made the same
 publish decision on 140 of 150 rows.
+
+## A refusal names its kind, and one table says what each kind does
+
+**The case:** the 2026-09-23 audit refused a quarter of the published catalogue,
+and the refusals were a compilation on the right subject, an exam drill, a
+chapter, a vendor's product clips. One `not-a-course` for all of them meant
+either showing all of it or losing what a student before an exam came for.
+
+**The practice:** the reader answers a verdict *and* a `kind`
+(course / collection / exam / chapter / fragment / offtopic / junk), and
+[lib/disposition.ts](../../scripts/lib/disposition.ts) is the only place that
+maps a kind to a fate — published, published but hidden (`curation`),
+`irrelevant`, `removed`. The build, `cache:dispose`, `_read.ts` and the
+importer all read that file; none of them re-states the table. A new fate is a
+row there, not a condition in four scripts.
+
+**And what is refused is kept small, not deleted.** `cache:dispose` keeps the
+playlist row and eight sample titles and drops the video rows — the analysis a
+refusal might need later reads the sample, and the space (5.5 M rows) goes.

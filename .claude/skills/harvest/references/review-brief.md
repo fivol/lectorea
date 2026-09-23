@@ -36,6 +36,25 @@ course read to a Bangladeshi university in Bengali is as much a course as MIT's
 Prefer `wrong-course` over `not-a-course` when the material is real and merely
 filed wrong — that republishes it instead of throwing it away.
 
+## And one `kind` on every row but `unsure`
+
+The verdict says whether it belongs to the course; `kind` says what it *is*,
+and decides where it goes. Read it off the lectures.
+
+| verdict | kind | what it is | what happens |
+|---|---|---|---|
+| `ok` / `wrong-course` | `course` | one semester, one subject, in order | shown |
+| `ok` / `wrong-course` | `collection` | the right subject, but not one course: other people's videos gathered, talks by different speakers, pop-science explainers, a podcast on the subject | kept, hidden until asked for |
+| `ok` / `wrong-course` | `exam` | the right subject, drilled for an exam: PYQ, MCQ, past papers, «important questions», GATE/NET/ЕГЭ coaching | kept, hidden until asked for |
+| `not-a-course` | `chapter` | one unit of a course: only NMR, only CPU scheduling | dropped |
+| `not-a-course` | `fragment` | too few or too scattered to learn from | dropped |
+| `not-a-course` | `offtopic` | teaching, but a subject this catalogue has no course for, or a mix of unrelated subjects | dropped |
+| `not-a-course` | `junk` | not teaching at all: music, promos, product clips, shorts, games, sermons, vlogs, motivation, machine-made filler | dropped |
+
+`collection` and `exam` need the subject to be the bound course's (or, with
+`wrong-course`, the one you name) — a compilation about something else is
+`offtopic`.
+
 ## The three shapes `not-a-course` exists to catch
 
 1. **A unit of a course published as a playlist.** «States of matter |
@@ -51,18 +70,16 @@ filed wrong — that republishes it instead of throwing it away.
    «Feedback — Full Stack Mentorship» → control theory, «Ремонт АКПП …
    Гидравлика» → fluid mechanics, «Самолет из бумаги. Сложность: Лёгкая» →
    algorithms. The word is in the title and the subject is not in the playlist.
-3. **A bin, a dump or an archive.** «Stanford Seminars» (1140 videos, different
-   speakers, different days), «Popular videos», «Прямые трансляции», year series
-   («Lectures 2019»), a lecturer's complete back catalogue, a conference archive
-   («SciPy 2016»), a vendor's whole tutorial catalogue («Data Science [2026
-   Updated] | Full Course | Simplilearn»), talks *about* teaching («How We
-   Teach»). Also **exam coaching and homework help** — «ЕГЭ», «ОГЭ», GATE, JEE,
-   CSIR NET, «previous year questions», MCQ drills — which the catalogue refuses
-   outright.
+3. **A bin, a dump or an archive** of *many subjects*: «Popular videos»,
+   «Прямые трансляции», year series («Lectures 2019»), a lecturer's complete
+   back catalogue, a conference archive («SciPy 2016»), a vendor's whole
+   tutorial catalogue, talks *about* teaching — `offtopic`. The same shape
+   kept to the bound subject («Stanford Seminars» under a subject, a series of
+   cosmology talks under cosmology) is `ok` + `collection`.
 
-Also `not-a-course`: single videos, 2–5 video fragments, empty playlists,
-interview and podcast series, channel trailers, admissions or consultation
-sessions, music, documentaries.
+Also `not-a-course`: single videos, 2–5 video fragments (`fragment`), empty
+playlists, channel trailers, admissions or consultation sessions, music
+(`junk`).
 
 ## What is *not* disqualifying
 
@@ -80,19 +97,20 @@ not. On 2026-09-23 an audit that showed readers the lectures refused **24%** of
 a random sample of bindings earlier readers had passed on the title alone, and
 46% of each course's top two. What the lectures give away:
 
-- **Not one course**: talks by different speakers, a podcast, interviews, a
-  conference, «Lecture by Prof. X at Y» with a different X every line — a
-  compilation, however course-like the title (36% of the audit's refusals).
+- **Not one course**: talks by different speakers, a podcast, interviews,
+  «Lecture by Prof. X at Y» with a different X every line — `collection` when
+  on the subject, `offtopic` when not (36% of the audit's refusals).
 - **Exam drill**: problem walkthroughs, «PYQ», «MCQ», «GATE 2019 Q14», answer
-  keys, «important questions» (20%).
+  keys, «important questions» — `exam` (20%).
 - **Not lectures at all**: shorts, trailers, promos, a median of a few minutes
-  with titles that are hooks rather than topics, machine-made narration (21%).
+  with titles that are hooks rather than topics, machine-made narration —
+  `junk` (21%).
 - **A word that matched**: the lectures are about something else — yarn under
-  materials science, a video game under strategic planning.
+  materials science, a video game under strategic planning — `junk`, or
+  `offtopic` when it still teaches something.
 
 A course's lectures follow one subject in order: numbered, or topics that
-build on each other. When they do not, it is `not-a-course` whatever the title
-promises. When they are a course of a *different* subject, it is
+build on each other. When they are a course of a *different* subject, it is
 `wrong-course`. A median under four minutes is a strong sign of fragments or
 shorts, not proof — a language course can be short lectures. With no lectures
 shown, judge on the title as before and prefer `unsure` over a guess.
@@ -116,10 +134,11 @@ Answer every numbered line exactly once, by its number:
 
 ```json
 {"verdicts": [
-  {"n": 1, "v": "ok"},
-  {"n": 2, "v": "wrong-course", "course": "linear-algebra"},
-  {"n": 3, "v": "not-a-course", "note": "chapter of a course"},
-  {"n": 4, "v": "unsure"}
+  {"n": 1, "v": "ok", "kind": "course"},
+  {"n": 2, "v": "wrong-course", "kind": "course", "course": "linear-algebra"},
+  {"n": 3, "v": "ok", "kind": "exam", "note": "PYQ walkthroughs"},
+  {"n": 4, "v": "not-a-course", "kind": "chapter", "note": "NMR only"},
+  {"n": 5, "v": "unsure"}
 ]}
 ```
 
