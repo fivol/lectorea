@@ -2367,6 +2367,32 @@ after the phrase is never an ending), and lost the roman-numbered titles
 rather than take the wrong semester. Same trap as «pert» → «Perth», in
 numerals ([data-traps.md](data-traps.md#a-roman-numeral-is-an-ending-the-tolerance-accepts)).
 
+**Rejected 2026-09-18: the level words — `advanced`, `basic`, `basics`,
+`elementary`, `fundamentals`, `essentials` — as one more `NOISE` line.** By
+count they were the largest candidates yet (466 refused segments for
+«advanced» alone), and by the rule above a level word is a format word. The
+side-by-side probe said **+1390 / −511**, and `lost` was the whole answer:
+every bare «Calculus», every «… | Electrical Engineering», the CMU «Advanced
+NLP» years — because `NOISE` is subtracted from the *keywords* too, and the
+catalogue names twenty-three courses by exactly such a word («advanced
+calculus» is real-analysis, «basic electrical engineering» is
+electrical-circuits, «elementary algebra» is school-algebra). The rule
+sharpens to: **a word is noise only when no keyword is told apart by it** —
+the scan is one line, in
+[data-traps.md](data-traps.md#and-a-word-added-to-noise-rewrites-every-keyword-that-carries-it).
+What the six would have unlocked was bought instead as keywords, one per
+(word, course) where the course is the same: «advanced data structures»,
+«advanced microeconomics», «applied statistics», «applied chemistry»,
+«elementary linear algebra», «basic econometrics», «computer system
+architecture» and twenty-one more — **+303 / −7**, the losses units and two
+wrong econ-intro bindings gone ambiguous, and the readers took the round at
+**11.4% refused** (320 of 361 ok; the refusals per-unit CAO chapters and
+Sylow packages). The fourth pass of the pair count, which found them, had
+the same top as the third (69 «object oriented programming», then IoT,
+international economics, structural analysis — the `_gaps.ts` list) and is
+now measured as a floor: after a channel round it yields two dozen `level +
+same course` keywords, not phrases.
+
 ## The day's ledger is read from the saved bodies, the walk is priced by tier, and the wait is priced too
 
 Three readings `_day.ts` prints since 2026-09-15, each the mechanical form
@@ -2457,3 +2483,43 @@ ranking. The ranking's head is the multi-course hits (TED, Rick Steves,
 Mindvalley Talks) and the acceptance on the long tail of single hits was
 no lower than at rank 1 000 — the title heuristic below the course count
 is what orders it, and it is weak. Vet the whole answer or none of it.
+
+**The second day of the seam, 2026-09-18, measured the wear.** The pool was
+walked variant-major: the last 247 `full course` questions, then `lecture
+series` — 50 on a mid-catalogue slice as the rehearsal, then 300 and 140 in
+brief order. 737 questions, 9 893 channels vetted, 3 599 read by 71
+readers, **478 channels accepted**, and the four review rounds behind them
+confirmed 1 117 bindings at 11.3% refused (the faculty band again: 320 of
+361, 325 of 383, 283 of 302, 183 of 207). Priced through the ledger's
+endpoint line (search 73 700 · playlists 11 179 · playlistItems 3 518 ·
+videos 3 518 · channels 1 016):
+
+| chunk | questions | new channels / q | accepted per 100 vetted | accepted per read | ≈ units a confirmed binding |
+|---|---|---|---|---|---|
+| `full course`, the rest | 247 | 19.3 | 4.4 | 14% | **≈111** |
+| `lecture series`, rehearsal on 30 mid-catalogue courses | 50 | 7.8 | 4.9 | 15% | ≈210 |
+| `lecture series`, brief order | 300 | 10.1 | 4.7 | 13% | **≈133** |
+| `lecture series`, the next 140 | 140 | 10.5 | 7.0 | 21% | **≈90** |
+
+So the seam moved from ≈83 (09-17) to **≈117** a confirmed binding over the
+day, and the wear is in one column: *new channels a question* — 23 for
+`lectures`, 19 for `full course`, 10 for `lecture series` — because every
+phrasing after the first returns channels the earlier ones already bought,
+and `_searched.ts` subtracts them. The acceptance per vetted channel barely
+moved (4.4–7.0 per 100). Two readings of the rehearsal problem: on the
+mid-catalogue slice a *third* phrasing found 7.8 new channels a question
+against 23 on the thin end for the first, so a mid-slice rehearsal of a
+late phrasing under-reads the new-channel rate and the thin-slice one
+under-reads the acceptance — read both columns, and price the phrasing by
+the chunk, not the rehearsal. And the channel tiers refilled by the day's
+own bindings stayed the cheapest seam by an order of magnitude (168
+channels vetted, 54 accepted, ≈6 units a confirmed binding) and the
+smallest: they are the first look every morning and are dry by 10:20.
+
+What is left in the English channel pool after the day: 8 297 questions,
+the next phrasings `course`, `introduction`, `class`, `semester`,
+`university`, `playlist`, `principles`, `advanced` — each measured lower
+than `lecture series` on the playlist kind, so each is expected above ≈120
+a binding on the channel kind. The seam is now the surplus one in fact as
+well as in name; the readers (71 batches, about three hours at sixteen at
+a time) are still the day's constraint before the units are.

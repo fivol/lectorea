@@ -705,6 +705,55 @@ for (const c of loadSources().courses)
 "
 ```
 
+### …and a word added to `NOISE` rewrites every keyword that carries it
+
+The mirror of the trap above, met on 2026-09-18. The refused segments on
+vetted channels held «advanced» **466** times, «basic» 258, «fundamentals»
+232, «basics» 143, «elementary» 56 — more than the «complete» (400) that
+went into `NOISE` the day before — and by the rule that a *level* word is
+noise («Advanced Data Structures» is the data-structures shelf) the six
+looked like one line and a thousand bindings. Probed side by side
+(`_sbs.ts --rules=`): **+1390 / −511**, and the 511 were every bare
+«Calculus» in the catalogue, «Electromagnetic Theory (electrical
+engineering)», «Power System 1 - Electrical Engineering», the whole CMU
+«Advanced NLP» series.
+
+The reason is not in the titles but in the index. `buildKeywordIndex` cleans
+keywords with the same `cleanTitle` that cleans titles, so a new `NOISE` word
+is subtracted from every keyword carrying it: real-analysis' «advanced
+calculus» became «calculus» and tied calculus-1's «calculus» ([a tie
+silences both](#a-tie-silences-both-courses)); electrical-circuits' «basic
+electrical engineering» became «electrical engineering» and turned the
+department name in every EE title into a second, ambiguous binding; nlp's
+«advanced nlp» lost the letters that carried «CMU Advanced NLP» over the
+coverage bar. The catalogue's own keywords say where a level word is
+*load-bearing*: `advanced calculus`, `basic calculus`, `elementary algebra`,
+`basic electrical engineering`, `advanced algorithms`, `elementary number
+theory` — twenty-three names in all, and each is a course told from its
+neighbour by that one word.
+
+So the test before a word goes into `NOISE` is one scan, and it is the
+scan that rejects:
+
+```bash
+pnpm exec tsx -e "
+import { loadSources } from './scripts/lib/sources.ts';
+const re = /(^|\s)(advanced|elementary|basic|basics|fundamentals|essentials)(\s|$)/i;
+for (const [c, names] of loadSources().courseNames) {
+  const hit = names.filter((n) => re.test(n));
+  if (hit.length) console.log(c.padEnd(28), hit.join(' | '));
+}"
+```
+
+A word that no keyword carries («complete», «crash», «for beginners») can be
+noise. A word some keyword is told apart by cannot — and the general answer
+for the pairs it would have unlocked is the **keyword** form, one per
+(level word, course) where the course is the same: «advanced data
+structures» → data-structures, «applied statistics» → statistics,
+«elementary linear algebra» → linear-algebra. Twenty-eight of those probed
+**+303 / −7** the same morning
+([practices.md](practices.md#a-format-or-level-word-in-a-title-is-noise-and-the-same-word-in-a-search-is-a-bin)).
+
 ## A channel `_holes.ts` names can be invisible to `discover`
 
 `playlists?channelId=…` returns a channel's **public, channel-owned** playlists,

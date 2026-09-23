@@ -202,6 +202,8 @@
     "college algebra"
   ],
   "course.calculus-1": [
+    "elementary calculus",
+    "applied calculus",
     "differential calculus",
     "business calculus",
     "calculus",
@@ -231,7 +233,7 @@
     "vector calculus",
     "vector analysis"
   ],
-  "course.linear-algebra": ["linear algebra","linalg","matrices","vectors","eigenvalues","advanced linear algebra"],
+  "course.linear-algebra": ["elementary linear algebra","applied linear algebra","linear algebra","linalg","matrices","vectors","eigenvalues","advanced linear algebra"],
   "course.discrete-math": [
     "discrete math",
     "discrete mathematics",
@@ -251,6 +253,7 @@
     "modular arithmetic"
   ],
   "course.abstract-algebra": [
+    "advanced abstract algebra",
     "ring theory",
     "abstract algebra",
     "modern algebra",
@@ -261,6 +264,8 @@
     "galois theory"
   ],
   "course.real-analysis": [
+    "elementary real analysis",
+    "basic real analysis",
     "real analysis",
     "advanced calculus",
     "analysis",
@@ -274,6 +279,7 @@
     "complex variable"
   ],
   "course.topology": [
+    "basic topology",
     "topology",
     "point set topology",
     "geometry and topology"
@@ -322,6 +328,7 @@
     "gradient descent"
   ],
   "course.numerical-methods": [
+    "elementary numerical analysis",
     "numerical methods",
     "numerical analysis",
     "scientific computing",
@@ -373,6 +380,8 @@
     "probability and queueing theory"
   ],
   "course.statistics": [
+    "advanced statistics",
+    "applied statistics",
     "business statistics",
     "elementary statistics",
     "statistics",
@@ -430,6 +439,7 @@
     "cs 101"
   ],
   "course.data-structures": [
+    "advanced data structures",
     "data structures",
     "hash tables",
     "trees",
@@ -452,6 +462,9 @@
     "algorithms and data structures"
   ],
   "course.computer-architecture": [
+    "computer system architecture",
+    "computer architecture and organization",
+    "computer architecture and organisation",
     "computer organisation and architecture",
     "computer organization and design",
     "computer organization and architecture",
@@ -583,6 +596,7 @@
     "electromagnetic waves and transmission lines"
   ],
   "course.thermodynamics": [
+    "advanced thermodynamics",
     "engineering thermodynamics",
     "applied thermodynamics",
     "thermodynamics",
@@ -672,6 +686,7 @@
     "cmb"
   ],
   "course.general-chemistry": [
+    "applied chemistry",
     "engineering chemistry",
     "general chemistry",
     "gen chem",
@@ -861,6 +876,7 @@
     "structural mechanics"
   ],
   "course.electrical-circuits": [
+    "basic electric circuits",
     "basic electrical engineering",
     "circuit analysis",
     "linear circuit analysis",
@@ -902,6 +918,7 @@
     "underactuated robotics"
   ],
   "course.ml-intro": [
+    "advanced machine learning",
     "machine learning",
     "intro to machine learning",
     "statistical machine learning",
@@ -953,6 +970,7 @@
     "supply and demand"
   ],
   "course.microeconomics": [
+    "advanced microeconomics",
     "micro economics",
     "principles of microeconomics",
     "microeconomics",
@@ -961,6 +979,7 @@
     "market failure"
   ],
   "course.macroeconomics": [
+    "advanced macroeconomics",
     "money and banking",
     "macro economics",
     "principles of macroeconomics",
@@ -1000,6 +1019,7 @@
     "cognitive biases"
   ],
   "course.econometrics": [
+    "basic econometrics",
     "econometrics",
     "causal inference",
     "instrumental variables",
@@ -1543,6 +1563,7 @@
     "critical path method"
   ],
   "course.marketing": [
+    "advanced marketing management",
     "international marketing",
     "marketing",
     "brand management",
@@ -1632,7 +1653,7 @@
 
   "course.mathematical-physics": ["mathematical physics","methods of mathematical physics"],
 
-  "course.fluid-mechanics": ["fluid mechanics","fluid dynamics","hydraulics","computational fluid dynamics"],
+  "course.fluid-mechanics": ["advanced fluid mechanics","fluid mechanics","fluid dynamics","hydraulics","computational fluid dynamics"],
 
   "course.heat-transfer": ["heat transfer","heat and mass transfer","heat exchanger"],
 
@@ -1646,11 +1667,11 @@
 
   "course.engineering-drawing": ["engineering graphics and design","engineering drawing","engineering graphics","technical drawing"],
 
-  "course.data-science": ["data science","data analysis","data analytics","r for data science"],
+  "course.data-science": ["python for data science","foundations of data analysis","data science","data analysis","data analytics","r for data science"],
 
   "course.high-performance-computing": ["high performance computing","parallel programming","parallel computing"],
 
-  "course.accounting": ["fundamentals of accounting","advanced accounting","corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting","accounting for managers"],
+  "course.accounting": ["advanced corporate accounting","basic accounting","fundamentals of accounting","advanced accounting","corporate accounting","accounting for management","intermediate accounting","managerial accounting","accounting","financial accounting","management accounting","cost accounting","accounting for managers"],
 
   "course.entrepreneurship": ["entrepreneurship","startup","new venture","entrepreneurship development","innovation and entrepreneurship"],
 

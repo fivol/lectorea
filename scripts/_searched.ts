@@ -63,6 +63,28 @@ if (handles.length) {
   }
 }
 
+// And the channels somebody already *looked at* and nobody has filed yet.
+// `_vet.ts` pays a playlist page per candidate and saves it under
+// `playlists` + `channelId`; `_adopt.ts import` is what moves the verdict into
+// a channel file, and between the two — a reader round, an hour, a killed
+// session — the channel is in neither file and would be listed here again.
+// On 2026-09-18 the second `_searched` of the morning re-listed the 4 766
+// channels the first vet had just paid for, and `_vet.ts` was 52 units into
+// paying for them twice before it was killed. A saved page is the vet's
+// receipt, and it outlives the session that bought it (three days, until
+// `prune`); a channel that holds one is *vetted, unread*, not *unvetted*.
+const looked = new Set<string>();
+for (const row of db
+  .prepare(`SELECT request_key FROM raw_responses WHERE endpoint = 'playlists' AND request_key LIKE '%"channelId"%'`)
+  .all() as Array<{ request_key: string }>) {
+  try {
+    const id = (JSON.parse(row.request_key) as { channelId?: string }).channelId;
+    if (id && !known.has(id)) looked.add(id);
+  } catch {
+    /* not a keyed request — nothing to skip */
+  }
+}
+
 const asked = new Map(
   (
     db.prepare(`SELECT q, course_id FROM searches WHERE kind = 'channel'`).all() as Array<{
@@ -74,6 +96,7 @@ const asked = new Map(
 
 type Seen = { title: string; courses: Set<string>; langs: Set<string>; hits: number };
 const seen = new Map<string, Seen>();
+const vettedUnread = new Set<string>();
 const rows = db
   .prepare(`SELECT request_key, body FROM raw_responses WHERE endpoint = 'search'`)
   .all() as Array<{ request_key: string; body: string }>;
@@ -97,6 +120,10 @@ for (const row of rows) {
   for (const item of body.items ?? []) {
     const id = item.id?.channelId;
     if (!id || known.has(id)) continue;
+    if (looked.has(id)) {
+      vettedUnread.add(id);
+      continue;
+    }
     const entry = seen.get(id) ?? {
       title: item.snippet?.channelTitle ?? item.snippet?.title ?? '',
       courses: new Set<string>(),
@@ -130,6 +157,11 @@ const ranked = [...seen.entries()]
   .sort((a, b) => b.courses.size - a.courses.size || b.prior - a.prior || b.hits - a.hits);
 
 const slice = candidates ? ranked.slice(skip, skip + candidates) : ranked.slice(skip);
+if (vettedUnread.size) {
+  console.error(
+    `· ${vettedUnread.size} channels skipped — vetted (a playlist page is saved) and in neither channel file yet; file them with \`_adopt.ts import\` rather than vetting them again`
+  );
+}
 if (candidates) {
   for (const r of slice) {
     const note = r.title.replace(/[\r\n#]+/g, ' ').trim();
