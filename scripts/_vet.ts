@@ -49,12 +49,17 @@ const FLUSH_EVERY = 20;
 const flush = () => fs.writeFileSync(output, JSON.stringify(results, null, 2));
 
 // `UC…  # why it is here` — the note is for the reader, the id is for the API.
-const candidates = fs
-  .readFileSync(input, 'utf8')
-  .split('\n')
-  .map((line) => line.split('#')[0].trim())
-  .filter(Boolean)
-  .filter((c) => !done.has(c));
+// Deduplicated: two `_holes.ts` rankings concatenated overlap (24 of 313 on
+// 2026-09-23), and a repeated id is paid twice and read twice.
+const candidates = [
+  ...new Set(
+    fs
+      .readFileSync(input, 'utf8')
+      .split('\n')
+      .map((line) => line.split('#')[0].trim())
+      .filter(Boolean),
+  ),
+].filter((c) => !done.has(c));
 if (done.size) console.log(`· ${done.size} already in ${output}, ${candidates.length} to go`);
 
 const db = openDb();

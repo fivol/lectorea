@@ -2213,3 +2213,18 @@ a fresh session, or after the user raises the budget for it.
 **How not to repeat it:** read first, build after — or start the reading in a
 session that has done nothing else. `_read.ts` prints «run so far» on its first
 line; look at it before planning a pass.
+
+## Two `_holes.ts` rankings concatenated paid for their overlap twice and broke the import
+
+2026-09-23: `_holes.ts 2` and `_holes.ts 1 --lang=en` were joined into one `holes.txt`; all 24
+channels of the first list were also in the second. `_vet.ts` paid a unit for each twice,
+`_adopt.ts export` put both copies into `batch-001.json`, the reader answered 48 rows, and
+`_adopt.ts import` refused the file (48 verdicts against a batch of 29 ids). Both scripts now
+deduplicate their input by id, so any mix of candidate lists is safe to concatenate.
+
+## The release download ran at 60 KB/s, and the merge was skipped on purpose
+
+2026-09-23: the 712 MB `cache.db.gz` would have taken ~3 h. The nightly had spent 1684 units
+walking the queue this cache also held (360 playlists, ≈1400 units), so walking it locally was
+cheaper than the union. Check the transfer rate after a minute (`ls -l` of the partial file)
+before committing the morning to a download; the loss is the night's videos, re-buyable.

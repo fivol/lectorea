@@ -20193,3 +20193,182 @@
 - id: spenggacademy
   title: "SP Engg. ACADEMY"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-23 — one provider each, the file's convention.
+- id: student8lecturehall
+  title: "Student 8 lecture hall"
+  type: individual
+- id: terencelong
+  title: "Terence Long"
+  type: individual
+- id: lazarskiopencourses
+  title: "Lazarski Open Courses"
+  type: individual
+- id: rosehulmanonline
+  title: "Rose-Hulman Online"
+  type: individual
+- id: andreasmaier
+  title: "Andreas Maier"
+  type: individual
+- id: garyholness
+  title: "Gary Holness"
+  type: individual
+- id: fearlesscoding
+  title: "Fearless Coding"
+  type: individual
+- id: bayesgroupru
+  title: "BayesGroup.ru"
+  type: individual
+- id: fredcummins
+  title: "Fred Cummins"
+  type: individual
+- id: academicegg
+  title: "AcademicEgg"
+  type: individual
+- id: ladislaufernandes
+  title: "LadislauFernandes"
+  type: individual
+- id: williamnesse
+  title: "William Nesse"
+  type: individual
+- id: mattbirch
+  title: "Matt Birch"
+  type: individual
+- id: madhavlabiitk
+  title: "MADHAVlab IITK"
+  type: individual
+- id: oxeduc
+  title: "Ox educ"
+  type: individual
+- id: zahihaddad
+  title: "Zahi Haddad"
+  type: individual
+- id: aaronjnewman
+  title: "Aaron J Newman"
+  type: individual
+- id: tifrtheophys
+  title: "TIFRtheophys"
+  type: individual
+- id: mattheweclapham
+  title: "Matthew E. Clapham"
+  type: individual
+- id: bingwenbrunton
+  title: "Bing Wen Brunton"
+  type: individual
+- id: engyousefelbaroudy
+  title: "Eng. Yousef Elbaroudy"
+  type: individual
+- id: bmazhari
+  title: "B mazhari"
+  type: individual
+- id: kevinsheppard
+  title: "Kevin Sheppard"
+  type: individual
+- id: bilgisayarbilimlerikript
+  title: "Bilgisayar Bilimleri & Kriptoloji - Çetin Kaya Koç"
+  type: individual
+- id: ekapolc
+  title: "EkapolC"
+  type: individual
+- id: hatalatesting
+  title: "Hatala Testing"
+  type: individual
+- id: heshamasem
+  title: "Hesham Asem"
+  type: individual
+- id: ucwfn7djwgzks0ig2a_u53ka
+  title: "AcademicEgg"
+  type: individual
+- id: economification
+  title: "economification"
+  type: individual
+- id: janineleblancstraceski
+  title: "Janine LeBlanc-Straceski"
+  type: individual
+- id: anoopsarkar
+  title: "Anoop Sarkar"
+  type: individual
+- id: lesliemyint
+  title: "Leslie Myint"
+  type: individual
+- id: alexanderhesspythonista
+  title: "Alexander Hess - Pythonista"
+  type: individual
+- id: unswphysics
+  title: "UNSW Physics"
+  type: individual
+- id: mohamedrafikbouguelia
+  title: "Mohamed-Rafik Bouguelia"
+  type: individual
+- id: causaldeeplearning
+  title: "Causal Deep Learning"
+  type: individual
+- id: glennolson
+  title: "Glenn Olson"
+  type: individual
+- id: sm313
+  title: "sm313"
+  type: individual
+- id: learnmeche
+  title: "LearnMechE"
+  type: individual
+- id: profbillbyrne
+  title: "profbillbyrne"
+  type: individual
+- id: ahmedalageed
+  title: "Ahmed Alageed"
+  type: individual
+- id: ajnesttheseries
+  title: "Aj. NesT the Series"
+  type: individual
+- id: michaelbarrus
+  title: "Michael Barrus"
+  type: individual
+- id: somchaispj
+  title: "somchaiSPJ"
+  type: individual
+- id: uc4_i7cymdm0mkp-2ywvlhkq
+  title: "הטכניון - מכון טכנולוגי לישראל"
+  type: individual
+- id: uwmcengineering
+  title: "UWMC Engineering"
+  type: individual
+- id: teamlab
+  title: "TeamLab"
+  type: individual
+- id: christopherbrellochs
+  title: "Christopher Brellochs"
+  type: individual
+- id: nerdybug
+  title: "NerdyBug"
+  type: individual
+- id: joaoribeiro
+  title: "João Ribeiro"
+  type: individual
+- id: uc2d6iy_e1c5ojsvahjrjeag
+  title: "LadislauFernandes"
+  type: individual
+- id: engineerthilebanexplains
+  title: "Engineer Thileban Explains"
+  type: individual
+- id: lanelab
+  title: "Lane Lab"
+  type: individual
+- id: michaelzibulevsky
+  title: "Michael Zibulevsky"
+  type: individual
+- id: uc2km1uoqk1laws0v0i_mmga
+  title: "Student 8 lecture hall"
+  type: individual
+- id: ucep0ndqs0w4tl1vu5ovgxbw
+  title: "Кафедра ММП"
+  type: individual
+- id: rodolfojardimdeazevedo
+  title: "Rodolfo Jardim de Azevedo"
+  type: individual
+- id: ilyasiganov
+  title: "Ilya Siganov"
+  type: individual
+- id: rachelthomas
+  title: "Rachel Thomas"
+  type: individual

@@ -27109,3 +27109,245 @@
   title: "SP Engg. ACADEMY"
   providerId: spenggacademy
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-23  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UC2Km1UOqK1LAWs0v0I_mMGA
+  title: "Student 8 lecture hall"
+  providerId: student8lecturehall
+  lang: ru
+- id: UCytIRM1bKrsHvDTE2w6IKwg
+  title: "Terence Long"
+  providerId: terencelong
+  lang: en
+- id: UCJ_yH3fxIAPy47blk3GxN6w
+  title: "Lazarski Open Courses"
+  providerId: lazarskiopencourses
+  lang: en
+- id: UCU7ssJSQu8YNWnKsrBHEGqA
+  title: "Rose-Hulman Online"
+  providerId: rosehulmanonline
+  lang: en
+- id: UCoiMqX5FHfk_KDow7xSe7pg
+  title: "Andreas Maier"
+  providerId: andreasmaier
+  lang: en
+- id: UCMxdbJX_n11lkVSRwVa0AjA
+  title: "Gary Holness"
+  providerId: garyholness
+  lang: en
+- id: UCBHKADeIKFeKTQwiTo4QjkA
+  title: "Fearless Coding"
+  providerId: fearlesscoding
+  lang: en
+- id: UC9KcwaZ9gSvcYNs7Jx3oNaQ
+  title: "BayesGroup.ru"
+  providerId: bayesgroupru
+  lang: ru
+- id: UCCDqnR40PUvn8FyjbvmO7ew
+  title: "Fred Cummins"
+  providerId: fredcummins
+  lang: en
+- id: UCwFN7dJWGzKS0Ig2A_u53KA
+  title: "AcademicEgg"
+  providerId: academicegg
+  lang: en
+- id: UC2d6iy_E1c5ojsvaHJrjEAg
+  title: "LadislauFernandes"
+  providerId: ladislaufernandes
+  lang: en
+- id: UCXv696SjJra5Ih3sZB0bb1g
+  title: "William Nesse"
+  providerId: williamnesse
+  lang: en
+- id: UCqnlIsLyeHYRnz-rtLAzz_Q
+  title: "Matt Birch"
+  providerId: mattbirch
+  lang: en
+- id: UCkbiCBHj4DrTo2SXboR7fOw
+  title: "MADHAVlab IITK"
+  providerId: madhavlabiitk
+  lang: en
+- id: UCkQXyTRPtdbZKcggIozIpyw
+  title: "Ox educ"
+  providerId: oxeduc
+  lang: en
+- id: UCkO6DkRPAjOtWMmi2N1Ct6A
+  title: "Zahi Haddad"
+  providerId: zahihaddad
+  lang: en
+- id: UCjKQZGOC1FNygtG7n7jQRMg
+  title: "Aaron J Newman"
+  providerId: aaronjnewman
+  lang: en
+- id: UC_W1qgjf0ycim8CN7ZVH2Sg
+  title: "TIFRtheophys"
+  providerId: tifrtheophys
+  lang: en
+- id: UCXCscRMmz4vqKzEunyVrEnQ
+  title: "Matthew E. Clapham"
+  providerId: mattheweclapham
+  lang: en
+- id: UCWOKRLNMlSfPi43xFzoCkwg
+  title: "Bing Wen Brunton"
+  providerId: bingwenbrunton
+  lang: en
+- id: UCQsK_wNh9W8jWoOudIhEJgQ
+  title: "Eng. Yousef Elbaroudy"
+  providerId: engyousefelbaroudy
+  lang: en
+- id: UCHJ-zINlZnOh3UQMo1lcuZw
+  title: "B mazhari"
+  providerId: bmazhari
+  lang: en
+- id: UC81M7HHEJcxyIT57jIdkN6w
+  title: "Kevin Sheppard"
+  providerId: kevinsheppard
+  lang: en
+- id: UC2nyPCBqYKSH-N8sakxdq3A
+  title: "Bilgisayar Bilimleri & Kriptoloji - Çetin Kaya Koç"
+  providerId: bilgisayarbilimlerikript
+  lang: en
+- id: UC1n36kR7MgeQe7i6P7AX32w
+  title: "EkapolC"
+  providerId: ekapolc
+  lang: en
+- id: UC1bfd7pctj2XFHEbhRThcGQ
+  title: "Hatala Testing"
+  providerId: hatalatesting
+  lang: en
+- id: UCxxljM6JkSvJVSD_T90ZnMw
+  title: "Hesham Asem"
+  providerId: heshamasem
+  lang: en
+- id: UCwFN7dJWGzKS0Ig2A_u53KA
+  title: "AcademicEgg"
+  providerId: ucwfn7djwgzks0ig2a_u53ka
+  lang: en
+- id: UCzNpiFiu-8b5mS3yOMhH5XA
+  title: "economification"
+  providerId: economification
+  lang: en
+- id: UCysnFroTveFGEe3iDl2luqg
+  title: "Janine LeBlanc-Straceski"
+  providerId: janineleblancstraceski
+  lang: en
+- id: UCvMQy2KODxY4ZVbgaKrAyPQ
+  title: "Anoop Sarkar"
+  providerId: anoopsarkar
+  lang: en
+- id: UCgW3LCQ623sUjprV8EbtVoA
+  title: "Leslie Myint"
+  providerId: lesliemyint
+  lang: en
+- id: UCgK7lVBHzeuXjvohiEXkgyA
+  title: "Alexander Hess - Pythonista"
+  providerId: alexanderhesspythonista
+  lang: en
+- id: UC_ix4-RgD8zdca5xFntK6Tw
+  title: "UNSW Physics"
+  providerId: unswphysics
+  lang: en
+- id: UCZuSQ-xheSh3CqibJQP7sAA
+  title: "Mohamed-Rafik Bouguelia"
+  providerId: mohamedrafikbouguelia
+  lang: en
+- id: UCVmkoZ7RbcwPRhOQIiWFUyA
+  title: "Causal Deep Learning"
+  providerId: causaldeeplearning
+  lang: en
+- id: UCVDvefdsX3p2RilM7MUUHHQ
+  title: "Glenn Olson"
+  providerId: glennolson
+  lang: en
+- id: UCUrg-jRyjn_hmQAvMU-DDyA
+  title: "sm313"
+  providerId: sm313
+  lang: en
+- id: UCRjOtAtn3uF3JnN9aUiX-jg
+  title: "LearnMechE"
+  providerId: learnmeche
+  lang: en
+- id: UCMxup1_VP5DIieWn7Ye1geA
+  title: "profbillbyrne"
+  providerId: profbillbyrne
+  lang: en
+- id: UCK4vU2DjlOyryCAav3BDg3Q
+  title: "Ahmed Alageed"
+  providerId: ahmedalageed
+  lang: en
+- id: UCH9x2FbR1C3zN4rFL9bVuxQ
+  title: "Aj. NesT the Series"
+  providerId: ajnesttheseries
+  lang: en
+- id: UC7lCzTI5Sv8cW-e6QZqpB_Q
+  title: "Michael Barrus"
+  providerId: michaelbarrus
+  lang: en
+- id: UC6N7s_HTK8ZHWT547_w-lxA
+  title: "somchaiSPJ"
+  providerId: somchaispj
+  lang: en
+- id: UC4_i7cYMdM0MkP-2ywVlhKQ
+  title: "הטכניון - מכון טכנולוגי לישראל"
+  providerId: uc4_i7cymdm0mkp-2ywvlhkq
+  lang: en
+- id: UC5tl2knv-DgoQek6w1BnEmg
+  title: "UWMC Engineering"
+  providerId: uwmcengineering
+  lang: en
+- id: UC_kvhNYJtP1-Ap67byTbfuw
+  title: "TeamLab"
+  providerId: teamlab
+  lang: en
+- id: UCLKqj9NLaPAYFoowQw3S16g
+  title: "Christopher Brellochs"
+  providerId: christopherbrellochs
+  lang: en
+- id: UC25ejM9hCuC5hNzUK_jkjFQ
+  title: "NerdyBug"
+  providerId: nerdybug
+  lang: en
+- id: UC6ZL0QLBNKBAOx6vjQXTIJA
+  title: "João Ribeiro"
+  providerId: joaoribeiro
+  lang: en
+- id: UC2d6iy_E1c5ojsvaHJrjEAg
+  title: "LadislauFernandes"
+  providerId: uc2d6iy_e1c5ojsvahjrjeag
+  lang: en
+- id: UCcnz9s70vXWoqErYJgsTzCA
+  title: "Engineer Thileban Explains"
+  providerId: engineerthilebanexplains
+  lang: en
+- id: UCR977fYeJKaZKPUV00KhRBg
+  title: "Lane Lab"
+  providerId: lanelab
+  lang: en
+- id: UCvaRbXCGDYUbvrvms8ykp_w
+  title: "Michael Zibulevsky"
+  providerId: michaelzibulevsky
+  lang: en
+- id: UC2Km1UOqK1LAWs0v0I_mMGA
+  title: "Student 8 lecture hall"
+  providerId: uc2km1uoqk1laws0v0i_mmga
+  lang: ru
+- id: UCeP0NDqS0w4Tl1Vu5OVgxBw
+  title: "Кафедра ММП"
+  providerId: ucep0ndqs0w4tl1vu5ovgxbw
+  lang: ru
+- id: UCVOErLAImMUqg-URvSSnkHw
+  title: "Rodolfo Jardim de Azevedo"
+  providerId: rodolfojardimdeazevedo
+  lang: en
+- id: UCz5d8og-QZdxBk-_-bI-93g
+  title: "Ilya Siganov"
+  providerId: ilyasiganov
+  lang: ru
+- id: UC_pSCYWbMn4JcsxbWOzkgEQ
+  title: "Rachel Thomas"
+  providerId: rachelthomas
+  lang: en

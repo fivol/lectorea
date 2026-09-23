@@ -124,7 +124,11 @@ function yq(s: string): string {
 }
 
 function exportBatches(vettedFile: string, dir: string, size: number): void {
-  const vetted = JSON.parse(fs.readFileSync(vettedFile, 'utf8')) as Vetted[];
+  // One row per id: a vetted file built from overlapping candidate lists holds
+  // repeats, and a batch with a repeat fails its own import check.
+  const vetted = [
+    ...new Map((JSON.parse(fs.readFileSync(vettedFile, 'utf8')) as Vetted[]).map((v) => [v.candidate, v])).values(),
+  ];
   const known = withHandlesResolved(new Set([...idsIn(CHANNELS), ...idsIn(REFUSED)]));
   const sources = loadSources();
 
