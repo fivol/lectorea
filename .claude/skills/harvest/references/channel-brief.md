@@ -1,13 +1,11 @@
-# The channel-reading brief — one batch, one agent
+# The channel-reading brief — one batch, one reader
 
 You are deciding which YouTube channels earn a line in a catalogue's crawl list.
-Each candidate was already resolved through the API: you get its title, how many
-playlists it owns, how many of them hold 10+ videos (`courseLike`), the median
-playlist length, and `top` — its twelve largest playlists as `count  title`.
-
-Read the batch file and `courses.txt`, then write one JSON file. Do **not** open
-any database, do not run `pnpm`/`make`/`tsx`, do not touch git, do not browse or
-look anything up. Judge from the batch alone.
+Each candidate was already resolved through the API. The message is the batch:
+one numbered channel per entry — its title, how many playlists it owns, how
+many of them hold 10+ videos, the median playlist length — and under it its
+twelve largest playlists as `count  title`. Judge from the batch alone. The
+list of every course of the catalogue (`id<TAB>names`) closes this brief.
 
 ## The unit the catalogue stores
 
@@ -16,11 +14,11 @@ owning *several playlists that are each the whole of a course* — a university'
 "Calculus I - MATH 101", a teacher's 25-part music-theory course, a screencast
 series that builds one skill in order, a course read to a Bangladeshi university
 in Bengali. Polish does not matter; the shape does. The subject must be one the
-catalogue has — `courses.txt` lists every course as `id<TAB>names`.
+catalogue has — the list at the end of this brief.
 
-## The one test the numbers cannot do — read `top`, not `courseLike`
+## The one test the numbers cannot do — read the titles, not the 10+ count
 
-On 2026-09-10, 259 channels were accepted on `courseLike` alone and 54% of what they
+On 2026-09-10, 259 channels were accepted on the 10+ count alone and 54% of what they
 bought was refused by readers. Nearly all of it was **one shape**: a *unit* of a
 course published as its own playlist. A unit clears "ten or more videos", names a
 subject, and leaves the median looking healthy — it fails only because it is not
@@ -55,7 +53,7 @@ chapter.
   other people's lectures, or sells a catalogue («… | Full Course | Simplilearn»).
 - **Subjects the catalogue does not have** — cooking, fitness, personal finance,
   Bible study, crafts, device repair, a single programming framework tutorial
-  channel with no course-shaped subject in `courses.txt`.
+  channel with no course-shaped subject in the course list.
 - **Standalone-video channels** whose playlists are afterthoughts.
 - **Single-video or 2–5 video fragments** dominating `top`.
 
@@ -77,21 +75,18 @@ refusal costs nothing now and can be reversed. **Refuse when torn.**
 
 ## Output
 
-Write a JSON array to the output path you were given — one object per channel in
-the batch, every id present exactly once, ids copied verbatim:
+Answer every numbered channel exactly once, by its number:
 
 ```json
-[
-  {"id": "UC…", "verdict": "accept", "lang": "en", "reason": "whole semester courses: Calculus I, Linear Algebra, Real Analysis"},
-  {"id": "UC…", "verdict": "refuse", "lang": "en", "reason": "files per unit: «Residue Theorem (Complex Variables)», «Laurent series (Complex Variables)»"},
-  {"id": "UC…", "verdict": "refuse", "lang": "other", "reason": "exam coaching: GATE, PYQ"}
-]
+{"verdicts": [
+  {"n": 1, "v": "accept", "lang": "en", "reason": "whole semester courses: Calculus I, Linear Algebra, Real Analysis"},
+  {"n": 2, "v": "refuse", "lang": "en", "reason": "per-unit: «Residue Theorem (Complex Variables)»"},
+  {"n": 3, "v": "refuse", "lang": "other", "reason": "exam: GATE, PYQ"}
+]}
 ```
 
 `lang` is the language the channel teaches in as far as the titles show: `en`,
 `ru`, or `other`. `reason` is one short line, and for a refusal it names the
 shape (per-unit, bin, exam, vendor, off-catalogue, fragments) with an example
-title. Verify the file parses and has exactly as many entries as the batch.
-
-Reply with one line only: accepted / refused counts, the file you wrote, and one
-sentence on what the batch was mostly made of.
+title. The answer is checked row by row, and a batch with a channel missing or
+doubled is asked again.

@@ -17,10 +17,55 @@ one, whether or not anything used them. This skill spends them, and spends them
 on material a reader has confirmed, because a binding nobody confirmed never
 reaches the site.
 
-Read [docs/agents/iteration.md](../../../docs/agents/iteration.md) for the long
-form and [docs/agents/data-traps.md](../../../docs/agents/data-traps.md) before
-touching keywords. This page is the loop: what to check, in what order, and when
-to stop.
+This page is the loop: what to check, in what order, and when to stop — and it
+is the whole of what a run reads before it starts. The reasoning behind each
+step is in [docs/agents/iteration.md](../../../docs/agents/iteration.md) and
+[data-traps.md](../../../docs/agents/data-traps.md); grep them for the step you
+are on, never read them through (the budget below is why).
+
+## The budget — one session, 1 000 000 tokens
+
+A run is one Claude Code session and gets one session's worth: **1 000 000
+tokens put into a context** — `input + cache writes + output`, summed over the
+session, any subagent it starts and every reader it launches. Cache reads are
+printed beside the total, not counted in it: a session re-reads its own context
+every turn by design. Until 2026-09-18 a run spent **6–13 M**, 80–90% of it in
+74–137 reader subagents a day, each carrying ~50 K of system prompt, tools and
+memory before it had read a line of its 7 K batch
+([pitfalls.md](../../../docs/agents/pitfalls.md#a-reader-subagent-cost-fifty-thousand-tokens-before-it-read-its-batch)).
+`_day.ts` prints the run's total on its `tokens:` line, read off the session's
+own transcript ([lib/tokens.ts](../../../scripts/lib/tokens.ts)), and names the
+close when it is due.
+
+- **No subagents.** Batches are read by `pnpm tsx scripts/_read.ts <dir>` — one
+  headless `claude -p` per batch whose whole prompt is the brief, the course
+  list and the rows: ≈37 K tokens a 150-row review batch — its first six
+  lecture titles included — and ≈24 K a 48-channel batch, against 80–130 K and
+  60–80 K as subagents that saw no lectures. On title-only rows it agreed with
+  the subagent readers on 91% of 150 bindings and 94% of 48 channels; with the
+  lectures it refuses ~15% of what they had passed, which is the point
+  ([references/review-brief.md](references/review-brief.md), «Read the
+  lectures»). It checks every answer row by row, writes the
+  `verdicts-NNN.json` the importers already read, resumes past a batch that has
+  one, and **stops itself** before the run's total passes 900 K.
+- **The split, roughly:** the session ≤ 450 K, reading ≤ 450 K, 100 K kept for
+  the close. Reading goes to the review round first — ≈250 tokens a binding it
+  confirms, on material the crawl has already paid for — and to channel batches
+  with what is left, ≈500 tokens a channel of which one in six to ten is
+  accepted. So a day reads its bindings and **a few hundred channels, not 6 000**:
+  the channel seams are now paced by tokens, not by units, and a vetted list
+  the day cannot read waits in its `vetted.json` for tomorrow.
+- **The session stays small.** This page and yesterday's report — `sed -n
+  '/^## Left for tomorrow/,$p' .stats/harvest/<yesterday>.md` — are the whole
+  start. The notebook in `docs/agents/` is ~70 K tokens; it is consulted by
+  `grep -n '^## ' docs/agents/<page>.md` and one entry read with `sed -n`, when
+  a symptom names it. Every command's output is capped (`2>&1 | tail -n 15`),
+  logs are read with `tail -n 5` or `grep -c`, and a long step runs in the
+  background with one waiter and is not polled.
+- **At 60% of the budget no new seam starts; at 90% the day closes** —
+  commit, `pnpm cache:publish`, the report — whatever the ledger says. Units
+  that expire unspent cost nothing tomorrow; a run past its budget costs the
+  user's week.
 
 ## Ground rules — these are not style
 
@@ -31,11 +76,16 @@ to stop.
 
    | safe during a crawl (`readonly`) | a second writer — wait |
    |---|---|
-   | `_refusals` `_noisy` `_winners` `_markers` `_gaps` `_holes` `_yield` | `_probe` `_hunt` `_vet` `_merge` `_review` `_sweep --write` |
+   | `_refusals` `_noisy` `_winners` `_markers` `_gaps` `_holes` `_yield` `_sbs` `_searched` `_read` | `_probe` `_hunt` `_vet` `_merge` `_review` `_adopt import`* `_sweep --write` |
    | `pnpm stats`, `data:build`, any `openDb({readonly:true})` one-liner | `make match`, `make mine`, `playlist:add`, `data:*` |
 
    `_probe.ts` is the surprising one: it opens a writable connection because the
-   rule pass it replays writes its verdicts.
+   rule pass it replays writes its verdicts — and it diffs against `matches`,
+   so under a crawl it reports the crawl. `_sbs.ts` asks the same question
+   read-only, side by side (`--keywords=extra.json` for a keyword change,
+   `--rules=<copy of lib/rules.ts>` for a module edit), and is the one to
+   reach for while anything else is writing. \*`_adopt import` writes the
+   YAML files only and reads the cache read-only — safe beside a vet.
 2. **The day is the Pacific one.** `quotaDateKey()`, never `date()`, never the
    local date.
 3. **Nothing is written without `--apply`.** `_probe`, `_merge`, `_vet`,
@@ -239,13 +289,13 @@ So the vet output is read before a unit of crawl is spent on it:
 pnpm tsx scripts/_holes.ts 2 --candidates=300 > "$S/holes.txt"        # free: value per unit of looking, vet-ready
 pnpm tsx scripts/_vet.ts "$S/holes.txt" "$S/vetted.json"              # 1 unit a channel — spend expiring units on it
 pnpm tsx scripts/_adopt.ts export "$S/vetted.json" "$S/adopt"         # batches of 48 + courses.txt, exam drill refused mechanically
-# one reader per batch, brief: references/channel-brief.md → verdicts-NNN.json
+pnpm tsx scripts/_read.ts "$S/adopt" 2>&1 | tail -n 5                 # ≈24 K tokens a batch; brief: references/channel-brief.md
 pnpm tsx scripts/_adopt.ts import "$S/adopt" --apply                  # → channels.yaml, providers.yaml, channels-refused.yaml
 make discover && make match && make refresh && make match             # then the review round
 ```
 
-The readers are free, touch no database, and about half of what `_vet.ts`
-passes is refused on the titles — 342 of 625 on 2026-09-11, 1177 of 1882 on
+The readers cost no unit and ≈500 tokens a channel, touch no database, and
+about half of what `_vet.ts` passes is refused on the titles — 342 of 625 on 2026-09-11, 1177 of 1882 on
 09-12. A batch that comes back mostly accepted wants re-reading. `_adopt.ts
 import` writes every refusal to `channels-refused.yaml` with its reason, so
 `_holes.ts` never proposes it again, and checks that every provider resolves —
@@ -263,9 +313,12 @@ course-like playlist at most is refused before a reader sees it, and the
 verdict files are validated back through YAML before anything trusts them.
 The loop is `_holes.ts 1 --lang=en --candidates=1200 → _vet.ts (≈1300 units
 since 09-15; 2500 before it)
-→ _adopt.ts export → readers → import --apply → make pipeline`, about ninety
+→ _adopt.ts export → _read.ts → import --apply → make pipeline`, about ninety
 minutes a round, and a round vetted on the day's last units is tomorrow's
-first discovery.
+first discovery. **Vet what the day can read:** 1200 candidates are ~25
+batches after the mechanical refusals, ≈600 K tokens — more than a day's
+reading. Vet ~400 (≈350 units) a round, and leave the rest of the ranking
+for tomorrow rather than a `vetted.json` nobody reads.
 
 ## 3 · The hunt — only on quota the crawl cannot spend
 
@@ -305,7 +358,8 @@ pnpm tsx scripts/_hunt.ts "$S/hunt.json" --kind=playlist --min=999 --variant=all
   bindings. So it is the surplus seam once the English playlist pool is
   spent — above the ~100 line, below the Russian tail's 484 — and it wants
   the readers more than the units: 300 questions is 7 000 channels to vet
-  and ~45 batches to read.
+  and ~45 batches to read, ≈1.1 M tokens — more than a whole run. Ask
+  ~40 questions a day (≈900 channels, ≈10 batches), not 300.
 - A question is asked once, ever. `N questions skipped — already bought` is the
   `searches` table doing its job, not a bug.
 - Run it **alone**: it writes to `cache.db` on every call.
@@ -424,23 +478,22 @@ pnpm data:refresh --metadata    # 2989 rows cost 63 units on 08-30
 pnpm tsx scripts/_review.ts export "$S/review" --size=150
 ```
 
-One batch per 150 unconfirmed bindings, plus `courses.txt`. Hand each batch to
-its own subagent — they run in parallel, the concurrency cap is 20, and the
-brief is [references/review-brief.md](references/review-brief.md). Give each
-agent the brief path, its batch path, the course list and its output path, and
-the hard constraint that it reads those two files and writes one, touching
-neither the database nor git.
-
-**The output path must be `verdicts-<n>.json`, in the same directory.** `import`
-reads `/^verdicts-.*\.json$/` and nothing else, so a reader told to write
-`batch-001.verdicts.json` produces `0 verdict files · 0 verdicts written` — and
-worse, that name *also* matches the batch pattern `/^batch-.*\.json$/`, so the
-importer reads the verdicts back as if they were a batch and corrupts the map it
-validates against. Name it `verdicts-001.json` and the failure cannot happen.
+One batch per 150 unconfirmed bindings, plus `courses.txt`. Read them with the
+brief [references/review-brief.md](references/review-brief.md), four calls at a
+time, inside the budget:
 
 ```bash
+pnpm tsx scripts/_read.ts "$S/review" 2>&1 | tail -n 5     # ≈37 K tokens a batch
 pnpm tsx scripts/_review.ts import "$S/review" && make data
 ```
+
+The export carries each playlist's median lecture length and first six lecture
+titles, and the reader judges on those before the title: a title is what the
+rules already read. `_read.ts` numbers the rows, so a reader never copies an id
+back, and writes
+`verdicts-NNN.json` beside each batch only when every row is answered once with
+a verdict the importer takes; a batch that fails twice stays unread and is
+named. A batch it stopped before for the budget is tomorrow's first read.
 
 `import` validates count, ids and duplicates against the batch and turns an
 invented course id into a refusal rather than a dangling reference. Both guards
@@ -527,8 +580,8 @@ unpushed for eighteen days while the nightly rebuilt the site from a
 
 ## The stop condition
 
-The day is done when **either** the ledger is empty **or** all three of these
-hold: the video queue is empty, `make mine` returns little, and the question
+The day is done when the token budget says so (`_day.ts`: *close the day now*),
+**or** the ledger is empty, **or** all three of these hold: the video queue is empty, `make mine` returns little, and the question
 pool is empty with no phrasing worth its 47 200 units. Anything else is quota
 left to expire.
 
@@ -540,7 +593,9 @@ at or near their floor since 09-14. So, every day, in this order:
 
 1. the free seams first — the review round, the refusal buckets, and the 0.72
    pen once it has the user's yes (it is sized by `_day.ts`; it costs no unit
-   and is worth more bindings than a day of crawl);
+   and is worth more bindings than a day of crawl). Of the reading, the review
+   round goes before any channel batch: ≈250 tokens a confirmed binding against
+   well over a thousand through a channel;
 2. then the seam with the lowest *measured* units per confirmed binding —
    the channel tiers at 17–48, English search on a fresh phrasing at ~29 —
    in the foreground; the English *channel* questions read through
@@ -596,3 +651,8 @@ channel into [docs/channel-hunt.md](../../../docs/channel-hunt.md). **Record the
 refusals, not only the wins:** a rejected option with its reason is worth more
 than an accepted one, because it stops the next day spending itself on the same
 question.
+
+**And keep it short.** An entry is at most ten lines, appended with a heredoc
+under the page's last heading — the page is not read to find its place, and a
+day's findings are not rewritten into three pages. The runs of 09-12 to 09-18
+spent more of their session on narrative than on any one seam.

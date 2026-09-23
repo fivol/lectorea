@@ -30,6 +30,7 @@ import { reportRunError } from './lib/exit.js';
 import { questionBrief, questionsFor, unaskedQuestions } from './lib/questions.js';
 import { reviewableRows } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
+import { CLOSE_RESERVE, TOKEN_BUDGET, kTokens, runUsage, type RunUsage } from './lib/tokens.js';
 
 /** ~2.3 units to walk a playlist's videos; `search.list` is 100 a question. */
 const VIDEO_WALK = 2.3;
@@ -445,9 +446,30 @@ function moves(
     queue: ReturnType<typeof queued>;
     pen: ReturnType<typeof pen>;
     behind: ReturnType<typeof unpushed>;
-  }
+  },
+  tokens: RunUsage
 ): string[] {
   const list: string[] = [];
+
+  // The token budget outranks everything below it: units expire at the reset,
+  // but a run that has spent its session has nothing left to spend them with.
+  if (tokens.sessionId && tokens.total >= TOKEN_BUDGET - CLOSE_RESERVE) {
+    list.push(
+      `the run has spent ${kTokens(tokens.total)} of its ${kTokens(TOKEN_BUDGET)} tokens — close the day ` +
+        'now: commit, `pnpm cache:publish`, the report. Nothing more is read, whatever the ledger says'
+    );
+  } else if (tokens.sessionId && tokens.total >= TOKEN_BUDGET * 0.6) {
+    list.push(
+      `the run has spent ${kTokens(tokens.total)} of ${kTokens(TOKEN_BUDGET)} tokens — finish what is ` +
+        'running, read only through `_read.ts` (it stops itself at the budget), no new seams'
+    );
+  }
+  if (tokens.subagents.count > 0) {
+    list.push(
+      `${tokens.subagents.count} subagents cost ${kTokens(tokens.subagents.fresh + tokens.subagents.output)} — ` +
+        'a subagent carries ~50 K before it reads a line; batches are read by `pnpm tsx scripts/_read.ts <dir>`'
+    );
+  }
 
   // Order matters and is the order of the runbook: a restore or a union goes
   // before anything is spent, because both of them replace rows.
@@ -556,8 +578,8 @@ function moves(
   if (held.unconfirmed > 0) {
     list.push(
       `${held.unconfirmed} bindings wait on a reader ≈ ${Math.ceil(held.unconfirmed / 150)} ` +
-        'batches — `pnpm tsx scripts/_review.ts export <dir> --size=150`, and nothing publishes ' +
-        'until they come back'
+        'batches — `_review.ts export <dir> --size=150`, then `_read.ts <dir>` (≈37 K tokens a ' +
+        'batch) and `_review.ts import <dir>`; nothing publishes until they come back'
     );
   }
 
@@ -659,6 +681,19 @@ function main(): void {
   }
   const held72 = pen(db);
   const behind = unpushed();
+  // The run's own tokens, off its transcript: what a quota ledger is for
+  // units, this is for the session that spends them (lib/tokens.ts).
+  const tokens = runUsage();
+  if (tokens.sessionId) {
+    const { main: m, subagents: a, readers: r } = tokens;
+    console.log(
+      `  tokens: ${kTokens(tokens.total)} of ${kTokens(TOKEN_BUDGET)} this run — ` +
+        `session ${kTokens(m.fresh + m.output)} (context ${kTokens(m.peak)}) · ` +
+        `readers ${kTokens(r.fresh + r.output)} in ${r.calls} calls · ` +
+        `subagents ${kTokens(a.fresh + a.output)} in ${a.count} · ` +
+        `cache reads ${Math.round((m.cacheRead + a.cacheRead + r.cacheRead) / 1e6)} M, not counted`
+    );
+  }
   console.log(
     `  the 0.72 pen: ${held72.rows} rows, ${held72.latin} Latin-script — a reader's seam, 0 units` +
       (behind
@@ -689,7 +724,8 @@ function main(): void {
     ahead,
     { playlists: held.playlists, descends },
     en ? [...en.empty, ...en.thin] : [],
-    { queue, pen: held72, behind }
+    { queue, pen: held72, behind },
+    tokens
   )) {
     console.log(`· ${move}`);
   }

@@ -2083,6 +2083,61 @@ anything from a match — including the ground-rule check that nothing of a
 previous run survives.
 
 
+## `_searched.ts` listed the channels the morning's vet had just paid for, because a vet is filed by the reader and not by the vet
+
+**Assumed:** `_searched.ts` lists «the channels a channel search bought and
+nobody read» — so running it after a fresh `_hunt.ts --kind=channel` lists
+the fresh answers, and piping it into `_vet.ts` prices exactly them.
+
+**It was:** the tool subtracts the two channel files, and a channel enters a
+channel file only at `_adopt.ts import`, which comes *after* the readers.
+Between a vet and its import — a reader round, an hour, or a killed session —
+every channel the vet paid for is in neither file and is listed again. On
+2026-09-18 the day's second `_searched --lang=en`, run for a 50-question
+rehearsal while the 4 778 channels of the first chunk were still with the
+readers, returned 5 154 lines: 388 new and **4 766 already vetted an hour
+earlier**. `_vet.ts` was 52 units into paying for them a second time before
+`ps` and the count said what the list was made of. The whole re-vet would
+have been ~4 800 units and 25 minutes, for bodies the cache already held.
+
+**The fix:** a vet leaves a receipt — the channel's playlist page, saved in
+`raw_responses` under `playlists` + `channelId`, and kept until `prune` (three
+days). `_searched.ts` now reads those keys (a 5 s scan of 85 000 rows) and
+skips a channel that holds one, printing `N channels skipped — vetted and in
+neither channel file yet; file them with _adopt.ts import`. Vetted-unread is
+a third state, and the tool names it instead of folding it into unvetted.
+
+**How not to repeat it:** when a seam has a *paid* step and a *filing* step
+with human time between them, the paid step's own trace is what the next
+listing must subtract — the files record the decision, the cache records the
+spend, and it is the spend that must not be repeated. Any «what is left to
+buy» tool is read against both.
+
+## A reader subagent cost fifty thousand tokens before it read its batch
+
+**Assumed:** readers were the cheap half of a day — no YouTube unit, a 7 K-token
+batch each — so a day could hand out as many as the vet produced.
+
+**It was:** a subagent starts with the session's system prompt, tools and memory:
+46–56 K tokens before its first line, 60–130 K by the time it had written its
+verdicts. From 09-12 the channel seam put 74–137 of them into a day, and a run
+spent **6–13 M tokens** (09-12: 13 M, 12 of them in 135 subagents) against a
+budget of one session; the main session's own orchestration of them — a prompt,
+a result and a notification each — was a third of its context. Nothing printed the
+number, so nothing stopped it; the user found it on the usage meter.
+
+**The fix:** `_read.ts` reads a batch with one headless `claude -p` whose whole
+prompt is the brief, the course list and the numbered rows — ~1 K of overhead,
+≈24 K a channel batch, 91–94% agreement with the subagent verdicts it replaced
+on the same title-only rows. A review batch now also carries six lecture titles
+a row (≈37 K), because the title was never enough
+([the reader was trusted to catch what it was never shown](#the-reader-was-trusted-to-catch-what-it-was-never-shown)). `lib/tokens.ts` sums the run off its own transcript and the
+readers' ledger; `_day.ts` prints it; `_read.ts` stops itself at 900 K.
+
+**How not to repeat it:** a resource the run spends is printed by the tool that
+opens the day and capped by the tool that spends it — the same rule as the quota
+ledger, applied to the session itself.
+
 ## A placeholder list missed its third seam, because each seam names its own
 
 **Assumed:** `PLACEHOLDER_CHANNELS` in `lib/tasks.ts` was the list of markers a
@@ -2118,3 +2173,8 @@ checked the reader, so the gate's error rate was never measured.
 than the gate had, and the sample includes the top of every course, not only a
 random slice. The reader's rows should carry video titles and the median
 (`lib/review.ts` `ReviewRow`, `_read.ts` line format, the brief).
+
+**Done the same day:** `_review.ts export` adds `median` and the first six
+`lectures` to every row, `_read.ts` prints them under the title, and the brief
+judges on them first. Re-read on 150 bindings title-only readers had passed,
+it refused 20 of the 132 they had published — 15%, in the audit's band.

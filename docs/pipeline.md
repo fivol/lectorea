@@ -421,6 +421,10 @@ shorts, generated clips (21%) — and the rest fragments, chapters and homonyms.
 Two things follow: the top of a course is dirtier than its middle, because the
 rating rewards the engagement pop content has; and a median under four minutes
 was refused 83% of the time. The 381 refusals were written back as verdicts.
+Since the same day the reader is shown what the audit was: `_review.ts export`
+puts the median length and the first six lecture titles on every row, and
+`scripts/_read.ts` — the headless reader that replaced the subagents, one
+`claude -p` a batch inside the run's token budget — prints them under the title.
 
 **And the eight-video floor is applied at the build as well.** `MIN_VIDEOS` in
 `lib/review.ts` is the project's line between a course and a fragment, and it

@@ -16,6 +16,7 @@ like". A number that is a guess goes in the last section, labelled as one.
 ## The ledger
 | | |
 |---|---|
+| tokens | 612 K of 1 000 K — session 380 K · readers 232 K in 19 calls — the `_day.ts` `tokens:` line, copied |
 | spent / budget | 90 431 of 95 000 |
 | where it went | playlistItems 30 513 · videos 30 101 · playlists 14 576 · channels 13 441 · search 6 100 — the `_day.ts` line, copied |
 | the walk | 12 682 playlists, 1 062 563 videos ≈ 59 454 units — bound 4% · pen 7% · refused 89% of the videos |

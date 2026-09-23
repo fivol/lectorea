@@ -1,4 +1,4 @@
-# The reading brief — one batch, one agent
+# The reading brief — one batch, one reader
 
 You are confirming bindings a rule pass made from a **title alone**. Your job is
 the half a title cannot settle, and nothing publishes without your verdict: an
@@ -7,14 +7,13 @@ not skim.
 
 ## Input
 
-- `BATCH` — a JSON array of `{id, title, videos, course, channel}`. `course` is
-  what the rules guessed.
-- `courses.txt` — every course of the catalogue, `id<TAB>names`. **A
-  `wrong-course` verdict is only valid against an id in this file.**
-
-Read those two files and write one. Do **not** open `data/cache.db`, do not run
-`pnpm`/`make`/`tsx`, do not touch git, do not browse. A crawl may be writing to
-the database and a second writer kills it.
+The message is the batch: one numbered entry per binding,
+`N. <title> | <videos> videos, median <m> min | channel: <channel> | rules say: <course id>`,
+and under it the first six lecture titles in playlist order (or `(lectures
+not walked yet)` when the crawl has not reached it). The rules' guess is the
+course id at the end of the first line. The list of every course of the
+catalogue (`id<TAB>names`) closes this brief — **a `wrong-course` verdict is
+only valid against an id in that list.**
 
 ## The unit
 
@@ -30,7 +29,7 @@ course read to a Bangladeshi university in Bengali is as much a course as MIT's
 | verdict | when |
 |---|---|
 | `ok` | it is a course, and `course` is the right one |
-| `wrong-course` | it is a course, but of a *different* id in `courses.txt` — name it in `course` |
+| `wrong-course` | it is a course, but of a *different* id in the course list — name it in `course` |
 | `not-a-course` | it is not one semester of one subject |
 | `unsure` | the title and channel genuinely do not say; use sparingly |
 
@@ -74,10 +73,35 @@ so 8–12 videos is a short course and not a fragment. A course taught to one
 university's stream. A course split into «Часть 1 / Часть 2» — each part is a
 course here. NPTEL/IIT course codes and Russian «Лекции по курсу …».
 
+## Read the lectures, not the title
+
+The title is what the rules already read; the lectures are the half they could
+not. On 2026-09-23 an audit that showed readers the lectures refused **24%** of
+a random sample of bindings earlier readers had passed on the title alone, and
+46% of each course's top two. What the lectures give away:
+
+- **Not one course**: talks by different speakers, a podcast, interviews, a
+  conference, «Lecture by Prof. X at Y» with a different X every line — a
+  compilation, however course-like the title (36% of the audit's refusals).
+- **Exam drill**: problem walkthroughs, «PYQ», «MCQ», «GATE 2019 Q14», answer
+  keys, «important questions» (20%).
+- **Not lectures at all**: shorts, trailers, promos, a median of a few minutes
+  with titles that are hooks rather than topics, machine-made narration (21%).
+- **A word that matched**: the lectures are about something else — yarn under
+  materials science, a video game under strategic planning.
+
+A course's lectures follow one subject in order: numbered, or topics that
+build on each other. When they do not, it is `not-a-course` whatever the title
+promises. When they are a course of a *different* subject, it is
+`wrong-course`. A median under four minutes is a strong sign of fragments or
+shorts, not proof — a language course can be short lectures. With no lectures
+shown, judge on the title as before and prefer `unsure` over a guess.
+
 ## Judgement notes
 
-- Judge on the title, the video count and the channel. `unsure` is the honest
-  answer when they say too little — do not go and look anything up.
+- Judge on the lectures first, then the title, the count and the channel.
+  `unsure` is the honest answer when they say too little — do not go and look
+  anything up.
 - About a quarter of every previous round has been refused, and the rate tracks
   the seam: a university faculty channel comes back near 15%, a channel a
   reader accepted on its titles at 12–21% (nine rounds over 2026-09-12/13,
@@ -88,22 +112,18 @@ course here. NPTEL/IIT course codes and Russian «Лекции по курсу �
 
 ## Output
 
-Write a JSON array to the output path you were given — one object per row of the
-batch, every id present exactly once, ids copied verbatim:
+Answer every numbered line exactly once, by its number:
 
 ```json
-[
-  {"id": "PL…", "verdict": "ok"},
-  {"id": "PL…", "verdict": "wrong-course", "course": "linear-algebra"},
-  {"id": "PL…", "verdict": "not-a-course", "note": "chapter of a course"},
-  {"id": "PL…", "verdict": "unsure"}
-]
+{"verdicts": [
+  {"n": 1, "v": "ok"},
+  {"n": 2, "v": "wrong-course", "course": "linear-algebra"},
+  {"n": 3, "v": "not-a-course", "note": "chapter of a course"},
+  {"n": 4, "v": "unsure"}
+]}
 ```
 
-The importer validates count, ids and duplicates against the batch, and turns a
-course id that does not exist into a refusal — so an invented id costs a row.
-Verify the file parses and has exactly as many entries as the batch before you
-finish.
-
-Reply with one line only: the counts per verdict, the file you wrote, and one
-sentence on what the batch was mostly made of.
+`note` is a few words and only where it helps the next reader; `course` only
+with `wrong-course`, and only an id from the list. The answer is checked row by
+row, and a batch with a row missing, doubled or naming a course the list lacks
+is asked again.

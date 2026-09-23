@@ -18,9 +18,9 @@
  * `export` drops candidates already in either channel file, refuses outright
  * the ones whose `top` is mostly exam-coaching markers (they cost a reader
  * nothing to refuse and the regex is right about them), and writes the rest as
- * `batch-NNN.json` beside `courses.txt`. Each batch goes to one reader with
- * [.claude/skills/harvest/references/channel-brief.md](../.claude/skills/harvest/references/channel-brief.md);
- * the reader writes `verdicts-NNN.json` — `{id, verdict: accept|refuse, lang, reason}`.
+ * `batch-NNN.json` beside `courses.txt`. `_read.ts <dir>` reads them with
+ * [.claude/skills/harvest/references/channel-brief.md](../.claude/skills/harvest/references/channel-brief.md)
+ * and writes `verdicts-NNN.json` — `{id, verdict: accept|refuse, lang, reason}`.
  *
  * `import` validates every verdict file against its batch (count, ids,
  * duplicates, the two verdicts) and **appends** to the YAML files — never

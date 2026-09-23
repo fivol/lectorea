@@ -200,15 +200,27 @@ pnpm tsx scripts/_review.ts export /tmp/review --size=150
 ```
 
 That writes one batch per 150 unconfirmed bindings plus `courses.txt`, the list
-every verdict is judged against. Hand each batch to a subagent — one per batch,
-they run in parallel, and the concurrency cap is 20. The brief that produced the
-2026-08-16 pass is in the commit; the part that matters is the *examples*, since
-the three shapes a reader is there to catch (a unit of a course, a homonym, a
-vendor dump) are learned from instances rather than from the definition.
+every verdict is judged against. `_read.ts` reads them — one headless `claude -p`
+per batch, four at a time, with
+[the brief](../../.claude/skills/harvest/references/review-brief.md) and the
+course list as its whole prompt — and writes a `verdicts-NNN.json` beside each
+batch it could check row by row. ≈37 K tokens a batch — the export carries each
+playlist's first six lecture titles and median length, which is what the reader
+judges on; it stops before the
+run's token budget and leaves the rest for tomorrow. The part of the brief that
+matters is the *examples*, since the three shapes a reader is there to catch (a
+unit of a course, a homonym, a vendor dump) are learned from instances rather
+than from the definition.
 
 ```bash
+pnpm tsx scripts/_read.ts /tmp/review
 pnpm tsx scripts/_review.ts import /tmp/review && make data
 ```
+
+Until 2026-09-18 each batch went to a subagent, and a subagent carries ~50 K of
+system prompt, tools and memory before it reads a line: 74–137 of them a day
+were 5–12 M tokens
+([pitfalls.md](pitfalls.md#a-reader-subagent-cost-fifty-thousand-tokens-before-it-read-its-batch)).
 
 `import` validates every file against its batch before writing — count, ids,
 duplicates — and turns a suggested course that does not exist into a refusal
@@ -426,8 +438,11 @@ playlists at once.
 
 ## Working with subagents
 
-Parallel searches are worth it — five topic hunts covered twenty courses in one
-pass. Two rules, both learned on 2026-08-14:
+**Not for reading batches** — that is `_read.ts`, at a tenth of the tokens
+([3c](#3c-confirm-the-new-bindings-before-they-publish)). And not in a scheduled
+harvest at all: it has one session's budget. Outside it, parallel searches can be
+worth it — five topic hunts covered twenty courses in one pass. Two rules, both
+learned on 2026-08-14:
 
 **Verify every claim against the database.** One agent reported a candidate
 channel as a duplicate of an already-crawled one; it was not, and taking its word
@@ -457,6 +472,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_gaps.ts [course-id]` | free | is a course worth adding — what waits for it, and what it would take from its neighbours |
 | `_noisy.ts [min]` | free | which keywords claim and never win |
 | `_probe.ts [gained\|lost\|changed]` | free | what would a rule change do to the whole catalogue |
+| `_sbs.ts [gained\|lost\|changed] --keywords=extra.json --rules=copy-of-rules.ts` | free, read-only | the same question answered side by side — the rule pass as committed against the pass as edited, over the same rows, with `matches` never read — so it opens no writer and a running crawl cannot leak into it; the instrument for a `rules.ts` edit or for keywords tried before the file is touched |
 | `_reachable.ts <link> [--course] [--meta] [--ask]` | free / 1 unit / 100 a question | would this catalogue ever have found this playlist by itself, and at which of the four gates it stopped |
 | `_holes.ts [min] [--lang=en] [--candidates=N]` | free | which channels does the catalogue keep choosing but never crawl — ranked by value per unit of vetting, reader-refused bindings not counted; `--lang=en` puts Latin-script shelves first |
 | `_vet.ts in.txt out.json` | 1 unit/channel | does this candidate own courses |
@@ -472,6 +488,7 @@ that has not read it will propose Smarthistory, ICTS and TutorialsPoint again.
 | `_alias.ts [course] [--lang] [--min]` | free | which *name* a course is missing — the 2- and 3-grams of its own confirmed titles that its search names cannot reach |
 | `_qualifier.ts <word> [--lang]` | free | is a candidate *phrasing* worth 47 200 units — novel titles against the qualifiers already asked, with a sample and a stem check |
 | `_adopt.ts export <vetted.json> <dir>` / `import <dir> --apply` | free | cut a `_vet.ts` report into reader batches, then turn the verdicts into `channels.yaml`, `providers.yaml` and `channels-refused.yaml` |
+| `_read.ts <dir> [--budget=N] [--parallel=4]` | no unit; ≈37 K tokens a 150-row review batch, ≈24 K a 48-channel batch | read a directory of review or channel batches with headless Claude and write the checked `verdicts-NNN.json`; stops itself at the run's token budget |
 | `_searched.ts [--lang=en] [--candidates=N --skip=M]` | free | the channels every `--kind=channel` question already bought and nobody read — out of the saved bodies, minus both channel files, ranked by courses that returned them, vet-ready |
 
 None are wired into `pnpm`: they are read once or twice a year and the useful

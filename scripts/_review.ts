@@ -2,11 +2,11 @@
  * Scratch: hand the published bindings to a reader, in batches, and take the
  * verdicts back.
  *
- * There is no nightly path: the reading is done by subagents inside a session,
- * which is why this is a scratch script and not a pipeline step. A headless
- * version would want an API key the repository does not have, and until it
- * exists the gate is safe in the right direction — an unconfirmed binding does
- * not publish, so the catalogue goes quiet rather than wrong. Two modes:
+ * There is no nightly path: the reading is done by `_read.ts` inside a session
+ * (headless `claude -p` on the session's own login, one call a batch), which
+ * is why this is a scratch script and not a pipeline step. Until it runs the
+ * gate is safe in the right direction — an unconfirmed binding does not
+ * publish, so the catalogue goes quiet rather than wrong. Two modes:
  *
  *   pnpm tsx scripts/_review.ts export <dir> [--size=150]   # batches + the course list
  *   pnpm tsx scripts/_review.ts import <dir>                # verdict files → cache.db
@@ -23,6 +23,9 @@ import { reviewableRows, type ReviewRow } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
 
 type Row = ReviewRow;
+
+/** A row as a reader gets it: the binding, and what it actually holds. */
+type ExportRow = Row & { median: number | null; lectures: string[] };
 
 function exportBatches(dir: string, size: number): void {
   // Writable on purpose: a readonly open skips the schema pass, so the verdicts
@@ -44,9 +47,29 @@ function exportBatches(dir: string, size: number): void {
     .sort();
   fs.writeFileSync(path.join(dir, 'courses.txt'), courses.join('\n') + '\n');
 
+  // What the title cannot say, the lectures do. A reader shown the title, the
+  // count and the channel passed everything named like a course: on
+  // 2026-09-23 an audit that added the first eight lecture titles and the
+  // median length refused 24% of a random sample of the *published* bindings
+  // and 46% of each course's top two — compilations of other people's talks,
+  // exam walkthroughs, shorts, a word that happened to match. Six titles of
+  // seventy characters are enough to see that and are 30 K tokens a batch of
+  // 150, where eight of ninety were 40 K. A row whose
+  // videos have not been walked yet goes out without them, and the brief says
+  // how to judge it then.
+  const lectures = db.prepare(`SELECT title FROM videos WHERE playlist_id = ? ORDER BY position LIMIT 6`);
+  const median = db.prepare(`SELECT median_seconds FROM playlists WHERE id = ?`);
+  const enriched: ExportRow[] = rows.map((row) => ({
+    ...row,
+    median: (median.get(row.id) as { median_seconds: number | null } | undefined)?.median_seconds ?? null,
+    lectures: (lectures.all(row.id) as Array<{ title: string | null }>)
+      .map((v) => (v.title ?? '').replace(/\s+/g, ' ').trim().slice(0, 70))
+      .filter(Boolean),
+  }));
+
   let n = 0;
-  for (let at = 0; at < rows.length; at += size) {
-    const batch = rows.slice(at, at + size);
+  for (let at = 0; at < enriched.length; at += size) {
+    const batch = enriched.slice(at, at + size);
     const file = path.join(dir, `batch-${String(++n).padStart(3, '0')}.json`);
     fs.writeFileSync(file, JSON.stringify(batch, null, 1));
   }
