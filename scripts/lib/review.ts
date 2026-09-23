@@ -48,8 +48,13 @@ export type ReviewRow = {
  * cost each — and 75% of the 2375 sub-8 rows ever judged before that. A row
  * that gains lectures becomes reviewable at the next export; nothing is lost
  * by waiting, and an unconfirmed row does not publish.
+ *
+ * `08-build.ts` applies it too, and that is the gate that matters: until
+ * 2026-09-23 it did not, and 563 playlists under the floor were on the site on
+ * the strength of verdicts given before the export learnt it, or of lists
+ * that shrank after a reader said yes — three of them topping their course.
  */
-const MIN_VIDEOS = 8;
+export const MIN_VIDEOS = 8;
 
 export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
   // A hand decision already outranks every pass, so it needs no reader; and a

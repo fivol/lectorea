@@ -2082,3 +2082,39 @@ pattern to something only the target has (the interpreter plus the script,
 anything from a match — including the ground-rule check that nothing of a
 previous run survives.
 
+
+## A placeholder list missed its third seam, because each seam names its own
+
+**Assumed:** `PLACEHOLDER_CHANNELS` in `lib/tasks.ts` was the list of markers a
+seam writes into `channel_id` before the metadata call answers, and the fix for
+`searched` (08-30) and `mined` (09-08) had closed the family.
+
+**It was:** `_github.ts` passes `'github'` as `queuePlaylists`' origin and was
+never in the list. 9228 rows, 8400 of them fetched and still ownerless — the
+metadata UPDATE only overwrites a placeholder it recognises — and 716 published
+with no university against them, invisible to every channel-keyed tool.
+
+**The fix:** the list is gone. `placeholderChannelSql()` says a channel is
+unknown when the column is not `UC` + 22 characters, whatever a seam called it;
+`_reowner.ts` uses the same function and repaired 9330 rows for ~188 units.
+
+**How not to repeat it:** when a value is chosen freely by each caller, never
+enumerate the callers' choices — define the one real shape and treat everything
+else as the unknown case.
+
+## The reader was trusted to catch what it was never shown
+
+**Assumed:** a verdict from a reader who saw the title, the video count and the
+channel made a binding safe to publish.
+
+**It was:** those three are exactly what a bin, a vendor's product clips or a
+channel of shorts share with a course. An independent re-read of 1174 published
+bindings on 2026-09-23, with the first eight video titles and the median length
+added, refused 24% of random ones and 46% of the two top-rated per course — the
+rows a visitor sees first. Median under four minutes: 83% refused. Nothing
+checked the reader, so the gate's error rate was never measured.
+
+**How not to repeat it:** a gate is sampled by a reader with *more* evidence
+than the gate had, and the sample includes the top of every course, not only a
+random slice. The reader's rows should carry video titles and the median
+(`lib/review.ts` `ReviewRow`, `_read.ts` line format, the brief).

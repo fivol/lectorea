@@ -293,3 +293,21 @@ last of all.
 
 The keyboard-first design is the whole point: the alternative is hand-editing
 YAML by playlist id, which is torture and therefore does not get done.
+
+## Looking at what is published
+
+`data:review` shows only the queue — what no pass could decide. It does not
+show what the catalogue already publishes. For that there is:
+
+| What | How | What it shows |
+|---|---|---|
+| The site itself | `pnpm dev` → a course → its playlists | exactly what a visitor sees, in rating order, with the videos |
+| The dashboard | `make stats` → `localhost:5180` | coverage, queue, quota and confidence, as numbers |
+| Which keyword won what | `pnpm tsx scripts/_winners.ts` | each keyword with sample titles it bound; a bad keyword's samples have nothing in common |
+| Which keywords are noise | `pnpm tsx scripts/_noisy.ts` | phrases that claim clauses and never win one |
+| Why refusals happened | `pnpm tsx scripts/_refusals.ts` | refused titles grouped by the rule step that stopped them |
+| The raw state | `sqlite3 data/cache.db` | `matches` (the rules' binding), `verdicts` (the reader's), `playlists`, `videos` |
+
+To hide one playlist by hand, add it to `data/overrides.yaml` under `matches`
+with `null` (not a course) or the right course id, and rebuild. That file is
+the committed record and outranks every pass.

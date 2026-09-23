@@ -184,8 +184,22 @@ const PLACEHOLDER_CHANNEL = 'proposed';
 // alive and **2073 of the 16 532 published**, an eighth of the catalogue shown
 // with no university against it. `11-mine.ts` stamps it on every playlist it
 // finds in a description, exactly as `_hunt.ts` stamps `searched`.
-const PLACEHOLDER_CHANNELS = [PLACEHOLDER_CHANNEL, 'imported', 'searched', 'mined'];
-const PLACEHOLDER_CHANNELS_SQL = `(${PLACEHOLDER_CHANNELS.map((id) => `'${id}'`).join(', ')})`;
+// `github` was the fifth, from `_github.ts`, and was never in the list at all:
+// 9228 rows, 8400 of them fetched and still ownerless, 716 published with no
+// university against them by 2026-09-23.
+//
+// Three misses of one list is the list being the bug. Every seam invents its
+// own marker and passes it to `queuePlaylists` as `origin`, and nothing ties
+// the next one to this file. So a placeholder is now recognised by what it is
+// *not*: a real channel id has one fixed shape (`UC` + 22), and anything else
+// in the column is a marker, whatever the seam that wrote it chose to call it.
+/**
+ * SQL for "this row's channel is not known yet" — true for NULL and for every
+ * placeholder a seam wrote, named or not. `column` is the qualified column.
+ */
+export function placeholderChannelSql(column = 'channel_id'): string {
+  return `(${column} IS NULL OR NOT (${column} GLOB 'UC*' AND length(${column}) = 24))`;
+}
 
 /**
  * …and the subset that earns a place at the front of the scan window.
@@ -327,7 +341,7 @@ export async function refreshPlaylistMetadata(
   // university against it and no way to filter to it.
   const update = db.prepare(
     `UPDATE playlists SET title = ?, description = ?, video_count = ?, published_at = ?,
-                          channel_id = CASE WHEN channel_id IS NULL OR channel_id IN ${PLACEHOLDER_CHANNELS_SQL}
+                          channel_id = CASE WHEN ${placeholderChannelSql()}
                                             THEN ? ELSE channel_id END,
                           checked_at = ?, next_refresh_at = ?
      WHERE id = ?`

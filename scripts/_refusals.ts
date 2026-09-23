@@ -23,10 +23,8 @@ import { parse } from 'yaml';
 import { paths } from './lib/config.js';
 import { MATCH_THRESHOLD, openDb, type PlaylistRow } from './lib/db.js';
 import { buildKeywordIndex, cleanSegments, matchByRules } from './lib/rules.js';
+import { MIN_VIDEOS } from './lib/review.js';
 import { loadSources } from './lib/sources.js';
-
-/** Below this a playlist is a fragment or a trailer, not a course to review. */
-const MIN_VIDEOS = 8;
 
 const [wanted, outFile] = process.argv.slice(2);
 

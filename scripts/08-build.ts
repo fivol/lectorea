@@ -54,6 +54,7 @@ import {
   type Sources,
 } from './lib/sources.js';
 import { reportRunError } from './lib/exit.js';
+import { MIN_VIDEOS } from './lib/review.js';
 import { detectSeries } from './lib/series.js';
 import {
   dbExists,
@@ -426,7 +427,7 @@ function assemblePlaylists(sources: Sources): Assembled {
       // One recording, possibly several courses: «Алгоритмы и структуры
       // данных» is one semester teaching two of ours, and it belongs in both
       // shards rather than in whichever we picked.
-      const bound = resolveCourses(row.id, matches, sources, verdicts, collections).filter((id) =>
+      const bound = resolveCourses(row, matches, sources, verdicts, collections).filter((id) =>
         courseIds.has(id)
       );
       if (!bound.length) continue;
@@ -604,12 +605,13 @@ function assemblePlaylists(sources: Sources): Assembled {
  * called «Алгоритмы и структуры данных» is both of ours.
  */
 function resolveCourses(
-  playlistId: string,
+  row: Pick<PlaylistRow, 'id' | 'video_count'>,
   matches: Map<string, MatchRow>,
   sources: Sources,
   verdicts: Map<string, VerdictRow>,
   collections: Set<string>
 ): string[] {
+  const playlistId = row.id;
   if (playlistId in sources.overrides.matches) {
     return boundCourses(sources.overrides.matches[playlistId]);
   }
@@ -617,6 +619,11 @@ function resolveCourses(
   if (!match?.course_id) return [];
   // Unreviewed low-confidence guesses stay out of the catalogue.
   if (!isBindingConfident(match)) return [];
+  // A fragment, whatever a reader said about its title: the floor the export
+  // applies before a row reaches a reader is applied again here, because a
+  // verdict can predate it and a list can shrink after it. A person still
+  // outranks it — `overrides.yaml` returned above, `reviewed = 1` here.
+  if ((row.video_count ?? 0) < MIN_VIDEOS && match.reviewed !== 1) return [];
   // A bag of other people's videos, however well its title names a course.
   // A person outranks the probe, as they outrank every pass here.
   if (collections.has(playlistId) && match.reviewed !== 1) return [];

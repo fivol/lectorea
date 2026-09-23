@@ -5,15 +5,16 @@
  *   pnpm tsx scripts/_reowner.ts --limit=3000 --apply
  *
  * `channel_id` holds a placeholder — `proposed`, `imported`, `searched`,
- * `mined` — from the moment a seam learns a playlist id until the first
+ * `mined`, `github`, anything that is not `UC` + 22 — from the moment a seam learns a playlist id until the first
  * metadata call answers with its owner. `refreshPlaylistMetadata` overwrites it
  * then, so ordinarily nothing needs this script.
  *
  * It exists for the repair *after* a placeholder has been missing from
- * `PLACEHOLDER_CHANNELS` for a while, which has now happened twice: `searched`
- * until 2026-08-30 (22 971 rows) and `mined` until 2026-09-08 (88 419 rows,
+ * the old named list for a while, which happened three times: `searched`
+ * until 2026-08-30 (22 971 rows), `mined` until 2026-09-08 (88 419 rows,
  * 2073 of them published — an eighth of the catalogue shown with no university
- * against it). Those rows will not fix themselves quickly: they are already
+ * against it) and `github` until 2026-09-23 (9228 rows, 716 published). The
+ * list is gone now and a placeholder is recognised by shape. Those rows will not fix themselves quickly: they are already
  * `checked_at`, so the scheduler sees no reason to buy them again, and
  * `SCAN_LIMIT` is applied *before* the due filter — marking 88 000 rows due
  * puts a handful of them inside the window and spends the pass on rows that are
@@ -24,6 +25,7 @@
  * those are the ones a reader can actually see missing a university.
  */
 import { openDb } from './lib/db.js';
+import { placeholderChannelSql } from './lib/tasks.js';
 import { chunked, createClient, QuotaExceededError } from './lib/youtube.js';
 
 const args = process.argv.slice(2);
@@ -33,8 +35,9 @@ const limit = Number(args.find((a) => a.startsWith('--limit='))?.split('=')[1] ?
 const db = openDb();
 const api = createClient(db);
 
-const PLACEHOLDERS = ['proposed', 'imported', 'searched', 'mined'];
-const inList = `(${PLACEHOLDERS.map((p) => `'${p}'`).join(', ')})`;
+// By shape, not by name — the named list missed `github` for its whole life
+// (see `placeholderChannelSql` in lib/tasks.ts).
+const isPlaceholder = placeholderChannelSql('channel_id');
 
 // Published first — a binding a reader has confirmed is one the site shows, and
 // a missing university is visible there and nowhere else. Everything else after.
@@ -45,7 +48,7 @@ const rows = db
        FROM playlists p
        LEFT JOIN matches m ON m.playlist_id = p.id
        LEFT JOIN verdicts v ON v.playlist_id = p.id
-      WHERE p.alive = 1 AND p.channel_id IN ${inList}
+      WHERE p.alive = 1 AND ${placeholderChannelSql('p.channel_id')}
       GROUP BY p.id
       ORDER BY published DESC, p.views DESC
       LIMIT ?`
@@ -62,7 +65,7 @@ if (!apply) {
   const byPlaceholder = db
     .prepare(
       `SELECT channel_id, count(*) c FROM playlists
-        WHERE alive = 1 AND channel_id IN ${inList} GROUP BY channel_id ORDER BY c DESC`
+        WHERE alive = 1 AND ${isPlaceholder} GROUP BY channel_id ORDER BY c DESC`
     )
     .all();
   console.table(byPlaceholder);
@@ -73,7 +76,7 @@ if (!apply) {
 
 const update = db.prepare(
   `UPDATE playlists SET channel_id = ?
-    WHERE id = ? AND (channel_id IS NULL OR channel_id IN ${inList})`
+    WHERE id = ? AND ${isPlaceholder}`
 );
 const learnChannel = db.prepare(
   `INSERT INTO channels (id, title) VALUES (?, ?) ON CONFLICT(id) DO NOTHING`

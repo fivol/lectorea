@@ -54,6 +54,7 @@
 import fs from 'node:fs';
 import { openDb, type Db, type PlaylistRow } from './lib/db.js';
 import { queuePlaylists } from './lib/queue.js';
+import { MIN_VIDEOS } from './lib/review.js';
 import { buildKeywordIndex, cleanTitle, isNotACourse, judgeByRules } from './lib/rules.js';
 import {
   builtCourses,
@@ -73,9 +74,6 @@ import {
   type SearchHit,
   type YoutubeClient,
 } from './lib/youtube.js';
-
-/** A playlist shorter than this is a fragment of a course, not a course. */
-const MIN_VIDEOS = 8;
 
 /**
  * Above this, a playlist is a bin until a person says otherwise.

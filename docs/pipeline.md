@@ -407,6 +407,28 @@ phenomena did not approve it under a fluid mechanics course that did not exist
 at the time, so adding one puts those bindings back in the queue rather than
 carrying the old yes across.
 
+**What the reader cannot see is what gets through it.** The reader is shown
+the title, the video count and the channel — and a playlist called
+«Материаловедение» that is 74 videos about knitting yarn, «Meteorology» that is
+a weather-station vendor's product clips, or «Astrophysics» that is one-minute
+shorts clears all three. An audit on 2026-09-23 re-read 1174 published
+bindings (five per course: the two top-rated and three at random) with the
+first eight video titles and the median length in front of the reader, and
+refused **24% of the random ones and 46% of the top-rated** — about 16% of the
+catalogue once weighted by course size. The refusals were bins of other
+channels' videos, podcasts and talks (36%), exam coaching (20%), junk — ads,
+shorts, generated clips (21%) — and the rest fragments, chapters and homonyms.
+Two things follow: the top of a course is dirtier than its middle, because the
+rating rewards the engagement pop content has; and a median under four minutes
+was refused 83% of the time. The 381 refusals were written back as verdicts.
+
+**And the eight-video floor is applied at the build as well.** `MIN_VIDEOS` in
+`lib/review.ts` is the project's line between a course and a fragment, and it
+used to be applied only on the way *to* the reader: a verdict given before the
+export learnt it, or a list that shrank after a reader said yes, still
+published. That was 563 playlists on 2026-09-23. A hand decision still
+outranks it.
+
 **Every language at once, and why that is not obvious.** `loadSources(lang)`
 picks the language a build renders in, and for the rule pass that question has
 no answer: it reads titles written by whoever uploaded the playlist. Reading one
