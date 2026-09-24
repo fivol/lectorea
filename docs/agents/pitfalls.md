@@ -2228,3 +2228,14 @@ deduplicate their input by id, so any mix of candidate lists is safe to concaten
 walking the queue this cache also held (360 playlists, ≈1400 units), so walking it locally was
 cheaper than the union. Check the transfer rate after a minute (`ls -l` of the partial file)
 before committing the morning to a download; the loss is the night's videos, re-buyable.
+
+## A slow network killed refresh and subscribers whole, and spent nothing doing it
+
+2026-09-24: connects to googleapis and GitHub took ~11 s against undici's 10 s
+connect timeout. `fetch` threw `TypeError: fetch failed` before any response, and
+every step outside the job queue — refresh's metadata pass, `subscribers` — died
+on its first call; `make pipeline` "finished" with 0 units spent. `gh` failed the
+same way (TLS handshake timeout); `curl` with `gh auth token` still read the
+release stamp. Fix: `fetchRetrying` in `lib/youtube.ts` retries the connect
+(2/10/30/60 s) for every caller and surfaces a `TransientError` only if the
+network stays down. A pipeline with `spent 0` and `fetch failed` is the network, not the ledger.

@@ -20372,3 +20372,44 @@
 - id: rachelthomas
   title: "Rachel Thomas"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-24 — one provider each, the file's convention.
+- id: drnicmcginnispresents
+  title: "Dr. Nic McGinnis Presents"
+  type: individual
+- id: englishlearningwithprofa
+  title: "English Learning With Prof. AAMIR AFZAL"
+  type: individual
+- id: profpratapsonavane
+  title: "Prof. Pratap Sonavane"
+  type: individual
+- id: aleveleconomicstutor
+  title: "A-Level Economics Tutor"
+  type: individual
+- id: mathematicsforyoudralial
+  title: "Mathematics for You- Dr. Ali Al-Obaidi"
+  type: individual
+- id: thehistoryofthetwentieth
+  title: "The History of the Twentieth Century"
+  type: individual
+- id: avcamericanhistory
+  title: "AVC American History"
+  type: individual
+- id: munteanschoolofmusic
+  title: "Muntean School of Music"
+  type: individual
+- id: timunkert
+  title: "Tim Unkert"
+  type: individual
+- id: astrofisicaparatodos
+  title: "Astrofísica para Todos"
+  type: individual
+- id: krishanomics
+  title: "Krishanomics"
+  type: individual
+- id: studywithchanchal
+  title: "study with chanchal"
+  type: individual
+- id: enlightenment
+  title: "Enlightenment"
+  type: individual

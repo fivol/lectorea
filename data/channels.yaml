@@ -27351,3 +27351,61 @@
   title: "Rachel Thomas"
   providerId: rachelthomas
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-24  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UC_icj3M298d8upY2ImkauhQ
+  title: "Dr. Nic McGinnis Presents"
+  providerId: drnicmcginnispresents
+  lang: en
+- id: UC5FGEXhSSEsHkWS-OYDSMuw
+  title: "English Learning With Prof. AAMIR AFZAL"
+  providerId: englishlearningwithprofa
+  lang: en
+- id: UC98vUo_tJ5nPQx0ndBoMN0g
+  title: "Prof. Pratap Sonavane"
+  providerId: profpratapsonavane
+  lang: en
+- id: UCb_-frGhQ1ze0o_tbhX-awA
+  title: "A-Level Economics Tutor"
+  providerId: aleveleconomicstutor
+  lang: en
+- id: UChUlDYJm5Fs-Vl2mEjJ8VoQ
+  title: "Mathematics for You- Dr. Ali Al-Obaidi"
+  providerId: mathematicsforyoudralial
+  lang: en
+- id: UCtNCB1QiB9Ix_NxFWeQkb9g
+  title: "The History of the Twentieth Century"
+  providerId: thehistoryofthetwentieth
+  lang: en
+- id: UCSHHzJs_bHseAT6BMvqHgXg
+  title: "AVC American History"
+  providerId: avcamericanhistory
+  lang: en
+- id: UCfjVJ7w7807r18k2TwS9lWg
+  title: "Muntean School of Music"
+  providerId: munteanschoolofmusic
+  lang: en
+- id: UCbSUMO3jqINOIcf0irQYiSA
+  title: "Tim Unkert"
+  providerId: timunkert
+  lang: en
+- id: UC9JQsZogWHJnhaeMx3OsP4Q
+  title: "Astrofísica para Todos"
+  providerId: astrofisicaparatodos
+  lang: en
+- id: UCQms8ZYK0KRAfsLAyPbWHbg
+  title: "Krishanomics"
+  providerId: krishanomics
+  lang: en
+- id: UCVum8vzPMYW_v7LjNUN9scQ
+  title: "study with chanchal"
+  providerId: studywithchanchal
+  lang: en
+- id: UCmz_ZSNvTU2LnKTSUp1j1AA
+  title: "Enlightenment"
+  providerId: enlightenment
+  lang: en

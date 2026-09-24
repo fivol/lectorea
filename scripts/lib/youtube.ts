@@ -75,6 +75,26 @@ export class TransientError extends Error {
   }
 }
 
+// A slow network fails the connect before the API has said anything (undici's
+// 10 s connect timeout, "fetch failed"), and no unit is spent. Uncaught, it
+// killed whole steps outside the queue — refresh's metadata pass, subscribers —
+// on 2026-09-24. So the connect is retried here, once for every caller, and
+// only a network that stays down surfaces, as a TransientError.
+const NETWORK_BACKOFF_MS = [2_000, 10_000, 30_000, 60_000];
+
+async function fetchRetrying(url: string, endpoint: string): Promise<Response> {
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      return await fetch(url);
+    } catch (error) {
+      if (attempt >= NETWORK_BACKOFF_MS.length) {
+        throw new TransientError(`${endpoint} unreachable: ${(error as Error).message}`, 0);
+      }
+      await new Promise((resolve) => setTimeout(resolve, NETWORK_BACKOFF_MS[attempt]));
+    }
+  }
+}
+
 export type YoutubeClient = ReturnType<typeof createClient>;
 
 export function createClient(db: Db, { allowSearch = false } = {}) {
@@ -115,7 +135,7 @@ export function createClient(db: Db, { allowSearch = false } = {}) {
 
       const query = new URLSearchParams({ ...params, key: chosen.key });
       const url = `${BASE}/${endpoint}?${query.toString()}`;
-      const response = await fetch(url);
+      const response = await fetchRetrying(url, endpoint);
       spendQuota(db, chosen.id, cost);
 
       if (response.status === 403) {
