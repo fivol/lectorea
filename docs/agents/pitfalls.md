@@ -2239,3 +2239,13 @@ same way (TLS handshake timeout); `curl` with `gh auth token` still read the
 release stamp. Fix: `fetchRetrying` in `lib/youtube.ts` retries the connect
 (2/10/30/60 s) for every caller and surfaces a `TransientError` only if the
 network stays down. A pipeline with `spent 0` and `fetch failed` is the network, not the ledger.
+
+## The readers' CLI lost its login, and every batch retried twice to learn it
+
+2026-09-25: `_read.ts` spawns `claude -p`, and that CLI's OAuth session had expired —
+`Failed to authenticate: OAuth session expired and could not be refreshed` on all
+five batches, twice each, and the run reported them as "failed the check". The
+session that runs the harvest is authenticated separately, so nothing else noticed.
+Fix: `_read.ts` matches `AUTH_FAILURE`, halts on the first batch and exits 1 with
+"a person runs `claude` and `/login`". Only a human can log in; a day without readers
+still spends units on what waits for free (questions, mine, crawl), and binds nothing new.

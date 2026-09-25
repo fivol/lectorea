@@ -100,6 +100,8 @@ const REFERENCES = path.join(paths.root, '.claude', 'skills', 'harvest', 'refere
 
 /** Rough tokens of a text — three characters a token covers ids, Cyrillic and JSON alike. */
 const estimate = (text: string): number => Math.ceil(text.length / 3);
+/** What the CLI prints when no reader can start at all — no retry fixes it. */
+const AUTH_FAILURE = /failed to authenticate|oauth|not logged in|invalid api key|\/login/i;
 
 /** What one answered row costs in output, generously: the JSON, a reason, a little thought. */
 const OUT_PER_ROW: Record<Kind, number> = { review: 58, channel: 70 };
@@ -321,7 +323,16 @@ async function main(): Promise<void> {
     return runUsage(sessionId).total + inFlight + cost <= ceiling;
   };
 
+  // An auth failure is the CLI's, not the batch's: every batch after it fails
+  // the same way, so the run halts on the first one instead of retrying all.
+  let halt: string | null = null;
+  const halted: string[] = [];
+
   const readOne = async (file: string): Promise<void> => {
+    if (halt) {
+      halted.push(file);
+      return;
+    }
     const rows = load(file);
     const user = render(kind, rows);
     const cost = estimate(user) + rows.length * OUT_PER_ROW[kind] + (firstDone ? 1_500 : estimate(system));
@@ -360,6 +371,10 @@ async function main(): Promise<void> {
           return;
         }
         console.log(`✗ ${file} (attempt ${attempt}): ${problem}`);
+        if (!result.answers && AUTH_FAILURE.test(problem)) {
+          halt = problem;
+          break;
+        }
         if (!fits(cost)) break;
       }
       unread.push(file);
@@ -381,7 +396,7 @@ async function main(): Promise<void> {
 
   const end = runUsage(sessionId);
   console.log(
-    `· read ${rowsRead} rows in ${batches.length - stopped - unread.length} batches for ${kTokens(spent)} ` +
+    `· read ${rowsRead} rows in ${batches.length - stopped - unread.length - halted.length} batches for ${kTokens(spent)} ` +
       `(${rowsRead ? Math.round(spent / rowsRead) : 0} a row) — ` +
       Object.entries(counts)
         .sort((a, b) => b[1] - a[1])
@@ -390,6 +405,13 @@ async function main(): Promise<void> {
   );
   if (sessionId) console.log(`· the run: ${kTokens(end.total)} of ${kTokens(TOKEN_BUDGET)}`);
   if (unread.length) console.log(`· ${unread.length} batches failed the check twice and stay unread: ${unread.join(' ')}`);
+  if (halt) {
+    console.log(
+      `· halted: the \`claude\` CLI cannot authenticate (${halt}) — ${halted.length + 1} batches wait; ` +
+        'a person runs `claude` and `/login`, then this command again'
+    );
+    process.exitCode = 1;
+  }
   if (stopped) {
     console.log(
       `· ${stopped} batches left for the next run — the budget is reached; ` +
