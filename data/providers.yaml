@@ -20413,3 +20413,47 @@
 - id: enlightenment
   title: "Enlightenment"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-26 — one provider each, the file's convention.
+- id: ucoskpx09ezl7xfpybrg0mag
+  title: "Недолекторий ФПМИ"
+  type: individual
+- id: riotif
+  title: "Лекції КПІ Riotif"
+  type: individual
+- id: uc_u5ecg8wm8zhuaijxv_soa
+  title: "Видеоуроки для ГПД"
+  type: individual
+- id: grinevseducationalchanne
+  title: "Grinev's Educational Channel"
+  type: individual
+- id: ucq8dkboviqp4sb6xin9k-da
+  title: "Семья Лысовых"
+  type: individual
+- id: uc1bakjipepcqn2btgvwi5gw
+  title: "КРАТКО-BY"
+  type: individual
+- id: zaurkurbanismailov
+  title: "Zaur Kurbanismailov"
+  type: individual
+- id: uco5pki4lq5sv1ym-z_huo3w
+  title: "МФТИ ФОПФ Б02-924"
+  type: individual
+- id: hallergroupeth
+  title: "HallerGroupETH"
+  type: individual
+- id: technostreetpreacher
+  title: "Techno Street Preacher"
+  type: individual
+- id: vyshuslearning
+  title: "Vyshus learning"
+  type: individual
+- id: zoe
+  title: "Z.O.E"
+  type: individual
+- id: upgradeskill
+  title: "Upgrade Skill"
+  type: individual
+- id: matutube
+  title: "Matu Tube"
+  type: individual

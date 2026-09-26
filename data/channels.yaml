@@ -27409,3 +27409,65 @@
   title: "Enlightenment"
   providerId: enlightenment
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-26  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCoSkPX09ezl7XfpYbRg0mAg
+  title: "Недолекторий ФПМИ"
+  providerId: ucoskpx09ezl7xfpybrg0mag
+  lang: ru
+- id: UCcynoe54wUFWAAWRNwxr0KA
+  title: "Лекції КПІ Riotif"
+  providerId: riotif
+  lang: en
+- id: UC_U5eCG8Wm8zhUaiJxv_SoA
+  title: "Видеоуроки для ГПД"
+  providerId: uc_u5ecg8wm8zhuaijxv_soa
+  lang: ru
+- id: UCYQ8QwQAX8ubVYYuegxNTYQ
+  title: "Grinev's Educational Channel"
+  providerId: grinevseducationalchanne
+  lang: ru
+- id: UCQ8DkBoVIQp4SB6xIn9k-dA
+  title: "Семья Лысовых"
+  providerId: ucq8dkboviqp4sb6xin9k-da
+  lang: ru
+- id: UC1bAKjIpEpCQN2BtGvwi5gw
+  title: "КРАТКО-BY"
+  providerId: uc1bakjipepcqn2btgvwi5gw
+  lang: ru
+- id: UCtBeV2u6pL6ZNOXALJSTiQw
+  title: "Zaur Kurbanismailov"
+  providerId: zaurkurbanismailov
+  lang: ru
+- id: UCO5PkI4lQ5sv1Ym-z_hUo3w
+  title: "МФТИ ФОПФ Б02-924"
+  providerId: uco5pki4lq5sv1ym-z_huo3w
+  lang: ru
+- id: UCmT-TF_Jjt_d-s_PBc9gJrQ
+  title: "HallerGroupETH"
+  providerId: hallergroupeth
+  lang: en
+- id: UCz7F9fiUqN0zN7pWgqAJbTg
+  title: "Techno Street Preacher"
+  providerId: technostreetpreacher
+  lang: en
+- id: UCws8kqcoJN9qmi87h4oVx7w
+  title: "Vyshus learning"
+  providerId: vyshuslearning
+  lang: en
+- id: UCtU5PNpJvTS82oi5E_TSitQ
+  title: "Z.O.E"
+  providerId: zoe
+  lang: en
+- id: UCN2JChIIDbeZbLo5vKvBsQA
+  title: "Upgrade Skill"
+  providerId: upgradeskill
+  lang: en
+- id: UCQ-i8vrMh2KJPBIyyHccRlw
+  title: "Matu Tube"
+  providerId: matutube
+  lang: en
