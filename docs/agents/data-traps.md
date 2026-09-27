@@ -1223,3 +1223,11 @@ so «general physics 12» is not a match and «general physics 2» is a
 different token. The roman-numbered titles are lost to the keyword — «General
 Physics I - PHYS 101» stays below threshold — and that is the cheaper side
 of the trade.
+
+## The English channel-question seam, 09-27: 40 questions → 531 new channels → 9 accepted
+
+4000 units of `--kind=channel --lang=en` questions + 585 to vet bought 531 channels in
+neither file; 429 were refused mechanically, 135 of 144 by the reader (6% accepted,
+against 3.6 per 100 vetted on 09-17 — similar). The multi- and single-binding
+`_holes.ts` tiers are empty (1 candidate left), so this is now the only unit seam that
+binds; its limit is the reader, not the ledger.

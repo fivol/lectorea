@@ -27471,3 +27471,127 @@
   title: "Matu Tube"
   providerId: matutube
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-27  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UC1R1pI2JxwOOUdgqontVDdg
+  title: "Biology Stuff With Mr. Laverdiere"
+  providerId: biologystuffwithmrlaverd
+  lang: en
+- id: UC7cuEp4nwFY78a8aTuDAQwA
+  title: "Tempus Fugit. Latino. Latin for beginners!"
+  providerId: tempusfugitlatinolatinfo
+  lang: en
+- id: UCZYDGGbNAcS6yUfcDuDviGg
+  title: "Ahmed Abdul Ahad"
+  providerId: ahmedabdulahad
+  lang: en
+- id: UClNkKfL970agtZQ9Y-7_D1g
+  title: "Dale Snauwaert"
+  providerId: dalesnauwaert
+  lang: en
+- id: UCZQ8OwTBtuVDie5oHppjr8g
+  title: "MyDan GST NOUN"
+  providerId: mydangstnoun
+  lang: en
+- id: UCn8AjgZKUbz0aaTMGarPrzg
+  title: "Mohammed Mohammed"
+  providerId: mohammedmohammed
+  lang: en
+- id: UCpHwtn_L1b4m-EyYJfXUoeQ
+  title: "Sishushankar Muni"
+  providerId: sishushankarmuni
+  lang: en
+- id: UCr7AuGsSO8T-pzwRUJ2RS_w
+  title: "ITC-DCLab"
+  providerId: itcdclab
+  lang: en
+- id: UCKcOOOb-sXvHMoe8yMyNwvg
+  title: "Sachin C. Ketkar"
+  providerId: sachincketkar
+  lang: en
+- id: UCMCJVglfoZxxbmFTA5CNLGA
+  title: "Chandan Kumar Gupta"
+  providerId: chandankumargupta
+  lang: en
+- id: UCr-P85U5CorvXu1MIbvdF5w
+  title: "The Discovery Trail"
+  providerId: thediscoverytrail
+  lang: en
+- id: UCuop0rFv1hi84ZkONOZtdJA
+  title: "Barry Grant"
+  providerId: barrygrant
+  lang: en
+- id: UCChbAl_tN1_Bi4nnkH4fdHw
+  title: "Stefan Müller"
+  providerId: stefanmuller
+  lang: en
+- id: UCMMr7u6ep5HYjXf18ahOqXQ
+  title: "Jyothis Paul E"
+  providerId: jyothispaule
+  lang: en
+- id: UC1tBCJ1wE9efl4r_Ehjtm2w
+  title: "The Algorhythmic Nerds"
+  providerId: thealgorhythmicnerds
+  lang: en
+- id: UCBQJsZDZ7kPMbSduuOu9jVg
+  title: "Campus Theory"
+  providerId: campustheory
+  lang: en
+- id: UCYkVn5oOLrZeXnbLkLun4bg
+  title: "Gumilang Aryo Sahadewo"
+  providerId: gumilangaryosahadewo
+  lang: en
+- id: UCpyGx_wTwLZqhadMW1uh8jQ
+  title: "Asymptote Classes"
+  providerId: asymptoteclasses
+  lang: en
+- id: UCkhW6_AOsNBXvaLym9XC5Rw
+  title: "DS Perera IT Academy"
+  providerId: dspereraitacademy
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-27  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UC8Smfwsl9FPTWB-KI-NGTAA
+  title: "Professor Simon's History Classroom"
+  providerId: professorsimonshistorycl
+  lang: en
+- id: UCowkuJYFNs5G56CrtTwZDNA
+  title: "David & History for the Ages."
+  providerId: davidhistoryfortheages
+  lang: en
+- id: UCS2ZFu0wUYp2ntiCTgTRTfw
+  title: "CEU CMC Vellore"
+  providerId: ceucmcvellore
+  lang: en
+- id: UCO24SA1H2iCfuXmUt7m1FOA
+  title: "Charbel ABOU CHAKRA"
+  providerId: charbelabouchakra
+  lang: en
+- id: UCcV8h4XPwkLEb2K5GiXW20w
+  title: "Caryl Joy Sumagang"
+  providerId: caryljoysumagang
+  lang: en
+- id: UCmTROXOSlJqzv1H4uqxPKQg
+  title: "Law Full"
+  providerId: lawfull
+  lang: en
+- id: UCqJEYRmXMAHe1A9TOYHwAOA
+  title: "Easy Way To Learn IE"
+  providerId: easywaytolearnie
+  lang: en
+- id: UC5mOtlfuSVJ-hleOl-4Deqg
+  title: "Learn With Sir Hassan Sk"
+  providerId: learnwithsirhassansk
+  lang: en
+- id: UCXaQNDvTOUeLFaKpjIBp4ag
+  title: "Barataa Official"
+  providerId: barataaofficial
+  lang: en

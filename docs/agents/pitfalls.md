@@ -2249,3 +2249,13 @@ session that runs the harvest is authenticated separately, so nothing else notic
 Fix: `_read.ts` matches `AUTH_FAILURE`, halts on the first batch and exits 1 with
 "a person runs `claude` and `/login`". Only a human can log in; a day without readers
 still spends units on what waits for free (questions, mine, crawl), and binds nothing new.
+
+## A `_searched.ts` list printed without `--candidates` was vetted line by line, and its header broke channels-refused.yaml
+
+2026-09-27: `_searched.ts --lang=en > list` prints a *report* — a header and
+`N courses · N hits · UC… Title` rows — and `_vet.ts` took every line as an id.
+The API answered "not found" for 43 of them, `_adopt.ts export` filed them as
+mechanical refusals, and `import --apply` wrote a header as a YAML key; the
+re-read then failed, *after* writing — two runs, two partial sections. Fix:
+`_vet.ts` exits when any line is not a `UC…` id. Recovery was `git checkout`
+of the three YAMLs and re-importing every validated verdict dir in order.

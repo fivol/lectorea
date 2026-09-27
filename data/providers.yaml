@@ -20457,3 +20457,91 @@
 - id: matutube
   title: "Matu Tube"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-27 — one provider each, the file's convention.
+- id: biologystuffwithmrlaverd
+  title: "Biology Stuff With Mr. Laverdiere"
+  type: individual
+- id: tempusfugitlatinolatinfo
+  title: "Tempus Fugit. Latino. Latin for beginners!"
+  type: individual
+- id: ahmedabdulahad
+  title: "Ahmed Abdul Ahad"
+  type: individual
+- id: dalesnauwaert
+  title: "Dale Snauwaert"
+  type: individual
+- id: mydangstnoun
+  title: "MyDan GST NOUN"
+  type: individual
+- id: mohammedmohammed
+  title: "Mohammed Mohammed"
+  type: individual
+- id: sishushankarmuni
+  title: "Sishushankar Muni"
+  type: individual
+- id: itcdclab
+  title: "ITC-DCLab"
+  type: individual
+- id: sachincketkar
+  title: "Sachin C. Ketkar"
+  type: individual
+- id: chandankumargupta
+  title: "Chandan Kumar Gupta"
+  type: individual
+- id: thediscoverytrail
+  title: "The Discovery Trail"
+  type: individual
+- id: barrygrant
+  title: "Barry Grant"
+  type: individual
+- id: stefanmuller
+  title: "Stefan Müller"
+  type: individual
+- id: jyothispaule
+  title: "Jyothis Paul E"
+  type: individual
+- id: thealgorhythmicnerds
+  title: "The Algorhythmic Nerds"
+  type: individual
+- id: campustheory
+  title: "Campus Theory"
+  type: individual
+- id: gumilangaryosahadewo
+  title: "Gumilang Aryo Sahadewo"
+  type: individual
+- id: asymptoteclasses
+  title: "Asymptote Classes"
+  type: individual
+- id: dspereraitacademy
+  title: "DS Perera IT Academy"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-27 — one provider each, the file's convention.
+- id: professorsimonshistorycl
+  title: "Professor Simon's History Classroom"
+  type: individual
+- id: davidhistoryfortheages
+  title: "David & History for the Ages."
+  type: individual
+- id: ceucmcvellore
+  title: "CEU CMC Vellore"
+  type: individual
+- id: charbelabouchakra
+  title: "Charbel ABOU CHAKRA"
+  type: individual
+- id: caryljoysumagang
+  title: "Caryl Joy Sumagang"
+  type: individual
+- id: lawfull
+  title: "Law Full"
+  type: individual
+- id: easywaytolearnie
+  title: "Easy Way To Learn IE"
+  type: individual
+- id: learnwithsirhassansk
+  title: "Learn With Sir Hassan Sk"
+  type: individual
+- id: barataaofficial
+  title: "Barataa Official"
+  type: individual
