@@ -2577,3 +2577,13 @@ date on 2026-09-23. Re-reading them at once is ~10 M tokens; the harvest has
 order. `_read.ts` stops at the budget, the importer stamps what it read, the
 next day starts after it. A brief change that alters what a verdict means is
 a bump — nothing else.
+
+## `_audit.ts` after every `make data` that follows a reading round
+
+Checks every published row, not a sample: current-version verdict on this very
+pairing (or a hand binding a current reader has seen), kind ↔ curation, the
+8-video floor, alive, and that its lectures are in the cache (the last fails on overlapping playlists until `videos` is keyed per playlist — data-traps.md). Exit 1 on any
+violation; `--out=` writes the suspicious visible rows (short medians, junk words,
+bins) in batch shape for a second, blind `_read.ts` pass. On 2026-09-27 the blind
+second read of 2389 rows agreed on 94% of a random 588; the disagreements were
+settled by hand (107 changes) — that pair of numbers is the catalogue's error bar.

@@ -691,8 +691,14 @@ function currentKind(
 
 /**
  * The type a published playlist is hidden behind — a reader's `collection` or
- * `exam`, or a bag the ownership probe found (videos from many channels). A
- * hand binding is never hidden: a person chose to show it.
+ * `exam`, or a bag the ownership probe found (videos from many channels).
+ *
+ * A hand binding keeps its course, but not a blanket pass on its type: most of
+ * `overrides.yaml` was written in August by passes that read titles only, and
+ * on 2026-09-27 a reader shown the lectures called 63 of those 1452 an exam
+ * drill or a compilation (Khan's MCAT units, «Developmental Math»). So a
+ * reader's kind about one of the courses the hand chose still hides it; with
+ * no such verdict the hand binding shows, as before.
  */
 function curationFor(
   playlistId: string,
@@ -701,7 +707,13 @@ function curationFor(
   verdicts: Map<string, VerdictRow>,
   collections: Set<string>
 ): 'collection' | 'exam' | undefined {
-  if (playlistId in sources.overrides.matches || matches.get(playlistId)?.reviewed === 1) return undefined;
+  const match = matches.get(playlistId);
+  const hand = playlistId in sources.overrides.matches;
+  if (hand || match?.reviewed === 1) {
+    const verdict = verdicts.get(playlistId);
+    const chosen = hand ? boundCourses(sources.overrides.matches[playlistId]) : [match!.course_id];
+    return verdict?.course_id != null && chosen.includes(verdict.course_id) ? curationOf(verdict.kind) : undefined;
+  }
   const kind = currentKind(playlistId, matches, verdicts);
   const fromReader = curationOf(kind);
   if (fromReader) return fromReader;

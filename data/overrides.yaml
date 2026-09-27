@@ -35,19 +35,19 @@ matches:
   PL4gvlOxpKKIiRPFOOH85x46aNYyRB7SA6: null  # a conversation series, not a course
   PLKCo4y0JbV2aYcoTCxR8XeUjZqKJy9MVX: null  # a collection of world music, not the course on it
   PLAwxTw4SYaPl4bx7Pck4JWjy1WVbrDx0U: theory-of-computation  # Udacity, Intro to Theoretical Computer Science
-  PLAwxTw4SYaPnFKojVQrmyOGFCqHTxfdv2: programming-intro  # Udacity, Intro to Parallel Programming
+  PLAwxTw4SYaPnFKojVQrmyOGFCqHTxfdv2: high-performance-computing # Udacity, Intro to Parallel Programming
   PLAwxTw4SYaPlT4WYwf_SzNA9FV0qpGE5A: differential-equations  # Udacity, Differential Equations in Action
   PLAwxTw4SYaPnbYmh191-xYp3Y3-cpyAV3: programming-intro  # Udacity, Introduction to Java Programming
   PLAwxTw4SYaPnliQD_WPvjTZcE9fOJER9W: school-algebra  # Udacity, Intro Algebra Review
   PLoEMreTa9CNmuxQeIKWaz7AVFd_ZeAcy4: deep-learning  # Applied Deep Learning
-  PLBlnK6fEyqRhX6r2uhhlubuF5QextdCSM: data-structures  # Neso Academy, C Programming & Data Structures
+  PLBlnK6fEyqRhX6r2uhhlubuF5QextdCSM: programming-intro # Neso Academy, C Programming & Data Structures
   PLdTniHoWI25z_jX-eTTga3q9GRzxJ9tny: school-algebra  # Алгебра 7-11 классы — school, not abstract algebra
   PLvv0ScY6vfd8j-tlhYVPYgiIyXduu6m-L: programming-intro  # The C++ Programming Language
   PLxYDMSdfTAgSE1Db2hBO_NNiXSS9uZL5B: philosophy-intro  # Western Philosophy, Kurukshetra
   PL6lxxT7IdTxFKo9DguLxGM2dhgb8-u976: programming-intro  # Python Programming
   PLbGui_ZYuhigZkqrHbI_ZkPBrIr5Rsd5L: programming-intro  # Core Python (Hindi)
   PLqleLpAMfxGAdqZeY_4uVQOPCnAjhH-eT: programming-intro  # Java Programming
-  PLCTMeyjMKRkqy3NUHnMeY-PGgsZ963F58: differential-geometry  # Synthetic Differential Geometry
+  PLCTMeyjMKRkqy3NUHnMeY-PGgsZ963F58: null # Synthetic Differential Geometry
   PLIhaX7myPw6mlEAOgf5ufMRbPRDd9lNNo: null  # Latin Love — latin music, not the language
   PLmWNlIYWlhPGB_1vtdOaoSpq8MV4_7571: null  # Latin Flow — latin music
   PLZ0hz9KHThgnFWgWswXFz9WGALfrLuXht: null  # LATIN MUSIC
@@ -67,7 +67,7 @@ matches:
   PLB3FCEEAC84884760: null  # 878 pop-science clips titled Biology
   PLUl4u3cNGP601Q2jo-J_3raNCMMs6Jves: finance
   PL221E2BBF13BECF6C: linear-algebra
-  PL21D8ADED13B2D74C: quantum-mechanics
+  PL21D8ADED13B2D74C: null
   PL1C22D4DED943EF7B: calculus-3
   PL21BCE50ABFF029F1: calculus-1
   PL09D3A5433313EADB: signal-processing
@@ -82,9 +82,9 @@ matches:
   PL3128E15B8D159842: school-algebra
   PLyqSpQzTE6M8CLBcLnq-f3vHRH-klC39L: graph-theory
   PLOzRYVm0a65cU4xstihnbnrCPHenmJJ7f: signal-processing
-  PLoROMvodv4rN0RV6TDQ0kT8RcMEBgIxN7: management-intro
+  PLoROMvodv4rN0RV6TDQ0kT8RcMEBgIxN7: null
   PL0o_zxa4K1BV9E-N8tSExU1djL6slnjbL: electrical-circuits
-  PLX2gX-ftPVXWzrJrUc-xTneA1TFWmJ9eh: electrical-circuits
+  PLX2gX-ftPVXWzrJrUc-xTneA1TFWmJ9eh: null
   PLX2gX-ftPVXX_8wOGXRHgCBC6Okijsag5: mechanics
   PLFW6lRTa1g82mSdmKyBhFj0Xutiuv8647: numerical-methods
   PLoROMvodv4rMeercb-kvGLUrOq4HR6BZD: null
@@ -94,11 +94,11 @@ matches:
   PLyqSpQzTE6M-lB3jk-erwVPierfofVQqd: null
   PLyqSpQzTE6M_h3Yg9cNOIgN5PNSqnTbrq: null
   PLDesaqWTN6ESsmwELdrzhcGiRhk5DjwLP: school-algebra
-  PLX2gX-ftPVXVZJjqjOfl6UTIXFU3_NkGz: calculus-2
+  PLX2gX-ftPVXVZJjqjOfl6UTIXFU3_NkGz: null
   PLX2gX-ftPVXWM5dPqzFP4lKjHjWw8HV1y: mechanics
   PL8956F31CD4DDA9FA: school-algebra
   PLyqSpQzTE6M-SISTunGRBRiZk7opYBf_K: ml-intro
-  PLbRMhDVUMngehqNF2w_UbAi94qIycZOTG: electrical-circuits
+  PLbRMhDVUMngehqNF2w_UbAi94qIycZOTG: analog-electronics
   PLoROMvodv4rOzrYsAxzQyHb8n_RWNuS1e: ml-intro
   PL-_cKNuVAYAWnvDJdtEOWwBPPL6EPRRxr: calculus-1
   PLyqSpQzTE6M88xI8FIcKarSBN2yPqMKbd: bioinformatics-intro
@@ -108,41 +108,41 @@ matches:
   PLbRMhDVUMngdHXrb_Ld8kcPrJiE93AEsN: celestial-mechanics
   PLyqSpQzTE6M_FbA7OwN2jI2Ime2yb5REk: probability
   PLOzRYVm0a65cCcY4qKX5MIyJxBt7hJgQY: null
-  PLSQl0a2vh4HD6T866IPVRPXC8K-jgMQke: school-algebra
+  PLSQl0a2vh4HD6T866IPVRPXC8K-jgMQke: null
   PLX2gX-ftPVXX-AaG0J34mQOzBcCvK4Fl6: optics
   PLp6ek2hDcoNBtK-hVSSPlbBzfxXwWON4x: random-processes
-  PLX2gX-ftPVXXt6Ix6JWYCiv5yJYV7DO2K: quantum-mechanics
-  PLSQl0a2vh4HBVU-OR56im9REiwNqGXz-c: physiology
+  PLX2gX-ftPVXXt6Ix6JWYCiv5yJYV7DO2K: null
+  PLSQl0a2vh4HBVU-OR56im9REiwNqGXz-c: null
   PLyqSpQzTE6M8X3Veh5ijSQ2UGFFEZIpKf: computer-vision
   PL283CA2107AD503A3: calculus-3
   PLwdnzlV3ogoX_8qdbMEozC0R4Q6uwjgN1: random-processes
   PLX2gX-ftPVXVqAS_q3OfJDmPn8-EQld_r: nuclear-physics
-  PLX2gX-ftPVXVfps89UC2ZS4YWMmVrZuol: electrical-circuits
+  PLX2gX-ftPVXVfps89UC2ZS4YWMmVrZuol: null
   PLyqSpQzTE6M8ReVx6ac5JQVHpJKvCU2R4: thermodynamics
   PLp6ek2hDcoNBAyEJmxsOowMYNTKsUmTZ8: null
-  PLSQl0a2vh4HBkzAkx5RN1Y7qIVEHA4Dxj: physiology
-  PLX2gX-ftPVXVIwX5BGW1Qd7qpkS2YtGfS: calculus-2
+  PLSQl0a2vh4HBkzAkx5RN1Y7qIVEHA4Dxj: null
+  PLX2gX-ftPVXVIwX5BGW1Qd7qpkS2YtGfS: null
   PLyqSpQzTE6M_5HeobdEuJeXZ2Jd-MjEt9: combinatorics
   PLOzRYVm0a65fh_rqHrLelra4VgaLhE43a: linear-algebra
   PL0o_zxa4K1BVoTlaXWFcFZ7fU3RvmFMMG: school-algebra
-  PLyqSpQzTE6M9YEdrct_JIT8WWmGMEXcPA: electrical-circuits
+  PLyqSpQzTE6M9YEdrct_JIT8WWmGMEXcPA: analog-electronics
   PLSQl0a2vh4HAqs4x7nU5TvJrKhV_hk3zt: finance
   PLyqSpQzTE6M_o7BK7elYgzofH324WetjQ: neuroscience
   PLSQl0a2vh4HC65RNqfPbFw_LOx9h0w1ml: general-biology
   PLyqSpQzTE6M9py2rcGOLss74ZxBUvaC49: signal-processing
-  PLX2gX-ftPVXWwKw-KBM33_aVsXJzvjMLD: electrical-circuits
-  PLX2gX-ftPVXX_bDWBA2qhZE-VFgvZur4d: school-algebra
+  PLX2gX-ftPVXWwKw-KBM33_aVsXJzvjMLD: null
+  PLX2gX-ftPVXX_bDWBA2qhZE-VFgvZur4d: null
   PLyqSpQzTE6M8TPXcstKxOW5ROxQLWrWtV: null
   PLOzRYVm0a65dyas32Qrvj0mJ5F52GM7QF: microeconomics
   PLyqSpQzTE6M8Kc98tUrpYAeDPR8rqSkrf: film-studies-intro
   PLyhPcpM8aMvLoz93KJg1jxgY3XjALY72H: probability
   PLFW6lRTa1g82ij-dcyhI_dLSDk_Mb6pR3: null
-  PLSQl0a2vh4HC8HiIGcoNa34SZTgD6RXAN: school-algebra
+  PLSQl0a2vh4HC8HiIGcoNa34SZTgD6RXAN: null
   PLyqSpQzTE6M9zTmxVqW0ksQS_0ina-kxv: null
   PLyqSpQzTE6M9spod-UH7Q69wQ3uRm5thr: null
-  PLX2gX-ftPVXWQqDItJ6sd4MuwrVmjA-7-: electrical-circuits
+  PLX2gX-ftPVXWQqDItJ6sd4MuwrVmjA-7-: null
   PLUl4u3cNGP60A3XMwZ5sep719_nh95qOe: probability
-  PLUl4u3cNGP61Q_FSXJUGkDJs1SMj5teGq: ml-intro
+  PLUl4u3cNGP61Q_FSXJUGkDJs1SMj5teGq: data-science
   PLUl4u3cNGP62WVs95MNq3dQBqY2vGOtQ2: computer-architecture
   PLUl4u3cNGP60cspQn3N9dYRPiyVWDd80G: quantum-mechanics
   PLUl4u3cNGP60Zcz8LnCDFI8RPqRhJbb4L: quantum-mechanics
@@ -152,12 +152,12 @@ matches:
   PLUl4u3cNGP61RTZrT3MIAikp2G5EEvTjf: cognitive-science-intro
   PLoROMvodv4rPzLcXBhbCFt8ahPrQGFSmN: programming-intro
   PLoROMvodv4rPt5D0zs3YhbWSZA8Q_DyiJ: nlp
-  PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2: ml-intro
+  PLoROMvodv4rOca_Ovz1DvdtWuz8BfSWL2: artificial-intelligence
   PL6B940F08B9773B9F: programming-intro
   PL8_xPU5epJddRABXqJ5h5G0dk-XGtA5cZ: mechanics
   PL-_cKNuVAYAXdifh3xW5BKyqxa_aZDlDo: mechanics
   PLUWSgPsx43FNApfNBbv7AMtoO2rri00GZ: oscillations-waves
-  PLh9mgdi4rNewieO9Dsj-OhNBC9bF4FoRp: psychology-intro
+  PLh9mgdi4rNewieO9Dsj-OhNBC9bF4FoRp: null
   PLh9mgdi4rNex7nrAmvXkuU6oFkh0LLdl6: clinical-psychology
   PLJmpIR0QQnbQ: medieval-history
   PL8_xPU5epJdfCxbRzxuchTfgOH1I2Ibht: finance
@@ -218,9 +218,9 @@ matches:
   PLoROMvodv4rOY_McwVddhHBnO2ey7F7oJ: null
   PLoROMvodv4rMa0VlyvCv0h9dOyQcYxFZ0: null
   PLoROMvodv4rM2uc1Cg9oTblVaF-EEOlw-: null
-  PL0o_zxa4K1BU6wPPLDsoTj1_wEf0LSNeR: mechanics
-  PLSQl0a2vh4HDtOndFo3wOXeBgTc5OTxr6: pathology
-  PLSQl0a2vh4HDpXJc41rPzPAiji69QRHkz: pathology
+  PL0o_zxa4K1BU6wPPLDsoTj1_wEf0LSNeR: null
+  PLSQl0a2vh4HDtOndFo3wOXeBgTc5OTxr6: null
+  PLSQl0a2vh4HDpXJc41rPzPAiji69QRHkz: null
   PLSQl0a2vh4HBeeP_1yWmG1mB2uGT08N4J: school-algebra
   PLSQl0a2vh4HDQaRSMRDogXah5idlFCp5G: school-algebra
   PLSQl0a2vh4HCn6slqyBAabddK8F2dBURu: school-algebra
@@ -245,15 +245,15 @@ matches:
   PLSQl0a2vh4HAvTRMBQ4gha-2xTrEeYanf: psychology-intro
   PLyqSpQzTE6M9_8118fDBr3WQt2sVhJGxQ: international-law
   PLyqSpQzTE6M-hjyuiTnjCsVrnoC0JxlrY: neuroscience
-  PLD86B61F84C5561B8: world-literature
+  PLD86B61F84C5561B8: null
   PLX2gX-ftPVXX7BZOcM1Y2gb8IQrTBrmUB: electrodynamics
-  PLX2gX-ftPVXWYLuDrKIF5npNwEDs4-vt6: electrodynamics
+  PLX2gX-ftPVXWYLuDrKIF5npNwEDs4-vt6: null
   PLyqSpQzTE6M_PI-rIz4O1jEgffhJU9GgG: computer-vision
   PLyqSpQzTE6M_Fy0lgicmuEyWZ-BhXyG6Y: numerical-methods
   PLAEA5E9ACA1508F92: econ-intro
   PLSQl0a2vh4HAATxO6zLvWGW5hDRwN54Yv: modern-history
   PLOzRYVm0a65c99bTo_la39WMeX1RjwCvk: networks
-  PLp6ek2hDcoNB_YJCruBFjhF79f5ZHyBuz: ml-intro
+  PLp6ek2hDcoNB_YJCruBFjhF79f5ZHyBuz: artificial-intelligence
   PLX2gX-ftPVXXNbW34kJYVQtwkPksdlCKV: null
   PLX2gX-ftPVXWRnhnWS1MHm-PRrT8lwnQw: null
   PLX2gX-ftPVXVMv4ZcbpTZk3ICqAfkIHOS: null
@@ -293,10 +293,10 @@ matches:
   PLq3E5oubNNoBn1Sz_0z0qaZ7UfvWNkVP6: mathematical-logic
   PLq3E5oubNNoBNrtJEokBSGXF4URtNBUWf: mathematical-logic
   PLq3E5oubNNoBsEH9ILrimrR3sGTl7-e0T: linear-algebra
-  PLq3E5oubNNoA0JgmtZPn9o8WCu3_TsCw6: linear-algebra
-  PLq3E5oubNNoABHxhgm5jMj3NXSQlmCvdi: linear-algebra
-  PLcsjsqLLSfNCZ22m8x39Apy0ZGtcREp_a: linear-algebra
-  PLcsjsqLLSfNDSfqZp2A4XdF972U_uSjUe: linear-algebra
+  PLq3E5oubNNoA0JgmtZPn9o8WCu3_TsCw6: analytic-geometry
+  PLq3E5oubNNoABHxhgm5jMj3NXSQlmCvdi: analytic-geometry
+  PLcsjsqLLSfNCZ22m8x39Apy0ZGtcREp_a: analytic-geometry
+  PLcsjsqLLSfNDSfqZp2A4XdF972U_uSjUe: analytic-geometry
   PL-_cKNuVAYAXlZ0fJ56CZJx65pcz_vjeY: russian-literature
   PLcsjsqLLSfNDxuWApwrRX5cglS49yzUPL: world-literature
   PL-_cKNuVAYAV8NJMjWSQMNIRT0_31m1Lm: robotics
@@ -341,27 +341,27 @@ matches:
   PLUl4u3cNGP63LOmB3_O0xbgZVZibxj4rb: general-chemistry
   PLB3953F4F875AB0B3: general-chemistry
   PL7E7E396BF006E209: condensed-matter
-  PL683876BE6097A1C2: physical-chemistry
-  PLUl4u3cNGP62esZEwffjMAsEMW_YArxYC: analytical-mechanics
+  PL683876BE6097A1C2: molecular-spectroscopy
+  PLUl4u3cNGP62esZEwffjMAsEMW_YArxYC: mechanics
   PLUl4u3cNGP61FVzAxBP09w2FMQgknTOqu: nuclear-physics
   PLUl4u3cNGP62ABe0O-0qtaHHxyKQi1ZwR: neuroscience
   PLUl4u3cNGP62-sHzh435NhKGnwOkPYk36: sociolinguistics
   PLE18841CABEA24090: programming-intro
-  PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi: ml-intro
+  PLUl4u3cNGP63gFHB6xb-kVBiQHYe_4hSi: artificial-intelligence
   PLhQjrBD2T380UDqcxQ_kHxdregQoycvhU: programming-intro
   PL41FDABC6AA085E78: topology
-  PL3juAj0fqNsJfhjqCqtVF8eHWTChsQfwI: statistics
-  PL3juAj0fqNsI4HLvMJFnZDDabxAExG0wv: statistics
+  PL3juAj0fqNsJfhjqCqtVF8eHWTChsQfwI: data-science
+  PL3juAj0fqNsI4HLvMJFnZDDabxAExG0wv: data-science
   PLh9mgdi4rNezTQrY_6XMNBWaZqLRdgpoq: modern-history
   PLCq6-l8oFuvk: constitutional-law
   PLABHWcbOLwlY: constitutional-law
   PLh9mgdi4rNeyfbeQuCxF2nGCMmCcJPoIU: law-intro
-  PLh9mgdi4rNez7ZuPRY3KNJ2ef16qebyZe: law-intro
+  PLh9mgdi4rNez7ZuPRY3KNJ2ef16qebyZe: criminal-law
   PL902AF247F4163F61: meteorology
   PLh9mgdi4rNex7lnSCJiCkXGtM8cmTwgfs: epidemiology
-  PLB52B8F4E464CEEF7: computer-architecture
-  PLcsjsqLLSfNBpRHscu_FQnyUUas7O-qXM: linear-algebra
-  PLcsjsqLLSfNBrCWxuzCkjXfp7XQhuwp8a: linear-algebra
+  PLB52B8F4E464CEEF7: digital-logic
+  PLcsjsqLLSfNBpRHscu_FQnyUUas7O-qXM: analytic-geometry
+  PLcsjsqLLSfNBrCWxuzCkjXfp7XQhuwp8a: analytic-geometry
   PLcsjsqLLSfNCz51oApHOOcQeOMHn-Nk96: geology
   PLcsjsqLLSfNCeYDkgre_vnToRZ53v-C8t: thermodynamics
   PLq3E5oubNNoAYcW66op7dyLDSWcWOWrs2: mathematical-logic
@@ -421,8 +421,8 @@ matches:
 
   # Reviewed by hand against the crawl of 2026-08-12, going after the courses
   # that had no material at all. Comments name the channel and the size.
-  PLSQl0a2vh4HD-pTNMfHlOjw8TXTpWWalH: cosmology
-  PL2186CFB2CE12A8B5: cosmology
+  PLSQl0a2vh4HD-pTNMfHlOjw8TXTpWWalH: astronomy-intro
+  PL2186CFB2CE12A8B5: astronomy-intro
   PLbMVogVj5nJROKq6v6sZq74sjty86dAQ2: cosmology
   PLKnIA16_RmvZo7fp5kkIth6nRTeQQsjfX: nlp
   PLp6ek2hDcoNDDRINFiWGDlPKUwW-g1Hjk: nlp
@@ -446,7 +446,7 @@ matches:
   PLcsjsqLLSfNAg2B7oHIxhdQzlnIFFr99B: celestial-mechanics
   PLcsjsqLLSfNBGA0tEMRMQ_0mMFrvE6Fau: meteorology
   PLcsjsqLLSfNCdGP_idljbnbwMvdfF22p9: meteorology
-  PLcsjsqLLSfNBvR2qhdwSzzb6hlnNaJLD8: enzymology
+  PLcsjsqLLSfNBvR2qhdwSzzb6hlnNaJLD8: null
   PLOzRYVm0a65emPcoORCTLKblep4dAf4uO: epidemiology
   PLcsjsqLLSfNBpFK4SbSVPhh_Qj0jLPYTT: pathology
   PLeNbGOow-rndp3EWjctX8FVtWP_tf0Gio: russian-literature
@@ -463,9 +463,9 @@ matches:
   PLUl4u3cNGP62vSB2sI0W8lQFKsmS2-A6R: music-theory
   PLxGo9dxQkqWCqSQkQnij4K5az-3Z8ibmI: renaissance-art
   PLxGo9dxQkqWBgeMjc7b_rxWBiH4IBzBbd: renaissance-art
-  PLeNbGOow-rne33WzsIuvv_JcJEHZ9_YYP: modern-art
+  PLeNbGOow-rne33WzsIuvv_JcJEHZ9_YYP: null
   PLcsjsqLLSfNANl10KEkqvxMmNT5Xv34wH: modern-art
-  PL3WBTTmyCOttTwLggsDcx0FoCZsopTigX: historiography
+  PL3WBTTmyCOttTwLggsDcx0FoCZsopTigX: null
   PL023BCE5134243987: ancient-history
   PLOzRYVm0a65dyQGV8flUzL0N819nUssxT: organic-chemistry
   PLEqoHzpnmTfB5FCYzXogFlzRvJjpTejlO: null
@@ -509,16 +509,16 @@ matches:
   # to genetics, and both are also ordinary words in the course that really owns
   # these three playlists. Pinned by hand because the alternative is teaching
   # the matcher a word sense, which a substring cannot hold.
-  PLSQl0a2vh4HA__gtkQQzr1dsl0n0hHP5w: statistics
-  PLSQl0a2vh4HBN0ECD0oSSP1iG9XzfjNDm: statistics
-  PLBlnK6fEyqRjd0FV_gSyhCxTZUc37YKSW: programming-intro
+  PLSQl0a2vh4HA__gtkQQzr1dsl0n0hHP5w: null
+  PLSQl0a2vh4HBN0ECD0oSSP1iG9XzfjNDm: null
+  PLBlnK6fEyqRjd0FV_gSyhCxTZUc37YKSW: null
 
   # The same day, the same cause, checked against the lecture titles rather than
   # the playlist title — which is what saved two of them. «MEMORY» from IIT
   # Roorkee reads like a hardware bin and is «Methods of Studying Memory I–III»,
   # a real cognitive psychology course, so it was left where the rule put it.
   # These are the ones the titles condemned instead.
-  PLix7MmR3doRo3NGNzrq48FItR3TDyuLCo: random-processes # HMM course: Viterbi, Baum-Welch, no biology
+  PLix7MmR3doRo3NGNzrq48FItR3TDyuLCo: null # HMM course: Viterbi, Baum-Welch, no biology
   PL8mG-RkN2uTzxKz-jbEIsZDIHfz_CBGGx: null # «Ryzen 9 review», «Intel is BACK» — a tech channel's bin
   PLLpHa44nPtMtUxIm2XtM83r2BgUsg73tb: null # «The Best of Mozart» — listening, not a course
   PLO09Th4dLYVlOoVSMlOn5iuiNYXvL2ubp: null # the same, under Wagner's name
@@ -537,7 +537,7 @@ matches:
   PLRRsDgzitzo4: abstract-algebra # commutative algebra
   PLgMDNELGJ1CajIGnWor0zilGWhxAfunZx: algorithms # Lec 01-37
   PLC86CC98DDF0CDDAC: analytical-chemistry # 28-lecture graduate course on IR, MS and NMR structure determination
-  PLE20foNk9J6L1dh9X27RaPiaul8_7wrAY: analytical-chemistry # Keeler's 14-lecture NMR course
+  PLE20foNk9J6L1dh9X27RaPiaul8_7wrAY: molecular-spectroscopy # Keeler's 14-lecture NMR course
   PLqOZ6FD_RQ7nUiPCa47zSrMWArKAdwfcD: analytical-chemistry # Chem 203
   PLO3VwXPRtV3yHbCsWoGCxEkBsDoXNkpMq: ancient-greek # Lesson 1 onward with quizzes
   PLq5ea-jR9u2puDaLoRL-nBkpwrkURbLjT: ancient-greek # 118 numbered units covering two semesters of college Ancient Greek
@@ -604,10 +604,10 @@ matches:
   PLCFS2rj-qIVYxGaUtdwCNGe9UZFvY7JSq: comparative-politics # ordered series on democratisation and transition
   PLCFS2rj-qIVZt2d3nwqWJ3MN2CRvE2loJ: comparative-politics # Ethnic Politics 01-16 in order
   PLh9mgdi4rNeyViG2ar68jkgEi4y6doNZy: comparative-politics # 26 numbered lectures comparing post-1989 political systems
-  PLK4elntcUEy3aVZM1dxkpIcI-jJer8tYh: comparative-politics # GV311 weeks 4-20
+  PLK4elntcUEy3aVZM1dxkpIcI-jJer8tYh: null # GV311 weeks 4-20
   PL_2VhOvlMk4UHGqYCLWc6GO8FaPl8fQTh: compilers # 11-part ordered course building a parser and interpreter
   PL-_cKNuVAYAUkjhvHtKoH5Of2F0w3I400: compilers # 11 numbered CSC lectures, programming languages and compilers
-  PL-_cKNuVAYAXVHS80cvuVRocimVoS2b61: compilers # same Bulychev course, 2012 run, numbered lectures
+  PL-_cKNuVAYAXVHS80cvuVRocimVoS2b61: null # same Bulychev course, 2012 run, numbered lectures
   PLlb7e2G7aSpQ4Ym2TWTYyMcfMevxpKoxj: compilers # 14 numbered lectures, semantics, parsing, control constructs
   PLlb7e2G7aSpSnNLNWqF46tPQ_wAXqLMNC: compilers # ten lectures, syntax to parsing to lexing to CYK
   PLlb7e2G7aSpTA0aT2M1CvIWof3Osslo7Z: compilers # programming-language semantics with Coq, 17 h
@@ -629,7 +629,7 @@ matches:
   PLF4DFAB80C2018F85: contemporary-history # 12 numbered lectures, western history from 1750 to the present
   PLgMDNELGJ1CbdGLyn7OrVAP-IKg-0q2U2: cryptography # 59 lectures
   PLOzRYVm0a65fhRBCF65lHpOj0JJ84UoEZ: cultural-anthropology # Lecture 1-68 on ethnographic method and fieldwork
-  PLsAe2n9bkZqUG0LYpyfytkQ6HX_8mlnTR: cultural-anthropology # 2021 run of the same course, lectures 1-6 in order
+  PLsAe2n9bkZqUG0LYpyfytkQ6HX_8mlnTR: null # 2021 run of the same course, lectures 1-6 in order
   PLsAe2n9bkZqVy5wmqRv_qbADye9W68YWR: cultural-anthropology # the anthropological theory canon, evolutionists to Levi-Strauss
   PL9426FE14B809CC41: databases # 43 numbered lectures
   PLBlnK6fEyqRi_CUQ-FXxgzKQ1dwr_ZJWZ: databases # 57 lectures from DBMS fundamentals to system design
@@ -657,7 +657,7 @@ matches:
   PLp0hSY2uBeP8-UMVAOX2Rlhcd377OchSs: ecology # 10 numbered ICTP lectures on population ecology and evolutionary dynamics
   PLyqSpQzTE6M_vO7rLpxKZWqai4uJP2bDa: ecology # 45 numbered lectures on environment
   PLalrHnPrv5uDe-vDW5dPxTByQoZu6P6Hq: econ-intro # Ec 50 Lecture 01 to 19
-  PLgMDNELGJ1CaXa4sX6QSrkhu-yP_Wu2EN: electrical-circuits # 84-video semester on rectifiers
+  PLgMDNELGJ1CaXa4sX6QSrkhu-yP_Wu2EN: power-electronics # 84-video semester on rectifiers
   PLwjK_iyK4LLBN9RIDQfl9YB4caBYyD_uo: electrical-circuits # 136-video network analysis course
   PL9jo2wQj1WCM2TdlnlKOY_tn1T7OGxW8T: electrodynamics # 110 videos
   PL9jo2wQj1WCNypGCqFxAl8GBsxgAsEgis: enzymology # 48 videos
@@ -674,7 +674,7 @@ matches:
   PLF2E17B4CDCCE15F5: evolution # 10 numbered Stanford lectures on Darwin and the theory of evolution
   PLh9mgdi4rNezvm7QkQ_PioadoAWqfa2L0: evolution # 65 numbered lectures, Yale's evolution and medicine course
   PLRbcDEXJqtXI: evolution # 41 lectures
-  PL393CDB1EF90EADFA: film-studies-intro # 21L.011 on narrative film
+  PL393CDB1EF90EADFA: null # 21L.011 on narrative film
   PLQhSzXVuPKKVr_nUAs-032Vc8ICx000Ha: film-studies-intro # an ordered film-theory course on digital cinema
   PLQhSzXVuPKKWrvV4wy4iyvWxacmSRTPyA: film-studies-intro # numbered lessons building film-analysis vocabulary
   PLaLOVNqqD-2Gv96OSVRqwROJV0GsfEtwn: finance # 24 numbered lectures on capital structure and corporate financing
@@ -736,7 +736,7 @@ matches:
   PLOzRYVm0a65ccE-NNHY2N2udL37sNWzMQ: geology # 61 lectures on unconformities and stratigraphic principles
   PLOzRYVm0a65djk-44ZmTNt6RFLYkq9OoZ: geology # structural geology
   PLrhG2NtyHAZuPW5HP3cyenGGTUqUhumeQ: geology # its blurb says college-level introductory physical geology
-  PLyqSpQzTE6M84kUoQ-Hxe8MIdCpOPhG0a: geology # earth history opening with minerals and the rock cycle
+  PLyqSpQzTE6M84kUoQ-Hxe8MIdCpOPhG0a: historical-geology # earth history opening with minerals and the rock cycle
   PLbRMhDVUMngedlxA0PD7VvE3oQ0QuvSC6: geophysics # Fourier analysis
   PLgMDNELGJ1CYUg39ngts4kxqt4A7T8VbX: geophysics # 64 lectures
   PLp0hSY2uBeP8sYkYFp2w-hqXxb1B2nCgv: geophysics # 12 numbered ICTP lectures, seismology as the substance of geophysics
@@ -754,7 +754,7 @@ matches:
   PLFFD1C791A86FB485: history-of-science-intro # 20 numbered lectures on science, magic and religion before 1700
   PLybg94GvOJ9G9v5KJ6ya2fWymeZw8DcN4: history-of-science-intro # 14 episodes in chronological order
   PLaLOVNqqD-2F5X2eC4jjlXuqMmXqmWusB: human-geography-intro # GEOG 1014 numbered 1.1 onward
-  PLBC60989205348505: human-geography-intro # Stanford course, five numbered lectures on electoral geography
+  PLBC60989205348505: null # Stanford course, five numbered lectures on electoral geography
   PLZKcAeoj7_LI9EWk2lxgsKnmVnzoz3Jgh: human-geography-intro # culture
   PL9jo2wQj1WCNaYmBK_B81PlrX4OYLwb13: immunology # 26 videos
   PLDEN2FPNHwVZ6lO0eJntfa6514LKGrS2r: information-theory # 12 numbered lectures, thermodynamics to entropy to channel capacity
@@ -770,7 +770,7 @@ matches:
   PLm3LAO9P4dgip0AnnXBh0TOW4DUAhhIHS: latin # Lesson I onward
   PLsiWWIub-HIkBVlEeOIMNIl4Yf81c8oDY: latin # 33 numbered lessons from Lectio Prima onward, 21 h, from zero
   PLSpl3cO92FvZvZa2t5ZGA_lkUVj_1bQE-: latin # 189 videos walking LLPSI lectio by lectio
-  PL84DCD72C5B5DC403: law-intro # 24 numbered lectures on environmental law through case histories
+  PL84DCD72C5B5DC403: null # 24 numbered lectures on environmental law through case histories
   PL8RcQaADy-ZG9uMlZHrW5pxJoJH_2nXso: law-intro # public/private division and the structure of jurisprudence
   PLgMDNELGJ1CaVFgpIEMR5wkqfHntklpne: learning-sciences # 12 weeks of instructional design and blended learning
   PLgMDNELGJ1CaTrBVbwaHoHYlTbyeV-q5c: linear-algebra # Lec 01-64 from linear systems and matrices onward
@@ -788,8 +788,8 @@ matches:
   PLKjwFyELc2SmVNoL4pkh6kGu8aLKxav2Q: literary-theory # numbered course
   PLsAe2n9bkZqUduIYeRWcWhbV0Xi2zZuSt: literary-theory # 10 numbered lectures on 20th-century text analysis
   PLsAe2n9bkZqVQToqfaQLv80_AWjf8eWSW: literary-theory # История и теория литературы, 12 numbered lectures
-  PLsAe2n9bkZqWH2lBVn4JIdVzcEoA9fbJm: literary-theory # six ordered lectures on Bourdieu, genre, canon, author and reader
-  PLyqSpQzTE6M84OH4Sk0BOHIkX_pRoF9YK: literary-theory # ecocriticism and postcolonial ecological thought
+  PLsAe2n9bkZqWH2lBVn4JIdVzcEoA9fbJm: null # six ordered lectures on Bourdieu, genre, canon, author and reader
+  PLyqSpQzTE6M84OH4Sk0BOHIkX_pRoF9YK: null # ecocriticism and postcolonial ecological thought
   PL8RcQaADy-ZG7DJM11Lv91YBqIEFQU_Sd: logic-intro # classical logic in order, identity, contradiction, excluded middle
   PLDDGPdw7e6AhsNuxXP3D-45Is96L8sdSG: logic-intro # 46 lectures running propositional to predicate to modal logic
   PLKI1h_nAkaQq5MDWlKXu0jeZmLDt-51on: logic-intro # 50 numbered videos, the complete Logic 101 course
@@ -797,32 +797,32 @@ matches:
   PLEuzmtv9IuT9Q1PL_Or9MtFRLxSmNHP6p: macroeconomics # 15 lectures building the two-period consumption-savings framework
   PL70626B93401271C5: management-intro # evolution of management thought
   PLbRMhDVUMngc6u1a-O0aOSttZTUG-6ai-: management-intro # definition
-  PLgMDNELGJ1CZGHvxBcvmDQzsNhPHZGSsN: management-intro # Lec 01-39
+  PLgMDNELGJ1CZGHvxBcvmDQzsNhPHZGSsN: strategic-management # Lec 01-39
   PLLy_2iUCG87DH0iQSVWZ8iamVl5SaLlXQ: management-intro # 63 lectures on planning, organizing, leading, controlling
   PLoJHkGmgd2_kaxMmAgUNnYD5VM8ZGHGy6: management-intro # 33 videos
-  PLthfp5exSWEpBBXp5_CS_mThR355XCJz8: management-intro # same Kondratyev course, 2020 run, numbered lectures in order
+  PLthfp5exSWEpBBXp5_CS_mThR355XCJz8: null # same Kondratyev course, 2020 run, numbered lectures in order
   PLthfp5exSWErjOiEFr-zTqZwHcgNEIJRg: management-intro # one MIPT lecturer, dated lectures across one academic year
   PLqfJbCqCJS8wvvY3HEfHnqSuzZ_PUCKIr: mathematical-logic # lezione 1-25 of a formal logic course
   PL77A337915A76F660: medieval-history # 22 numbered lectures, 284-1000
   PLaLOVNqqD-2Eccb8JNCmQvCoLmQm4HKtN: medieval-history # 27 numbered Bilkent HIST-416 lectures, Roman Britain onward
   PLaLOVNqqD-2HKHtfe4No8Sua_3JEvRHGe: medieval-history # Bilkent HIST417
   PLzWd5Ny3vW3Qi6k4d6srF55OUpNSu8av3: medieval-philosophy # 65 lectures from the Platonic background through the medievals
-  PLgMDNELGJ1CarRkJ1Xtf7iW4Y82T-NUEJ: meteorology # 60 lectures on energy balance
+  PLgMDNELGJ1CarRkJ1Xtf7iW4Y82T-NUEJ: climatology # 60 lectures on energy balance
   PLp0hSY2uBeP-6Wv1Xv8YJuLuob0syzrzX: meteorology # 12 numbered lectures, the dynamics core of a meteorology programme
-  PLqOZ6FD_RQ7naGB0pp1C4O8gVCgS4gd36: meteorology # 27 numbered lectures on climate and the cryosphere
+  PLqOZ6FD_RQ7naGB0pp1C4O8gVCgS4gd36: climatology # 27 numbered lectures on climate and the cryosphere
   PLZKcAeoj7_LIh92l2NzGy__W6-FAdKqyS: meteorology # moisture
   PL4_hYwCyhAvaGhV7Aw3m1Dr2s2wJqF_vL: ml-intro # 12 numbered lectures, trees to ensembles to survival analysis
   PLgMDNELGJ1Cay-Q9Cn8KcpUcC58NDWuiu: ml-intro # 89 numbered lectures
   PLgMDNELGJ1CYPJS6m_ygxb4KtHYxh1HjR: ml-intro # Lec 01-70
   PLgMDNELGJ1CYxkPswXfE1Fk9rzBeG4hFv: ml-intro # 66 numbered lectures
   PLp0hSY2uBeP9-yq-VhlAugYm1hvo9wSND: ml-intro # 9 numbered lectures, 15 h, the ICTP data science semester
-  PLUenpfvlyoa0PB6_kqJ9WU7m6i6z1RhfJ: ml-intro # numbered recordings of the graduate AI course, perceptron, MDPs
-  PLUenpfvlyoa1iiSbGy9BBewgiXjzxVgBd: ml-intro # 19 ordered AI lectures, agents, search, A*, alpha-beta, probability
+  PLUenpfvlyoa0PB6_kqJ9WU7m6i6z1RhfJ: artificial-intelligence # numbered recordings of the graduate AI course, perceptron, MDPs
+  PLUenpfvlyoa1iiSbGy9BBewgiXjzxVgBd: artificial-intelligence # 19 ordered AI lectures, agents, search, A*, alpha-beta, probability
   PLyGKBDfnk-iDj3FBd0Avr_dLbrU8VG73O: ml-intro # MIT 9.520 classes 01-26
   PLRgREWf4NFWY-eaIzunrliqn5ZtW3xqr2: modern-history # a stated 39-part course
   PLdLiRaajwSXSd3gR3dv4Oli5VZzj54_CV: music-history # MUS 241 lectures 1-31
   PL6Towqbh0pdpxUL5NlGTOW2hwVVo1IhdQ: music-theory # 19 numbered lessons, 1:1 species counterpoint to florid melody
-  PLgMDNELGJ1CaBrefq-0eYatfOnoncW0y-: networks # 53-lecture IoT course
+  PLgMDNELGJ1CaBrefq-0eYatfOnoncW0y-: microprocessors # 53-lecture IoT course
   PLgMDNELGJ1CZ7PWrnrGjz9TrRHJPl2VEy: neuroscience # CNS structure to electrophysiology to neocortical circuits
   PLTF9h-T1TcJgx3OFachdjHPMX6VE4VDS1: neuroscience # 66 videos
   FLMRHZcgwdSE_9wbwcP8aRJw: null # the channel's Favorites list
@@ -1486,16 +1486,16 @@ matches:
   PLcsjsqLLSfNCBLsbnYyv_ku-cu9Gan8SD: philosophy-intro # 13 numbered lectures, the second semester of the same course
   PLzWd5Ny3vW3R_1YqkqneW99MaJvmYXg11: philosophy-of-language # 37 sessions on Frege, Russell and the analytic canon
   PLm8ZSArAXicJAzGE7ebwSOiFN-f9xEOKu: physical-chemistry # 137 numbered lectures, a full physical chemistry course
-  PLyqSpQzTE6M8eGML9tjCEgZjci5USazoW: physical-chemistry # molecular spectroscopy from quantum basics to dipole moments
+  PLyqSpQzTE6M8eGML9tjCEgZjci5USazoW: molecular-spectroscopy # molecular spectroscopy from quantum basics to dipole moments
   PLRDwuoRClPzevd9LvIcFvkiIRdOzF91Ex: physiology # Lecture 1 to 11 in order
   PL2FD48CE33DFBEA7E: political-philosophy # 25 numbered lectures on utilitarianism, Marxism, the social contract
   PLB4w-p0WTsoLGS_z0y63A-LKKgLIcHIx3: political-philosophy # a university course on social and political philosophy
-  PLE62F19DE82271A15: political-philosophy # an ordered course on African American political thought
+  PLE62F19DE82271A15: null # an ordered course on African American political thought
   PLq-kUiXssVioxBWwToyN3Apqd8f_a7mCC: political-philosophy # 30 numbered lectures
   PL111C79294B019F04: political-science-intro # PLS 103 lectures 1-17
   PL8dPuuaLjXtOfse2ncvffeelTrqvhrz8H: political-science-intro # 50 numbered episodes following a government and politics curriculum
   PL5BE09709EECF36AA: probability # 28 numbered lectures, elementary probability through limit theorems
-  PL6yRaaP0WPkUf-ff1OX99DVSL1cynLHxO: programming-intro # 14 ordered chapters, 57 h, a full course on Flutter state management
+  PL6yRaaP0WPkUf-ff1OX99DVSL1cynLHxO: mobile-development # 14 ordered chapters, 57 h, a full course on Flutter state management
   PLWKjhJtqVAbk2qRZtWSzCIN38JC_NdhW5: programming-intro # its blurb calls it a complete JavaScript course
   PLWKjhJtqVAbkmRvnFmOd4KhDdlK1oIq23: programming-intro # an ordered beginner Python series
   PLyH-5mHPFffEmEgm2vkUYp5Vr6vPkqxlx: programming-intro # 38 lectures from anatomy of a C program onward
@@ -1514,7 +1514,7 @@ matches:
   PLrbYZnU7vahIbplgN1YwOmpmlTh-cRJZ5: quantum-mechanics # Lecture 1 to 24
   PLuiPz6iU5SQ8paqz9BVjGHMzzm2b-dBg_: random-processes # EE 531
   PLbYkdovMggXGMU3FEfFK407fePXhK8yE4: religious-studies-intro # weeks 1-14 of a world religions course
-  PLjxfpwtKvIllqPSskUqvDDre1nTvrTrrf: renaissance-art # ARTH2720
+  PLjxfpwtKvIllqPSskUqvDDre1nTvrTrrf: art-history-intro # ARTH2720
   PLc7bpbeTIk74esZj1hd7LF3VYeJM3NYo5: robotics # 48 lectures with a syllabus
   PLgMDNELGJ1CYV-Jy3htel8ib1A6593DAL: robotics # transformations
   PLgMDNELGJ1CZZLI8nL0sDXJ6vPOj5p4Hv: robotics # drone perception
@@ -1543,7 +1543,7 @@ matches:
   PLwdnzlV3ogoVGIYbTIl-eat7vZmvwm8Vk: sociolinguistics # 41 lectures ending in cognitive and sign-language sociolinguistics
   PL8dPuuaLjXtMJ-AfB_7J1538YKWkZAnGA: sociology-intro # 44 numbered episodes on an introductory sociology curriculum
   PLFW6lRTa1g81Y6L_D2s5GzqCTwsxa023d: sociology-intro # 20 numbered lectures, an introductory survey set in rural society
-  PLbRMhDVUMngc6PKT-mKpwtVRRALquCIVI: software-engineering # 61 lectures on life-cycle models
+  PLbRMhDVUMngc6PKT-mKpwtVRRALquCIVI: project-management # 61 lectures on life-cycle models
   PL9jo2wQj1WCPvSAfQkKODyJo47d7tyXMr: special-relativity # 30 videos
   PLgMDNELGJ1CaU4z9GFrlTnb1lfxmNoBwi: statistical-physics # Lec 01-60
   PLgMDNELGJ1CY5NKddZbIPIuGPoI2YfXd8: statistical-physics # 49 lectures
@@ -1552,7 +1552,7 @@ matches:
   PLmU0FIlJY-MloqXyrL6x2tIPlVPV78WpF: statistics # 27 numbered class recordings of an applied statistics course
   PLQH2tJfvheNP46M2VXUVQp7hwV46zXeO0: statistics # 20 lectures from frequency distributions to variability, with SPSS
   PLgMDNELGJ1CY3yEfpvPjwPNXOtWUIFfFL: strength-of-materials # shell theory from surface geometry to plate vibration
-  PLgMDNELGJ1CaaOzhHiWTSxVH_XmlFyLcF: structural-bioinformatics # cryo-EM structure determination
+  PLgMDNELGJ1CaaOzhHiWTSxVH_XmlFyLcF: null # cryo-EM structure determination
   PLJ0WcPQS7xJVJr6ceIPFSkAGAgrkmw1c9: structural-bioinformatics # a stated nine-lesson course implementing AlphaFold 2
   PLDDGPdw7e6Aiz1cMkB_Nx1x_OeeBWtWNf: syntax # 30 lectures on constituents, word classes and phrase structure
   PLKgdsSsfw-fZyiK6ahhdg4N3n4NrpdgWk: syntax # 19 lectures on construction grammar and argument structure
@@ -1629,8 +1629,8 @@ matches:
   PL4sbg6ng23C7EgaIlo2C3b5P2dAQHdNfZ: systematic-theology
   # operations-management
   PL040D2F9406691BE6: operations-management
-  PLbMVogVj5nJSF8ldMqvP905muWlo1r7L2: operations-management
-  PLbRMhDVUMngfb3m1ANI4CUKIqrosfFv_q: operations-management
+  PLbMVogVj5nJSF8ldMqvP905muWlo1r7L2: supply-chain-management
+  PLbRMhDVUMngfb3m1ANI4CUKIqrosfFv_q: supply-chain-management
   PLbMVogVj5nJRgp6EHVTtE_mVAHaT08esi: operations-management
   PLbRMhDVUMngeoZAXW4scdUTky7-By9L4d: operations-management
   PLB4BC2E831048362F: operations-management
@@ -1639,7 +1639,7 @@ matches:
   PL2FC06CE7BB3D8BC6: human-resource-management
   PLbRMhDVUMngcAoK5lMu793krnX3RUau4e: human-resource-management
   PLwdnzlV3ogoVUtSTpbzsX80M_PslNswIV: human-resource-management
-  PLyqSpQzTE6M_XIczmfZOTxw_0IzHapQO7: human-resource-management
+  PLyqSpQzTE6M_XIczmfZOTxw_0IzHapQO7: labour-law
   PLbMVogVj5nJRWRZfcWWlxFZwGJVD6N7p8: human-resource-management
   PLOzRYVm0a65ey68FxO33DwMsBi2HO3hnR: human-resource-management
   PLLy_2iUCG87Cs2lx7OgbBDyzIL2YkzRLo: human-resource-management
@@ -1706,7 +1706,7 @@ matches:
   # geochemistry
   PL69bBhmsrgfuvUtxLcrDwRb6BYS0oH0DN: geochemistry
   PL69bBhmsrgfuq8teffANC8JGs9GHo7CtI: geochemistry
-  PL69bBhmsrgfsrmP8tcKVcQtSTb9su1oe5: geochemistry
+  PL69bBhmsrgfsrmP8tcKVcQtSTb9su1oe5: climatology
   # Reviewed by hand on 2026-08-13, over the 23 000 playlists the rule pass
   # left unbound. Two veins the keyword files could not see: a channel that
   # reads Greek and Latin originals line by line, and the course names Russian
@@ -1715,18 +1715,18 @@ matches:
   # none of which any dictionary here carried, so 347 recordings from Лекторий
   # ФПМИ, Teach-in and МФТИ sat crawled and paid for, and invisible.
   # abstract-algebra — 16 recordings
-  PLthfp5exSWEpn8SxlbHyUVoaRlfDCDZfw: abstract-algebra
-  PLthfp5exSWErTxHix1IGDGeZhfd8VtKv3: abstract-algebra
+  PLthfp5exSWEpn8SxlbHyUVoaRlfDCDZfw: lie-theory
+  PLthfp5exSWErTxHix1IGDGeZhfd8VtKv3: lie-theory
   PL4_hYwCyhAvbSn7tPfVhIxnwbdN0Tn8Hz: abstract-algebra
   PLthfp5exSWEpMc2uPTBwXcsKi_reZUKIB: abstract-algebra
-  PLcsjsqLLSfNAAc6tfbjejY6ciohXsC5ol: abstract-algebra
+  PLcsjsqLLSfNAAc6tfbjejY6ciohXsC5ol: lie-theory
   PL4_hYwCyhAva0JGCmTiDVSn6rXQVjLZWh: abstract-algebra
   PL4_hYwCyhAvZvM7cKGyAM0pO19owA2vCz: abstract-algebra
   PL4_hYwCyhAvaFjxYv1LruvKkPNhTuRDzJ: abstract-algebra
   PL4_hYwCyhAvYXNXmVGNMVDYbBX0xFZ_gE: abstract-algebra
   PLcsjsqLLSfNBfodTBFvRztUSaagqQWxal: abstract-algebra
-  PL4_hYwCyhAvadNfaR-NXFPzTL9Nl1o-IK: abstract-algebra
-  PLthfp5exSWErzHoSa5iTDvcqypNdpJQKv: abstract-algebra
+  PL4_hYwCyhAvadNfaR-NXFPzTL9Nl1o-IK: number-theory
+  PLthfp5exSWErzHoSa5iTDvcqypNdpJQKv: null
   PLq3E5oubNNoA8XHJBv29wakfbAMe95vaM: abstract-algebra
   PLthfp5exSWEoTozdHD3HzZz0ZpCpbOyV0: abstract-algebra
   PLcsjsqLLSfNDWdpbSK-10IGbFWXJVFUTX: abstract-algebra
@@ -1751,14 +1751,14 @@ matches:
   # ancient-greek — 4 recordings
   PLqSMwvXdPUU8X5fS7IOZv4i-pjb8k8N0s: ancient-greek
   PLqSMwvXdPUU8xf3QIo9bYpAlKnEvuqYYm: ancient-greek
-  PLqSMwvXdPUU9tjf4Ng8kW65iLsny_U0Ta: ancient-greek
+  PLqSMwvXdPUU9tjf4Ng8kW65iLsny_U0Ta: null
   PLqSMwvXdPUU_Ck6kKvz1fad2E35w3XEqB: ancient-greek
   # ancient-history
   PLqSMwvXdPUU9w18ft628qjQETAcbtpGwk: ancient-history # the late Roman republic, Smykov
   # biblical-studies — 3 recordings
-  PLqSMwvXdPUU8Vir_tkZClV9G8ZU22tviL: biblical-studies
-  PLqSMwvXdPUU_eDZCtso_rE7nydVE7Yqgi: biblical-studies
-  PLqSMwvXdPUU_x8GhIUzQXwBV2f3G8DhMf: biblical-studies
+  PLqSMwvXdPUU8Vir_tkZClV9G8ZU22tviL: ancient-greek
+  PLqSMwvXdPUU_eDZCtso_rE7nydVE7Yqgi: null
+  PLqSMwvXdPUU_x8GhIUzQXwBV2f3G8DhMf: latin
   # calculus-1 — 24 recordings
   PL4_hYwCyhAvYdPjr59cRK6b6v9d56XPk7: calculus-1
   PL4_hYwCyhAvYs3FUsFwAUrfjMigFDRzu9: calculus-1
@@ -1770,14 +1770,14 @@ matches:
   PLocvKxfon41Va4iC1g3olXA2aCjRTcUzG: calculus-1
   PLocvKxfon41WQzeo03BvdA6ZdI_zqXX33: calculus-1
   PLthfp5exSWEoItZUXCG3Bhrn3AFzw8AKK: calculus-1
-  PLthfp5exSWEp2Qy8EORX2pddaRBzYzAGi: calculus-1
+  PLthfp5exSWEp2Qy8EORX2pddaRBzYzAGi: null
   PLthfp5exSWEp2nuGnjs2z3RIHdesmlM0k: calculus-1
   PLthfp5exSWEp9bLQDJJpDZtdJrbP9W-5_: calculus-1
   PLthfp5exSWEpApUxy81liDnGJELTwfYoJ: calculus-1
   PLthfp5exSWEpNdsBN_z-WJbW4IYcJo8rG: calculus-1
   PLthfp5exSWEpqLTvHXwXVP3KGcWOaO2_B: calculus-1
   PLthfp5exSWEqUgni0Yqmj8Q-P8coWGCIB: calculus-1
-  PLthfp5exSWEqWhtwVB_A8BXeVt_fjchxm: calculus-1
+  PLthfp5exSWEqWhtwVB_A8BXeVt_fjchxm: null
   PLthfp5exSWEqu4xiSAiEb-02yQMqXV3gA: calculus-1
   PLthfp5exSWEr0uO1NZu-jUdx06NF6PO3A: calculus-1
   PLthfp5exSWErS0xc3_GwJiAg973YmWzPe: calculus-1
@@ -1795,10 +1795,10 @@ matches:
   PL4_hYwCyhAvb0EhU9NNaHP4CFyP8BqBsM: calculus-2
   PL4_hYwCyhAvbRaVWZi1GIA_M9q4xwL1VY: calculus-2
   PLocvKxfon41V5MYlsg6QatFFUA8T5W3FI: calculus-2
-  PLocvKxfon41XgU0lDAFxlHkePIDeTjPTj: calculus-2
+  PLocvKxfon41XgU0lDAFxlHkePIDeTjPTj: null
   PLocvKxfon41Xi5R2vkitu5Eo0eqkRpgeA: calculus-2
   PLocvKxfon41Xqv5Gamwh1aSSc9e97NET0: calculus-2
-  PLthfp5exSWEoCjRVwvsMOChttdadW_eMp: calculus-2
+  PLthfp5exSWEoCjRVwvsMOChttdadW_eMp: null
   PLthfp5exSWEoTyYhzhYxPa8srWqnRqorx: calculus-2
   PLthfp5exSWEpMfhAeCgh_37DJOtgZUOUr: calculus-2
   PLthfp5exSWEqK-LEGJPCLhevI50yc7EdO: calculus-2
@@ -1814,22 +1814,22 @@ matches:
   PLthfp5exSWEo7mAdXLtv1yYicZX72SUZe: calculus-3
   PLthfp5exSWEoDOh-VElfRI8STXMMnHcac: calculus-3
   PLthfp5exSWEoUx1HFPHhOJxhUSIpqQRcc: calculus-3
-  PLthfp5exSWEq9978TK2ZVkVxHtqAqe_OY: calculus-3
+  PLthfp5exSWEq9978TK2ZVkVxHtqAqe_OY: null
   PLthfp5exSWEqDEWC5NtSpc9C4Cuuf7o_h: calculus-3
   PLthfp5exSWEqqZRSMF4XRD-qbL2RuHjCb: calculus-3
-  PLthfp5exSWEr-5eKsmOFwDmQco3ZjOy-s: calculus-3
-  PLthfp5exSWEr6IyUgItUQWvATbKWfpgsr: calculus-3
+  PLthfp5exSWEr-5eKsmOFwDmQco3ZjOy-s: null
+  PLthfp5exSWEr6IyUgItUQWvATbKWfpgsr: null
   PLthfp5exSWErYTY5nHKOMI5G7PSfoJgj4: calculus-3
   # classical-philology — 16 recordings
   PLqSMwvXdPUU-4rAShiT5bEUKYeIemVX8h: classical-philology
-  PLqSMwvXdPUU-AzrzL2rm6CnrTvAx-hAi2: classical-philology
-  PLqSMwvXdPUU-M0I3A6BgTQwR6qm_2Jzvv: classical-philology
+  PLqSMwvXdPUU-AzrzL2rm6CnrTvAx-hAi2: null
+  PLqSMwvXdPUU-M0I3A6BgTQwR6qm_2Jzvv: null
   PLqSMwvXdPUU811HSGgeZHM3SYYxvRVI9P: classical-philology
   PLqSMwvXdPUU8GAE4HlKJPIsVNEosrFCR4: classical-philology
-  PLqSMwvXdPUU99Y8oX0cgkT82dMLplKdY2: classical-philology
+  PLqSMwvXdPUU99Y8oX0cgkT82dMLplKdY2: null
   PLqSMwvXdPUU9ABcY_BUaBftA4aURQfZtT: classical-philology
-  PLqSMwvXdPUU9FDNpwkCC9R-demo9U0Y6p: classical-philology
-  PLqSMwvXdPUU9s1cfz695b4jNLtg0JEmai: classical-philology
+  PLqSMwvXdPUU9FDNpwkCC9R-demo9U0Y6p: null
+  PLqSMwvXdPUU9s1cfz695b4jNLtg0JEmai: null
   PLqSMwvXdPUU_7kH40Hl60FlehtUTaSKz3: classical-philology
   PLqSMwvXdPUU_Iaw4FWl9yYGYNqx0sulfT: classical-philology
   PLqSMwvXdPUU_JNjaqX2HmDq1yR688XoVs: classical-philology
@@ -1923,9 +1923,9 @@ matches:
   PLthfp5exSWEpPklfbvs-nyyqlk0x7YjqQ: history-of-science-intro
   PLthfp5exSWEpYEEZCbdtYKTdtporkKmfo: history-of-science-intro
   PLthfp5exSWEpt4CWeaPaoGx-VezfssjAN: history-of-science-intro
-  PLthfp5exSWEqEXysgux32tCIYoWot34t6: history-of-science-intro
+  PLthfp5exSWEqEXysgux32tCIYoWot34t6: null
   PLthfp5exSWEqIIUv0AZTB_hChbAqknShE: history-of-science-intro
-  PLthfp5exSWEqJgcZz3eE1L3eQ8oLMlk_7: history-of-science-intro
+  PLthfp5exSWEqJgcZz3eE1L3eQ8oLMlk_7: null
   PLthfp5exSWEqOwhdZvWpsIkiclTB058tt: history-of-science-intro
   PLthfp5exSWEqcaxTKoTb8oZnW6pSDIOZG: history-of-science-intro
   PLthfp5exSWEqjH_moa09VqbyfqcA6ZTKr: history-of-science-intro
@@ -1939,20 +1939,20 @@ matches:
   PLqSMwvXdPUU9ViCImDj4ZlM3ehjX6NQVv: latin
   PLqSMwvXdPUU_W1-rg_FDcq-WvyJ6he5gc: latin
   # linear-algebra — 34 recordings
-  PLcsjsqLLSfNBoZMpNN1m0gNxwKQ_oENft: linear-algebra
-  PLcsjsqLLSfNCsNnlwsdyRsqK7rbFXWPYO: linear-algebra
-  PLcsjsqLLSfNDm9ts1lH0cc8U2qi0R93f9: linear-algebra
-  PLocvKxfon41X8ZaIwmm3toiz9_qh6TnFy: linear-algebra
-  PLocvKxfon41Xa66XiyWEd7Tq2hJOB7cK4: linear-algebra
-  PLthfp5exSWEoskJB9yyNOb6-AZUv-jOMT: linear-algebra
-  PLthfp5exSWEovnvr7XYXzDMxQJFDBAZ8m: linear-algebra
-  PLthfp5exSWEp3MpxCQM3vQkP6LJRv1AZe: linear-algebra
-  PLthfp5exSWEp6HE7V9_-OHDPQ3SKFLEsu: linear-algebra
-  PLthfp5exSWEp_J6oKkvV3jsuPyjN7WIRc: linear-algebra
-  PLthfp5exSWEqWP0a1UTrQDFYnb6uFpuZI: linear-algebra
-  PLthfp5exSWEqhPinSxus5YKXshWhAOTas: linear-algebra
-  PLthfp5exSWEr2Gs0BZknbYtOpSA3r_3_x: linear-algebra
-  PLthfp5exSWEraMQ0SfVbICxpSpX3yYU0c: linear-algebra
+  PLcsjsqLLSfNBoZMpNN1m0gNxwKQ_oENft: null
+  PLcsjsqLLSfNCsNnlwsdyRsqK7rbFXWPYO: analytic-geometry
+  PLcsjsqLLSfNDm9ts1lH0cc8U2qi0R93f9: analytic-geometry
+  PLocvKxfon41X8ZaIwmm3toiz9_qh6TnFy: analytic-geometry
+  PLocvKxfon41Xa66XiyWEd7Tq2hJOB7cK4: analytic-geometry
+  PLthfp5exSWEoskJB9yyNOb6-AZUv-jOMT: null
+  PLthfp5exSWEovnvr7XYXzDMxQJFDBAZ8m: analytic-geometry
+  PLthfp5exSWEp3MpxCQM3vQkP6LJRv1AZe: null
+  PLthfp5exSWEp6HE7V9_-OHDPQ3SKFLEsu: analytic-geometry
+  PLthfp5exSWEp_J6oKkvV3jsuPyjN7WIRc: analytic-geometry
+  PLthfp5exSWEqWP0a1UTrQDFYnb6uFpuZI: analytic-geometry
+  PLthfp5exSWEqhPinSxus5YKXshWhAOTas: analytic-geometry
+  PLthfp5exSWEr2Gs0BZknbYtOpSA3r_3_x: analytic-geometry
+  PLthfp5exSWEraMQ0SfVbICxpSpX3yYU0c: analytic-geometry
   PLq3E5oubNNoC5XDqKswZWl3CMA1MpDvqP: linear-algebra
   PLEwK9wdS5g0qz0T0B6fEcJWMnJhu-1NcE: linear-algebra
   PLcsjsqLLSfNC8BGHcCuMen_ffpvbVs8Fb: linear-algebra
@@ -1982,7 +1982,7 @@ matches:
   PL4_hYwCyhAvZ4LnvcpHFODXqDPdnlEABP: mathematical-logic
   PL4_hYwCyhAvZ9C-JuReSpZqTnCmF98hdE: mathematical-logic
   PL4_hYwCyhAvZDdlYPRv03EikOt2aae6dX: mathematical-logic
-  PL4_hYwCyhAvZV-BtyDYaXON_mxRyolQXQ: mathematical-logic
+  PL4_hYwCyhAvZV-BtyDYaXON_mxRyolQXQ: null
   PL4_hYwCyhAvZjAmC7XFESNgWbG6wMteVm: mathematical-logic
   PL4_hYwCyhAvanereHN4Hg6mOhn7ifWvwN: mathematical-logic
   PL4_hYwCyhAvap4WZdKoNvmJYxDZgGmkhc: mathematical-logic
@@ -1990,7 +1990,7 @@ matches:
   PL4_hYwCyhAvb4c-Z43ppdKwC1hWX6hOYi: mathematical-logic
   PL4_hYwCyhAvbdGv1rvfEe6CUK0g5V2q2R: mathematical-logic
   PL4_hYwCyhAvbeQL8k34cCUabVv9Rp_qwU: mathematical-logic
-  PL4_hYwCyhAvbrBiNRhMHt0ZPacDV-m0DJ: mathematical-logic
+  PL4_hYwCyhAvbrBiNRhMHt0ZPacDV-m0DJ: null
   PL4_hYwCyhAvbxuVVn5QJqr1FITycr93SN: mathematical-logic
   PLthfp5exSWEofaRVVavnTZSAHPdLwYoiE: mathematical-logic
   PLthfp5exSWEroi9xInwwPsApkIC9DaCtJ: mathematical-logic
@@ -2004,31 +2004,31 @@ matches:
   PLcsjsqLLSfNBPqhtbC3sDfXhZ3Iu6lsjA: number-theory # Элементы теории чисел
   PLcsjsqLLSfNBbErBHnxF2HhwccaMXYDqA: number-theory # Элементы теории чисел
   # numerical-methods — 21 recordings
-  PL4_hYwCyhAva-r1ZKb2tWl8Y5mrRt1Aqf: numerical-methods
+  PL4_hYwCyhAva-r1ZKb2tWl8Y5mrRt1Aqf: null
   PL4_hYwCyhAvaCvJQUwwEz015R-YLT0Fsj: numerical-methods
   PLthfp5exSWEo5sCYQeXtsbGJU8c_bQj7z: numerical-methods
-  PLthfp5exSWEoX75gdAr-3i9jeZ7ragP00: numerical-methods
+  PLthfp5exSWEoX75gdAr-3i9jeZ7ragP00: null
   PLthfp5exSWEoh-aHJD886LNniWa8WGfQJ: numerical-methods
   PLthfp5exSWEojhCXLHYZwno_46KHclcay: numerical-methods
-  PLthfp5exSWEp6J6W2lqyCJE1eg96iQ_C-: numerical-methods
+  PLthfp5exSWEp6J6W2lqyCJE1eg96iQ_C-: null
   PLthfp5exSWEpBlapzkzeWfPleuNx7OEz9: numerical-methods
   PLthfp5exSWEpFdP2rPn1Z8Rx3FG6ulx-T: numerical-methods
-  PLthfp5exSWEpWOh6DWreEXk9TCxxgRJDm: numerical-methods
+  PLthfp5exSWEpWOh6DWreEXk9TCxxgRJDm: null
   PLthfp5exSWEpePSlVoiLB7_XR4i5woiX5: numerical-methods
   PLthfp5exSWEpnncpyquEzXnNS--UlqPPY: numerical-methods
   PLthfp5exSWEpqdIkM7Ita-qI-Mba48-pX: numerical-methods
   PLthfp5exSWEpt7ueqUWkhCFuh65jRGIuE: numerical-methods
   PLthfp5exSWEpxmKUWT4UFzjPWh91kmNlY: numerical-methods
-  PLthfp5exSWEq3_m_5LSSP0KRpj26S-FR1: numerical-methods
+  PLthfp5exSWEq3_m_5LSSP0KRpj26S-FR1: null
   PLthfp5exSWEqDFkPWgS-iCZxjiCPwaaLH: numerical-methods
   PLthfp5exSWEqoihYulLISJ-Hou7pz6wfC: numerical-methods
   PLthfp5exSWEr5zRAvS2e4pwrO9uDJVHwa: numerical-methods
   PLthfp5exSWErsjSR8B4ThoN0ZONEkxVN7: numerical-methods
   PLthfp5exSWErxVPHE6aPkzjLNiDjmDpP1: numerical-methods
   # pde — 3 recordings
-  PLcsjsqLLSfND2Vx-RY3i5slTB6Vn46gd_: pde
-  PLcsjsqLLSfNAI2ycOfM6kEDU9Gx5gpORr: pde
-  PLcsjsqLLSfND4pul_r4-TVt404hSw3fmP: pde
+  PLcsjsqLLSfND2Vx-RY3i5slTB6Vn46gd_: mathematical-physics
+  PLcsjsqLLSfNAI2ycOfM6kEDU9Gx5gpORr: mathematical-physics
+  PLcsjsqLLSfND4pul_r4-TVt404hSw3fmP: mathematical-physics
   # philosophy-of-science — 8 recordings
   PLthfp5exSWEoUoJAolapcWUmgjFnR4FXv: philosophy-of-science
   PLthfp5exSWEombVl5WKFZNCOlf3yL1Ja6: philosophy-of-science
@@ -2063,18 +2063,18 @@ matches:
   PLcsjsqLLSfNB6G8D6g73gC0xgjwjQrOZk: quantum-mechanics
   PLcsjsqLLSfNCN8MSk7UVN7Ly7B9MtZ9C2: quantum-mechanics
   PLcsjsqLLSfNBbio17vzgCwSHkyf_RtELv: quantum-mechanics
-  PLcsjsqLLSfNCn5HXY2Tq2H-iNA5EZUZJv: quantum-mechanics
+  PLcsjsqLLSfNCn5HXY2Tq2H-iNA5EZUZJv: quantum-field-theory
   PLcsjsqLLSfND38zcIU-soGyuRdm_wgJRO: quantum-mechanics
   PLcsjsqLLSfNAQK68D_WBySBgoLidVTaNK: quantum-mechanics
   PLcsjsqLLSfNDfRUWWW99RAP0Ghv3DuTlR: quantum-mechanics
   PLcsjsqLLSfNCrxdu2OEhOvpOCyB1wBL8t: quantum-mechanics
-  PL-_cKNuVAYAXt64NbTnRAxmkjCPgtBR2P: quantum-mechanics
+  PL-_cKNuVAYAXt64NbTnRAxmkjCPgtBR2P: quantum-field-theory
   PLcsjsqLLSfNCylZZrWeMc0HxBuFcCe6g8: quantum-mechanics
   PLcsjsqLLSfNDT6Ju9CXpGFCgQi6q6evmM: quantum-mechanics
   PLcsjsqLLSfNAXDZGCSep3xY9bwIpzHtkM: quantum-mechanics
   PLcsjsqLLSfNA4PyhnlugbKhdVbJUUeBxj: quantum-mechanics
-  PLq3E5oubNNoCq74laUR6FxFWejlOOYUA0: quantum-mechanics
-  PLcsjsqLLSfNCdoWVyUplOcpvTdnwF6NuD: quantum-mechanics
+  PLq3E5oubNNoCq74laUR6FxFWejlOOYUA0: null
+  PLcsjsqLLSfNCdoWVyUplOcpvTdnwF6NuD: null
   # random-processes — 8 recordings
   PLcsjsqLLSfNDxMBaKR96BiNwDF2io82tZ: random-processes
   PLcsjsqLLSfNBjicd9rZeY-SvWRBB2CwWS: random-processes
@@ -2088,7 +2088,7 @@ matches:
   PL4_hYwCyhAvYTO-9f1ODs4LNZSPAmCmbR: software-engineering
   PLSFRPndr3MpzgdGyIiBA6WgUyUKg38RDC: software-engineering
   PL4_hYwCyhAvbC7-CRnJKbrCuHI0HnZ72p: software-engineering
-  PL4_hYwCyhAvZe_MY9Lb64ObGN3l4s-84A: software-engineering
+  PL4_hYwCyhAvZe_MY9Lb64ObGN3l4s-84A: computer-architecture
   PL4_hYwCyhAvaW4VuMGOjQrmjBzo8JKnK2: software-engineering
   PL4_hYwCyhAvaTVSzXsvFQlb-FmNqUNkPT: software-engineering
   PLd7QXkfmSY7a9sZUMakEUCR5_bVK1SS4F: software-engineering
@@ -2133,12 +2133,12 @@ matches:
   PL-_cKNuVAYAX_LKTQPzvg5lKaOI8_EpjL: topology
   PLcsjsqLLSfNChFtG6SV8mjVO-mNmovCj1: topology
   PLcsjsqLLSfNBsVZhl58TcNJbQc-uexeqO: topology
-  PLq3E5oubNNoD1PBwB36f31buH8_89OF9K: topology
+  PLq3E5oubNNoD1PBwB36f31buH8_89OF9K: null
   PLcsjsqLLSfNBL_jJ68qykfgmV4Z985ge4: topology
   PLcsjsqLLSfNAnHNln2O4BdSOI6B7nWMXy: topology
   PL4_hYwCyhAvZe0FhucFRGbUAWO6jASREi: topology
   PLcsjsqLLSfNBf1UmawDzOozAh5buhJpkD: topology
-  PLq3E5oubNNoCvCWzMJhbkrNvxW5MYYuuY: topology
+  PLq3E5oubNNoCvCWzMJhbkrNvxW5MYYuuY: null
   # Not a course: schools, conferences, master classes and public lecture
   # series. One name over many speakers is not one semester of one subject.
   PLqSMwvXdPUU-WmGccdtgXWH2JP4Tir11g: null
@@ -2349,7 +2349,7 @@ matches:
   PL4_hYwCyhAvbPIeVQRbuctLAiOkiCxH-v: [ algorithms, data-structures ]
   PL4_hYwCyhAvZAho3t-z48Y2UkeraLACf3: [ algorithms, data-structures ]
   PL4_hYwCyhAvaJeKhXPw6KN81haxBTyRQ4: [ algorithms, data-structures ]
-  PL4_hYwCyhAvYVJNXV2kk55cQQ7-vIh9yK: [ algorithms, data-structures ]
+  PL4_hYwCyhAvYVJNXV2kk55cQQ7-vIh9yK: data-structures
   PL4_hYwCyhAvYqSADD82AQhUFk-0GtY-UC: [ algorithms, data-structures ]
   PL4_hYwCyhAvY4u3TUOD4rYoMpwlwP1CC2: [ algorithms, data-structures ]
   PL4_hYwCyhAvadJ5KZ4to2hWEjRvJnlNfv: [ algorithms, data-structures ]
@@ -2368,17 +2368,17 @@ matches:
   PLd7QXkfmSY7ZgPFQV1jvrxMxJSIgyE-kr: [ algorithms, data-structures ]
   PLd7QXkfmSY7ap9Ch_yNdfLPuPBliPxRmg: [ algorithms, data-structures ]
   PLd7QXkfmSY7Y9YngbVOTDyUdEcPg8g1eo: [ algorithms, data-structures ]
-  PLd7QXkfmSY7ZncoIbPddwx108HBtewDo_: [ algorithms, data-structures ]
+  PLd7QXkfmSY7ZncoIbPddwx108HBtewDo_: data-structures
   PLd7QXkfmSY7YYfc7DPFYccO1hYG-hlyZt: [ algorithms, data-structures ]
   PLd7QXkfmSY7aSUpebgilT-6HbEUo3aDpv: [ algorithms, data-structures ]
   PLd7QXkfmSY7ZjmhgYdmCzcj1dhHYc-fx6: [ algorithms, data-structures ]
   PLd7QXkfmSY7ZuJdAXP_wmaWmX9MklGbXO: [ algorithms, data-structures ]
-  PLd7QXkfmSY7Z3ksH5x2qI_faoj-RPZuI5: [ algorithms, data-structures ]
+  PLd7QXkfmSY7Z3ksH5x2qI_faoj-RPZuI5: data-structures
   PLd7QXkfmSY7anKsH-vFTZQ9UK3sIYq2dI: [ algorithms, data-structures ]
-  PLd7QXkfmSY7ZtHufelxUR6Ca1gHytYhI-: [ algorithms, data-structures ]
+  PLd7QXkfmSY7ZtHufelxUR6Ca1gHytYhI-: data-structures
   PLd7QXkfmSY7ZM_8zt0HczzSZaT90IZqkQ: [ algorithms, data-structures ]
   PLd7QXkfmSY7YY_gO38p_wOb3RNnMzsnms: [ algorithms, data-structures ]
-  PLd7QXkfmSY7YROiWLhyFoP83Zf-uTDI28: [ algorithms, data-structures ]
+  PLd7QXkfmSY7YROiWLhyFoP83Zf-uTDI28: data-structures
   PLd7QXkfmSY7btWtQZ0DCXT8qxvwchVQQ_: [ algorithms, data-structures ]
   PLd7QXkfmSY7b6u7w4-Lf0aTXcSnTE27Fc: [ algorithms, data-structures ]
   PLd7QXkfmSY7YmjHTqdryxSMRexpWhdqUH: [ algorithms, data-structures ]
@@ -2403,7 +2403,7 @@ matches:
   PLthfp5exSWEpsWdzRVWheiM6fiHVewnGF: [ algorithms, data-structures ]
   PLjCCarnDJNsuH2okFGVjvnGkta3YtwTWo: [ algorithms, data-structures ]
   PLjCCarnDJNssKhc-0mJJGXF4tLRQ7ceaR: [ algorithms, data-structures ]
-  PLjCCarnDJNssApcHwLRfwCqzJAshLdjj7: [ algorithms, data-structures ]
+  PLjCCarnDJNssApcHwLRfwCqzJAshLdjj7: data-structures
   PLjCCarnDJNssC82zhyeg8BxfhPG3b8iZ2: [ algorithms, data-structures ]
   PLjCCarnDJNssjHIr-vD9OlhzAGHwoB2Ti: [ algorithms, data-structures ]
   PLjCCarnDJNsu7l7-b2Ao_onVbNu7hbT-x: [ algorithms, data-structures ]
@@ -2414,11 +2414,11 @@ matches:
   PLrk5tgtnMN6StFV60jlQ9W-RXyHppbp8G: [ algorithms, data-structures ]
   PL6Zs6LgrJj3tDXv8a_elC6eT_4R5gfX4d: [ algorithms, data-structures ]
   PLC3y8-rFHvwjPxNAKvZpdnsr41E0fCMMP: [ algorithms, data-structures ]
-  PLgUwDviBIf0q8Hkd7bK2Bpryj2xVJk8Vk: [ algorithms, data-structures ]
+  PLgUwDviBIf0q8Hkd7bK2Bpryj2xVJk8Vk: data-structures
   PLeo1K3hjS3uu_n_a__MI_KktGTLYopZ12: [ algorithms, data-structures ]
   PLrk5tgtnMN6TYBW0-U4YhIRyYEVpqVEnJ: [ algorithms, data-structures ]
   PLJfxCQbtJx77BG1-kuqUC8ltqAfGQEiPN: [ algorithms, data-structures ]
-  PLgUwDviBIf0rf5CQf_HFt35_cF04d8dHN: [ algorithms, data-structures ]
+  PLgUwDviBIf0rf5CQf_HFt35_cF04d8dHN: data-structures
   PLWKjhJtqVAbkso-IbgiiP48n-O-JQA9PJ: [ algorithms, data-structures ]
   PLUcsbZa0qzu3yNzzAxgvSgRobdUUJvz7p: [ algorithms, data-structures ]
   PLRDzFCPr95fK7tr47883DFUbm4GeOjjc0: [ algorithms, data-structures ]
@@ -2426,7 +2426,7 @@ matches:
   PLu0W_9lII9ahIappRPN0MCAgtOu3lQjQi: [ algorithms, data-structures ]
   PLWlFXymvoaJ-Q8FyOj9SQ3Eoog5Nkv0lI: [ algorithms, data-structures ]
   PLRDzFCPr95fL_5Xvnufpwj2uYZnZBBnsr: [ algorithms, data-structures ]
-  PLEJxKK7AcSEHYGhDJG9rNld2lju_fPSbt: [ algorithms, data-structures ]
+  PLEJxKK7AcSEHYGhDJG9rNld2lju_fPSbt: [ programming-intro, data-structures ]
   # algorithms — 20 recordings
   PL4_hYwCyhAvbV381iK1q2d73h7FuIX8Rk: algorithms
   PL4_hYwCyhAvZcovb3rsD3_g1fIQIAOZVg: algorithms
@@ -2437,7 +2437,7 @@ matches:
   PL4_hYwCyhAvbNRoMBoNL6zkrPFJhTVHy3: algorithms
   PL4_hYwCyhAvZSdTWba4rwTlmdMwqf0gEd: algorithms
   PL4_hYwCyhAvasUkSNdsUKoqcWpw9xl3i1: algorithms
-  PL4_hYwCyhAvaFvdV1vXlRtUY8l4Iqx5WH: algorithms
+  PL4_hYwCyhAvaFvdV1vXlRtUY8l4Iqx5WH: null
   PLd7QXkfmSY7awA24bcyZI_lXh9J793my8: algorithms
   PLlb7e2G7aSpRMDLGXOYutKAsDc6rrIrbl: algorithms
   PLlb7e2G7aSpRp0_fj1OkEqaC-ml0t0PHf: algorithms
@@ -2445,21 +2445,21 @@ matches:
   PLjCCarnDJNstA0eVkyXWZiLk8nz2b3OjG: algorithms
   PLjCCarnDJNsuCtM4H12F0GMbhYCIaTeWK: algorithms
   PLliXPok7ZonkjkMqpzMTgof1yj8KNievn: algorithms
-  PLaLOVNqqD-2Hz-wATEaLxBGsZcdcDzMBw: algorithms
+  PLaLOVNqqD-2Hz-wATEaLxBGsZcdcDzMBw: null
   PLA0M1Bcd0w8yF0PO0eJ9v8VlsYEowmsnJ: algorithms
   PLrCZzMib1e9pDxHYzmEzMmnMMUK-dz0_7: algorithms
   # data-structures — 15 recordings
   PLE621E25B3BF8B9D1: data-structures
   PL4_hYwCyhAvZvDhAAjiBZ6sba64bhGXFc: data-structures
   PL4_hYwCyhAvaCiew591lbswCjwyBepK-I: data-structures
-  PL4_hYwCyhAvZZe505W6mfZQLvOmd7iAn7: data-structures
+  PL4_hYwCyhAvZZe505W6mfZQLvOmd7iAn7: algorithms
   PL4_hYwCyhAvaxDxday8AUft5-vWXZJOO5: data-structures
-  PL4_hYwCyhAvYcG_QJnYZQeGvKwJNe62gC: data-structures
-  PL4_hYwCyhAvaAajkilVk9Pm_xDGnwLR-3: data-structures
+  PL4_hYwCyhAvYcG_QJnYZQeGvKwJNe62gC: algorithms
+  PL4_hYwCyhAvaAajkilVk9Pm_xDGnwLR-3: algorithms
   PL4_hYwCyhAvYljQ1BQj1wQayqn79LL-1k: data-structures
-  PL4_hYwCyhAva8kiBBrAG1APab7xso6nnn: data-structures
+  PL4_hYwCyhAva8kiBBrAG1APab7xso6nnn: algorithms
   PLd7QXkfmSY7bhuk3swuHgZr8eANp0Xxh-: data-structures
-  PLjCCarnDJNsv2z2kAKUojIBiy7_muK7r5: data-structures
+  PLjCCarnDJNsv2z2kAKUojIBiy7_muK7r5: algorithms
   PLBZBJbE_rGRV8D7XZ08LK6z-4zPoWzu5H: data-structures
   PLrk5tgtnMN6RROlCDCwFVlbtuB9yHDpzw: data-structures
   PLJOzdkh8T5koEPv-R5W0ovmL_T2BjB1HX: data-structures

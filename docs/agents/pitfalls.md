@@ -2259,3 +2259,13 @@ mechanical refusals, and `import --apply` wrote a header as a YAML key; the
 re-read then failed, *after* writing — two runs, two partial sections. Fix:
 `_vet.ts` exits when any line is not a `UC…` id. Recovery was `git checkout`
 of the three YAMLs and re-importing every validated verdict dir in order.
+
+## `overrides.yaml` outranked a reader that had never seen its rows, and 13% of them were refused or moved once one did
+
+2026-09-27: 1452 published rows were hand bindings — most written in August by
+title-only agent passes — and the build never hid them and never floored them.
+The v2 reader (lectures shown) refused 86 (3–6-video MIPT fragments, Khan units,
+1-minute sonnets), moved 70, and called 63 exam/collection. Applied: refusals →
+`null`, moves → the named course (two rejected by hand), and `curationFor` now
+takes a current reader's kind for a hand binding too. `_audit.ts` fails a hand
+row no current reader has seen.

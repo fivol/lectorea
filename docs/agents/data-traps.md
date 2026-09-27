@@ -1231,3 +1231,14 @@ neither file; 429 were refused mechanically, 135 of 144 by the reader (6% accept
 against 3.6 per 100 vetted on 09-17 — similar). The multi- and single-binding
 `_holes.ts` tiers are empty (1 candidate left), so this is now the only unit seam that
 binds; its limit is the reader, not the ledger.
+
+## Overlapping playlists steal each other's lectures — `videos` is keyed by video id alone
+
+`fetchPlaylistVideos` upserts `ON CONFLICT(id) DO UPDATE SET playlist_id = …`, so a
+video belongs to one playlist at a time: walking «Ring Theory» takes its rows away
+from «Complete Course: Group Theory» on the same channel. On 2026-09-27 ~570
+published playlists were left with no lecture rows (the site shows hours and count,
+an empty list). **Rejected:** re-queueing "hollow" playlists in `cache-dispose.ts` —
+tried the same day, it ping-pongs (1848 re-queued right after a full walk). The fix
+is a membership table (`playlist_id, video_id, position`); it waits on the user
+because the nightly runs `origin/main`'s code against the published cache.
