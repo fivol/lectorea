@@ -1252,6 +1252,25 @@ tried the same day, it ping-pongs (1848 re-queued right after a full walk). The 
 is a membership table (`playlist_id, video_id, position`); it waits on the user
 because the nightly runs `origin/main`'s code against the published cache.
 
+**Half done 2026-09-28:** `playlist_videos (playlist_id, video_id, position,
+title)` is written by every walk beside `videos` and seeded from it once; the
+reader's export, the «walked» test and `cache-dispose`'s sample read it. The
+742 bound playlists with no rows were re-walked (`cache-dispose` now queues any
+readable binding without a list — it settles in one walk, no ping-pong). Still
+open: the build's lecture lists and hours read `videos`, so the site can still
+show a robbed playlist hollow, and a purge of a refused playlist deletes shared
+`videos` rows a published one lists.
+
+## A reader was asked about 1735 bindings it could not see the lectures of
+
+`_review.ts export` sent rows «without them» when the videos were not walked
+(or had been taken by an overlapping playlist), and the reader answered on the
+title — exactly what the rules had already read. Found 2026-09-28 by stamping
+`verdicts.lectures` (backfilled: v1 → 0; v2 → titles found before `checked_at`
+or `sample_titles`): 1651 `ok` + 84 `wrong-course` on none. The build now
+counts such a verdict as absent and the queue re-asks it once walked; the
+export sends no row without lectures. The site lost ~1060 rows until re-read.
+
 ## 09-28: three channel rounds in one budget — 95 channels, 147 bindings, ≈163 u and ≈3.2 K tokens a binding
 - `_holes.ts 2` is spent (17 candidates); tier 1 + `_searched.ts --lang=en` carry the seam.
 - Search-found channels are refused mechanically at 65–70% (one course-like playlist) — vetting them is cheap, reading them is not needed.

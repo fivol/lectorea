@@ -79,6 +79,21 @@ CREATE TABLE IF NOT EXISTS videos (
 );
 CREATE INDEX IF NOT EXISTS idx_videos_playlist ON videos(playlist_id, position);
 
+-- What each walk saw, by playlist. videos is keyed by the video alone, so a
+-- lecture two playlists share belongs to whichever was walked last, and on
+-- 2026-09-28 742 bound playlists had been left with no rows at all -- a
+-- reader sent them without a lecture title. This keeps every playlist's own
+-- list (title included: a purge of the other playlist can take the video row
+-- with it), and it is what a reader is shown. Written by the walk beside videos.
+CREATE TABLE IF NOT EXISTS playlist_videos (
+  playlist_id TEXT,
+  video_id TEXT,
+  position INTEGER,
+  title TEXT,
+  PRIMARY KEY (playlist_id, video_id)
+);
+CREATE INDEX IF NOT EXISTS idx_playlist_videos_order ON playlist_videos(playlist_id, position);
+
 CREATE TABLE IF NOT EXISTS raw_responses (
   id INTEGER PRIMARY KEY,
   endpoint TEXT,
@@ -223,6 +238,7 @@ export function openDb(options: { readonly?: boolean } = {}): Db {
     db.exec(SCHEMA);
     migrateQuotaPerKey(db);
     addColumns(db);
+    backfillMemberships(db);
   }
   return db;
 }
@@ -248,6 +264,7 @@ const ADDED_COLUMNS: Array<{ table: string; column: string; type: string }> = [
   { table: 'verdicts', column: 'course_id', type: 'TEXT' },
   { table: 'verdicts', column: 'kind', type: 'TEXT' },
   { table: 'verdicts', column: 'version', type: 'INTEGER' },
+  { table: 'verdicts', column: 'lectures', type: 'INTEGER' },
   { table: 'playlists', column: 'disposition', type: 'TEXT' },
   { table: 'playlists', column: 'disposition_reason', type: 'TEXT' },
   { table: 'playlists', column: 'sample_titles', type: 'TEXT' },
@@ -266,7 +283,55 @@ function addColumns(db: Db): void {
     if (table === 'verdicts' && column === 'version') {
       db.exec(`UPDATE verdicts SET version = 2 WHERE kind IS NOT NULL`);
     }
+    if (table === 'verdicts' && column === 'lectures') backfillVerdictLectures(db);
   }
+}
+
+/** The first time `playlist_videos` exists: seed it from what `videos` still holds. */
+function backfillMemberships(db: Db): void {
+  if (db.prepare(`SELECT 1 FROM playlist_videos LIMIT 1`).get()) return;
+  if (!db.prepare(`SELECT 1 FROM videos LIMIT 1`).get()) return;
+  const filled = db
+    .prepare(
+      `INSERT OR IGNORE INTO playlist_videos (playlist_id, video_id, position, title)
+       SELECT playlist_id, id, position, title FROM videos WHERE playlist_id IS NOT NULL`
+    )
+    .run();
+  console.log(`· ${filled.changes} playlist memberships seeded from videos`);
+}
+
+/**
+ * The lecture titles a reader is shown for a playlist, in order — off its own
+ * list, never off `videos`, which a shared lecture may have left.
+ */
+export function lectureTitles(db: Db, playlistId: string, limit: number): string[] {
+  return (
+    db
+      .prepare(`SELECT title FROM playlist_videos WHERE playlist_id = ? ORDER BY position LIMIT ?`)
+      .all(playlistId, limit) as Array<{ title: string | null }>
+  ).map((r) => r.title ?? '');
+}
+
+/**
+ * How many lecture titles each verdict written before the column was given
+ * with. Reader 1 saw none. Reader 2 saw the first six of whatever was walked
+ * when it read — so a row counts as seen if its videos were found before the
+ * verdict, or were purged into `sample_titles`, which only a walk fills. On
+ * 2026-09-28 this found 571 v2 `ok`s given on a title alone: the export had
+ * sent rows whose videos were not walked yet.
+ */
+function backfillVerdictLectures(db: Db): void {
+  const filled = db
+    .prepare(
+      `UPDATE verdicts SET lectures = CASE
+         WHEN COALESCE(version, 1) < 2 THEN 0
+         WHEN EXISTS (SELECT 1 FROM playlists p WHERE p.id = verdicts.playlist_id AND p.sample_titles IS NOT NULL) THEN 6
+         ELSE (SELECT count(*) FROM (SELECT 1 FROM videos x WHERE x.playlist_id = verdicts.playlist_id
+                 AND (x.found_at IS NULL OR x.found_at <= verdicts.checked_at) LIMIT 6))
+       END`
+    )
+    .run();
+  console.log(`· ${filled.changes} verdicts stamped with the lectures their reader saw`);
 }
 
 /**
@@ -726,6 +791,11 @@ export type VerdictRow = {
   kind: string | null;
   /** `READER_VERSION` the verdict was given under; null is 1. See lib/review.ts. */
   version?: number | null;
+  /**
+   * Lecture titles the reader was shown. 0 is a verdict on a title alone, and
+   * it publishes nothing — the playlist goes back to a reader once walked.
+   */
+  lectures?: number | null;
   /** The binding that was judged. Null on rows written before the column. */
   course_id: string | null;
   suggested_course: string | null;

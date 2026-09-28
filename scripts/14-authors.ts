@@ -104,7 +104,7 @@ async function main(): Promise<void> {
         WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.reviewed = 0 AND p.video_count >= ?
           AND (m.confidence >= ? OR (m.confidence >= ? AND EXISTS (
                 SELECT 1 FROM verdicts v
-                 WHERE v.playlist_id = p.id AND v.verdict IN ('ok', 'wrong-course'))))`
+                 WHERE v.playlist_id = p.id AND v.verdict IN ('ok', 'wrong-course') AND v.lectures > 0)))`
     )
     // The pen (READ_THRESHOLD) publishes only on a reader's word, so only then is it asked about.
     .all(minVideos, MATCH_THRESHOLD, READ_THRESHOLD) as Candidate[];

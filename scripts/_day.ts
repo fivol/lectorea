@@ -107,7 +107,12 @@ function stock(db: Db): Record<string, number> {
     // review round that did not exist. See lib/review.ts.
     ...(() => {
       const queue = reviewQueue(db, loadSources());
-      return { unconfirmed: queue.fresh.length, pen: queue.pen.length, stale: queue.stale.length };
+      return {
+        unconfirmed: queue.fresh.length,
+        pen: queue.pen.length,
+        stale: queue.stale.length,
+        unwalked: queue.unwalked,
+      };
     })(),
   };
 }
@@ -593,6 +598,13 @@ function moves(
         `${Math.ceil(held.stale / 150)} batches — the same export carries them after the new ` +
         'bindings, so whatever reading budget the day has left goes to them; they stay in force ' +
         'until re-read'
+    );
+  }
+
+  if (held.unwalked > 0) {
+    list.push(
+      `${held.unwalked} bindings wait for their videos before a reader sees them — a reader judges ` +
+        'on the lectures, so the export holds them until the walk (the queue walks bound rows first)'
     );
   }
 

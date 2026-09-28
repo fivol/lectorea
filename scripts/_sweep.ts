@@ -50,6 +50,7 @@ const madeDue = db
 
 const statements = [
   db.prepare(`DELETE FROM videos WHERE playlist_id = ?`),
+  db.prepare(`DELETE FROM playlist_videos WHERE playlist_id = ?`),
   db.prepare(`DELETE FROM matches WHERE playlist_id = ?`),
   db.prepare(`DELETE FROM jobs WHERE target = ?`),
   db.prepare(`DELETE FROM playlists WHERE id = ?`),

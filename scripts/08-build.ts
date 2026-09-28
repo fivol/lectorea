@@ -668,7 +668,11 @@ function resolveCourses(
    */
   const verdict = verdicts.get(playlistId);
   const stale = verdict?.course_id != null && verdict.course_id !== match.course_id;
-  if (!verdict || stale) return match.reviewed === 1 ? [match.course_id] : [];
+  // A verdict on a title alone is not a confirmation: the reader is the one
+  // who looks at the lectures, and this one was shown none (lib/db.ts,
+  // `lectures`). The row waits for its walk and a second reading.
+  const blind = (verdict?.lectures ?? 0) === 0;
+  if (!verdict || stale || blind) return match.reviewed === 1 ? [match.course_id] : [];
   if (verdict.verdict === 'ok') return [match.course_id];
   // A reader that moved the binding keeps it, under the course it named.
   if (verdict.verdict === 'wrong-course' && verdict.suggested_course) {

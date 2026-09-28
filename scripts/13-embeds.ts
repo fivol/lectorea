@@ -27,7 +27,7 @@ async function main(): Promise<void> {
   // The pen publishes only on a reader's `ok`, so only those rows are due here.
   const confirmed = new Set(
     (
-      db.prepare(`SELECT playlist_id FROM verdicts WHERE verdict IN ('ok', 'wrong-course')`).all() as Array<{
+      db.prepare(`SELECT playlist_id FROM verdicts WHERE verdict IN ('ok', 'wrong-course') AND lectures > 0`).all() as Array<{
         playlist_id: string;
       }>
     ).map((r) => r.playlist_id)

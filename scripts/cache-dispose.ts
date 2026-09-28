@@ -1,4 +1,5 @@
-import { openDb } from './lib/db.js';
+import { openDb, READ_THRESHOLD } from './lib/db.js';
+import { MIN_VIDEOS } from './lib/review.js';
 import { parseLimit } from './lib/config.js';
 import { dispositionOf, type Disposition } from './lib/disposition.js';
 import { reportRunError } from './lib/exit.js';
@@ -99,7 +100,9 @@ function main(): void {
     return;
   }
 
-  const samples = db.prepare(`SELECT title FROM videos WHERE playlist_id = ? ORDER BY position LIMIT ${SAMPLE}`);
+  const samples = db.prepare(
+    `SELECT title FROM playlist_videos WHERE playlist_id = ? ORDER BY position LIMIT ${SAMPLE}`
+  );
   const setMark = db.prepare(
     `UPDATE playlists SET disposition = ?, disposition_reason = ?,
             sample_titles = COALESCE(?, sample_titles),
@@ -107,6 +110,7 @@ function main(): void {
       WHERE id = ?`
   );
   const dropVideos = db.prepare(`DELETE FROM videos WHERE playlist_id = ?`);
+  const dropMembers = db.prepare(`DELETE FROM playlist_videos WHERE playlist_id = ?`);
   const park = db.prepare(
     `INSERT INTO jobs (type, target, status, attempts, last_error, next_retry_at, updated_at)
      VALUES ('videos', ?, 'parked', 0, ?, ?, ?)
@@ -135,6 +139,31 @@ function main(): void {
     }
   })();
 
+  /*
+   * A binding a reader could publish, with no list of its own: walked before
+   * `playlist_videos` existed and robbed since by an overlapping playlist, or
+   * never walked. A reader judges on the lectures, so it is walked again.
+   * Re-queueing on an empty `videos` ping-ponged (2026-09-27, data-traps.md):
+   * the walk that fills this playlist robs the next. Its own list stays put,
+   * so this settles in one walk.
+   */
+  const listless = db
+    .prepare(
+      `SELECT p.id FROM playlists p
+         JOIN matches m ON m.playlist_id = p.id
+         LEFT JOIN jobs j ON j.type = 'videos' AND j.target = p.id
+        WHERE p.alive = 1 AND p.disposition IS NULL AND p.sample_titles IS NULL
+          AND m.course_id IS NOT NULL AND m.reviewed = 0 AND m.confidence >= ?
+          AND p.video_count >= ? AND COALESCE(j.status, '') <> 'pending'
+          AND NOT EXISTS (SELECT 1 FROM playlist_videos x WHERE x.playlist_id = p.id)`
+    )
+    .all(READ_THRESHOLD, MIN_VIDEOS) as Array<{ id: string }>;
+  db.transaction(() => {
+    const now = new Date().toISOString();
+    for (const { id } of listless) requeue.run(id, now, now);
+  })();
+  if (listless.length) console.log(`· ${listless.length} bound playlists with no list of their own queued for a walk`);
+
   // In slices, so a purge of millions of rows neither holds one enormous
   // transaction nor loses everything to a ^C.
   const todo = mark.slice(0, LIMIT);
@@ -153,6 +182,7 @@ function main(): void {
             .filter(Boolean);
           sample = titles.length ? JSON.stringify(titles) : null;
           videos += dropVideos.run(m.id).changes;
+          dropMembers.run(m.id);
           park.run(m.id, `parked: ${m.disposition} (${m.reason})`, now, now);
           purged += 1;
         }

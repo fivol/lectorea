@@ -53,6 +53,7 @@ const HEAVY = 'raw_responses';
 const TABLES: Record<string, { key: string[]; fresh: string | null; surrogate?: string }> = {
   playlists: { key: ['id'], fresh: 'checked_at' },
   videos: { key: ['id'], fresh: null },
+  playlist_videos: { key: ['playlist_id', 'video_id'], fresh: null },
   channels: { key: ['id'], fresh: 'last_discovered_at' },
   matches: { key: ['playlist_id'], fresh: 'updated_at' },
   // `surrogate` is carried over rather than copied: two machines count their

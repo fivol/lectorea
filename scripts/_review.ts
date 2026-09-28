@@ -23,7 +23,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { openDb } from './lib/db.js';
+import { lectureTitles, openDb } from './lib/db.js';
 import { kindFits } from './lib/disposition.js';
 import { reportRunError } from './lib/exit.js';
 import { READER_VERSION, reviewQueue, type ReviewRow } from './lib/review.js';
@@ -40,7 +40,7 @@ function exportBatches(dir: string, size: number): void {
   const db = openDb();
   const sources = loadSources();
 
-  const { fresh, pen, stale } = reviewQueue(db, sources);
+  const { fresh, pen, stale, unwalked } = reviewQueue(db, sources);
   const rows = [...fresh, ...pen, ...stale];
 
   fs.mkdirSync(dir, { recursive: true });
@@ -62,16 +62,15 @@ function exportBatches(dir: string, size: number): void {
   // and 46% of each course's top two — compilations of other people's talks,
   // exam walkthroughs, shorts, a word that happened to match. Six titles of
   // seventy characters are enough to see that and are 30 K tokens a batch of
-  // 150, where eight of ninety were 40 K. A row whose
-  // videos have not been walked yet goes out without them, and the brief says
-  // how to judge it then.
-  const lectures = db.prepare(`SELECT title FROM videos WHERE playlist_id = ? ORDER BY position LIMIT 6`);
+  // 150, where eight of ninety were 40 K. A row whose videos have not been
+  // walked yet is not sent at all (lib/review.ts) — it waits for the walk.
+
   // A playlist `cache:dispose` has purged keeps its first eight titles in
   // `sample_titles`, and a second reading of it reads those instead.
   const own = db.prepare(`SELECT median_seconds, sample_titles FROM playlists WHERE id = ?`);
   const enriched: ExportRow[] = rows.map((row) => {
     const kept = own.get(row.id) as { median_seconds: number | null; sample_titles: string | null } | undefined;
-    const walked = (lectures.all(row.id) as Array<{ title: string | null }>).map((v) => v.title ?? '');
+    const walked = lectureTitles(db, row.id, 6);
     const titles = walked.length ? walked : kept?.sample_titles ? (JSON.parse(kept.sample_titles) as string[]) : [];
     return {
       ...row,
@@ -92,7 +91,7 @@ function exportBatches(dir: string, size: number): void {
   console.log(
     `· ${rows.length} bindings to review → ${n} batches of ${size} in ${dir} — ` +
       `${fresh.length} new, then ${pen.length} from the 0.72 pen, then ${stale.length} judged under a ` +
-      `reader older than v${READER_VERSION}`
+      `reader older than v${READER_VERSION} or without the lectures · ${unwalked} wait for their videos to be walked`
   );
   console.log(`· the course list every verdict is judged against: ${dir}/courses.txt`);
   db.close();
@@ -104,11 +103,11 @@ function importVerdicts(dir: string): void {
   const courseIds = new Set(sources.courses.map((c) => c.id));
 
   const write = db.prepare(
-    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at, kind, version)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ${READER_VERSION})
+    `INSERT INTO verdicts (playlist_id, verdict, course_id, suggested_course, note, model, checked_at, kind, version, lectures)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ${READER_VERSION}, ?)
      ON CONFLICT(playlist_id) DO UPDATE SET
        verdict = excluded.verdict, course_id = excluded.course_id, kind = excluded.kind,
-       version = excluded.version,
+       version = excluded.version, lectures = excluded.lectures,
        suggested_course = excluded.suggested_course,
        note = excluded.note, model = excluded.model, checked_at = excluded.checked_at`
   );
@@ -120,9 +119,12 @@ function importVerdicts(dir: string): void {
    * the line the reader actually saw.
    */
   const asked = new Map<string, string>();
+  // And how many lecture titles it showed: a verdict on none publishes nothing.
+  const shown = new Map<string, number>();
   for (const file of fs.readdirSync(dir).filter((f) => /^batch-.*\.json$/.test(f))) {
-    for (const row of JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as Row[]) {
+    for (const row of JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8')) as ExportRow[]) {
       asked.set(row.id, row.course);
+      shown.set(row.id, row.lectures?.length ?? 0);
     }
   }
 
@@ -156,12 +158,12 @@ function importVerdicts(dir: string): void {
       const kind = kindFits(row.verdict, row.kind) ? (row.kind ?? null) : null;
       if (row.verdict === 'wrong-course' && !suggested) {
         // Real material, but under a subject this catalogue does not have.
-        write.run(row.id, 'not-a-course', judged, null, row.note ?? null, 'agent', now, 'offtopic');
+        write.run(row.id, 'not-a-course', judged, null, row.note ?? null, 'agent', now, 'offtopic', shown.get(row.id) ?? 0);
         counts['not-a-course'] = (counts['not-a-course'] ?? 0) + 1;
         written += 1;
         continue;
       }
-      write.run(row.id, row.verdict, judged, suggested, row.note ?? null, 'agent', now, kind);
+      write.run(row.id, row.verdict, judged, suggested, row.note ?? null, 'agent', now, kind, shown.get(row.id) ?? 0);
       const key = kind ? `${row.verdict} · ${kind}` : row.verdict;
       counts[key] = (counts[key] ?? 0) + 1;
       written += 1;

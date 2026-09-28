@@ -1,5 +1,5 @@
 import { nowIso } from './config.js';
-import { MATCH_THRESHOLD, type Db } from './db.js';
+import { READ_THRESHOLD, type Db } from './db.js';
 import { isPlaylistId } from './playlist-id.js';
 import { QuotaExceededError, NotFoundError, TransientError } from './youtube.js';
 
@@ -35,7 +35,8 @@ export type JobOrder = 'fifo' | 'matched-first';
  * day is spent down five tiers:
  *
  *   0  bound by hand in `overrides.yaml`
- *   1  bound confidently by a pass — this is what gives it hours and a rating
+ *   1  bound confidently by a pass, or in the 0.72 pen a reader can promote
+ *      (`READ_THRESHOLD`) — this is what gives it hours and a rating
  *   2  claimed too weakly to publish: the review queue, where a crawl pays
  *      twice, in lecture titles a reviewer reads and in the first five names
  *      the model pass is shown
@@ -53,7 +54,7 @@ const ORDER_BY: Record<JobOrder, string> = {
       ELSE COALESCE((
         SELECT CASE
                  WHEN m.course_id IS NOT NULL
-                  AND (m.reviewed = 1 OR m.confidence >= ${MATCH_THRESHOLD}) THEN 1
+                  AND (m.reviewed = 1 OR m.confidence >= ${READ_THRESHOLD}) THEN 1
                  WHEN m.course_id IS NOT NULL THEN 2
                  ELSE 3 END
         FROM matches m WHERE m.playlist_id = jobs.target

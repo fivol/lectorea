@@ -73,7 +73,7 @@ export const MIN_VIDEOS = 8;
  */
 export const READER_VERSION = 2;
 
-type Candidate = ReviewRow & { views: number; confidence: number };
+type Candidate = ReviewRow & { views: number; confidence: number; walked: number };
 
 /**
  * Everything a reader should see, in three parts: `fresh` — confident
@@ -85,7 +85,7 @@ type Candidate = ReviewRow & { views: number; confidence: number };
 export function reviewQueue(
   db: Db,
   sources: Sources
-): { fresh: ReviewRow[]; pen: ReviewRow[]; stale: ReviewRow[] } {
+): { fresh: ReviewRow[]; pen: ReviewRow[]; stale: ReviewRow[]; unwalked: number } {
   // A hand decision already outranks every pass, so it needs no reader; and a
   // row already judged is not asked twice — unless the binding has moved under
   // it, because the answer was about the pairing. `course_id` is null on the
@@ -93,11 +93,12 @@ export function reviewQueue(
   const settled = new Set(Object.keys(sources.overrides.matches));
   const judged = new Map(
     (
-      db.prepare(`SELECT playlist_id, course_id, verdict, version FROM verdicts`).all() as Array<{
+      db.prepare(`SELECT playlist_id, course_id, verdict, version, lectures FROM verdicts`).all() as Array<{
         playlist_id: string;
         course_id: string | null;
         verdict: string;
         version: number | null;
+        lectures: number | null;
       }>
     ).map((r) => [r.playlist_id, r])
   );
@@ -107,7 +108,9 @@ export function reviewQueue(
       .prepare(
         `SELECT p.id, p.title, p.video_count AS videos, m.course_id AS course,
                 COALESCE(c.title, p.channel_id) AS channel, COALESCE(p.views, 0) AS views,
-                m.confidence
+                m.confidence,
+                (p.sample_titles IS NOT NULL
+                  OR EXISTS (SELECT 1 FROM playlist_videos x WHERE x.playlist_id = p.id)) AS walked
            FROM playlists p
            JOIN matches m ON m.playlist_id = p.id
            LEFT JOIN channels c ON c.id = p.channel_id
@@ -117,14 +120,35 @@ export function reviewQueue(
       .all(READ_THRESHOLD, MIN_VIDEOS) as Candidate[]
   ).filter((r) => !settled.has(r.id));
 
+  /*
+   * A reader judges on the lectures, not the title — the title is what the
+   * rules already read. So a row whose videos are not walked yet is not sent:
+   * it waits for the walk (the queue walks bound rows first) and is counted in
+   * `unwalked`. On 2026-09-28 571 `ok`s had been given on a title alone
+   * because the export sent such rows «without them»; a verdict like that
+   * (`lectures = 0`) publishes nothing and is asked again here — a blind `ok`
+   * with the new bindings, a blind refusal with the stale ones.
+   */
   const fresh: Candidate[] = [];
   const pen: Candidate[] = [];
   const stale: Candidate[] = [];
+  let unwalked = 0;
   for (const r of rows) {
     const verdict = judged.get(r.id);
-    if (!verdict || (verdict.course_id != null && verdict.course_id !== r.course)) {
+    const moved = verdict?.course_id != null && verdict.course_id !== r.course;
+    const blind = verdict != null && (verdict.lectures ?? 0) === 0;
+    const due = !verdict || moved || blind || (verdict.version ?? 1) < READER_VERSION;
+    if (!due) continue;
+    const open = !verdict || moved || (blind && ['ok', 'wrong-course'].includes(verdict.verdict));
+    if (!r.walked) {
+      // A refusal whose videos were purged stays a refusal: it publishes
+      // nothing, and walking it back costs units for a no a reader gave.
+      if (open) unwalked += 1;
+      continue;
+    }
+    if (open) {
       (r.confidence >= MATCH_THRESHOLD ? fresh : pen).push(r);
-    } else if ((verdict.version ?? 1) < READER_VERSION) stale.push(r);
+    } else stale.push(r);
   }
   // English is the launch audience, and a pen of ~9000 rows is read over days.
   const cyrillic = (r: Candidate) => (/[\u0400-\u04FF]/.test(r.title) ? 1 : 0);
@@ -154,8 +178,8 @@ export function reviewQueue(
       tier(judged.get(a.id)!.verdict) - tier(judged.get(b.id)!.verdict) || rank.get(a.id)! - rank.get(b.id)!
   );
 
-  const strip = ({ views: _views, confidence: _confidence, ...row }: Candidate): ReviewRow => row;
-  return { fresh: fresh.map(strip), pen: pen.map(strip), stale: stale.map(strip) };
+  const strip = ({ views: _views, confidence: _confidence, walked: _walked, ...row }: Candidate): ReviewRow => row;
+  return { fresh: fresh.map(strip), pen: pen.map(strip), stale: stale.map(strip), unwalked };
 }
 
 /** The whole queue in the order the export cuts batches from: fresh, the pen, then stale. */
