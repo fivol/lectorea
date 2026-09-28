@@ -27595,3 +27595,407 @@
   title: "Barataa Official"
   providerId: barataaofficial
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-28  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UC0ij4qaPGgCgy-mgUiX-Rjg
+  title: "Engineering Wing"
+  providerId: engineeringwing
+  lang: en
+- id: UC564jWtcpujP2ye-B9FkfZw
+  title: "Roland Speicher"
+  providerId: rolandspeicher
+  lang: en
+- id: UCr9oC_O7lxEoayOngxXqeFw
+  title: "AMIT BIRMAN"
+  providerId: amitbirman
+  lang: en
+- id: UC6Qe9fItsCXSWWwiLeN_tBA
+  title: "ColumbiaLearn"
+  providerId: columbialearn
+  lang: en
+- id: UCz-y9-qbsxMUlNpINh64iMg
+  title: "Vang Samieat"
+  providerId: vangsamieat
+  lang: en
+- id: UCumHCp1wwt8Jvr73kgPIHcg
+  title: "Jacques de Villiers aka Uncle Jack"
+  providerId: jacquesdevilliersakauncl
+  lang: en
+- id: UCpVIyfJNdGGuRmsloxZhnoA
+  title: "서강대학교 화공생명공학과 김충익교수"
+  providerId: ucpviyfjndggurmsloxzhnoa
+  lang: en
+- id: UCkqy0rGuu3T4oWRTc_oIlGQ
+  title: "Ridha Derrouiche"
+  providerId: ridhaderrouiche
+  lang: en
+- id: UChwWRD1sNtxCV0RG2gePamg
+  title: "Zero Days Code"
+  providerId: zerodayscode
+  lang: en
+- id: UCfbcnP185VNy9QywFMPQBjw
+  title: "FFix it!"
+  providerId: ffixit
+  lang: en
+- id: UCetbGMSUPbAwm1VUw045FHQ
+  title: "TAU Courses"
+  providerId: taucourses
+  lang: en
+- id: UCdQTERiUHpnBdvzvpj3WUwg
+  title: "Teaching Diary"
+  providerId: teachingdiary
+  lang: en
+- id: UCcsp7yAQjJQHx3SN3aL_r1A
+  title: "Markus Schweighofer"
+  providerId: markusschweighofer
+  lang: en
+- id: UCcmWLWkd9kuIY5xo_NOl7KA
+  title: "James Hadley"
+  providerId: jameshadley
+  lang: en
+- id: UCch-b4tU5RJvXJaoXWNhC8A
+  title: "Farah Tawfiq"
+  providerId: farahtawfiq
+  lang: en
+- id: UCb7XFmKYFopHcmoXjJiPz9g
+  title: "chemistry lab"
+  providerId: chemistrylab
+  lang: en
+- id: UCag47m2WamsNouA5_eaRCiw
+  title: "GlenMola Pumuye"
+  providerId: glenmolapumuye
+  lang: en
+- id: UCWfGIm1IkfYGmvCiw25mstQ
+  title: "Easy Math"
+  providerId: easymath
+  lang: en
+- id: UCVa5YRREZhxEY-PDw84VJ1w
+  title: "Samundra Gurung"
+  providerId: samundragurung
+  lang: en
+- id: UCOnxRJSAk1uXsFrFFxaVVBw
+  title: "profmcgowan"
+  providerId: profmcgowan
+  lang: en
+- id: UCM3KrVJlqsKfnMcpVjF8jDQ
+  title: "mathman1024"
+  providerId: mathman1024
+  lang: en
+- id: UCINayIHXYjOXJzn02lLADug
+  title: "Da7i7a"
+  providerId: da7i7a
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-28  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCUck9rOwFeEDcfBRRR2RwBw
+  title: "Study Political Science with Dr Tawseef"
+  providerId: studypoliticalsciencewit
+  lang: en
+- id: UCQaMWMQK9blGzJ6Gc7BHecQ
+  title: "Prof.Lee's Lab"
+  providerId: profleeslab
+  lang: en
+- id: UCHwAn5JoNltXGETabpVGMgw
+  title: "One Step For Learning (prof.poonam)"
+  providerId: onestepforlearningprofpo
+  lang: en
+- id: UCTsmnzYtbefc6vA04vr5QUg
+  title: "Commerce and Management with Prof. Bimal Jaiswal"
+  providerId: commerceandmanagementwit
+  lang: en
+- id: UCVz-UG1e8S9LByixXTLJOjg
+  title: "Your Psychology Prof"
+  providerId: yourpsychologyprof
+  lang: en
+- id: UCFCz1DSgQRABLGlShFeXRpw
+  title: "Unique Gyan"
+  providerId: uniquegyan
+  lang: en
+- id: UCvIDiWqvzIjONX_aqaFQQPw
+  title: "Edu Masters"
+  providerId: edumasters
+  lang: en
+- id: UCaf9Lz1MdO7Zb5w1ClksCUA
+  title: "Explore Education"
+  providerId: exploreeducation
+  lang: en
+- id: UC3TNHjPDYdSix_h-9Qm1F4g
+  title: "Tatevik Vardanyan"
+  providerId: tatevikvardanyan
+  lang: en
+- id: UCHUzGIASQOes8ZP-ijIil_A
+  title: "Ahmed Khammas | احمد خماس"
+  providerId: ahmedkhammas
+  lang: en
+- id: UCR8ly_LW1ELFg3F7xebatzw
+  title: "SciencePedia"
+  providerId: sciencepedia
+  lang: en
+- id: UCrTvcGPYUqQgfWR8uI_iQcA
+  title: "Chandra chemical classes"
+  providerId: chandrachemicalclasses
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-28  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCOmR1aVMmn28zWlbfnb-AfQ
+  title: "AM Chemistry"
+  providerId: amchemistry
+  lang: en
+- id: UCspFMOyC9Q8ec0ERt9JrIMw
+  title: "Dr Prabha Nair"
+  providerId: drprabhanair
+  lang: en
+- id: UCJSKewL3tFmD64OLtmftNqw
+  title: "Dr. M. Shamim Baig"
+  providerId: drmshamimbaig
+  lang: en
+- id: UC3CbJyq9EKCgjp9vnP2RHvA
+  title: "Infinity Institute of Physics (IIP)"
+  providerId: infinityinstituteofphysi
+  lang: en
+- id: UCwM8H1_LI7TsGBZRIiDkIsg
+  title: "Dr. Lokender Kumar"
+  providerId: drlokenderkumar
+  lang: en
+- id: UCIcjZA9Bf2c7tresGshp1BQ
+  title: "Professor H's Psychology (Professor H)"
+  providerId: professorhspsychologypro
+  lang: en
+- id: UCe_DabPQmiS8xeN1r7Wd96A
+  title: "Dr. K. Cossey"
+  providerId: drkcossey
+  lang: en
+- id: UCo97b9e_ab5QNVItFxRB3Ww
+  title: "Edu Smash"
+  providerId: edusmash
+  lang: en
+- id: UCfVJktNZmk4dSfXZkNYqfow
+  title: "FCI Helpers"
+  providerId: fcihelpers
+  lang: en
+- id: UChHFsStk_x-IY6chmY2M8jA
+  title: "CodeWithBasha(Enjoy Coding)"
+  providerId: codewithbashaenjoycoding
+  lang: en
+- id: UCFFS_LfrNMNWIiO7rjh_s4Q
+  title: "mohamed mostafa Eltaweel"
+  providerId: mohamedmostafaeltaweel
+  lang: en
+- id: UCiLGym4mOWz_8xo0a9CPHog
+  title: "Anil ITEdu Telugu"
+  providerId: anilitedutelugu
+  lang: en
+- id: UCGKa_H-MzjjRK9xG55DwZlA
+  title: "Pure science with kareem"
+  providerId: puresciencewithkareem
+  lang: en
+- id: UC7vpurr72MlHpV8D0BXsS8Q
+  title: "RHIYOURHI mohammed"
+  providerId: rhiyourhimohammed
+  lang: en
+- id: UCuALlNNGniR_znZZCz4cmdA
+  title: "IGNOU SOS"
+  providerId: ignousos
+  lang: en
+- id: UC-zRNzKaqEMt2DZDqAUVSpw
+  title: "Instructor Erin"
+  providerId: instructorerin
+  lang: en
+- id: UCVwmNDtdnz72g1z2AdlCtKQ
+  title: "DrDSLive"
+  providerId: drdslive
+  lang: en
+- id: UCCLjloXsaUIzyOPM5AqoWRw
+  title: "iCAS Lab"
+  providerId: icaslab
+  lang: en
+- id: UCvN3aDLfZsdVpHEBkuY-mig
+  title: "Jordan Barlow"
+  providerId: jordanbarlow
+  lang: en
+- id: UCq2BFqblQBDMq6Xf4rjLhkw
+  title: "Strictly Coding"
+  providerId: strictlycoding
+  lang: en
+- id: UCCPhdU5_RP4wiqP6UbOLbdQ
+  title: "Video"
+  providerId: video
+  lang: en
+- id: UCVgGjkrtofRJ64N8o2_2K5Q
+  title: "PAUL EHRICH"
+  providerId: paulehrich
+  lang: en
+- id: UC-fWHyhcf1CB4yG-nhLejBw
+  title: "info IQ Gyan"
+  providerId: infoiqgyan
+  lang: en
+- id: UCGtXH7rfUwsSqHntjg4mdQw
+  title: "Prolegalminds Edu"
+  providerId: prolegalmindsedu
+  lang: en
+- id: UCc2s2H-I-HJpHHcWwnAh5Zw
+  title: "Mark Ancliff"
+  providerId: markancliff
+  lang: en
+- id: UCSmxMBvz5HuV5L3loxBwAKg
+  title: "Maria Weber"
+  providerId: mariaweber
+  lang: en
+- id: UCklcK4ri0FSUVari1xj4LMQ
+  title: "Imtiaz Ahmed Qazi"
+  providerId: imtiazahmedqazi
+  lang: en
+- id: UCoF7M0SvqKFJU1C5XU1vO0Q
+  title: "PCI Pharma Classes by Yogesh Sir"
+  providerId: pcipharmaclassesbyyogesh
+  lang: en
+- id: UC7QvD5hWDHWm1yo1RyD0_aQ
+  title: "Kishan's Classes"
+  providerId: kishansclasses
+  lang: en
+- id: UC7BUurVmxagbwW85VIbSCXQ
+  title: "Lavanya classes"
+  providerId: lavanyaclasses
+  lang: en
+- id: UCAUdJuEH2Kjo5xzTjqvX0xw
+  title: "Sivaprasad Tamatam"
+  providerId: sivaprasadtamatam
+  lang: en
+- id: UC47aQfatWV-56a1bixHQrOQ
+  title: "lecture snippets"
+  providerId: lecturesnippets
+  lang: en
+- id: UC2Uxz-xzkvHcKptcafhyagg
+  title: "Steve Graves"
+  providerId: stevegraves
+  lang: en
+- id: UC0pOEYT9jQ9YPpzuRIgjisA
+  title: "SAE Miller"
+  providerId: saemiller
+  lang: en
+- id: UCULTpkhxkF6MXHK_UuWhpLA
+  title: "dmdev"
+  providerId: dmdev
+  lang: ru
+- id: UCxXJnPgrl8G-iCIpzazkosA
+  title: "KCE-Mumlock Schools"
+  providerId: kcemumlockschools
+  lang: en
+- id: UCnFKzFtfn-xtUuwYXCEla3Q
+  title: "djp3"
+  providerId: djp3
+  lang: en
+- id: UCdKLORCiLfcX4bnAEbU2ldw
+  title: "ECE ASU 2023"
+  providerId: eceasu2023
+  lang: en
+- id: UCs6nmQViDpUw0nuIx9c_WvA
+  title: "ProgrammingKnowledge"
+  providerId: programmingknowledge
+  lang: en
+- id: UCzzAiZdKvS2PsEP1yvd87hw
+  title: "Blakl3y"
+  providerId: blakl3y
+  lang: en
+- id: UCG7qwWtf4406ustJ0Y7oDxA
+  title: "Bristol Community College - Mathematics with Dan Avedikian"
+  providerId: bristolcommunitycollegem
+  lang: en
+- id: UC6lfvEWci1_08vG1eeu26ug
+  title: "Learn with khuram"
+  providerId: learnwithkhuram
+  lang: en
+- id: UCl4w_st9XiRHqWhnanGjIGg
+  title: "prasertcbs"
+  providerId: prasertcbs
+  lang: en
+- id: UCgWqtSlHS0hCFlV4OfcAmAQ
+  title: "SIPA Programming"
+  providerId: sipaprogramming
+  lang: en
+- id: UCeNVcASrM8JkQaxY8fBPAEA
+  title: "Hossam Hamed"
+  providerId: hossamhamed
+  lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-28  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCrIJm47b_FY_v3VmyORUbug
+  title: "Entrepreneurship Basic Course TU Delft"
+  providerId: entrepreneurshipbasiccou
+  lang: en
+- id: UCP-YH-hOr7yhVOqhSIUShuQ
+  title: "Dr Nimai Chandra Dey"
+  providerId: drnimaichandradey
+  lang: en
+- id: UCYkJtnxr89NiOP-QgfZ_ulQ
+  title: "dcmclasses"
+  providerId: dcmclasses
+  lang: en
+- id: UCOecgFIuSV3l-i8OLogXUiw
+  title: "Samantha Balemba"
+  providerId: samanthabalemba
+  lang: en
+- id: UCMNsk1IgYWtTqZjYGiJE80A
+  title: "MISSION FREE LEGAL EDUCATION"
+  providerId: missionfreelegaleducatio
+  lang: en
+- id: UCkiJFqb5j2qiz_Ah7tL19xg
+  title: "NATLUS | Education"
+  providerId: natluseducation
+  lang: en
+- id: UCIqM9z_TR0hMWIrTZwUvsDw
+  title: "Murray Rice"
+  providerId: murrayrice
+  lang: en
+- id: UCiuWqLYL4nY_BEjiDoeRBTA
+  title: "Matthew Carter"
+  providerId: matthewcarter
+  lang: en
+- id: UCbJ_IyX0txApZIJTmDVCGYg
+  title: "MENTOR TALES"
+  providerId: mentortales
+  lang: en
+- id: UCjl-MvUPiJl3re8Bq3LBShg
+  title: "David Izhaki"
+  providerId: davidizhaki
+  lang: en
+- id: UCYJD2g8bponPijOVWt6v2FA
+  title: "DECEE"
+  providerId: decee
+  lang: en
+- id: UCE822Dl-X6L0JSx6VwHyPLQ
+  title: "BBA CLASSROOM"
+  providerId: bbaclassroom
+  lang: en
+- id: UCUbaNMp3q5-GxEzU654ma9A
+  title: "Cool Concepts in Physiology, Anatomy (& Life)"
+  providerId: coolconceptsinphysiology
+  lang: en
+- id: UCDgCdEl5AE1zHouMUZaJjUw
+  title: "Samuele Mongodi"
+  providerId: samuelemongodi
+  lang: en
+- id: UC5zGSn-svPs9QETPcYMAOzg
+  title: "MetallixSphere Universe"
+  providerId: metallixsphereuniverse
+  lang: en
+- id: UCtGaZ6knLFLXd8yUUvSgylQ
+  title: "Miss Lisa"
+  providerId: misslisa
+  lang: en

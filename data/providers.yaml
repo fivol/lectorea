@@ -20545,3 +20545,296 @@
 - id: barataaofficial
   title: "Barataa Official"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-28 — one provider each, the file's convention.
+- id: engineeringwing
+  title: "Engineering Wing"
+  type: individual
+- id: rolandspeicher
+  title: "Roland Speicher"
+  type: individual
+- id: amitbirman
+  title: "AMIT BIRMAN"
+  type: individual
+- id: columbialearn
+  title: "ColumbiaLearn"
+  type: individual
+- id: vangsamieat
+  title: "Vang Samieat"
+  type: individual
+- id: jacquesdevilliersakauncl
+  title: "Jacques de Villiers aka Uncle Jack"
+  type: individual
+- id: ucpviyfjndggurmsloxzhnoa
+  title: "서강대학교 화공생명공학과 김충익교수"
+  type: individual
+- id: ridhaderrouiche
+  title: "Ridha Derrouiche"
+  type: individual
+- id: zerodayscode
+  title: "Zero Days Code"
+  type: individual
+- id: ffixit
+  title: "FFix it!"
+  type: individual
+- id: taucourses
+  title: "TAU Courses"
+  type: individual
+- id: teachingdiary
+  title: "Teaching Diary"
+  type: individual
+- id: markusschweighofer
+  title: "Markus Schweighofer"
+  type: individual
+- id: jameshadley
+  title: "James Hadley"
+  type: individual
+- id: farahtawfiq
+  title: "Farah Tawfiq"
+  type: individual
+- id: chemistrylab
+  title: "chemistry lab"
+  type: individual
+- id: glenmolapumuye
+  title: "GlenMola Pumuye"
+  type: individual
+- id: easymath
+  title: "Easy Math"
+  type: individual
+- id: samundragurung
+  title: "Samundra Gurung"
+  type: individual
+- id: profmcgowan
+  title: "profmcgowan"
+  type: individual
+- id: mathman1024
+  title: "mathman1024"
+  type: individual
+- id: da7i7a
+  title: "Da7i7a"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-28 — one provider each, the file's convention.
+- id: studypoliticalsciencewit
+  title: "Study Political Science with Dr Tawseef"
+  type: individual
+- id: profleeslab
+  title: "Prof.Lee's Lab"
+  type: individual
+- id: onestepforlearningprofpo
+  title: "One Step For Learning (prof.poonam)"
+  type: individual
+- id: commerceandmanagementwit
+  title: "Commerce and Management with Prof. Bimal Jaiswal"
+  type: individual
+- id: yourpsychologyprof
+  title: "Your Psychology Prof"
+  type: individual
+- id: uniquegyan
+  title: "Unique Gyan"
+  type: individual
+- id: edumasters
+  title: "Edu Masters"
+  type: individual
+- id: exploreeducation
+  title: "Explore Education"
+  type: individual
+- id: tatevikvardanyan
+  title: "Tatevik Vardanyan"
+  type: individual
+- id: ahmedkhammas
+  title: "Ahmed Khammas | احمد خماس"
+  type: individual
+- id: sciencepedia
+  title: "SciencePedia"
+  type: individual
+- id: chandrachemicalclasses
+  title: "Chandra chemical classes"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-28 — one provider each, the file's convention.
+- id: amchemistry
+  title: "AM Chemistry"
+  type: individual
+- id: drprabhanair
+  title: "Dr Prabha Nair"
+  type: individual
+- id: drmshamimbaig
+  title: "Dr. M. Shamim Baig"
+  type: individual
+- id: infinityinstituteofphysi
+  title: "Infinity Institute of Physics (IIP)"
+  type: individual
+- id: drlokenderkumar
+  title: "Dr. Lokender Kumar"
+  type: individual
+- id: professorhspsychologypro
+  title: "Professor H's Psychology (Professor H)"
+  type: individual
+- id: drkcossey
+  title: "Dr. K. Cossey"
+  type: individual
+- id: edusmash
+  title: "Edu Smash"
+  type: individual
+- id: fcihelpers
+  title: "FCI Helpers"
+  type: individual
+- id: codewithbashaenjoycoding
+  title: "CodeWithBasha(Enjoy Coding)"
+  type: individual
+- id: mohamedmostafaeltaweel
+  title: "mohamed mostafa Eltaweel"
+  type: individual
+- id: anilitedutelugu
+  title: "Anil ITEdu Telugu"
+  type: individual
+- id: puresciencewithkareem
+  title: "Pure science with kareem"
+  type: individual
+- id: rhiyourhimohammed
+  title: "RHIYOURHI mohammed"
+  type: individual
+- id: ignousos
+  title: "IGNOU SOS"
+  type: individual
+- id: instructorerin
+  title: "Instructor Erin"
+  type: individual
+- id: drdslive
+  title: "DrDSLive"
+  type: individual
+- id: icaslab
+  title: "iCAS Lab"
+  type: individual
+- id: jordanbarlow
+  title: "Jordan Barlow"
+  type: individual
+- id: strictlycoding
+  title: "Strictly Coding"
+  type: individual
+- id: video
+  title: "Video"
+  type: individual
+- id: paulehrich
+  title: "PAUL EHRICH"
+  type: individual
+- id: infoiqgyan
+  title: "info IQ Gyan"
+  type: individual
+- id: prolegalmindsedu
+  title: "Prolegalminds Edu"
+  type: individual
+- id: markancliff
+  title: "Mark Ancliff"
+  type: individual
+- id: mariaweber
+  title: "Maria Weber"
+  type: individual
+- id: imtiazahmedqazi
+  title: "Imtiaz Ahmed Qazi"
+  type: individual
+- id: pcipharmaclassesbyyogesh
+  title: "PCI Pharma Classes by Yogesh Sir"
+  type: individual
+- id: kishansclasses
+  title: "Kishan's Classes"
+  type: individual
+- id: lavanyaclasses
+  title: "Lavanya classes"
+  type: individual
+- id: sivaprasadtamatam
+  title: "Sivaprasad Tamatam"
+  type: individual
+- id: lecturesnippets
+  title: "lecture snippets"
+  type: individual
+- id: stevegraves
+  title: "Steve Graves"
+  type: individual
+- id: saemiller
+  title: "SAE Miller"
+  type: individual
+- id: dmdev
+  title: "dmdev"
+  type: individual
+- id: kcemumlockschools
+  title: "KCE-Mumlock Schools"
+  type: individual
+- id: djp3
+  title: "djp3"
+  type: individual
+- id: eceasu2023
+  title: "ECE ASU 2023"
+  type: individual
+- id: programmingknowledge
+  title: "ProgrammingKnowledge"
+  type: individual
+- id: blakl3y
+  title: "Blakl3y"
+  type: individual
+- id: bristolcommunitycollegem
+  title: "Bristol Community College - Mathematics with Dan Avedikian"
+  type: individual
+- id: learnwithkhuram
+  title: "Learn with khuram"
+  type: individual
+- id: prasertcbs
+  title: "prasertcbs"
+  type: individual
+- id: sipaprogramming
+  title: "SIPA Programming"
+  type: individual
+- id: hossamhamed
+  title: "Hossam Hamed"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-28 — one provider each, the file's convention.
+- id: entrepreneurshipbasiccou
+  title: "Entrepreneurship Basic Course TU Delft"
+  type: individual
+- id: drnimaichandradey
+  title: "Dr Nimai Chandra Dey"
+  type: individual
+- id: dcmclasses
+  title: "dcmclasses"
+  type: individual
+- id: samanthabalemba
+  title: "Samantha Balemba"
+  type: individual
+- id: missionfreelegaleducatio
+  title: "MISSION FREE LEGAL EDUCATION"
+  type: individual
+- id: natluseducation
+  title: "NATLUS | Education"
+  type: individual
+- id: murrayrice
+  title: "Murray Rice"
+  type: individual
+- id: matthewcarter
+  title: "Matthew Carter"
+  type: individual
+- id: mentortales
+  title: "MENTOR TALES"
+  type: individual
+- id: davidizhaki
+  title: "David Izhaki"
+  type: individual
+- id: decee
+  title: "DECEE"
+  type: individual
+- id: bbaclassroom
+  title: "BBA CLASSROOM"
+  type: individual
+- id: coolconceptsinphysiology
+  title: "Cool Concepts in Physiology, Anatomy (& Life)"
+  type: individual
+- id: samuelemongodi
+  title: "Samuele Mongodi"
+  type: individual
+- id: metallixsphereuniverse
+  title: "MetallixSphere Universe"
+  type: individual
+- id: misslisa
+  title: "Miss Lisa"
+  type: individual
