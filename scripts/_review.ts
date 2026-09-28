@@ -40,8 +40,8 @@ function exportBatches(dir: string, size: number): void {
   const db = openDb();
   const sources = loadSources();
 
-  const { fresh, stale } = reviewQueue(db, sources);
-  const rows = [...fresh, ...stale];
+  const { fresh, pen, stale } = reviewQueue(db, sources);
+  const rows = [...fresh, ...pen, ...stale];
 
   fs.mkdirSync(dir, { recursive: true });
 
@@ -91,7 +91,8 @@ function exportBatches(dir: string, size: number): void {
   }
   console.log(
     `· ${rows.length} bindings to review → ${n} batches of ${size} in ${dir} — ` +
-      `${fresh.length} new, then ${stale.length} judged under a reader older than v${READER_VERSION}`
+      `${fresh.length} new, then ${pen.length} from the 0.72 pen, then ${stale.length} judged under a ` +
+      `reader older than v${READER_VERSION}`
   );
   console.log(`· the course list every verdict is judged against: ${dir}/courses.txt`);
   db.close();

@@ -107,7 +107,7 @@ function stock(db: Db): Record<string, number> {
     // review round that did not exist. See lib/review.ts.
     ...(() => {
       const queue = reviewQueue(db, loadSources());
-      return { unconfirmed: queue.fresh.length, stale: queue.stale.length };
+      return { unconfirmed: queue.fresh.length, pen: queue.pen.length, stale: queue.stale.length };
     })(),
   };
 }
@@ -304,7 +304,9 @@ function queued(db: Db): { tiers: Record<Tier, TierCount>; parked: number } {
 
 /**
  * The 0.72 holding pen: alive, titled, eight videos or more, bound by the
- * rules at 0.70–0.75 and never put to a reader. The rung is deliberate
+ * rules at 0.70–0.75 and never put to a reader. Opened on 2026-09-28: the
+ * export reads it after the new bindings and an `ok` publishes it
+ * (`READ_THRESHOLD` in lib/db.ts). The rung is deliberate
  * (data-traps.md, "The 0.72 tier is a holding pen") and was 610 rows when it
  * was sized on 2026-09-03; the channels adopted since have filled it. Nothing
  * here costs a unit — it is a reader's seam, and the crawl has already paid
@@ -594,11 +596,11 @@ function moves(
     );
   }
 
-  if (bought.pen.rows >= 200) {
+  if (held.pen > 0) {
     list.push(
-      `the 0.72 pen holds ${bought.pen.rows} rows (${bought.pen.latin} Latin-script) the crawl has ` +
-        'already paid for — a reader could settle them for 0 units, but the export and the ' +
-        'build do not take the rung yet: a decision for the user, sized here so it is asked'
+      `the 0.72 pen holds ${held.pen} unread bindings (${bought.pen.latin} Latin-script) the crawl ` +
+        `has already paid for ≈ ${Math.ceil(held.pen / 150)} batches at 0 units — the export cuts ` +
+        'them after the new bindings, Latin titles first, and an `ok` publishes them'
     );
   }
 

@@ -585,7 +585,7 @@ Then report: units spent of the budget, playlists and videos before/after,
 bindings added and confirmed, refusal rate, what the rules learned, what is
 left for tomorrow — and **what waits on the user, priced**: the commits
 `origin/main` lacks and the providers the site therefore files under
-`unknown`, the rows in the 0.72 pen, the courses `_gaps.ts` names with the
+`unknown`, the rows left in the 0.72 pen, the courses `_gaps.ts` names with the
 playlists waiting for each. A day's summary that ends «waiting on the user»
 without the cost of the wait is how 38 commits and 4 500 providers sat
 unpushed for eighteen days while the nightly rebuilt the site from a
@@ -605,10 +605,11 @@ session's hours and the readers, not the ledger — the English seams have been
 at or near their floor since 09-14. So, every day, in this order:
 
 1. the free seams first — the review round, the refusal buckets, and the 0.72
-   pen once it has the user's yes (it is sized by `_day.ts`; it costs no unit
-   and is worth more bindings than a day of crawl). Of the reading, the review
-   round goes before any channel batch: ≈250 tokens a confirmed binding against
-   well over a thousand through a channel;
+   pen (opened 2026-09-28: `_review.ts export` cuts it after the new bindings,
+   Latin titles first, and an `ok` publishes it — 62% `ok`, ≈480 tokens a
+   confirmed binding on its first 900 rows). Of the reading, the review round
+   and the pen go before any channel batch: ≈250–480 tokens a confirmed
+   binding against ≈3 000 through a channel;
 2. then the seam with the lowest *measured* units per confirmed binding —
    the channel tiers at 17–48, English search on a fresh phrasing at ~29 —
    in the foreground; the English *channel* questions read through

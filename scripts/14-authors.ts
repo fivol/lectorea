@@ -32,7 +32,7 @@
  * touches a `reviewed` row or anything in `overrides.yaml`, and `data:match
  * --force` re-reads it like any other.
  */
-import { openDb, type Db } from './lib/db.js';
+import { MATCH_THRESHOLD, openDb, READ_THRESHOLD, type Db } from './lib/db.js';
 import { reportRunError } from './lib/exit.js';
 import { loadSources } from './lib/sources.js';
 import { createClient, QuotaExceededError, TransientError } from './lib/youtube.js';
@@ -101,10 +101,13 @@ async function main(): Promise<void> {
               m.course_id AS courseId
          FROM playlists p
          JOIN matches m ON m.playlist_id = p.id
-        WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
-          AND m.reviewed = 0 AND p.video_count >= ?`
+        WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.reviewed = 0 AND p.video_count >= ?
+          AND (m.confidence >= ? OR (m.confidence >= ? AND EXISTS (
+                SELECT 1 FROM verdicts v
+                 WHERE v.playlist_id = p.id AND v.verdict IN ('ok', 'wrong-course'))))`
     )
-    .all(minVideos) as Candidate[];
+    // The pen (READ_THRESHOLD) publishes only on a reader's word, so only then is it asked about.
+    .all(minVideos, MATCH_THRESHOLD, READ_THRESHOLD) as Candidate[];
 
   // Already answered, and the answer does not change. This is what makes the
   // step nightly-safe: the second run costs almost nothing.

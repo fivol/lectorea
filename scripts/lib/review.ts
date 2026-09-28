@@ -14,7 +14,7 @@
  * So: one selector, both callers. A count that disagrees with the export is not
  * possible any more, because the count *is* the export.
  */
-import type { Db } from './db.js';
+import { MATCH_THRESHOLD, READ_THRESHOLD, type Db } from './db.js';
 import type { Sources } from './sources.js';
 
 export type ReviewRow = {
@@ -73,14 +73,19 @@ export const MIN_VIDEOS = 8;
  */
 export const READER_VERSION = 2;
 
-type Candidate = ReviewRow & { views: number };
+type Candidate = ReviewRow & { views: number; confidence: number };
 
 /**
- * Everything a reader should see, in two parts: `fresh` — bindings nobody has
- * judged, or whose course moved since — and `stale` — current verdicts given
+ * Everything a reader should see, in three parts: `fresh` — confident
+ * bindings nobody has judged, or whose course moved since — `pen` — the same
+ * for the 0.72 rung under `MATCH_THRESHOLD` (see `READ_THRESHOLD`), Latin
+ * titles and the most-watched first — and `stale` — current verdicts given
  * under an older `READER_VERSION`. The export reads them in that order.
  */
-export function reviewQueue(db: Db, sources: Sources): { fresh: ReviewRow[]; stale: ReviewRow[] } {
+export function reviewQueue(
+  db: Db,
+  sources: Sources
+): { fresh: ReviewRow[]; pen: ReviewRow[]; stale: ReviewRow[] } {
   // A hand decision already outranks every pass, so it needs no reader; and a
   // row already judged is not asked twice — unless the binding has moved under
   // it, because the answer was about the pairing. `course_id` is null on the
@@ -101,23 +106,29 @@ export function reviewQueue(db: Db, sources: Sources): { fresh: ReviewRow[]; sta
     db
       .prepare(
         `SELECT p.id, p.title, p.video_count AS videos, m.course_id AS course,
-                COALESCE(c.title, p.channel_id) AS channel, COALESCE(p.views, 0) AS views
+                COALESCE(c.title, p.channel_id) AS channel, COALESCE(p.views, 0) AS views,
+                m.confidence
            FROM playlists p
            JOIN matches m ON m.playlist_id = p.id
            LEFT JOIN channels c ON c.id = p.channel_id
-          WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= 0.75
+          WHERE p.alive = 1 AND m.course_id IS NOT NULL AND m.confidence >= ?
             AND m.reviewed = 0 AND p.title IS NOT NULL AND p.video_count >= ?`
       )
-      .all(MIN_VIDEOS) as Candidate[]
+      .all(READ_THRESHOLD, MIN_VIDEOS) as Candidate[]
   ).filter((r) => !settled.has(r.id));
 
   const fresh: Candidate[] = [];
+  const pen: Candidate[] = [];
   const stale: Candidate[] = [];
   for (const r of rows) {
     const verdict = judged.get(r.id);
-    if (!verdict || (verdict.course_id != null && verdict.course_id !== r.course)) fresh.push(r);
-    else if ((verdict.version ?? 1) < READER_VERSION) stale.push(r);
+    if (!verdict || (verdict.course_id != null && verdict.course_id !== r.course)) {
+      (r.confidence >= MATCH_THRESHOLD ? fresh : pen).push(r);
+    } else if ((verdict.version ?? 1) < READER_VERSION) stale.push(r);
   }
+  // English is the launch audience, and a pen of ~9000 rows is read over days.
+  const cyrillic = (r: Candidate) => (/[\u0400-\u04FF]/.test(r.title) ? 1 : 0);
+  pen.sort((a, b) => cyrillic(a) - cyrillic(b) || b.views - a.views);
 
   /*
    * The stale part in the order it is worth re-reading: what the site shows
@@ -143,12 +154,12 @@ export function reviewQueue(db: Db, sources: Sources): { fresh: ReviewRow[]; sta
       tier(judged.get(a.id)!.verdict) - tier(judged.get(b.id)!.verdict) || rank.get(a.id)! - rank.get(b.id)!
   );
 
-  const strip = ({ views: _views, ...row }: Candidate): ReviewRow => row;
-  return { fresh: fresh.map(strip), stale: stale.map(strip) };
+  const strip = ({ views: _views, confidence: _confidence, ...row }: Candidate): ReviewRow => row;
+  return { fresh: fresh.map(strip), pen: pen.map(strip), stale: stale.map(strip) };
 }
 
-/** The whole queue in the order the export cuts batches from: fresh, then stale. */
+/** The whole queue in the order the export cuts batches from: fresh, the pen, then stale. */
 export function reviewableRows(db: Db, sources: Sources): ReviewRow[] {
-  const { fresh, stale } = reviewQueue(db, sources);
-  return [...fresh, ...stale];
+  const { fresh, pen, stale } = reviewQueue(db, sources);
+  return [...fresh, ...pen, ...stale];
 }

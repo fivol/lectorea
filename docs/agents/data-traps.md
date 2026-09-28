@@ -1050,6 +1050,15 @@ the one seam where the constraint is neither quota nor rules but somebody's
 attention — which is exactly why it accumulates, and why `overrides.yaml`
 already holds 2328 hand decisions.
 
+**Opened 2026-09-28, on the user's yes, through the reader rather than the
+threshold.** `READ_THRESHOLD = 0.7` (lib/db.ts): `reviewQueue` puts the rung in
+`pen` between `fresh` and `stale` (Latin titles, then views, first), the build
+and `13-embeds`/`14-authors` take a pen row only with an `ok`/`wrong-course`
+verdict. First 900 rows: ok 556 · not-a-course 310 · wrong-course 29 · unsure 5
+— 62%, ≈480 tokens a confirmed binding, six times cheaper than a channel batch.
+8079 rows (7246 Latin) left, ≈54 batches ≈ 2 M tokens: about a week of review
+rounds.
+
 ## The big refusal buckets are mostly a coverage answer wearing a matching costume
 
 `_refusals.ts` sorts 95 259 refused playlists into five buckets and the largest

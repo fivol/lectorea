@@ -203,6 +203,14 @@ already gone: what is left beside the keyword is usually a word that renames it.
 «Линейное программирование» is not programming, «pre-algebra» is not algebra and
 «tensor calculus» is not calculus — all three used to clear the bar.
 
+**The 0.72 rung goes to a reader instead.** A keyword that opens its clause and
+covers about half of it is right two times in three — «Calculus 1 Exercises»,
+«Intro to Relational Databases» — and wrong the third. So the rules alone
+publish from 0.75 (`MATCH_THRESHOLD`), and from 0.70 (`READ_THRESHOLD`,
+[lib/db.ts](../../scripts/lib/db.ts)) a binding is exported to the review round
+after the confident ones and publishes only on a reader's `ok`. The first 900
+read came back 62% `ok`.
+
 **Two subjects mean no answer.** When another course claims a different span of
 the same clause, or another clause names a second subject just as convincingly,
 the playlist goes to a human: «Psychology and Economics», «Graph Theory and

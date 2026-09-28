@@ -1,5 +1,5 @@
 import { parseLimit, reportRemaining } from './lib/config.js';
-import { isBindingConfident, openDb, type MatchRow } from './lib/db.js';
+import { isBindingConfident, isBindingReadable, openDb, type MatchRow } from './lib/db.js';
 import { loadSources } from './lib/sources.js';
 import { reportRunError } from './lib/exit.js';
 import { checkListPlayable } from './lib/tasks.js';
@@ -24,8 +24,19 @@ async function main(): Promise<void> {
   const sources = loadSources();
 
   const published = new Set<string>();
+  // The pen publishes only on a reader's `ok`, so only those rows are due here.
+  const confirmed = new Set(
+    (
+      db.prepare(`SELECT playlist_id FROM verdicts WHERE verdict IN ('ok', 'wrong-course')`).all() as Array<{
+        playlist_id: string;
+      }>
+    ).map((r) => r.playlist_id)
+  );
   for (const row of db.prepare(`SELECT * FROM matches`).all() as MatchRow[]) {
-    if (row.course_id && isBindingConfident(row)) published.add(row.playlist_id);
+    if (!row.course_id) continue;
+    if (isBindingConfident(row) || (isBindingReadable(row) && confirmed.has(row.playlist_id))) {
+      published.add(row.playlist_id);
+    }
   }
   // A hand binding outranks the passes in the build, so it does here too — in
   // both directions: `null` means «not a course» and is not published.

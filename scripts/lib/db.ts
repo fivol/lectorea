@@ -738,6 +738,22 @@ export function isBindingConfident(match: Pick<MatchRow, 'confidence' | 'reviewe
   return match.reviewed === 1 || match.confidence >= MATCH_THRESHOLD;
 }
 
+/**
+ * The lowest rung a reader may promote: the 0.72 «holding pen» — the keyword
+ * opens the clause and covers 45–70% of it (`confidenceFor` in lib/rules.ts).
+ * About two thirds of it is real, so the rules alone never publish it, and
+ * lowering `MATCH_THRESHOLD` would adopt the misfiring third unread. Between
+ * this and `MATCH_THRESHOLD` a binding goes to a reader and publishes only on
+ * an `ok` (or a `wrong-course` naming another course) — the gate `08-build.ts`
+ * applies to every binding anyway. Opened on 2026-09-28.
+ */
+export const READ_THRESHOLD = 0.7;
+
+/** A binding a reader's verdict can publish — confident, reviewed, or in the pen. */
+export function isBindingReadable(match: Pick<MatchRow, 'confidence' | 'reviewed'>): boolean {
+  return match.reviewed === 1 || match.confidence >= READ_THRESHOLD;
+}
+
 export type ChannelRow = {
   id: string;
   title: string | null;

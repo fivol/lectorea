@@ -50,7 +50,7 @@ is what stops tomorrow re-deriving it.
 
 ## Waiting on the user — priced
 - N commits unpushed since <date>: the nightly builds the site from `origin/main`, which knows N providers of the N here
-- the 0.72 pen: N rows (N Latin-script) a reader could settle for 0 units
+- the 0.72 pen: N rows (N Latin-script) left to read — read by the review round since 2026-09-28
 - courses `_gaps.ts` names, each with the playlists waiting for it
 - anything else only a person can do (a key for the runner, a taxonomy call)
 ```

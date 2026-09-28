@@ -59,7 +59,7 @@ import { MIN_VIDEOS } from './lib/review.js';
 import { detectSeries } from './lib/series.js';
 import {
   dbExists,
-  isBindingConfident,
+  isBindingReadable,
   openDb,
   type MatchRow,
   type VerdictRow,
@@ -630,8 +630,9 @@ function resolveCourses(
   }
   const match = matches.get(playlistId);
   if (!match?.course_id) return [];
-  // Unreviewed low-confidence guesses stay out of the catalogue.
-  if (!isBindingConfident(match)) return [];
+  // Below the pen nothing is read, so nothing publishes; from the pen up a
+  // reader's verdict decides (below), and an absent one keeps the row out.
+  if (!isBindingReadable(match)) return [];
   // A fragment, whatever a reader said about its title: the floor the export
   // applies before a row reaches a reader is applied again here, because a
   // verdict can predate it and a list can shrink after it. A person still
