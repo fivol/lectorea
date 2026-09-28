@@ -1242,3 +1242,10 @@ an empty list). **Rejected:** re-queueing "hollow" playlists in `cache-dispose.t
 tried the same day, it ping-pongs (1848 re-queued right after a full walk). The fix
 is a membership table (`playlist_id, video_id, position`); it waits on the user
 because the nightly runs `origin/main`'s code against the published cache.
+
+## 09-28: three channel rounds in one budget — 95 channels, 147 bindings, ≈163 u and ≈3.2 K tokens a binding
+- `_holes.ts 2` is spent (17 candidates); tier 1 + `_searched.ts --lang=en` carry the seam.
+- Search-found channels are refused mechanically at 65–70% (one course-like playlist) — vetting them is cheap, reading them is not needed.
+- Readers accepted 6% (holes) to 9.5% (search) of channels; bindings from them refused 11–30% at review.
+- Rounds of ~40–60 questions + ~300 tier-1 holes ≈ 9 batches ≈ 150 K tokens; three fit under 60% with the review rounds.
+- `make mine` after each round keeps returning 250–750 (new channels' descriptions) — leave the last for the night.
