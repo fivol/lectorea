@@ -79,3 +79,9 @@
   deps: [physiology]
   # The synapse is receptors and second messengers before it is anything else.
   soft: [biochemistry]
+
+- id: biophysics
+  domains: [biology, physics]
+  stage: bachelor-3
+  deps: [cell-biology, thermodynamics]
+  soft: [biochemistry]

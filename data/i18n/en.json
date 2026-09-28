@@ -1256,5 +1256,14 @@
   "ui.playlists.hiddenCollections": "collections — {n}",
   "ui.playlists.hiddenExam": "exam prep — {n}",
   "ui.playlists.showHidden": "Show",
-  "ui.filters.showCurated": "Collections and exam prep"
+  "ui.filters.showCurated": "Collections and exam prep",
+
+  "course.thermal-engineering.title": "Thermal engineering",
+  "course.thermal-engineering.desc": "Engine and turbine cycles, combustion, boilers, refrigeration",
+
+  "course.public-health.title": "Public health",
+  "course.public-health.desc": "Health of populations: prevention, health systems, policy",
+
+  "course.biophysics.title": "Biophysics",
+  "course.biophysics.desc": "Physics of cells and molecules: membranes, proteins, mechanics"
 }

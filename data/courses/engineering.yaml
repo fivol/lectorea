@@ -137,3 +137,9 @@
   stage: bachelor-2
   deps: [general-chemistry]
   soft: [thermodynamics]
+
+- id: thermal-engineering
+  domains: [engineering]
+  stage: bachelor-3
+  deps: [thermodynamics]
+  soft: [heat-transfer]

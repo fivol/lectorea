@@ -1500,5 +1500,11 @@
   "course.international-business": [
     "международный бизнес",
     "международный менеджмент"
-  ]
+  ],
+
+  "course.thermal-engineering": ["thermal engineering","теплотехника","теплотехники","двигатели внутреннего сгорания"],
+
+  "course.public-health": ["public health","общественное здоровье","общественного здоровья","здравоохранение","здравоохранения"],
+
+  "course.biophysics": ["biophysics","биофизика","биофизики"]
 }

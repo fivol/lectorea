@@ -1256,5 +1256,14 @@
   "ui.playlists.hiddenCollections": "подборок — {n}",
   "ui.playlists.hiddenExam": "к экзамену — {n}",
   "ui.playlists.showHidden": "Показать",
-  "ui.filters.showCurated": "Подборки и к экзамену"
+  "ui.filters.showCurated": "Подборки и к экзамену",
+
+  "course.thermal-engineering.title": "Теплотехника",
+  "course.thermal-engineering.desc": "Циклы двигателей и турбин, горение, котлы, холодильные машины",
+
+  "course.public-health.title": "Общественное здоровье",
+  "course.public-health.desc": "Здоровье населения: профилактика, системы здравоохранения, политика",
+
+  "course.biophysics.title": "Биофизика",
+  "course.biophysics.desc": "Физика клеток и молекул: мембраны, белки, механика"
 }

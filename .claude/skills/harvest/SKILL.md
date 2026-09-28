@@ -459,6 +459,16 @@ nothing.
 
 ## 4 · Confirm — nothing publishes on the rules' word alone
 
+**The rule the user set (2026-09-28): every binding reaches the site through a
+reader who saw its title, its numbers and its lecture titles — no acceptance
+and no course assignment by criteria alone.** Rules only choose what a reader
+is asked; a person's `overrides.yaml` is the one other door. So the export
+sends no row without lectures (it waits for its walk — `_day.ts` counts them),
+a verdict records how many lectures it saw (`verdicts.lectures`), and one given
+on none publishes nothing and is asked again. The lectures come from
+`playlist_videos` — each playlist's own list — never from `videos`, which a
+shared lecture leaves for whichever playlist was walked last.
+
 `08-build.ts` publishes a binding only when `verdicts` says `ok`, and **an
 absent verdict counts as not confirmed.** A day that bound anything new ends
 here or the day is invisible.
@@ -590,6 +600,35 @@ playlists waiting for each. A day's summary that ends «waiting on the user»
 without the cost of the wait is how 38 commits and 4 500 providers sat
 unpushed for eighteen days while the nightly rebuilt the site from a
 309-provider file.
+
+### Adding a course — the routine may, by this test
+
+`_gaps.ts` names subjects the catalogue lacks. The day adds one itself — no
+user round-trip — when **all** hold, and files the refusal in the report when
+not:
+
+1. **waiting ≥ 20** alive 8+ playlists, most of them semester courses by their
+   titles (`_gaps.ts <id>`): «Thermal Engineering-II», «Biophysics — Dr. …» —
+   not an exam drill list, not a seminar or workshop series, not one channel;
+2. **a discipline with a syllabus**, taught as its own university course — not
+   a topic of a course we have (that is a keyword on it), not a research area;
+3. **`_probe.ts` after the edit**: `lost` ≤ 10 and every lost row a title that
+   honestly names two subjects; `changed` only the moves intended.
+
+Then `pnpm course:new <id> --domain=… --stage=… --deps=…`, the ru/en title and
+description, keywords with no duplicate across courses (`pnpm check:i18n`
+names one), `make match FORCE=1`, and the review round. The course stays
+hidden until a reader's `ok` gives it material. Commit the four data files
+with the day.
+
+Measured 2026-09-28: added `thermal-engineering` (44), `public-health` (33),
+`biophysics` (22); `_probe` +67 / −7 / ~6. **Refused:** `art-theory` — its 34
+are film and fashion «aesthetics», noise; `homological-algebra` exists and
+`cohomology` is already its keyword — what waits is research seminars.
+Moving a neighbour's keyword costs its real courses: «community medicine»
+under `public-health` took three epidemiology courses (a department name),
+and «applied thermodynamics» is as often plain engineering thermodynamics —
+both left where they were.
 
 ## The stop condition
 

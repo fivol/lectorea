@@ -44,3 +44,8 @@
   # pathogens and hosts. No syllabus makes that a gate, so it is a hint.
   soft: [microbiology]
   related: [demography]
+
+- id: public-health
+  domains: [medicine]
+  stage: bachelor-3
+  deps: [epidemiology]
