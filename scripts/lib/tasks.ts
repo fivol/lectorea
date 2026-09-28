@@ -463,6 +463,12 @@ export async function fetchPlaylistVideos(
        likes = excluded.likes`
   );
 
+  // This playlist's own list, which a later walk of an overlapping one cannot
+  // take away (lib/db.ts, playlist_videos).
+  const member = db.prepare(
+    `INSERT OR REPLACE INTO playlist_videos (playlist_id, video_id, position, title) VALUES (?, ?, ?, ?)`
+  );
+
   // When each video was first seen, read before the delete below throws the
   // rows away. Every re-walk of a playlist deletes its whole video list and
   // writes it back, so a stamp that is not carried across would say the crawl
@@ -492,6 +498,7 @@ export async function fetchPlaylistVideos(
   const write = db.transaction(() => {
     // Stale rows first: a playlist can lose videos between crawls.
     db.prepare(`DELETE FROM videos WHERE playlist_id = ?`).run(playlistId);
+    db.prepare(`DELETE FROM playlist_videos WHERE playlist_id = ?`).run(playlistId);
 
     for (const video of videos) {
       const seconds = parseDuration(video.contentDetails.duration);
@@ -516,6 +523,7 @@ export async function fetchPlaylistVideos(
         Number(video.statistics.likeCount ?? 0),
         foundBefore.get(video.id) ?? foundNow
       );
+      member.run(playlistId, video.id, position.get(video.id) ?? 0, video.snippet.title);
     }
 
     const total = durations.reduce((sum, value) => sum + value, 0);
