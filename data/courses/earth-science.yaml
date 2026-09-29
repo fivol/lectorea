@@ -68,3 +68,8 @@
   stage: bachelor-3
   deps: [geology]
   soft: [thermodynamics]
+
+- id: physical-geography
+  domains: [earth-science]
+  stage: bachelor-1
+  related: [human-geography-intro, geology]

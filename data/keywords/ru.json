@@ -1506,5 +1506,7 @@
 
   "course.public-health": ["public health","общественное здоровье","общественного здоровья","здравоохранение","здравоохранения"],
 
-  "course.biophysics": ["biophysics","биофизика","биофизики"]
+  "course.biophysics": ["biophysics","биофизика","биофизики"],
+
+  "course.physical-geography": ["physical geography","физическая география","физической географии","физическую географию"]
 }

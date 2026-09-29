@@ -2269,3 +2269,13 @@ The v2 reader (lectures shown) refused 86 (3–6-video MIPT fragments, Khan unit
 `null`, moves → the named course (two rejected by hand), and `curationFor` now
 takes a current reader's kind for a hand binding too. `_audit.ts` fails a hand
 row no current reader has seen.
+
+## A course added while `make pipeline` ran was probed against itself
+
+2026-09-29: `course:new physical-geography` was written while the pipeline was
+running; its `match` step read the new keywords, so `_probe.ts` afterwards
+showed `+2 / −1` and nothing for the course — it was already in `matches` (46
+bound, 35 at ≥0.75). Add a course **before** the pipeline and probe first, or
+after it ends; if it slipped in, count `matches` for the id and read `_gaps.ts
+<id>` instead. Also: `_read.ts --budget=500000` with parallel calls overran to
+539 K — cap it ~15% below what you mean.

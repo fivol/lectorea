@@ -1265,5 +1265,8 @@
   "course.public-health.desc": "Health of populations: prevention, health systems, policy",
 
   "course.biophysics.title": "Biophysics",
-  "course.biophysics.desc": "Physics of cells and molecules: membranes, proteins, mechanics"
+  "course.biophysics.desc": "Physics of cells and molecules: membranes, proteins, mechanics",
+
+  "course.physical-geography.title": "Physical geography",
+  "course.physical-geography.desc": "Landforms, climate, water and soils as one system of the Earth's surface"
 }

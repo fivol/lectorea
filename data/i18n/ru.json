@@ -1265,5 +1265,8 @@
   "course.public-health.desc": "Здоровье населения: профилактика, системы здравоохранения, политика",
 
   "course.biophysics.title": "Биофизика",
-  "course.biophysics.desc": "Физика клеток и молекул: мембраны, белки, механика"
+  "course.biophysics.desc": "Физика клеток и молекул: мембраны, белки, механика",
+
+  "course.physical-geography.title": "Физическая география",
+  "course.physical-geography.desc": "Рельеф, климат, воды и почвы как единая система земной поверхности"
 }

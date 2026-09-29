@@ -1765,5 +1765,7 @@
 
   "course.public-health": ["public health","global health","population health"],
 
-  "course.biophysics": ["biophysics","biological physics","molecular biophysics"]
+  "course.biophysics": ["biophysics","biological physics","molecular biophysics"],
+
+  "course.physical-geography": ["physical geography"]
 }
