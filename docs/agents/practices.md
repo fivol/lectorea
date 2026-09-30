@@ -2587,3 +2587,14 @@ violation; `--out=` writes the suspicious visible rows (short medians, junk word
 bins) in batch shape for a second, blind `_read.ts` pass. On 2026-09-27 the blind
 second read of 2389 rows agreed on 94% of a random 588; the disagreements were
 settled by hand (107 changes) — that pair of numbers is the catalogue's error bar.
+
+## Sonnet 5.5 re-measured as a reader (2026-09-30): closer, still not cheaper in tokens
+
+Pen batch-003 (150 rows, lectures included) read by both. Opus 5.5: 47 K, 77 published.
+Sonnet 5.5: 64 K, 68 published; same verdict on 130 of 150. Sonnet published 7 Opus
+hid as exam/collection (test prep, «quick tips», exercise walkthroughs) and refused 16
+Opus published — mostly exam coaching and single chapters, i.e. it errs strict.
+Better than Sonnet 5 on 09-23 (86 K, 13 wrong publishes), but a Sonnet pre-screen with
+Opus confirming its passes costs 64 K + ~21 K > 47 K: the input rows dominate, so a
+«dirty» first pass saves nothing in tokens. It only pays if the budget is priced by
+model (Sonnet's own weekly pool), not by raw tokens.
