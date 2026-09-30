@@ -20838,3 +20838,97 @@
 - id: misslisa
   title: "Miss Lisa"
   type: individual
+
+# Channels adopted from _holes.ts on 2026-09-30 — one provider each, the file's convention.
+- id: sapnaagarwal
+  title: "sapna agarwal"
+  type: individual
+- id: ayushghurka
+  title: "Ayush Ghurka"
+  type: individual
+- id: wannabeteachermain
+  title: "WannaBeTeacher_main"
+  type: individual
+- id: uccntvh7h50rbcib-jzslejq
+  title: "Учиться - значит делать!"
+  type: individual
+- id: ucwyqrbrpgt33tutbmqsyhqw
+  title: "Наука в регионы"
+  type: individual
+- id: ucfv1nqwozxqbfwq01xcnpja
+  title: "Марат Пономарев"
+  type: individual
+
+# Channels adopted from _holes.ts on 2026-09-30 — one provider each, the file's convention.
+- id: technicalpoint
+  title: "Technical Point"
+  type: individual
+- id: mikepesses
+  title: "Mike Pesses"
+  type: individual
+- id: drsimplephysics
+  title: "Dr. Simple Physics"
+  type: individual
+- id: stmsecondyearme
+  title: "STM Second year ME"
+  type: individual
+- id: drjoee
+  title: "Dr Joee"
+  type: individual
+- id: professorjeffreymiller
+  title: "Professor Jeffrey Miller"
+  type: individual
+- id: learnandeducate
+  title: "Learn and Educate"
+  type: individual
+- id: drrpsingh
+  title: "Dr. R P Singh"
+  type: individual
+- id: drsivareddyvundela
+  title: "Dr Siva Reddy Vundela"
+  type: individual
+- id: exploringhealthtopicswit
+  title: "Exploring Health Topics with Dr. Wade"
+  type: individual
+- id: drpmsmechhub
+  title: "Dr. PMS MECH HUB"
+  type: individual
+- id: sarahbeetham
+  title: "Sarah Beetham"
+  type: individual
+- id: adamyaacademyforphysics
+  title: "ADAMYA ACADEMY FOR PHYSICS"
+  type: individual
+- id: thermalengineering
+  title: "Thermal Engineering"
+  type: individual
+- id: geographywithrahmansir
+  title: "Geography with Rahman sir"
+  type: individual
+- id: thermalengineeringdrlaxm
+  title: "Thermal Engineering Dr Laxman Mane"
+  type: individual
+- id: profandrewhill
+  title: "Prof. Andrew Hill"
+  type: individual
+- id: germannacommunitycollege
+  title: "Germanna Community College Geography Resources"
+  type: individual
+- id: videolectures
+  title: "Video lectures"
+  type: individual
+- id: ucnzho8m5dh7inem3uyk08nw
+  title: "Chemical Engineering Lectures"
+  type: individual
+- id: thermalzone
+  title: "Thermal Zone"
+  type: individual
+- id: theorybox
+  title: "Theory Box"
+  type: individual
+- id: biophysicsscience
+  title: "Biophysics Science الفيزياء الحيوية"
+  type: individual
+- id: weecology
+  title: "weecology"
+  type: individual

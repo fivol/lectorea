@@ -27999,3 +27999,135 @@
   title: "Miss Lisa"
   providerId: misslisa
   lang: en
+
+# ─────────────  Holes the catalogue named itself, 2026-09-30  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCXxMplVflSDQAQ76C75crjw
+  title: "sapna agarwal"
+  providerId: sapnaagarwal
+  lang: en
+- id: UCVrnkjUlLE7h0zcdn1kM6tA
+  title: "Ayush Ghurka"
+  providerId: ayushghurka
+  lang: en
+- id: UClkJYKmzKWMlzDpUWIw0mWw
+  title: "WannaBeTeacher_main"
+  providerId: wannabeteachermain
+  lang: ru
+- id: UCcNTVH7h50rbciB-jZSleJQ
+  title: "Учиться - значит делать!"
+  providerId: uccntvh7h50rbcib-jzslejq
+  lang: ru
+- id: UCWyqrBRPgT33TUtbMQsyHqw
+  title: "Наука в регионы"
+  providerId: ucwyqrbrpgt33tutbmqsyhqw
+  lang: ru
+- id: UCFV1NqWoZXQBfwQ01XcnpjA
+  title: "Марат Пономарев"
+  providerId: ucfv1nqwozxqbfwq01xcnpja
+  lang: ru
+
+# ─────────────  Holes the catalogue named itself, 2026-09-30  ─────────────
+#
+# Vetted by _vet.ts and read against the unit test — "is each playlist the
+# whole of a course?" — from the `top` titles, not from `courseLike`. What was
+# refused is in data/channels-refused.yaml with the shape each failed on.
+- id: UCljH5btE-pB4_lFkTf3YJ_g
+  title: "Technical Point"
+  providerId: technicalpoint
+  lang: en
+- id: UCfKqfnShaxwBUP8wQbX2laA
+  title: "Mike Pesses"
+  providerId: mikepesses
+  lang: en
+- id: UCx2logVfNolrz2XdqDbRh-g
+  title: "Dr. Simple Physics"
+  providerId: drsimplephysics
+  lang: en
+- id: UCwoesup9C1qPo2n9rJ17Zuw
+  title: "STM Second year ME"
+  providerId: stmsecondyearme
+  lang: en
+- id: UCjoen1o4tjPKwWNrcWFUrbw
+  title: "Dr Joee"
+  providerId: drjoee
+  lang: en
+- id: UChOd91A0-WYdviC2bRNFzCA
+  title: "Professor Jeffrey Miller"
+  providerId: professorjeffreymiller
+  lang: en
+- id: UChIkJ-vEzbo1rtpUcJoOjFw
+  title: "Learn and Educate"
+  providerId: learnandeducate
+  lang: en
+- id: UCevkSwvqX1rTNGnAP-vu4PQ
+  title: "Dr. R P Singh"
+  providerId: drrpsingh
+  lang: en
+- id: UCb696CFFA1lcDnNdMgeQp1Q
+  title: "Dr Siva Reddy Vundela"
+  providerId: drsivareddyvundela
+  lang: en
+- id: UCTQj-s5WyDrMr1w6W3AEOoQ
+  title: "Exploring Health Topics with Dr. Wade"
+  providerId: exploringhealthtopicswit
+  lang: en
+- id: UCPbLRV7hGEK9nZNpeUL0hbQ
+  title: "Dr. PMS MECH HUB"
+  providerId: drpmsmechhub
+  lang: en
+- id: UCOioLtiySLK1DQVSOhlGvpA
+  title: "Sarah Beetham"
+  providerId: sarahbeetham
+  lang: en
+- id: UCIbmHnivq3_jcWDibwh2Hmg
+  title: "ADAMYA ACADEMY FOR PHYSICS"
+  providerId: adamyaacademyforphysics
+  lang: en
+- id: UC9lndKVXe3H4BPDvRqSQXbg
+  title: "Thermal Engineering"
+  providerId: thermalengineering
+  lang: en
+- id: UC_2qGxX31Ps1Y6yHq8MLPfA
+  title: "Geography with Rahman sir"
+  providerId: geographywithrahmansir
+  lang: en
+- id: UC2qCUx6rRxydNLMgSBVvPqA
+  title: "Thermal Engineering Dr Laxman Mane"
+  providerId: thermalengineeringdrlaxm
+  lang: en
+- id: UCWQOx84bLD759dTSj6IFS6A
+  title: "Prof. Andrew Hill"
+  providerId: profandrewhill
+  lang: en
+- id: UCcuhzUbmvxgmV-5FWBRaPfw
+  title: "Germanna Community College Geography Resources"
+  providerId: germannacommunitycollege
+  lang: en
+- id: UCmhacYZevAPJaXcrOv6DLyg
+  title: "Video lectures"
+  providerId: videolectures
+  lang: en
+- id: UCNZHO8m5DH7inEm3UYk08nw
+  title: "Chemical Engineering Lectures"
+  providerId: ucnzho8m5dh7inem3uyk08nw
+  lang: en
+- id: UCjbF5VW-6IO6xzP-BmuVlRQ
+  title: "Thermal Zone"
+  providerId: thermalzone
+  lang: en
+- id: UCad-yL9PsMejWmQeAntDXJA
+  title: "Theory Box"
+  providerId: theorybox
+  lang: en
+- id: UC0q47XTdvpfagxyaAovFP5w
+  title: "Biophysics Science الفيزياء الحيوية"
+  providerId: biophysicsscience
+  lang: en
+- id: UCyLlaqBgJe_H6ENoWI_ql1A
+  title: "weecology"
+  providerId: weecology
+  lang: en
