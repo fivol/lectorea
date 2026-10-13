@@ -160,12 +160,24 @@ export type ProviderType = z.infer<typeof ProviderType>;
 
 export const ProviderSchema = z.object({
   id: z.string(), // 'mit', 'hse', 'msu', 'savvateev'
-  title: z.string(), // not localised — proper names stay as they are
+  title: z.string(), // the name in the catalogue's own language
+  /**
+   * The name in another interface language, where `title` would not read there:
+   * an institution written in Cyrillic («МФТИ» is "MIPT" to an English reader)
+   * or a label that is no name at all («Прочие каналы»). A channel's own title
+   * is its proper name and gets none. Read through `providerTitle`.
+   */
+  titles: z.record(z.string(), z.string()).optional(),
   type: ProviderType,
   country: z.string().optional(),
   site: z.string().url().optional(),
 });
 export type Provider = z.infer<typeof ProviderSchema>;
+
+/** A provider's name in the interface language — `titles[lang]`, else `title`. */
+export function providerTitle(provider: Pick<Provider, 'title' | 'titles'>, lang: string): string {
+  return provider.titles?.[lang] ?? provider.title;
+}
 
 export const BuiltProviderSchema = ProviderSchema.extend({
   playlistCount: z.number(),

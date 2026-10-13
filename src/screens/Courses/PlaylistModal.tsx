@@ -554,7 +554,13 @@ export default function PlaylistModal({
               lecturer at the end, and a single truncated line drops both. */}
           <h2 className="line-clamp-2 min-w-0 flex-1 text-sm font-semibold leading-snug">
             {playlist.title}
-            {provider ? <span className="text-ink-faint"> — {provider.title}</span> : null}
+            {/* The provider of last resort says less than the channel it stands
+                in for — the same rule as `playlist-label.ts`. */}
+            {provider && playlist.providerId !== 'unknown' ? (
+              <span className="text-ink-faint"> — {provider.title}</span>
+            ) : playlist.channelTitle ? (
+              <span className="text-ink-faint"> — {playlist.channelTitle}</span>
+            ) : null}
           </h2>
           {/* The way between the two shapes, and the way back the watching one
               needs — on the windows that have two shapes. A phone has one, and

@@ -939,7 +939,12 @@ function buildMaterialEntries(
       t: 'v',
       id: provider.id,
       n: provider.title,
-      k: keywordsFor(`provider.${provider.id}`, provider.title, provider.id.replace(/-/g, ' ')),
+      k: keywordsFor(
+        `provider.${provider.id}`,
+        provider.title,
+        ...Object.values(provider.titles ?? {}),
+        provider.id.replace(/-/g, ' ')
+      ),
       s: provider.playlistCount,
     });
   }

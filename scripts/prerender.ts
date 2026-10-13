@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { BuiltCourse, BuiltDomain, BuiltPlaylist, Meta } from '../shared/schema.js';
-import { UI_LANGS, type UiLang } from '../shared/schema.js';
+import { providerTitle, UI_LANGS, type UiLang } from '../shared/schema.js';
 import { pluralForm } from '../shared/plural.js';
 import { ensureDir, env, ROOT } from './lib/config.js';
 
@@ -161,7 +161,7 @@ for (const course of courses) {
 const fieldsWithCourses = domains.filter((domain) => domain.courseCount);
 
 /** Universities by id — what «msu» is called when it has to be read out. */
-const providers = read<Record<string, { title?: string }>>('providers.json');
+const providers = read<Record<string, { title: string; titles?: Record<string, string> }>>('providers.json');
 
 /**
  * The recordings of one course, in the order the build ranked them.
@@ -483,7 +483,10 @@ function pagesIn(lang: UiLang) {
       .slice()
       .sort((a, b) => Number(b.lang === lang) - Number(a.lang === lang))
       .map((playlist) => ({
-        by: providers[playlist.providerId ?? '']?.title ?? playlist.channelTitle ?? '',
+        by: (() => {
+          const provider = providers[playlist.providerId ?? ''];
+          return provider ? providerTitle(provider, lang) : playlist.channelTitle ?? '';
+        })(),
         title: playlist.title ?? '',
         lectures: playlist.videoCount ?? 0,
       }))

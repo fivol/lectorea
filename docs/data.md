@@ -236,6 +236,14 @@ Every user-facing string is in `data/i18n/{lang}.json`; the code holds keys only
 Not localised: playlist and channel titles (they come from YouTube as they are),
 lecturer names, ids.
 
+Providers are the one exception, and only where the name would not read: an
+institution written in Cyrillic, or the catch-all `unknown`, which is a label
+and not a name. Those carry `titles: { en: "MIPT" }` in `providers.yaml`, the
+client renames every provider once for the language on screen (`providerTitle`
+in `shared/schema.ts`), and search finds both names. A channel's own title gets
+none — it is a proper name. Until 2026-10-13 the English site printed «МФТИ»
+and «Прочие каналы» to readers who cannot read either.
+
 Course text is keyed off the course id by convention — the course files
 themselves carry no prose:
 

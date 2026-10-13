@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { stageRank, type BuiltCourse, type BuiltDomain, type Stage } from '@shared/schema';
+import { providerTitle, stageRank, type BuiltCourse, type BuiltDomain, type Stage } from '@shared/schema';
 import { upstreamOf } from '@shared/graph';
 import { loadCatalog, loadLanguage, type Catalog, type Language } from './data';
 import { I18nProvider, useT } from '@/i18n';
@@ -99,7 +99,21 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
    */
   const value = useMemo(
     () =>
-      catalog && language ? { ...catalog, search: [...language.search, ...catalog.search] } : null,
+      catalog && language
+        ? {
+            ...catalog,
+            // Named once for the language on screen, so that every place that
+            // prints `providers[id].title` — filters, rows, the player, the
+            // desk — says "MIPT" on /en/ without having to know about it.
+            providers: Object.fromEntries(
+              Object.entries(catalog.providers).map(([id, provider]) => [
+                id,
+                { ...provider, title: providerTitle(provider, language.lang) },
+              ])
+            ),
+            search: [...language.search, ...catalog.search],
+          }
+        : null,
     [catalog, language]
   );
 

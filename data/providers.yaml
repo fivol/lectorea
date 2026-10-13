@@ -1,6 +1,9 @@
 # Universities, platforms and individual lecturers.
 #
-# `title` is a proper name and is never localised.
+# `title` is the name in the catalogue's language. `titles: { en: … }` is the
+# name for another interface language, only where `title` would not read there:
+# an institution written in Cyrillic, or a label that is no name at all. A
+# channel's own title is a proper name and gets none.
 # type: university | platform | individual
 
 # ──────────────────────────────  Universities  ─────────────────────────────
@@ -57,50 +60,59 @@
 
 - id: msu
   title: МГУ
+  titles: { en: "Moscow State University (MSU)" }
   type: university
   country: RU
   site: https://msu.ru/
 
 - id: mipt
   title: МФТИ
+  titles: { en: "MIPT" }
   type: university
   country: RU
   site: https://mipt.ru/
 
 - id: hse
   title: ВШЭ
+  titles: { en: "HSE University" }
   type: university
   country: RU
   site: https://www.hse.ru/
 
 - id: ium
   title: НМУ
+  titles: { en: "Independent University of Moscow" }
   type: university
   country: RU
   site: https://ium.mccme.ru/
 
 - id: spbu
   title: СПбГУ
+  titles: { en: "Saint Petersburg State University" }
   type: university
   country: RU
 
 - id: itmo
   title: ИТМО
+  titles: { en: "ITMO University" }
   type: university
   country: RU
 
 - id: nsu
   title: НГУ
+  titles: { en: "Novosibirsk State University" }
   type: university
   country: RU
 
 - id: mephi
   title: МИФИ
+  titles: { en: "MEPhI" }
   type: university
   country: RU
 
 - id: bmstu
   title: МГТУ им. Баумана
+  titles: { en: "Bauman Moscow State Technical University" }
   type: university
   country: RU
 
@@ -175,11 +187,13 @@
 
 - id: innopolis
   title: Университет Иннополис
+  titles: { en: "Innopolis University" }
   type: university
   country: RU
 
 - id: sirius
   title: Университет «Сириус»
+  titles: { en: "Sirius University" }
   type: university
   country: RU
 
@@ -202,12 +216,14 @@
 
 - id: lektorium
   title: Лекториум
+  titles: { en: "Lektorium" }
   type: platform
   country: RU
   site: https://www.lektorium.tv/
 
 - id: postnauka
   title: ПостНаука
+  titles: { en: "PostNauka" }
   type: platform
   country: RU
   site: https://postnauka.org/
@@ -300,10 +316,12 @@
 
 - id: tbank
   title: Т-Образование
+  titles: { en: "T-Education" }
   type: platform
 
 - id: foxford
   title: Фоксфорд
+  titles: { en: "Foxford" }
   type: platform
   site: https://foxford.ru/
 
@@ -586,6 +604,7 @@
 
 - id: unknown
   title: Прочие каналы
+  titles: { en: "Other channels" }
   type: individual
 
 # ─────────────────  Added by the hunt of 2026-08-13  ─────────────────
@@ -817,6 +836,7 @@
 
 - id: bioinformaticsinstitute
   title: Bioinformatics Institute | Институт биоинформатики
+  titles: { en: "Bioinformatics Institute" }
   type: university
 
 - id: briannebarker
@@ -965,6 +985,7 @@
 
 - id: ucz6fcxucy3jxyuoh4uwesa
   title: Онлайн-курсы Юрайт
+  titles: { en: "Urait Online Courses" }
   type: platform
 
 - id: missouristateuniversity
@@ -1113,18 +1134,21 @@
 
 - id: igu
   title: Иркутский государственный университет
+  titles: { en: "Irkutsk State University" }
   type: university
   country: RU
   site: https://isu.ru/
 
 - id: garage
   title: Музей современного искусства «Гараж»
+  titles: { en: "Garage Museum of Contemporary Art" }
   type: platform
   country: RU
   site: https://garagemca.org/
 
 - id: glazariy
   title: Глазарий языка
+  titles: { en: "Glazariy" }
   type: platform
   country: RU
 
@@ -1212,6 +1236,7 @@
 
 - id: rggu
   title: РГГУ
+  titles: { en: "Russian State University for the Humanities" }
   type: university
   country: RU
   site: https://rggu.ru/
@@ -1226,6 +1251,7 @@
 
 - id: openarchaeology
   title: Открытая археология
+  titles: { en: "Open Archaeology" }
   type: platform
   country: RU
 
@@ -1257,6 +1283,7 @@
 
 - id: moscoweducation
   title: Московское образование
+  titles: { en: "Moscow Education" }
   type: platform
   country: RU
 
@@ -1273,6 +1300,7 @@
 
 - id: kpsu
   title: Колледж КПСУ
+  titles: { en: "KPSU College" }
   type: university
   country: RU
 
@@ -1287,6 +1315,7 @@
 
 - id: mexam
   title: Сетевой Лекторий
+  titles: { en: "Setevoy Lektoriy" }
   type: platform
   country: RU
 
