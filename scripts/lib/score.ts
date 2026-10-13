@@ -40,6 +40,25 @@ export const CONFIDENCE_VIEWS = 2000;
  */
 export const CONFIDENCE_VIEWS_PER_VIDEO = 300;
 
+/**
+ * Views at which a rating is believed at half its strength — for the *rating*,
+ * the one number the default sort reads, on top of the per-signal shrinkage
+ * above.
+ *
+ * `CONFIDENCE_VIEWS` keeps a single like rate honest; it does not stop a
+ * course with 600 recordings from being headed by its luckiest small ones.
+ * Picking the maximum of hundreds of noisy scores picks the noise: on
+ * 2026-10-13, with 37 600 playlists, half the top five English recordings of
+ * every course had under 50 000 views, linear algebra opened on a 24 000-view
+ * Arabic course, and MIT 18.06 (28 M views, «Классика») was 117th. Scaling
+ * the rating by `views / (views + 100 000)` lifted the median top-five
+ * recording to ~700 000 views while the rank correlation with views inside a
+ * course stayed at −0.05: famous does not win, a thin sample just stops
+ * winning by accident. Tried 20 000 (too weak: top-five median 357 000) and
+ * 300 000 (starts to read as a popularity sort).
+ */
+export const EVIDENCE_VIEWS = 100_000;
+
 /** Below this a playlist is not rated at all — the numbers are not evidence. */
 export const SPARSE_VIEWS = 1000;
 export const SPARSE_VIEWS_PER_VIDEO = 150;
@@ -1115,7 +1134,8 @@ export function rateCatalogue(
       retention: retentionZ.get(item.id) ?? null,
       reach: reachZ.get(item.id) ?? null,
     });
-    ratings.set(item.id, value ?? -Z_LIMIT);
+    const views = Math.max(0, item.stats.views);
+    ratings.set(item.id, value === null ? -Z_LIMIT : value * (views / (views + EVIDENCE_VIEWS)));
   }
 
   const inputs = new Map<string, StatusInput>();

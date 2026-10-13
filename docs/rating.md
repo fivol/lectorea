@@ -286,6 +286,7 @@ written down: `unknown` falls to 61%, seminars go from 29 playlists to 180.
 ```
 rating = mean of the z-scores present, weighted 0.5 / 0.5
          × 0.8 if only one of the two was measurable
+         × views / (views + 100 000)
 
 approval   z of ln(likes/views), peers + partial channel, shrunk by views
 retention  z of ln(tail/head), peers, shrunk by views per video, series only
@@ -299,6 +300,16 @@ They earn badges instead.
 The single-signal discount exists because a playlist under 8 lectures has no
 readable curve, and one extreme number is weaker evidence than two moderate
 ones agreeing.
+
+The last factor, `EVIDENCE_VIEWS`, is about the head of a long list rather
+than about any one playlist. Choosing the best of six hundred noisy scores
+chooses the noise: at 37 600 playlists, half of every course's top five English
+recordings had under 50 000 views, linear algebra opened on a 24 000-view
+course in Arabic, and MIT 18.06 sat 117th. With the factor the median top-five
+recording has ~580 000 views and 13% of them are under 50 000, while the rank
+correlation with views stays at **0.01** across the catalogue and −0.02 inside
+a course: a thin sample stops winning by accident, and fame still does not win
+on purpose. 20 000 was too weak; 300 000 starts to read as a popularity sort.
 
 ### What it costs in bias
 
@@ -416,7 +427,7 @@ when the catalogue grows.
 ## Knobs
 
 All in `scripts/lib/score.ts`, each with the observation that set it:
-`CONFIDENCE_VIEWS`, `CONFIDENCE_VIEWS_PER_VIDEO`, `SPARSE_VIEWS`,
+`CONFIDENCE_VIEWS`, `CONFIDENCE_VIEWS_PER_VIDEO`, `EVIDENCE_VIEWS`, `SPARSE_VIEWS`,
 `SPARSE_VIEWS_PER_VIDEO`, `FRESH_DAYS`, `CHANNEL_PULL`, `CHANNEL_PRIOR`,
 `WEIGHTS`, `SINGLE_SIGNAL_TRUST`, `Z_LIMIT`, `MIN_CURVE_VIDEOS`, `CURVE`,
 `COLLECTION`, `TITLE_ORDER`, `FULL_COURSE`, `CONTRADICTION`, `REACH_EXPONENT`,
