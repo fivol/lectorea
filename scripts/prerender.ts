@@ -261,6 +261,16 @@ function card(page: Pick<Page, 'lang' | 'pathname' | 'title'>): {
   return { url: rootHref(file), type: 'image/jpeg', alt: page.title };
 }
 
+/**
+ * The card for the site as a whole, in the page's own language — `og-<lang>.png`
+ * when `scripts/og-image.ts` drew one, else the Russian `og.png`. A fallback
+ * across languages is what an English link unfolding in Russian looks like.
+ */
+function siteCard(lang: string): string {
+  const own = `og-${lang}.png`;
+  return rootHref(fs.existsSync(path.join(DIST, own)) ? own : 'og.png');
+}
+
 function render(page: Page): string {
   const url = href(page.lang, page.pathname);
   const picture = card(page);
@@ -271,7 +281,7 @@ function render(page: Page): string {
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`,
     // Absolute by requirement: a card is fetched by a scraper that has only the
     // tag to go on, and a path relative to the site means nothing to it.
-    `<meta property="og:image" content="${picture ? picture.url : rootHref('og.png')}" />`,
+    `<meta property="og:image" content="${picture ? picture.url : siteCard(page.lang)}" />`,
     `<meta property="og:image:type" content="${picture ? picture.type : 'image/png'}" />`,
     `<meta property="og:image:alt" content="${escapeHtml(
       picture ? picture.alt : 'Lectorea'
@@ -958,7 +968,7 @@ function redirectPage(pathname: string, title: string, description: string): str
     '<meta property="og:site_name" content="Lectorea" />',
     `<meta property="og:title" content="${escapeHtml(title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
-    `<meta property="og:image" content="${picture ? picture.url : rootHref('og.png')}" />`,
+    `<meta property="og:image" content="${picture ? picture.url : siteCard(DEFAULT_LANG)}" />`,
     `<meta property="og:image:type" content="${picture ? picture.type : 'image/png'}" />`,
     '<meta property="og:image:width" content="1200" />',
     '<meta property="og:image:height" content="630" />',

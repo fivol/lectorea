@@ -831,6 +831,17 @@ backlog, and neither has a claim on the other's rows. So those tables are
 unioned by key with the newer `checked_at` winning, and nothing local is
 deleted.
 
+**A tie is the same row, and it is filled rather than kept.** Two copies with
+one `checked_at` hold one judgement, so a column one of them has and the other
+has null is information, not a conflict: the merge takes `COALESCE(here, there)`
+column by column. Keeping the local row whole on a tie — the rule until
+2026-10-13 — meant a column added or backfilled after a verdict was written
+never travelled. The runner's verdicts had `lectures` null, the laptop
+published them filled, the nightly kept its own every night, and the build,
+which hides a verdict given without lectures, showed **4 053 playlists instead
+of 37 636 for two weeks** with every run green. `_merge.ts` follows the same
+rule.
+
 The rule they used to follow cost 682 ownership probes on 2026-08-16: written in
 the morning, deleted by a restore the same day, replaced with the eight rows the
 publishing machine happened to hold, and silent about all of it. A table joins

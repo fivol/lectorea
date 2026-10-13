@@ -324,7 +324,10 @@ is now the door, not the app. See
 ## The card a shared link unfolds into
 
 `public/og.png` is the picture for the site as a whole: the real map, drawn by
-`pnpm og:build`, committed like any other asset. Every course and every field
+`pnpm og:build`, committed like any other asset — and `public/og-en.png` is the
+same card with the English line, which every English page without a card of its
+own falls back to (`siteCard` in `prerender.ts`). Until 2026-10-13 there was one
+card, and `/en/` unfolded in Russian on X and Product Hunt. Every course and every field
 has one of its own on top of that — its name, its field of knowledge in the
 field's colour, and how many recordings there are — written by
 [scripts/og-cards.ts](../scripts/og-cards.ts) during `pnpm build` into

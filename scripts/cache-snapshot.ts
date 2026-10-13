@@ -526,9 +526,21 @@ function swapInto(incoming: string): void {
               `${table.name} is listed as merged but has no single-column key with a checked_at`
             );
           }
+          // A newer row wins whole. A row with the *same* `checked_at` is the
+          // same judgement on both copies, and a column one of them holds and
+          // the other does not is information rather than a conflict — so it is
+          // filled, never overwritten. Keeping this copy's row whole on a tie
+          // is what hid 33 000 playlists from the site for two weeks: the
+          // runner's verdicts had `lectures` null, the laptop published them
+          // filled in, and every night the tie went to the runner and the build
+          // read null as "the reader saw no lectures".
           const set = shared
             .filter((column) => column !== key[0])
-            .map((column) => `"${column}" = excluded."${column}"`)
+            .map(
+              (column) =>
+                `"${column}" = CASE WHEN excluded."checked_at" > old."checked_at" ` +
+                `THEN excluded."${column}" ELSE COALESCE(old."${column}", excluded."${column}") END`
+            )
             .join(', ');
           // `WHERE true` is not decoration: without it SQLite reads the ON
           // CONFLICT as part of the SELECT and refuses the statement.
@@ -536,7 +548,7 @@ function swapInto(incoming: string): void {
             `INSERT INTO main."${table.name}" AS old (${list})
              SELECT ${list} FROM snap."${table.name}" WHERE true
              ON CONFLICT("${key[0]}") DO UPDATE SET ${set}
-               WHERE excluded."checked_at" > old."checked_at"`
+               WHERE excluded."checked_at" >= old."checked_at"`
           );
           console.log(
             `· ${table.name}: ${before} here + ${countRows(db, table.name) - before} from the release, ` +

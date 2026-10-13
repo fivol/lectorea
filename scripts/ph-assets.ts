@@ -57,14 +57,17 @@ const OUT = path.join(paths.root, '.launch');
 
 /** The course the gallery follows, and the goal the seeded profile is aiming at. */
 const GOAL = 'deep-learning';
+/** The recording the seeded reader is half-way through — set by `seededProfile`. */
+const resumed = { courseId: GOAL, playlistId: '' };
+
 /** How much of the path to that goal is already behind the imagined reader. */
 const DONE_SHARE = 0.6;
 
 type Shot = {
   /** File name, and what the slide is. */
   name: string;
-  /** Address under the English site. */
-  page: string;
+  /** Address under the English site — a function when it names something the seeded profile chose. */
+  page: string | (() => string);
   /** The one sentence the slide has to say on its own. */
   caption: string;
   /** Run in the page once it has settled — opens a panel, presses a button. */
@@ -84,25 +87,38 @@ type Shot = {
  * unfolds into on X — so it carries the map, which is the one picture that is
  * recognisably this site and nothing else.
  */
+/** Presses the first button whose own text is `label` — the tabs carry no aria-label of their own. */
+function pressScript(label: string): string {
+  return `[...document.querySelectorAll('button, a')]
+        .find((el) => (el.textContent || '').trim().toLowerCase() === ${JSON.stringify(label.toLowerCase())})
+        ?.click();`;
+}
+
 const SHOTS: Shot[] = [
   {
     name: 'map',
     page: '/en/',
     caption: '39 fields of knowledge, drawn as a map',
-    // The seeded profile puts the resume bar at the foot of the map, and at
-    // 1270 the window is nine pixels short of the width that would have put it
-    // in the corner instead — so it lands exactly where the caption does and
-    // comes out half-swallowed. On the one slide that is also the social
-    // preview, that reads as a broken render rather than as a feature. Climb
-    // from the bar's own label to the sticky band it rides and drop the band.
-    prepare: `document.querySelectorAll('.sticky.bottom-0').forEach(
-      (band) => band.style.setProperty('display', 'none')
-    )`,
+    // The seeded profile has study in it, so the front door opens on the desk
+    // (App.tsx, `FrontDoor`) — the map is one press of the Catalogue tab away.
+    // Then the resume bar: at 1270 it lands exactly where the caption does and
+    // comes out half-swallowed, which on the slide that is also the social
+    // preview reads as a broken render. Drop the sticky band it rides.
+    prepare: `(async () => {
+      ${pressScript('Catalogue')}
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      document.querySelectorAll('.sticky.bottom-0').forEach(
+        (band) => band.style.setProperty('display', 'none')
+      );
+    })()`,
   },
   {
     name: 'columns',
     page: '/en/fields/cs',
     caption: 'Every column is a level: what has to come before this',
+    // The field's progress card sits over the last column for a reader with
+    // study in this field; the slide is about the columns.
+    prepare: `document.querySelector('button[aria-label="Hide until next visit"]')?.click()`,
   },
   {
     name: 'course',
@@ -123,16 +139,26 @@ const SHOTS: Shot[] = [
     })()`,
   },
   {
+    name: 'player',
+    // The recording the seeded reader is half-way through, open in the player.
+    page: () => `/en/courses/${resumed.courseId}?playlist=${resumed.playlistId}`,
+    caption: 'Watch it here, and it ticks off every lecture',
+  },
+  {
     name: 'profile',
     page: '/en/',
-    caption: 'Hours, streak, and where you left off — in your browser',
-    prepare: `document.querySelector('button[aria-label="Profile"]')?.click()`,
+    // The desk is what `/en/` opens on for anybody who has studied here.
+    caption: 'Where you left off, and what you can start now',
   },
   {
     name: 'phone',
     page: '/en/',
     caption: 'Redrawn for a phone, and it installs as an app',
     phone: true,
+    prepare: `(async () => {
+      ${pressScript('Catalogue')}
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    })()`,
   },
 ];
 
@@ -272,6 +298,8 @@ function seededProfile(): string {
       at: day(0),
     };
     recent.push({ id: playlist.id, courseId: current, title: playlist.title, at: day(0) });
+    resumed.courseId = current;
+    resumed.playlistId = playlist.id;
   }
 
   // The goal itself: a favourite, which is what makes the path a path.
@@ -512,7 +540,8 @@ async function main(): Promise<void> {
         deviceScaleFactor: 2,
         mobile: Boolean(shot.phone),
       });
-      await cdp.send('Page.navigate', { url: `${BASE}${shot.page}` });
+      const page = typeof shot.page === 'function' ? shot.page() : shot.page;
+      await cdp.send('Page.navigate', { url: `${BASE}${page}` });
       await settle(cdp);
       if (shot.prepare) {
         await evaluate(cdp, shot.prepare);

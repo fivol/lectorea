@@ -7,7 +7,11 @@ import { paths } from './lib/config.js';
 import { downscale, findChrome } from './lib/chrome.js';
 
 /**
- * The card a shared link unfolds into — `public/og.png`, 1200×630.
+ * The card a shared link unfolds into — one per interface language, 1200×630:
+ * `public/og.png` for Russian, the catalogue's own, and `public/og-<lang>.png`
+ * for each of the others. A page with no card of its own falls back to the one
+ * in its language (`siteCard` in prerender.ts) — before there was an English
+ * card, the English site unfolded on X and Product Hunt in Russian.
  *
  * Everything else about the site is generated on every build; this is not.
  * It is a picture, it changes when somebody decides it should, and it is
@@ -24,7 +28,12 @@ import { downscale, findChrome } from './lib/chrome.js';
 
 const WIDTH = 1200;
 const HEIGHT = 630;
-const OUT = path.join(paths.publicDir, 'og.png');
+
+/** The line under the wordmark, per language. The file name follows `siteCard` in prerender.ts. */
+const CARDS: Array<{ lang: string; file: string; line: string }> = [
+  { lang: 'ru', file: 'og.png', line: 'Университетские лекции с YouTube,<br />выстроенные в порядке изучения' },
+  { lang: 'en', file: 'og-en.png', line: 'University lectures from YouTube,<br />arranged in the order you learn' },
+];
 
 /** The dark map, from `src/index.css` — the same one the site opens on. */
 const SEA = '#0c2431';
@@ -111,9 +120,9 @@ function download(url: string): Buffer {
   );
 }
 
-function html(fonts: string): string {
+function html(fonts: string, lang: string, line: string): string {
   return `<!doctype html>
-<html lang="ru">
+<html lang="${lang}">
 <head>
 <meta charset="utf-8" />
 <style>
@@ -158,7 +167,7 @@ ${fonts}
     <div class="scrim"></div>
     <div class="text">
       <div class="mark">Lectorea</div>
-      <div class="line">Университетские лекции с YouTube,<br />выстроенные в порядке изучения</div>
+      <div class="line">${line}</div>
     </div>
     <div class="host">lectorea.org</div>
   </div>
@@ -167,10 +176,16 @@ ${fonts}
 }
 
 function main(): void {
+  const fonts = fontCss();
+  for (const card of CARDS) draw(fonts, card);
+}
+
+function draw(fonts: string, card: (typeof CARDS)[number]): void {
+  const out = path.join(paths.publicDir, card.file);
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'lectorea-og-'));
   const page = path.join(work, 'card.html');
   const shot = path.join(work, 'card.png');
-  fs.writeFileSync(page, html(fontCss()), 'utf8');
+  fs.writeFileSync(page, html(fonts, card.lang, card.line), 'utf8');
 
   try {
     execFileSync(
@@ -195,9 +210,9 @@ function main(): void {
 
     if (!fs.existsSync(shot)) throw new Error('Chrome produced no screenshot');
     downscale(shot, WIDTH, HEIGHT);
-    fs.copyFileSync(shot, OUT);
-    const kb = Math.round(fs.statSync(OUT).size / 1024);
-    console.log(`✓ ${path.relative(paths.root, OUT)} — ${WIDTH}×${HEIGHT}, ${kb} KB`);
+    fs.copyFileSync(shot, out);
+    const kb = Math.round(fs.statSync(out).size / 1024);
+    console.log(`✓ ${path.relative(paths.root, out)} — ${WIDTH}×${HEIGHT}, ${kb} KB`);
   } finally {
     fs.rmSync(work, { recursive: true, force: true });
   }

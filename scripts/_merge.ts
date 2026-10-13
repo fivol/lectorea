@@ -141,6 +141,7 @@ function main(): void {
       ).rows;
 
       if (apply) {
+        const timed = fresh !== null && shared.includes(fresh);
         const set = shared
           .filter((column) => !key.includes(column))
           .map((column) =>
@@ -157,13 +158,16 @@ function main(): void {
                 // `MAX` is the conservative reading and never invents headroom.
                 table === 'quota' && column === 'spent'
                 ? `"spent" = MAX(old."spent", excluded."spent")`
-                : `"${column}" = excluded."${column}"`
+                : timed
+                  ? // A tie on the timestamp is the same row on both copies: a
+                    // column only one of them filled is filled, never blanked
+                    // (cache-snapshot.ts, `swapInto`, for what blanking cost).
+                    `"${column}" = CASE WHEN excluded."${fresh}" > old."${fresh}" OR old."${fresh}" IS NULL ` +
+                    `THEN excluded."${column}" ELSE COALESCE(old."${column}", excluded."${column}") END`
+                  : `"${column}" = excluded."${column}"`
           )
           .join(', ');
-        const guard =
-          fresh && shared.includes(fresh)
-            ? ` WHERE excluded."${fresh}" > old."${fresh}" OR old."${fresh}" IS NULL`
-            : '';
+        const guard = timed ? ` WHERE excluded."${fresh}" >= old."${fresh}" OR old."${fresh}" IS NULL` : '';
         // `WHERE true` before ON CONFLICT: without it SQLite reads the clause as
         // part of the SELECT and refuses the statement.
         db.exec(

@@ -2279,3 +2279,20 @@ bound, 35 at ≥0.75). Add a course **before** the pipeline and probe first, or
 after it ends; if it slipped in, count `matches` for the id and read `_gaps.ts
 <id>` instead. Also: `_read.ts --budget=500000` with parallel calls overran to
 539 K — cap it ~15% below what you mean.
+
+## The nightly kept its own copy of a verdict on a tie, and the site lost nine playlists in ten for two weeks
+
+2026-10-13, found while checking the live numbers before a launch: `meta.json`
+said 4 053 playlists, the laptop's build 37 636. Every deploy since 09-30 was
+green and reported the smaller number; nobody compared. The runner's Actions
+cache held all 49 223 verdicts with `kind`, `version` and `lectures` null; the
+laptop published them filled on 09-30; the restore merges `verdicts` by
+`checked_at`, the timestamps were equal, and `> old` kept the runner's row. The
+build reads a null `lectures` as "the reader saw no lectures" and hides it.
+**The assumption:** equal `checked_at` means equal rows. It means the same
+judgement, not the same columns. Fix: on a tie the merge fills nulls from the
+other copy (`swapInto`, `_merge.ts`), the laptop merged the release and
+published. **Check before any launch or after any migration:** the release's
+verdicts — `select sum(lectures>0) from verdicts` on the downloaded snapshot —
+against the laptop's, and the deploy log's `N playlists across` against the
+local build.
